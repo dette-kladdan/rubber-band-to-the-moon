@@ -124,8 +124,21 @@ Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan 
 
 - **Liv i väntan på avfyrning:** ägarens önskemål. Medan "Drag down anywhere, then let go" visas ska det röra sig: fåglar flyger runt, mynt snurrar och liknande. I dag avbryts `step()` direkt när `mode` inte är `fly`, så föremålen står still. Rörelsen får inte flytta mynt och hinder så att starten blir orättvis, och den får inte störa siktet.
 - **Hämta milstolpar med Claim:** ägarens önskemål. I dag betalas belöningen ut direkt och utropstecknet på fliken Milestones betyder bara att det finns nya, vilket förvirrar. Belöningen ska i stället vänta tills spelaren trycker Claim på milstolpen, som för bedrifterna i Awards, och utropstecknet ska synas så länge något finns att hämta. Beslutat av ägaren: milstolpar ska inte ge några mynt alls, bara stjärnstoft. Ta bort myntbonusen (`m.b`) även ur notisen och fliken, uppdatera avsnittet "Spelets regler" och mät om balansen med boten, eftersom tidiga rundor ger mindre mynt. Milstolpar som redan är utbetalda i gamla sparfiler (`S.paid`) får inte gå att hämta en gång till.
-- **Svagare och dyrare Coin printer:** beslutat av ägaren: +5 % mynt per nivå i stället för +25 %, och ett mycket högre pris. Ändras i `PERKS` (`coinx`) och `STAT.mult`. Behåll 20 nivåer, alltså högst ×2 (i dag ×6). Förslag på pris: `15*1.25**l`, alltså 15 stjärnstoft för första nivån (i dag 3) och cirka 5 100 för alla (i dag cirka 2 400). Ägaren hade 13 stjärnstoft tidigt och tyckte att det var för lätt, så se samtidigt över om de andra billiga köpen i `PERKS` också bör bli dyrare. Mät om med boten. Bestäm också om redan köpta nivåer i gamla sparfiler ska betalas tillbaka.
-- **Dyrare Head start:** ägarens önskemål: den ska kosta mycket mer och inte gå att köpa på en gång. Ändras i `PERKS` (`boost`). Förslag på pris: `40*1.6**l`, alltså 40 stjärnstoft för första nivån (i dag 6) och cirka 7 300 för alla tio (i dag cirka 1 400). Som jämförelse ger milstolparna upp till 1 000 m totalt 15 stjärnstoft och första Rebirth där 3, plus det man hämtar från bedrifter. Obs: nivå 10 skjuter i dag spelaren förbi månen redan vid start. Fråga ägaren om det är för mycket.
+- **Alla permanenta köp ska bli dyrare och svagare:** beslutat av ägaren, som tyckte att det var för lätt att ha råd redan med 13 stjärnstoft. Gäller hela `PERKS`. Head start ska inte gå att köpa på en gång. Coin printers +5 % är ägarens siffra, resten i tabellen är förslag som ska trimmas med boten:
+
+  | Köp | Effekt i dag | Ny effekt | Pris i dag | Nytt pris |
+  |---|---|---|---|---|
+  | Coin printer, 20 nivåer | +25 % mynt per nivå | +5 % | `3*1.32**l` | `15*1.25**l` |
+  | Piggy bank, 8 nivåer | `60*3**l` mynt | `30*2.5**l` | `3*1.8**l` | `20*1.7**l` |
+  | Head start, 10 nivåer | `70*1.6**(l-1)` u, sista förbi månen | `50*1.5**(l-1)` u, sista cirka 50 km | `6*1.65**l` | `40*1.6**l` |
+  | Fuel saver, 8 nivåer | 6 % mindre bränsle per nivå | 3 % | `6*1.65**l` | `25*1.6**l` |
+  | Ion drive, 8 nivåer | +2.5 toppfart per nivå | +1.5 | `10*1.7**l` | `35*1.6**l` |
+  | More balloons, 5 nivåer | se koden | ungefär hälften | `4*1.8**l` | `15*1.8**l` |
+  | More coins, 5 nivåer | se koden | ungefär hälften | `5*1.9**l` | `20*1.8**l` |
+  | More fuel cans, 5 nivåer | se koden | ungefär hälften | `7*1.9**l` | `25*1.8**l` |
+  | More (hinder), 5 nivåer | se koden | ungefär hälften | `(4+i*3)*1.8**l` | cirka tre gånger dyrare |
+
+  Som jämförelse ger milstolparna upp till 1 000 m totalt 15 stjärnstoft och första Rebirth där 3, plus bedrifter. Mät med boten före och efter, eftersom slutet av spelet blir mycket långsammare. Bestäm också om redan köpta nivåer i gamla sparfiler ska betalas tillbaka.
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
