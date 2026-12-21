@@ -75,7 +75,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 ## Spelets regler
 
-**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Kraften ändras steglöst med avståndet till mitten (`aim()`, `power()`): ×0,8 längst ut, ×1,15 vid 90 % och ×1,3 vid 100 %, som bara är en pixel hög. Från 98 % räknas skottet som perfekt i bedrifterna (ägarens gräns). Mätaren är ritad som en trästolpe för att passa miljön, och färgskalan ska vara en mjuk gradient. Startläget är slumpat. Rubber band styr hur långt man kan dra (`maxPull()`): utan uppgraderingar går bandet knappt att töja och man kommer nästan ingenstans, cirka 0,4 m eller 1,1 m vid perfekt avfyrning. Det är ägarens önskemål, så gör inte starten snällare.
+**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Kraften ändras steglöst med avståndet till mitten (`aim()`, `power()`): ×0,8 längst ut, ×1,15 vid 90 % och ×1,3 vid 100 %, som bara är en pixel hög. Från 95 % räknas skottet som perfekt i bedrifterna (ägarens gräns). Mätaren är ritad som en trästolpe för att passa miljön, och färgskalan ska vara en mjuk gradient. Startläget är slumpat. Rubber band styr hur långt man kan dra (`maxPull()`): utan uppgraderingar går bandet knappt att töja och man kommer nästan ingenstans, cirka 0,4 m eller 1,1 m vid perfekt avfyrning. Det är ägarens önskemål, så gör inte starten snällare.
 
 **Styrning:** farkosten flyger mot tummens läge i sidled. Utan vingar går det knappt att styra. Hålls fingret nere gasar motorn. En joystick provades och valdes bort, så gå inte tillbaka till den.
 
