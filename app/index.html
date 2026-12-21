@@ -240,7 +240,7 @@ const AWARDS=[
  ['o1','Butterfingers','Crash into 50 things','hits',50,5],['o2','Human pinball','Crash into 500 things','hits',500,20],
  ['pa','Party pooper','Bounce on 300 balloons','balloons',300,8],['fu','Free petrol','Grab 200 fuel cans','cans',200,10],
  ['m1','Pocket money','Collect 1,000 coins in the air','coins',1000,4],['m2','Coin vacuum','Collect 100,000 coins in the air','coins',100000,25],['co','Clean streak','Grab 60 coins without hitting anything','combo',60,8],
- ['q1','Bullseye','Make 10 perfect launches','perfect',10,3],['q2','Sniper','Make 200 perfect launches','perfect',200,25],['q3','In the zone','3 perfect launches in a row','streak',3,10],
+ ['q1','Bullseye','Make 10 perfect launches, 98% or better','perfect',10,3],['q2','Sniper','Make 200 perfect launches, 98% or better','perfect',200,25],['q3','In the zone','3 perfect launches in a row, 98% or better','streak',3,10],
  ['tv','Terminal velocity','Reach 1,000,000 km/h. Falling counts.','kmh',1e6,20],
  ['l1','Frequent flyer','Launch 50 times','runs',50,4],['l2','Gold member','Launch 500 times','runs',500,25],['l3','Get some fresh air','Launch 2,500 times','runs',2500,100],
  ['fl','That was embarrassing','Fly less than 20 centimetres','flop',1,2],['pp','Paper champion','Reach 60 metres without an engine','paper',60,6,0,'m'],
@@ -324,14 +324,14 @@ function boom(f){P.boom=true;const n=.45+f*.75,x=P.x,fl=P.y-.6,b=(col,k,v,l,rad,
  shake=Math.max(shake,.6+f);crash(f)}
 // Mätaren: pilen går mellan 0 = botten och 1 = toppen. aim är träffen, 0 längst ut och 1 exakt i mitten.
 // Kraften ändras steglöst, med en extra topp allra närmast mitten. 100 % är bara en pixel hög.
-const METER={sweep:.6,h:170,perfect:.9},needle=()=>1-Math.abs(1-charge%2),aim=n=>1-Math.abs(n-.5)*2,power=q=>.8+.4*q**1.5+.1*q**20;
+const METER={sweep:.6,h:170,perfect:.98},needle=()=>1-Math.abs(1-charge%2),aim=n=>1-Math.abs(n-.5)*2,power=q=>.8+.4*q**1.5+.1*q**20;
 let shot=null;
 function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp){pull={x:pull.x*mp/len,y:pull.y*mp/len};len=mp}if(len<mp*.25){pull={x:0,y:0};charge=0;return}
  const n=needle(),q=charge?aim(n):0,good=q>=METER.perfect,exact=q>=1-1/METER.h,pct=exact?100:Math.min(99,Math.floor(q*100)),v=STAT.launch(S.lv.band)*len/mp*power(q);
  shot=charge?{n,at:time}:null;
  P.vx=-pull.x/len*v;P.vy=-pull.y/len*v;P.x=pull.x;P.y=REST+pull.y;P.spin=rnd(-4,4);
  if(good){inc('perfect');streak++;hi('streak',streak);puff(0,REST,exact?34:14,exact?'#fff':'#7ee06a',exact?11:7)}else streak=0;
- if(charge)say((exact?'EXACTLY ':good?'Perfect! ':q>.7?'Great! ':q>.4?'Okay ':'Weak ')+pct+'%',0,6,exact?'#fff':meterCol(q));if(exact)[0,1,2].forEach(i=>setTimeout(()=>beep(700+i*250,740+i*250,.14,'triangle',.18),i*70));
+ if(charge)say((exact?'EXACTLY ':good?'Perfect! ':q>=.9?'Great! ':q>=.7?'Good ':q>=.4?'Okay ':'Weak ')+pct+'%',0,6,exact?'#fff':meterCol(q));if(exact)[0,1,2].forEach(i=>setTimeout(()=>beep(700+i*250,740+i*250,.14,'triangle',.18),i*70));
  beep(180,620,.18,'triangle',.25);snap=1;mode='fly';S.runs++;inc('runs');if(new Date().getHours()==3)inc('night');
  P.boost=devU||boostNow();run.boosted=P.boost>0;if(P.boost)say(devU?'Dev jump!':'Head start!',0,8,'#ffc933');ui()}
 let streak=0,devU=0,devSpeed=1;
