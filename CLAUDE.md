@@ -17,7 +17,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/make-icons.js`: ritar om appikonerna med spelets grafik.
 - `tools/app-test.js`: kontrollerar att appen går att installera, startar utan nät och behåller sparfilen.
 - `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
-- `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, gamla sparfiler, slutet av resan och nollställning.
+- `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, gamla sparfiler, slutet av resan och nollställning.
 
 ## Köra och testa
 
@@ -65,7 +65,12 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
 | `meter()`, `METER` | Siktmätaren vid avfyrning. |
 | `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
+| `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
+| `cry()`, `CRY` | Djurläten efter hur ont det gör. Ett nytt djur behöver en rad i `CRY` och en i `WRECK`. |
+| `wreck()`, `WRECK`, `PART` | Fjädrar och vrakdelar: vad som lossnar och hur bitarna ritas. |
+| `music()`, `tick()`, `MEL`, `CHORDS` | Musiken, en sextondel i taget. |
+| `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
 | `Ads` | Platshållare för reklam. |
 | `dev()`, `DEV` | Utvecklarläget. |
 | `ride()`, `HULL` | Farkostens utseende per uppgradering. |
@@ -83,13 +88,17 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Fall:** när man faller utan att gasa ökar farten hela vägen ner. Rundan slutar vid marken, aldrig i luften. Nosen följer rörelsen. Raketer exploderar, pappersbollen dunsar. I fallet hörs ett lätt vindsus, aldrig motorljudet.
 
-**Nedslag:** ju högre fart, desto djupare borrar man sig ner genom jord, sten, magma och till sist jordens mitt. Det tar högst drygt två sekunder och går att trycka bort. Djupet ger inga mynt, bara ett eget rekord (`S.st.deep`).
+**Nedslag:** ju högre fart, desto djupare borrar man sig ner genom jord, sten, magma och till sist jordens mitt. Det tar högst drygt två sekunder och går att trycka bort. Djupet ger inga mynt, bara ett eget rekord (`S.st.deep`). Explosionen slår upp en krater, större ju djupare man kommit. Pappersbollen exploderar inte och gör bara en liten buckla.
 
 **Hastighetsmätare:** rund med visare och stor siffra, nere till vänster. Byter från km/h till ljusets hastighet. I fallet behålls skalan från toppen så att farten stiger hela vägen ner.
 
 **Före avfyrning:** fåglar, mynt och ballonger rör sig, men bara kring sin egen plats, så att väntan inte ändrar banan.
 
-**Ram nose:** tre nivåer per hinder: bromsar mindre, bromsar knappt, krossar. Tanken är att varje ny sorts hinder ska sätta stopp första gången man möter det, så priset hoppar kraftigt mellan sorterna. Krossade hinder ger mynt, inte bränsle. Nästa sort är låst och visas som "???" tills rekordet har nått höjden där den finns. En krock tar 5 % av bränslet och 70 % av farten uppåt. Man får inget för att flyga tätt förbi, det togs bort på ägarens begäran.
+**Ram nose:** tre nivåer per hinder: bromsar mindre, bromsar knappt, krossar. Tanken är att varje ny sorts hinder ska sätta stopp första gången man möter det, så priset hoppar kraftigt mellan sorterna. Krossade hinder ger mynt, inte bränsle. Nästa sort är låst och visas som "???" tills rekordet har nått höjden där den finns. En krock tar 5 % av bränslet och 70 % av farten uppåt. Man får inget för att flyga tätt förbi, det togs bort på ägarens begäran. Uppgraderingen Shell är också borttagen på ägarens begäran.
+
+**Krockar:** fåglar piper, skriker eller vrålar beroende på Ram nose-nivån, och tappar fjädrar. Krossade hinder går sönder i bitar i samma färger som hindret.
+
+**Ljud och musik:** ställs in var för sig under kugghjulet uppe till höger (`S.mute` = effekter av, `S.nomus` = musik av). Musiken är egen och görs i kod: plock på bakgården, trummor och bas i luften, svävande toner och eko i rymden. Den dämpas i fallet och tystnar vid nedslaget.
 
 **Mynt:** kommer från höjd, fångade mynt och krossade hinder. Milstolpar ger inga mynt.
 
@@ -113,14 +122,16 @@ Senaste botmätningen, i speltid:
 
 | Mål | Skicklighet 0.5 | Skicklighet 0 |
 |---|---|---|
-| Burj Khalifa (828 m) | 17 min | 23 min |
-| Mount Everest | 39 till 190 min | 205 min |
-| Rymdgränsen (100 km) | 133 till 204 min | inte nådd på 700 min |
-| Månen | 183 till 298 min | inte nådd |
-| Jupiter | 283 till 309 min | inte nådd |
+| Burj Khalifa (828 m) | 16 till 17 min | 25 min |
+| Mount Everest | 35 till 94 min | 52 min |
+| Rymdgränsen (100 km) | 59 till 136 min | 145 min |
+| Månen | 77 till 144 min | inte nådd på 500 min |
+| Jupiter | 106 till 279 min | inte nådd |
 | Solsystemets kant | inte nådd på 700 min | inte nådd |
 
-Boten fastnar länge strax under Everest, där flygplanen och priset på Ram nose sätter stopp. Blir det tråkigt för människor är `heightPay()` rätt ställe att börja.
+När Shell togs bort gick det fortare, eftersom mynten går till annat. Månen tog 180 till 300 min innan.
+
+Boten fastnar ibland strax under Everest, där flygplanen och priset på Ram nose sätter stopp. Blir det tråkigt för människor är `heightPay()` rätt ställe att börja.
 
 Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth när den kört fast. Människor lär behöva längre tid.
 
@@ -137,22 +148,13 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 - Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till höger i Awards.
 - Ta bort `noindex` i `app/index.html`.
 - Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
-- Ljud, vindsus och prestanda är inte testade på riktiga telefoner. Helskärm är osäkert på iPhone.
+- Ljud, musik och prestanda är inte testade på riktiga telefoner.
 
 ## Idéer och öppna frågor
 
 Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan något av det börjar byggas.
 
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
-- **Ny önskelista (december 2026, samlas in, bygg när ägaren säger till):**
-  - **Roligare ljud när man kör på djur**, olika beroende på hur hårt det tar: ett litet skrik när det gör lite ont, mer när det gör mycket ont, och ett rejält skrik när djuret dör. Fåglarna är exemplet.
-  - **Fjädrar** som flyger när man kör igenom fåglar.
-  - **Vrakdelar** som flyger åt alla håll när man kör sönder flygplan och liknande.
-  - **Krater vid explosionen:** när farkosten har borrat sig ner och exploderar ska det bli en lite större krater i jorden just där explosionen sker, längst ner i hålet.
-  - **Ta bort uppgraderingen Shell** helt, även ringarna på farkosten. Betala tillbaka mynten i gamla sparfiler (120*3.2**l per köpt nivå), kontrollera att inget i butiken eller bedrifterna räknar med den och kör om boten.
-  - **Inställningsknapp uppe till höger** i stället för ljudknappen. Öppnar en inställningsvy där bland annat ljud och musik stängs av var för sig. Gamla sparfiler med `S.mute` ska behålla sitt val.
-  - **Ta bort knappen Full screen** från startskärmen. Ägaren kör hemskärmsappen, som redan fyller skärmen.
-  - **Musik:** egen musik gjord i kod med WebAudio, inga lånade låtar. Förslag: mysig slinga på bakgården som blir rymdigare ju högre man kommer. Ska gå att stänga av separat från ljudeffekterna.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
