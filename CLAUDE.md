@@ -12,7 +12,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `app/`: allt som läggs ut på webben. Lägg inget privat här.
 - `app/index.html`: hela spelet, med HTML, CSS och JavaScript i en fil. Inga bibliotek, bara Google Fonts (Lilita One och Nunito). All grafik ritas i kod på canvas och allt ljud görs med WebAudio.
 - `app/manifest.webmanifest`, `app/sw.js`, `app/icons/`: gör att spelet kan läggas på hemskärmen som en egen app och starta utan nät.
-- `netlify.toml`: inställningar för webbhotellet Netlify.
+- `.github/workflows/pages.yml`: lägger ut `app/` på GitHub Pages vid varje push till `main`. Hoppas över så länge repot är privat.
 - `tools/make-icons.js`: ritar om appikonerna med spelets grafik.
 - `tools/app-test.js`: kontrollerar att appen går att installera, startar utan nät och behåller sparfilen.
 - `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
@@ -37,7 +37,8 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - **Alternativ:** Remote Control styr en session på hemdatorn från telefonen, men då måste datorn vara igång.
 - **Hämta först, skicka upp sist.** Börja varje pass med `git pull`. När ägaren har godkänt en ändring: commit och push, så att nästa enhet får med den. Säg till om något ligger kvar som inte är pushat.
 - **Allt viktigt ska stå i repot.** En molnsession ser bara det som är pushat. Skriv in nya beslut och idéer i den här filen, inte bara i chatten.
-- **Spelet måste gå att provspela på telefonen** efter en ändring. Planen är Netlify kopplat till repot, så att varje push till `main` läggs ut automatiskt. Kopplingen görs av ägaren och adressen ska skrivas in här när den finns: *(saknas än)*. Till dess: uppdatera artifacten ovan.
+- **Spelet måste gå att provspela på telefonen** efter en ändring. Varje push till `main` läggs ut på GitHub Pages: https://dette-kladdan.github.io/rubber-band-to-the-moon/ (fungerar först när repot är publikt och Pages är påslaget). Ägaren valde bort Netlify.
+- **Repot ska bli publikt.** Skriv aldrig in nycklar, lösenord, e-postadresser eller annat privat i filer eller commits.
 - **Hemskärmsappen** har en egen sparfil. Framsteg i webbläsaren eller artifacten följer inte med. På iPhone läggs appen till via Safari: Dela, Lägg till på hemskärmen.
 
 ## Hur koden hänger ihop
@@ -112,7 +113,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 ## Måste göras före släpp
 
 - Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till höger i Awards.
-- Ta bort `noindex` i `netlify.toml`.
+- Ta bort `noindex` i `app/index.html`.
 - Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
 - Ljud och prestanda är inte testade på riktiga telefoner. Helskärm är osäkert på iPhone.
 
@@ -125,7 +126,7 @@ Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan 
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
-- **Appbutik:** paketera för iOS och Android.
+- **Appbutik:** ägaren siktar på Google Play. Kräver paketering (till exempel Capacitor eller en Trusted Web Activity) och ett utvecklarkonto hos Google.
 
 ## Förslag på första steg efter flytten
 
