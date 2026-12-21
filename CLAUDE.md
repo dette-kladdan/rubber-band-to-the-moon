@@ -144,6 +144,10 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan något av det börjar byggas.
 
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
+- **Ny önskelista (december 2026, samlas in, bygg när ägaren säger till):**
+  - **Roligare ljud när man kör på djur**, olika beroende på hur hårt det tar: ett litet skrik när det gör lite ont, mer när det gör mycket ont, och ett rejält skrik när djuret dör. Fåglarna är exemplet.
+  - **Fjädrar** som flyger när man kör igenom fåglar.
+  - **Vrakdelar** som flyger åt alla håll när man kör sönder flygplan och liknande.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
