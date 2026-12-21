@@ -122,6 +122,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan något av det börjar byggas.
 
+- **Liv i väntan på avfyrning:** ägarens önskemål. Medan "Drag down anywhere, then let go" visas ska det röra sig: fåglar flyger runt, mynt snurrar och liknande. I dag avbryts `step()` direkt när `mode` inte är `fly`, så föremålen står still. Rörelsen får inte flytta mynt och hinder så att starten blir orättvis, och den får inte störa siktet.
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
