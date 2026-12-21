@@ -1,0 +1,127 @@
+# Rubber band to the Moon
+
+Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längre" (jämför Hill Climb Racing och Learn to Fly). Man börjar med en pappersboll och en slangbella på en svensk bakgård och slutar med en raket vid solsystemets kant.
+
+- **Språk:** all text i spelet är på engelska. Kodkommentarer och samtal med ägaren är på svenska. Ägaren gillar avslappnad ton och lite svordomar.
+- **Spelbar version:** https://claude.ai/artifact/2vNwK51DiCnCWKJdvCCfaq (privat artifact, samma fil som `index.html`)
+- **Status:** prototyp. Ingen server, inget byggsteg.
+- **Repo:** https://github.com/dette-kladdan/rubber-band-to-the-moon (privat, standardgren `main`)
+
+## Filer
+
+- `index.html`: hela spelet, med HTML, CSS och JavaScript i en fil. Inga bibliotek, bara Google Fonts (Lilita One och Nunito). All grafik ritas i kod på canvas och allt ljud görs med WebAudio.
+- `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
+- `tools/smoke-test.js`: kontrollerar köp, sparning, slutet av resan och nollställning.
+
+## Köra och testa
+
+- Öppna `index.html` i en webbläsare.
+- `npm install` och `npx playwright install chromium` behövs en gång för testerna.
+- `npm test` kör röktestet.
+- `node tools/balance-bot.js <skicklighet> <max speltid i minuter>`: skicklighet 0 siktar inte alls, 0.5 väjer hyfsat, 0.9 väjer oftast. En körning stannar efter högst cirka 52 sekunder verklig tid.
+- Kör boten med minst två skicklighetsnivåer efter varje ändring av priser, bränsle, fart eller vad som dyker upp. Slumpen gör att siffrorna varierar en del.
+- `window.FAST=1` stänger av den vanliga spelloopen så att skript kan anropa `step()` själva.
+
+## Jobba från både dator och telefon
+
+Ägaren vill kunna ändra i spelet även när hen inte är hemma, från telefonen. Ägaren har ett GitHub-konto. Lägg upp arbetet så här:
+
+- **GitHub är originalet.** Repot ovan gäller, inte en lokal kopia på datorn.
+- **Hemma:** Claude Code på datorn, i en klon av repot.
+- **På telefonen:** en molnsession i Claude-appen eller på claude.ai/code med samma repo valt. Den fungerar även när datorn är avstängd. GitHub kopplas på https://claude.ai/connect-github.
+- **Alternativ:** Remote Control styr en session på hemdatorn från telefonen, men då måste datorn vara igång.
+- **Hämta först, skicka upp sist.** Börja varje pass med `git pull`. När ägaren har godkänt en ändring: commit och push, så att nästa enhet får med den. Säg till om något ligger kvar som inte är pushat.
+- **Allt viktigt ska stå i repot.** En molnsession ser bara det som är pushat. Skriv in nya beslut och idéer i den här filen, inte bara i chatten.
+- **Spelet måste gå att provspela på telefonen** efter en ändring. I dag sker det genom att uppdatera artifacten ovan. En fast webbadress, till exempel GitHub Pages, är ett alternativ att ta upp med ägaren. Tänk på att sparfilen inte följer med till en ny adress.
+
+## Hur koden hänger ihop
+
+Avsnitten i `index.html` är märkta med kommentarer. De viktigaste delarna:
+
+| Del | Innehåll |
+|---|---|
+| `metres()`, `units()` | Världen är komprimerad. Spelets enheter (u) blir fler meter ju högre man kommer: månen ligger på u=4000, slutet på `END`=10400. `FAR` styr sträckan bortom månen. |
+| `FOE`, `RAMCOST` | Åtta hinder i den ordning man möter dem, och priserna för Ram nose. |
+| `UPS` | Uppgraderingar för mynt. Nollas vid Rebirth. |
+| `PERKS` | Permanenta köp för stjärnstoft. |
+| `STAT` | Formler för fart, styrning, bränsle, magnet och myntfaktor. |
+| `MARKS`, `ICON` | Milstolpar och deras bilder. En ny milstolpe behöver en rad i `MARKS` och en bild i `ICON` med samma id. |
+| `AWARDS` | Bedrifter. De läser statistik ur `S.st`, som ökas med `inc()` och `hi()`. |
+| `S`, `load()`, `save()` | Sparfilen. |
+| `spawn()`, `fill()`, `foe()` | Vad som dyker upp, i tre spår i sidled. |
+| `step()` | Fysik och krockar, ett tidssteg. |
+| `launch()`, `end()` | Avfyrning och resultat. |
+| `Ads` | Platshållare för reklam. |
+| `dev()`, `DEV` | Utvecklarläget. |
+| `ride()`, `HULL` | Farkostens utseende per uppgradering. |
+| `draw()`, `peaks()`, `clouds()`, `limb()` | Rendering och parallaxlager. |
+
+`V` är halva skärmens bredd och `R` halva världens bredd, båda i u. `R` är `V*3`.
+
+## Spelets regler
+
+**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Mitten (grönt) är perfekt och ger 25 % extra fart. Startläget är slumpat.
+
+**Styrning:** farkosten flyger mot tummens läge i sidled. Utan vingar går det knappt att styra. Hålls fingret nere gasar motorn. En joystick provades och valdes bort, så gå inte tillbaka till den.
+
+**Kamera:** står still i sidled så länge farkosten är nära mitten och följer sedan med. Världen är tre skärmbredder.
+
+**Fall:** när man faller utan att gasa ökar farten hela vägen ner. Rundan slutar vid marken, aldrig i luften. Nosen följer rörelsen. Raketer exploderar, pappersbollen dunsar.
+
+**Ram nose:** tre nivåer per hinder: bromsar mindre, bromsar knappt, krossar. Tanken är att varje ny sorts hinder ska sätta stopp första gången man möter det, så priset hoppar kraftigt mellan sorterna. Krossade hinder ger mynt, inte bränsle.
+
+**Mynt:** kommer från höjd, fångade mynt och bonus. Milstolparnas myntbonus ges en gång per liv.
+
+**Rebirth:** valfri från 1 000 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, permanenta köp, milstolpar och bedrifter behålls.
+
+**Stjärnstoft:** kommer också från varje ny milstolpe (en enda gång) och från bedrifter som hämtas med Claim.
+
+**Resultatskärm:** intjänade mynt ska synas stort överst och Launch-knappen ska ligga direkt under, utan att man behöver scrolla.
+
+**Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan.
+
+## Balans
+
+Målet är att spelet ska räcka i flera dagar. Ägaren vill hellre ha dyrt än billigt.
+
+Senaste botmätningen, i speltid:
+
+| Mål | Skicklighet 0.5 | Skicklighet 0 |
+|---|---|---|
+| Burj Khalifa (828 m) | 18 min | 25 min |
+| Mount Everest | 39 min | 270 min |
+| Rymdgränsen (100 km) | 104 min | inte nådd på 400 min |
+| Månen | 176 min | inte nådd |
+| Solsystemets kant | 230 min | inte nådd |
+
+Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth när den kört fast. Människor lär behöva längre tid.
+
+## Sparfilen: gör inte sönder den
+
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 3). Byt inte nyckel.
+- Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
+- Version 1 och 2 sparas orörda under `snodden-v1-backup` vid omräkningen.
+- Sparfilen hör till webbadressen. Flyttar spelet till en ny adress följer framstegen inte med av sig själva.
+
+## Måste göras före släpp
+
+- Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till höger i Awards.
+- Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
+- Ljud och prestanda är inte testade på riktiga telefoner. Helskärm är osäkert på iPhone.
+
+## Idéer och öppna frågor
+
+Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan något av det börjar byggas.
+
+- **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
+- **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
+- **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
+- **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
+- **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
+- **Appbutik:** paketera för iOS och Android.
+
+## Förslag på första steg efter flytten
+
+1. Klona repot på datorn och prova även att öppna det från telefonen.
+2. Dela upp `index.html` i filer för balans, spellogik, grafik och gränssnitt, utan att ändra beteendet. Jämför med röktestet och boten före och efter.
+3. Bygg ut boten med fler spelartyper och diagram.
