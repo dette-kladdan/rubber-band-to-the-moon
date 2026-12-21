@@ -139,6 +139,7 @@ Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan 
   | More (hinder), 5 nivåer | se koden | ungefär hälften | `(4+i*3)*1.8**l` | cirka tre gånger dyrare |
 
   Som jämförelse ger milstolparna upp till 1 000 m totalt 15 stjärnstoft och första Rebirth där 3, plus bedrifter. Mät med boten före och efter, eftersom slutet av spelet blir mycket långsammare. Bestäm också om redan köpta nivåer i gamla sparfiler ska betalas tillbaka.
+- **Missvisande Head start:** rapporterat av ägaren, som såg 12,9 km i butiken men bara kom 2 500 m. Två orsaker. 1) Texten i `PERKS` visar nästa nivå (`l+1`), inte den man har. Visa båda, till exempel "Now 3,595 m, next 12.9 km". Piggy bank har samma fel. 2) `launch()` begränsar skjutsen till 70 % av rekordet (`S.best*.7`, räknat i u) utan att det står någonstans. Förslag, inte avstämt: behåll gränsen men skriv ut den på kortet, till exempel "Limited to 70% of your best".
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
