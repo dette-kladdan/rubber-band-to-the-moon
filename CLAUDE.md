@@ -155,6 +155,8 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan något av det börjar byggas.
 
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
+- **Ny önskelista (samlas in, bygg när ägaren säger till):**
+  - **Magneten ska hinna med i hög fart.** I dag dras mynten mot farkosten med en fast takt (`dt*14` i `step()`), så i hög fart flyger man ifrån dem. Ett mynt som magneten har fått tag i ska alltid komma fram, till exempel genom att det följer med i farkostens fart och sugs in därifrån.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
