@@ -3,21 +3,26 @@
 Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längre" (jämför Hill Climb Racing och Learn to Fly). Man börjar med en pappersboll och en slangbella på en svensk bakgård och slutar med en raket vid solsystemets kant.
 
 - **Språk:** all text i spelet är på engelska. Kodkommentarer och samtal med ägaren är på svenska. Ägaren gillar avslappnad ton och lite svordomar.
-- **Spelbar version:** https://claude.ai/artifact/2vNwK51DiCnCWKJdvCCfaq (privat artifact, samma fil som `index.html`)
+- **Spelbar version:** https://claude.ai/artifact/2vNwK51DiCnCWKJdvCCfaq (privat artifact, samma fil som `app/index.html`, uppdateras för hand)
 - **Status:** prototyp. Ingen server, inget byggsteg.
 - **Repo:** https://github.com/dette-kladdan/rubber-band-to-the-moon (privat, standardgren `main`)
 
 ## Filer
 
-- `index.html`: hela spelet, med HTML, CSS och JavaScript i en fil. Inga bibliotek, bara Google Fonts (Lilita One och Nunito). All grafik ritas i kod på canvas och allt ljud görs med WebAudio.
+- `app/`: allt som läggs ut på webben. Lägg inget privat här.
+- `app/index.html`: hela spelet, med HTML, CSS och JavaScript i en fil. Inga bibliotek, bara Google Fonts (Lilita One och Nunito). All grafik ritas i kod på canvas och allt ljud görs med WebAudio.
+- `app/manifest.webmanifest`, `app/sw.js`, `app/icons/`: gör att spelet kan läggas på hemskärmen som en egen app och starta utan nät.
+- `netlify.toml`: inställningar för webbhotellet Netlify.
+- `tools/make-icons.js`: ritar om appikonerna med spelets grafik.
+- `tools/app-test.js`: kontrollerar att appen går att installera, startar utan nät och behåller sparfilen.
 - `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, slutet av resan och nollställning.
 
 ## Köra och testa
 
-- Öppna `index.html` i en webbläsare.
+- Öppna `app/index.html` i en webbläsare.
 - `npm install` och `npx playwright install chromium` behövs en gång för testerna.
-- `npm test` kör röktestet.
+- `npm test` kör röktestet och apptestet.
 - `node tools/balance-bot.js <skicklighet> <max speltid i minuter>`: skicklighet 0 siktar inte alls, 0.5 väjer hyfsat, 0.9 väjer oftast. En körning stannar efter högst cirka 52 sekunder verklig tid.
 - Kör boten med minst två skicklighetsnivåer efter varje ändring av priser, bränsle, fart eller vad som dyker upp. Slumpen gör att siffrorna varierar en del.
 - `window.FAST=1` stänger av den vanliga spelloopen så att skript kan anropa `step()` själva.
@@ -32,11 +37,12 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - **Alternativ:** Remote Control styr en session på hemdatorn från telefonen, men då måste datorn vara igång.
 - **Hämta först, skicka upp sist.** Börja varje pass med `git pull`. När ägaren har godkänt en ändring: commit och push, så att nästa enhet får med den. Säg till om något ligger kvar som inte är pushat.
 - **Allt viktigt ska stå i repot.** En molnsession ser bara det som är pushat. Skriv in nya beslut och idéer i den här filen, inte bara i chatten.
-- **Spelet måste gå att provspela på telefonen** efter en ändring. I dag sker det genom att uppdatera artifacten ovan. En fast webbadress, till exempel GitHub Pages, är ett alternativ att ta upp med ägaren. Tänk på att sparfilen inte följer med till en ny adress.
+- **Spelet måste gå att provspela på telefonen** efter en ändring. Planen är Netlify kopplat till repot, så att varje push till `main` läggs ut automatiskt. Kopplingen görs av ägaren och adressen ska skrivas in här när den finns: *(saknas än)*. Till dess: uppdatera artifacten ovan.
+- **Hemskärmsappen** har en egen sparfil. Framsteg i webbläsaren eller artifacten följer inte med. På iPhone läggs appen till via Safari: Dela, Lägg till på hemskärmen.
 
 ## Hur koden hänger ihop
 
-Avsnitten i `index.html` är märkta med kommentarer. De viktigaste delarna:
+Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 | Del | Innehåll |
 |---|---|
@@ -106,6 +112,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 ## Måste göras före släpp
 
 - Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till höger i Awards.
+- Ta bort `noindex` i `netlify.toml`.
 - Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
 - Ljud och prestanda är inte testade på riktiga telefoner. Helskärm är osäkert på iPhone.
 
@@ -123,5 +130,5 @@ Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan 
 ## Förslag på första steg efter flytten
 
 1. Klona repot på datorn och prova även att öppna det från telefonen.
-2. Dela upp `index.html` i filer för balans, spellogik, grafik och gränssnitt, utan att ändra beteendet. Jämför med röktestet och boten före och efter.
+2. Dela upp `app/index.html` i filer för balans, spellogik, grafik och gränssnitt, utan att ändra beteendet. Jämför med röktestet och boten före och efter.
 3. Bygg ut boten med fler spelartyper och diagram.

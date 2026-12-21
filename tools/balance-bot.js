@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const [,,sk,maxMin,fps='30']=process.argv;(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:760}});p.on('pageerror',e=>console.log('ERR',e.stack));
-await p.goto(require('url').pathToFileURL(require('path').join(__dirname,'..','index.html')).href);await p.waitForTimeout(300);
+await p.goto(require('url').pathToFileURL(require('path').join(__dirname,'..','app','index.html')).href);await p.waitForTimeout(300);
 console.log('skill',sk,await p.evaluate(([sk,maxMin,F])=>{window.FAST=1;S=structuredClone(fresh);S.mute=true;const beep0=beep;const log=[];let secs=0,n=0,stall=0,lastLog=0,firsts={};const t0=performance.now(),D=1/F;
 const note=(k)=>{if(!firsts[k]){firsts[k]=1;log.push((secs/60).toFixed(0)+'min #'+n+' FIRST '+k+' lv '+Object.values(S.lv).join('/'))}};
 while(secs/60<maxMin&&performance.now()-t0<52000){n++;reset();pull={x:0,y:-MAXPULL};charge=sk>0?(Math.random()<.35?.5:.32):.1;launch();

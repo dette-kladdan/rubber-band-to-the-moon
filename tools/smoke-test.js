@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640}});p.on('pageerror',e=>console.log('ERR',e.stack));
-await p.goto(require('url').pathToFileURL(require('path').join(__dirname,'..','index.html')).href);await p.waitForTimeout(300);
+await p.goto(require('url').pathToFileURL(require('path').join(__dirname,'..','app','index.html')).href);await p.waitForTimeout(300);
 await p.evaluate(()=>{S.money=5e6;S.dust=500;reset()});await p.click('#open');for(const u of ['motor','ram','band'])await p.click('#up-'+u);await p.click('#tab-rb');await p.click('#up-coinx');await p.click('#up-boost');
 await p.reload();console.log('sparat',await p.evaluate(()=>[S.lv.motor,S.lv.ram,S.pk.coinx,S.pk.boost].join()));
 // lagg i flykt på slutet av resan

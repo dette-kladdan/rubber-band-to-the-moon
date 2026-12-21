@@ -2,7 +2,7 @@
   "name": "rubber-band-to-the-moon",
   "private": true,
   "scripts": {
-    "test": "node tools/smoke-test.js",
+    "test": "node tools/smoke-test.js && node tools/app-test.js",
     "bot": "node tools/balance-bot.js 0.5 400",
     "bot:bad": "node tools/balance-bot.js 0 400"
   },
