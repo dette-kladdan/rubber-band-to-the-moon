@@ -106,7 +106,7 @@ const FOE={bird:['birds',12,380,1,1,'Poof!','#23233f'],drone:['drones',70,700,1,
 // Ram nose: tre steg per hinder (bromsar mindre, bromsar knappt, krossar). Priset hoppar rejält inför varje ny sort.
 const RAMCOST=[30,300,3500,15000,60000,150000,600000,1500000];
 const UPS=[
- {id:'band',name:'Rubber band',txt:'Launches you harder',max:15,cost:l=>8*1.7**l},
+ {id:'band',name:'Rubber band',txt:'Stretches further, launches harder',max:15,cost:l=>5*1.76**l},
  {id:'wing',name:'Wings',txt:'Lets you actually steer',max:8,cost:l=>14*2.1**l},
  {id:'motor',name:'Engine',txt:'More thrust and top speed',max:15,cost:l=>90*2.4**l},
  {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:15,cost:l=>50*2.6**l,need:['motor',1,'an engine']},
@@ -136,7 +136,9 @@ const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l
 // Mynt för höjden: varje enhet är värd mer ju högre man når
 const heightPay=u=>Math.ceil(u*(1.2+u/200));
 const REBIRTH_M=1000,dustFor=u=>metres(u)<REBIRTH_M?0:Math.floor(6*(u/590)**1.5);
-const STAT={launch:l=>15+2.6*l,steer:l=>3+4*l+l*l,drag:l=>.012-.0008*l,thrust:l=>l?17+2.3*l:0,top:l=>24+1.3*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l,10)*1.12**Math.max(0,l-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.6:0,mult:()=>1+.05*pk('coinx')};
+// Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
+const maxPull=()=>.5+(MAXPULL-.5)*(S.lv.band/15)**.75;
+const STAT={launch:l=>Math.min(5.5+4.2*l,15+2.6*l),steer:l=>3+4*l+l*l,drag:l=>.012-.0008*l,thrust:l=>l?17+2.3*l:0,top:l=>24+1.3*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l,10)*1.12**Math.max(0,l-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.6:0,mult:()=>1+.05*pk('coinx')};
 // Milstolpar: [meter, id (bild i ICON), namn, fakta]. Lägg till fritt, listan sorteras på höjd. De ger bara stjärnstoft, som hämtas med Claim.
 const MARKS=[
  [3.05,'hoop','Basketball hoop','Slam dunk height.'],
@@ -241,7 +243,7 @@ const AWARDS=[
  ['q1','Bullseye','Make 10 perfect launches','perfect',10,3],['q2','Sniper','Make 200 perfect launches','perfect',200,25],['q3','In the zone','3 perfect launches in a row','streak',3,10],
  ['tv','Terminal velocity','Reach 1,000,000 km/h. Falling counts.','kmh',1e6,20],
  ['l1','Frequent flyer','Launch 50 times','runs',50,4],['l2','Gold member','Launch 500 times','runs',500,25],['l3','Get some fresh air','Launch 2,500 times','runs',2500,100],
- ['fl','That was embarrassing','Fly less than 2 metres','flop',1,2],['pp','Paper champion','Reach 60 metres without an engine','paper',60,6,0,'m'],
+ ['fl','That was embarrassing','Fly less than 20 centimetres','flop',1,2],['pp','Paper champion','Reach 60 metres without an engine','paper',60,6,0,'m'],
  ['ng','Look, no gas','Own an engine and reach 100 metres without using it','nogas',100,10,0,'m'],['cl','Not a scratch','Reach 2,000 metres without hitting or smashing anything','clean',2000,15,0,'m'],
  ['cr','Crater maker','Hit the ground at 400 metres per second','crash',400,8],['ho','Home sweet home','Land on the slingshot after passing 100 metres','home',1,10],
  ['sa','Naughty list','Fly past Santa 24 times','santa',24,12],['mo','Moon commuter','Fly past the Moon 25 times','moon',25,40],
@@ -322,8 +324,8 @@ function boom(f){P.boom=true;const n=.45+f*.75,x=P.x,fl=P.y-.6,b=(col,k,v,l,rad,
  shake=Math.max(shake,.6+f);crash(f)}
 // Mätaren: 0 = botten, 1 = toppen, .5 = perfekt
 const METER={sweep:.6,perfect:.07,good:.2},needle=()=>1-Math.abs(1-charge%2);
-function launch(){const len=Math.hypot(pull.x,pull.y);if(len<.45){pull={x:0,y:0};charge=0;return}
- const off=charge?Math.abs(needle()-.5):1,good=off<METER.perfect,ok=off<METER.good,v=STAT.launch(S.lv.band)*len/MAXPULL*(good?1.25:ok?1.08:.95);
+function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp){pull={x:pull.x*mp/len,y:pull.y*mp/len};len=mp}if(len<mp*.25){pull={x:0,y:0};charge=0;return}
+ const off=charge?Math.abs(needle()-.5):1,good=off<METER.perfect,ok=off<METER.good,v=STAT.launch(S.lv.band)*len/mp*(good?1.25:ok?1.08:.95);
  P.vx=-pull.x/len*v;P.vy=-pull.y/len*v;P.x=pull.x;P.y=REST+pull.y;P.spin=rnd(-4,4);
  if(good){inc('perfect');streak++;hi('streak',streak);say('Perfect!',0,6,'#ffc933');puff(0,REST,14,'#ffc933',7)}else{streak=0;if(ok)say('Good!',0,6)}
  beep(180,620,.18,'triangle',.25);snap=1;mode='fly';S.runs++;inc('runs');if(new Date().getHours()==3)inc('night');
@@ -335,9 +337,9 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  for(const b of bits){b.t+=dt;if(b.g){b.vy-=b.g*dt;if(b.y<(b.fl||0)+.2&&b.vy<0)b.vy*=-.35}b.x+=b.vx*dt;b.y+=b.vy*dt}bits=bits.filter(b=>b.t<b.l);
  for(const t of texts){t.t+=dt;t.y+=dt*2.5}texts=texts.filter(t=>t.t<1.1);
  const K=inp.keys;
- if(mode=='ready'){if(K.up){pull={x:0,y:-MAXPULL}}
+ if(mode=='ready'){if(K.up){pull={x:0,y:-maxPull()}}
   if(inp.down||K.up)idle=0;else hi('zen',Math.min(60,Math.floor(idle+=dt)));
-  if(Math.hypot(pull.x,pull.y)>MAXPULL*.85)charge=(charge||rnd(.01,2))+dt/METER.sweep;else charge=0;
+  if(Math.hypot(pull.x,pull.y)>maxPull()*.85)charge=(charge||rnd(.01,2))+dt/METER.sweep;else charge=0;
   // Liv medan man väntar: allt rör sig kring sin egen plats, så att banan inte ändras hur länge man än siktar
   if(!calm)for(const i of items){i.t+=dt;if(i.vx){i.x+=i.vx*dt;if((i.x-i.x0)*i.vx>0&&Math.abs(i.x-i.x0)>5)i.vx*=-1}}
  }
@@ -399,7 +401,7 @@ function touchdown(f){P.vy=0;if(stage())boom(f);else{puff(P.x,P.y,14,'#d9c48f',7
 
 function end(edge){mode='done';P.burn=false;const u=run.peak,m=metres(u),mult=STAT.mult(),base=heightPay(u);run.sum=Math.round((base+run.coins+run.bonus)*mult);S.money+=run.sum;
  S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);
- if(!run.boosted){if(m<2)inc('flop');if(!S.lv.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
+ if(!run.boosted){if(m<.2)inc('flop');if(!S.lv.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');save();
  const rec=u>run.old&&S.runs>1;$('title').textContent=edge?'You left the Solar System!':fmt(u)+(rec?', new best!':'');
  $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;
@@ -477,7 +479,7 @@ document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElemen
 // Farkosten siktar mot tummens läge i sidled
 const wx=e=>(e.clientX/scale-W/2)/PX;
 cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
-cv.onpointermove=e=>{if(!inp.down)return;inp.x=wx(e);if(mode=='ready'){let x=(e.clientX-inp.sx)/scale/PX*.6,y=-Math.max(0,(e.clientY-inp.sy)/scale/PX*.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),k=l>MAXPULL?MAXPULL/l:1;pull={x:x*k,y:y*k}}};
+cv.onpointermove=e=>{if(!inp.down)return;inp.x=wx(e);if(mode=='ready'){let x=(e.clientX-inp.sx)/scale/PX*.6,y=-Math.max(0,(e.clientY-inp.sy)/scale/PX*.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),mp=maxPull(),k=l>mp?mp/l:1;pull={x:x*k,y:y*k}}};
 cv.onpointerup=()=>{if(!inp.down)return;inp.down=false;if(mode=='ready')launch()};
 cv.onpointercancel=()=>{inp.down=false;pull={x:0,y:0}};
 const KEYS={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',' ':'up'};
@@ -529,7 +531,7 @@ function yard(){
   Q('#2f69b8',[2,t],[30,t+w],[60,t-w],[60,t+36-w],[30,t+36+w],[2,t+36]);Q('#ffc933',[2,t+14],[30,t+14+w],[60,t+14-w],[60,t+22-w],[30,t+22+w],[2,t+22]);Q('#ffc933',[18,t+w*.6],[26,t+w],[26,t+36+w],[18,t+36+w*.6])});
  for(let i=-24;i<25;i++){if(i>-3&&i<3||Math.abs(i*1.7-camX)>W/PX/2+2)continue;at(i*1.7,-.4,()=>{B('#fffdf6',-6,-28,12,34,[6,6,0,0]);B('#e2ddcc',2,-26,4,32,[0,5,0,0]);B('#fffdf6',-18,-18,36,5)})}
 }
-function sling(front){const p=mode=='ready'?pull:{x:0,y:snap?Math.sin(snap*28)*snap*.8:0},bx=p.x*PX,by=-(REST+p.y)*PX,t=2+S.lv.band*.3;
+function sling(front){const p=mode=='ready'?pull:{x:0,y:snap?Math.sin(snap*28)*snap*.36*maxPull():0},bx=p.x*PX,by=-(REST+p.y)*PX,t=2+S.lv.band*.3;
  at(0,0,()=>{if(!front){L('#a8261f',t+2,[20,-60],[bx+7,by+4]);L('#7a4a2b',11,[0,-30],[21,-62]);{const [a,b]=S.lv.band<6?['#8f5a34','#b77a48']:S.lv.band<11?['#6f7d94','#b9c4d6']:['#d18a10','#ffe08a'];L(a,13,[0,14],[0,-28],[-21,-62]);L(b,4,[-3,10],[-3,-27],[-22,-58]);L(a,9,[0,-28],[8,-42])}return}
   L(['#e8473d','#f2752e','#ffc933','#7ee06a','#3f9aff','#d96bff'][Math.min(5,S.lv.band/3|0)],t+2,[-20,-60],[bx-7,by+4]);L('#5a3322',7,[bx-7,by+6],[bx+7,by+6])})}
 // Skrov per motornivå: [skrov, skugga, dekor, fenor]

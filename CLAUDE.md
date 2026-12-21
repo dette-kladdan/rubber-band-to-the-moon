@@ -74,7 +74,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 ## Spelets regler
 
-**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Mitten (grönt) är perfekt och ger 25 % extra fart. Startläget är slumpat.
+**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Mitten (grönt) är perfekt och ger 25 % extra fart. Startläget är slumpat. Rubber band styr hur långt man kan dra (`maxPull()`): utan uppgraderingar går bandet knappt att töja och man kommer nästan ingenstans, cirka 0,4 m eller 1,1 m vid perfekt avfyrning. Det är ägarens önskemål, så gör inte starten snällare.
 
 **Styrning:** farkosten flyger mot tummens läge i sidled. Utan vingar går det knappt att styra. Hålls fingret nere gasar motorn. En joystick provades och valdes bort, så gå inte tillbaka till den.
 
@@ -112,10 +112,10 @@ Senaste botmätningen, i speltid:
 
 | Mål | Skicklighet 0.5 | Skicklighet 0 |
 |---|---|---|
-| Burj Khalifa (828 m) | 16 min | 21 min |
-| Mount Everest | 102 till 130 min | 205 min |
-| Rymdgränsen (100 km) | 133 till 151 min | inte nådd på 700 min |
-| Månen | 183 till 204 min | inte nådd |
+| Burj Khalifa (828 m) | 17 min | 23 min |
+| Mount Everest | 39 till 130 min | 205 min |
+| Rymdgränsen (100 km) | 133 till 157 min | inte nådd på 700 min |
+| Månen | 183 till 233 min | inte nådd |
 | Jupiter | 283 till 309 min | inte nådd |
 | Solsystemets kant | inte nådd på 700 min | inte nådd |
 
