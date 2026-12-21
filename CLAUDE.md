@@ -157,6 +157,8 @@ Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan 
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
 - **Ny önskelista (samlas in, bygg när ägaren säger till):**
   - **Magneten ska hinna med i hög fart.** I dag dras mynten mot farkosten med en fast takt (`dt*14` i `step()`), så i hög fart flyger man ifrån dem. Ett mynt som magneten har fått tag i ska alltid komma fram, till exempel genom att det följer med i farkostens fart och sugs in därifrån.
+  - **Dubbelt så många nivåer på uppgraderingarna, med tätare priser.** Varje nivå ger ungefär hälften så mycket och prishoppen blir mindre (Engine till exempel 30 nivåer och cirka ×1,55 per nivå i stället för 15 och ×2,4). Gamla sparfiler: nivåerna räknas om till samma styrka (dubbla antalet), så att ingen förlorar något. Ny version av sparfilen. Farkostens utseende och Ram nose (tre steg per hinder) måste följa med.
+  - **Segare väg till månen:** ägaren tycker att det går för snabbt nu. Boten når månen på 77 minuter utan en enda Rebirth. Förslag, inte bekräftat: de högre nivåerna kostar mer totalt, så att månen kräver två till tre Rebirth och cirka 4 till 5 timmar för boten. Början ska vara som nu.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
