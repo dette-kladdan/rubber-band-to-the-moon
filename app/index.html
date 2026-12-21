@@ -292,7 +292,7 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,sx:0,sy:0,keys:{}};
 function reset(){
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),shell:S.lv.shell,safe:0,burn:false,fall:0,boost:0,kmh:0};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;cam=-7;camX=0;mode='ready';fill();ui()}
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';fill();ui()}
 let idle=0;
 const stage=()=>{const m=S.lv.motor;return m>=3?2:m?1:0};
 const RIDES=['Paper ball','Soda bottle','Shaken soda bottle','Tin can','Better tin can','Garage rocket','Garden rocket','Weekend rocket','Proper rocket','Red racer','Night flyer','Mint condition','Royal rocket','Chrome dream','Golden goose','Star cruiser'];
@@ -322,12 +322,16 @@ function boom(f){P.boom=true;const n=.45+f*.75,x=P.x,fl=P.y-.6,b=(col,k,v,l,rad,
  b('#6f6376',16,4,2.2,1.5,2.5);b('#4a4658',10,3,2,1.2,1.5);b('#c9352c',16,9,.8,1.2,2);b('#ff7b2e',22,10,.7,1.1,2);b('#ffc933',22,9,.55,.9,2);b('#fff',8,5,.25,1.6,1);
  b('#ffe694',20,24,1.1,.16);b(HULL[S.lv.motor][0],9,17,1.6,.4);b('#c9352c',5,17,1.6,.4);
  shake=Math.max(shake,.6+f);crash(f)}
-// Mätaren: 0 = botten, 1 = toppen, .5 = perfekt
-const METER={sweep:.6,perfect:.07,good:.2},needle=()=>1-Math.abs(1-charge%2);
+// Mätaren: pilen går mellan 0 = botten och 1 = toppen. aim är träffen, 0 längst ut och 1 exakt i mitten.
+// Kraften ändras steglöst, med en extra topp allra närmast mitten. 100 % är bara en pixel hög.
+const METER={sweep:.6,h:170,perfect:.9},needle=()=>1-Math.abs(1-charge%2),aim=n=>1-Math.abs(n-.5)*2,power=q=>.8+.4*q**1.5+.1*q**20;
+let shot=null;
 function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp){pull={x:pull.x*mp/len,y:pull.y*mp/len};len=mp}if(len<mp*.25){pull={x:0,y:0};charge=0;return}
- const off=charge?Math.abs(needle()-.5):1,good=off<METER.perfect,ok=off<METER.good,v=STAT.launch(S.lv.band)*len/mp*(good?1.25:ok?1.08:.95);
+ const n=needle(),q=charge?aim(n):0,good=q>=METER.perfect,exact=q>=1-1/METER.h,pct=exact?100:Math.min(99,Math.floor(q*100)),v=STAT.launch(S.lv.band)*len/mp*power(q);
+ shot=charge?{n,at:time}:null;
  P.vx=-pull.x/len*v;P.vy=-pull.y/len*v;P.x=pull.x;P.y=REST+pull.y;P.spin=rnd(-4,4);
- if(good){inc('perfect');streak++;hi('streak',streak);say('Perfect!',0,6,'#ffc933');puff(0,REST,14,'#ffc933',7)}else{streak=0;if(ok)say('Good!',0,6)}
+ if(good){inc('perfect');streak++;hi('streak',streak);puff(0,REST,exact?34:14,exact?'#fff':'#7ee06a',exact?11:7)}else streak=0;
+ if(charge)say((exact?'EXACTLY ':good?'Perfect! ':q>.7?'Great! ':q>.4?'Okay ':'Weak ')+pct+'%',0,6,exact?'#fff':meterCol(q));if(exact)[0,1,2].forEach(i=>setTimeout(()=>beep(700+i*250,740+i*250,.14,'triangle',.18),i*70));
  beep(180,620,.18,'triangle',.25);snap=1;mode='fly';S.runs++;inc('runs');if(new Date().getHours()==3)inc('night');
  P.boost=devU||boostNow();run.boosted=P.boost>0;if(P.boost)say(devU?'Dev jump!':'Head start!',0,8,'#ffc933');ui()}
 let streak=0,devU=0,devSpeed=1;
@@ -420,7 +424,7 @@ let tab='up',sure=0;
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>AWARDS.filter(ready).length;
 function ui(){const shop=mode=='shop',n=claims(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('best').textContent=S.best?'Best '+fmt(S.best):'';$('money').textContent=num(S.money);
- $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the needle hits green':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
+ $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
  $('mute').innerHTML=`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 8v6h4l5 4V4L7 8z" fill="#fff"/>${S.mute?'<path d="M15 8l5 6M20 8l-5 6"/>':'<path d="M15.5 8a4 4 0 010 6M18 5a8 8 0 010 12"/>'}</svg>`;
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr?' <em class="bang">!</em>':'');
  if(!shop)return;
@@ -480,11 +484,13 @@ document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElemen
 const wx=e=>(e.clientX/scale-W/2)/PX;
 cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
 cv.onpointermove=e=>{if(!inp.down)return;inp.x=wx(e);if(mode=='ready'){let x=(e.clientX-inp.sx)/scale/PX*.6,y=-Math.max(0,(e.clientY-inp.sy)/scale/PX*.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),mp=maxPull(),k=l>mp?mp/l:1;pull={x:x*k,y:y*k}}};
-cv.onpointerup=()=>{if(!inp.down)return;inp.down=false;if(mode=='ready')launch()};
+// Räkna in tiden sedan senaste bildrutan, så att träffen avgörs när man släpper och inte av bilduppdateringen
+const release=()=>{if(charge&&!window.FAST)charge+=clamp((performance.now()-last)/1000,0,.05)*devSpeed/METER.sweep;launch()};
+cv.onpointerup=()=>{if(!inp.down)return;inp.down=false;if(mode=='ready')release()};
 cv.onpointercancel=()=>{inp.down=false;pull={x:0,y:0}};
 const KEYS={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',' ':'up'};
 onkeydown=e=>{const k=KEYS[e.key];if(!k||e.target.closest?.('button'))return;e.preventDefault();audio();if(mode=='dig'&&!e.repeat)digT=1;inp.keys[k]=true};
-onkeyup=e=>{const k=KEYS[e.key];if(!k)return;const was=inp.keys[k];inp.keys[k]=false;if(k=='up'&&was&&mode=='ready')launch()};
+onkeyup=e=>{const k=KEYS[e.key];if(!k)return;const was=inp.keys[k];inp.keys[k]=false;if(k=='up'&&was&&mode=='ready')release()};
 onblur=()=>{inp.keys={};inp.down=false;if(mode=='ready')pull={x:0,y:0}};
 
 /* ---------- Grafik ---------- */
@@ -593,13 +599,28 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  for(const p of bits){c.globalAlpha=1-p.t/p.l;at(p.x,p.y,()=>E(0,0,p.r*PX,p.r*PX,p.col))}c.globalAlpha=1;
  player();if(cam<34)sling(true);
  if(ca&&cam>25)clouds(34,2.1,.2,900,ca*clamp((cam-25)/40,0,1));dust();hudmap();
- if(mode=='ready'&&charge)at(3.7,.3,()=>{const h=150,n=needle(),d=Math.abs(n-.5),z=(k,col)=>B(col,-11,-h/2-h*k,22,h*k*2,3);
-  B('#23233f',-16,-h-5,32,h+10,12);B('#c9352c',-11,-h,22,h,8);z(METER.good,'#f2a03d');z(METER.perfect,'#7ee06a');
-  const y=-h*n;B('#fff',-20,y-3,40,6,3);Q(d<METER.perfect?'#7ee06a':'#fff',[-32,y-9],[-18,y],[-32,y+9])});
+ meter();
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);c.font='400 24px "Lilita One",sans-serif';const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;toast()}
 // Karta över sidled, och pilar mot bränsle utanför bild
 function hudmap(){if(mode!='fly')return;for(const i of items)if(i.k=='can'&&i.y>P.y-4){const y=H-(i.y-cam)*PX,d=(i.x-camX)*PX;if(Math.abs(d)<W/2||y<130||y>H)continue;const q=Math.sign(d);c.save();c.translate(W/2+q*(W/2-24),y);c.globalAlpha=.9;E(0,0,17,17,'#fff');Q('#fff',[q*13,-10],[q*23,0],[q*13,10]);c.scale(.6,.6);ART.can();c.restore()}
  const w=120,x=W/2-w/2,y=H-20-safeB;c.globalAlpha=.55;B('#23233f',x-4,y-7,w+8,14,7);c.globalAlpha=.5;B('#fff',x+(camX-V+R)/(2*R)*w,y-3,V/R*w,6,3);c.globalAlpha=1;E(x+(P.x+R)/(2*R)*w,y,5,5,'#ffc933');gauge()}
+// Siktmätaren: en trästolpe på gräsmattan med steglös färgskala. Stannar kvar en stund efter skottet och visar träffen
+const AIMCOL=[[0,[190,45,38]],[.4,[240,112,44]],[.68,[255,201,51]],[.88,[126,216,98]],[1,[196,255,170]]];
+function meterCol(q){let i=0;while(i<AIMCOL.length-2&&q>AIMCOL[i+1][0])i++;const [a,x]=AIMCOL[i],[b,y]=AIMCOL[i+1];return mix(x,y,clamp((q-a)/(b-a),0,1))}
+function meter(){const live=mode=='ready'&&charge,left=shot?1-(time-shot.at)/1.1:0;if(!live&&left<=0)return;
+ at(3.9,-.3,()=>{const h=METER.h,n=live?needle():shot.n,q=aim(n),b=-26;if(!live)c.globalAlpha=Math.min(1,left*3);
+  E(0,4,30,7,'#4b9643');B('#5a3322',-7,-30,14,36,2);B('#7a4a2b',-7,-30,5,36,2);
+  // plankan, med spetsig topp som staketet
+  const t=b-h-12;Q('#7a4a2b',[-22,b+10],[-22,t],[0,t-20],[22,t],[22,b+10]);Q('#a86f42',[-22,b+10],[-22,t],[0,t-20],[17,t-3],[17,b+10]);
+  L('#8f5a34',1.5,[-18,b+6],[-18,t+4]);L('#c48a58',1.5,[-14.5,t-1],[-1,t-14]);for(const y of [t+3,b+4])for(const x of [-15,13])E(x,y,1.8,1.8,'#5a3322');
+  E(0,t-5,6,6,'#fffdf6');E(0,t-5,4,4,'#e8473d');E(0,t-5,1.8,1.8,'#fffdf6');
+  // färgskalan
+  B('#4a2a1a',-12,b-h-3,24,h+6,8);c.save();c.beginPath();c.roundRect(-9.5,b-h,19,h,6);c.clip();const g=c.createLinearGradient(0,b-h,0,b);for(let i=0;i<=40;i++)g.addColorStop(i/40,meterCol(aim(i/40)));c.fillStyle=g;c.fillRect(-10,b-h,20,h);
+  B('#ffffff38',-9.5,b-h,5,h);for(let i=1;i<20;i++)if(i!=10){const w=i%5?4:8;B('#4a2a1a66',9.5-w,b-h*i/20-.5,w,1)}c.restore();
+  B('#fff',-12,b-h/2-.5,24,1);
+  // pilen glöder ju närmare mitten den är
+  const y=b-h*n;if(q>.8){c.globalAlpha*=(q-.8)*3;E(-24,y,19,14,'#fff6b0');c.globalAlpha=live?1:Math.min(1,left*3)}
+  Q('#23233f',[-40,y-11],[-24,y-11],[-6,y],[-24,y+11],[-40,y+11],[-34,y]);Q('#fffdf6',[-36,y-8],[-25,y-8],[-10.5,y],[-25,y+8],[-36,y+8],[-31,y]);Q('#d8dde6',[-31,y],[-10.5,y],[-25,y+8],[-36,y+8]);L(meterCol(q),1.5,[-9,y],[9,y])})}
 // Rund hastighetsmätare. Skalan är logaritmisk och slutar långt över ljusets hastighet
 const LIGHT=1.0793e9,dial=k=>clamp(Math.log10(Math.max(10,k)/10)/12,0,1)**.7;
 const kmhTxt=k=>{if(k>=LIGHT){const x=k/LIGHT;return[(x<10?x.toFixed(1):num(x<1000?x:Math.round(x/10)*10))+'x','light speed']}return[k<1e4?num(k):k<1e6?num(Math.round(k/100)*100):(k/1e6).toFixed(k<1e7?1:0)+'M','km/h']};

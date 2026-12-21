@@ -63,6 +63,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `step()` | Fysik och krockar, ett tidssteg. |
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
+| `meter()`, `METER` | Siktmätaren vid avfyrning. |
 | `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
 | `Ads` | Platshållare för reklam. |
@@ -74,7 +75,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 ## Spelets regler
 
-**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Mitten (grönt) är perfekt och ger 25 % extra fart. Startläget är slumpat. Rubber band styr hur långt man kan dra (`maxPull()`): utan uppgraderingar går bandet knappt att töja och man kommer nästan ingenstans, cirka 0,4 m eller 1,1 m vid perfekt avfyrning. Det är ägarens önskemål, så gör inte starten snällare.
+**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Kraften ändras steglöst med avståndet till mitten (`aim()`, `power()`): ×0,8 längst ut, ×1,15 vid 90 % och ×1,3 vid 100 %, som bara är en pixel hög. Från 90 % räknas skottet som perfekt i bedrifterna. Mätaren är ritad som en trästolpe för att passa miljön, och färgskalan ska vara en mjuk gradient. Startläget är slumpat. Rubber band styr hur långt man kan dra (`maxPull()`): utan uppgraderingar går bandet knappt att töja och man kommer nästan ingenstans, cirka 0,4 m eller 1,1 m vid perfekt avfyrning. Det är ägarens önskemål, så gör inte starten snällare.
 
 **Styrning:** farkosten flyger mot tummens läge i sidled. Utan vingar går det knappt att styra. Hålls fingret nere gasar motorn. En joystick provades och valdes bort, så gå inte tillbaka till den.
 
@@ -113,9 +114,9 @@ Senaste botmätningen, i speltid:
 | Mål | Skicklighet 0.5 | Skicklighet 0 |
 |---|---|---|
 | Burj Khalifa (828 m) | 17 min | 23 min |
-| Mount Everest | 39 till 130 min | 205 min |
-| Rymdgränsen (100 km) | 133 till 157 min | inte nådd på 700 min |
-| Månen | 183 till 233 min | inte nådd |
+| Mount Everest | 39 till 190 min | 205 min |
+| Rymdgränsen (100 km) | 133 till 204 min | inte nådd på 700 min |
+| Månen | 183 till 298 min | inte nådd |
 | Jupiter | 283 till 309 min | inte nådd |
 | Solsystemets kant | inte nådd på 700 min | inte nådd |
 
