@@ -149,6 +149,7 @@ Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan 
   - **Fjädrar** som flyger när man kör igenom fåglar.
   - **Vrakdelar** som flyger åt alla håll när man kör sönder flygplan och liknande.
   - **Krater vid explosionen:** när farkosten har borrat sig ner och exploderar ska det bli en lite större krater i jorden just där explosionen sker, längst ner i hålet.
+  - **Ta bort uppgraderingen Shell** helt, även ringarna på farkosten. Betala tillbaka mynten i gamla sparfiler (120*3.2**l per köpt nivå), kontrollera att inget i butiken eller bedrifterna räknar med den och kör om boten.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
