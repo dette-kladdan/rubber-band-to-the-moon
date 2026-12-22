@@ -90,6 +90,8 @@ kolla('fuskmenyn öppnas',öppen>0||öppen);await p.evaluate(()=>{dev();$('dev')
 kolla('sparad som Rebirth 1',await p.evaluate(()=>getSlots()[1].s.dust==48&&$('slots').textContent.includes('Rebirth 1')&&$('devp').textContent=='Saved as Rebirth 1!'));
 await p.evaluate(()=>{S.reb=2;S.dust=77;S.money=9;dev()});await p.click('[data-dev=keep]');await p.evaluate(()=>{S.dust=78;dev()});await p.click('[data-dev=keep]');const kvar=await p.evaluate(()=>getSlots()[2].s.dust);await p.click('[data-dev=keep]');
 kolla('en plats per rebirth',await p.evaluate(k=>k==77&&getSlots()[2].s.dust==78&&getSlots()[1].s.dust==48&&document.querySelectorAll('#slots button').length==2||k,kvar));
+await p.evaluate(()=>{window.S2=structuredClone(S);S.best=units(5000);S.dust=300;for(const i of ['mCan','mCan','sweet','deal'])buy(i);S.use={mCan:1};S.money=123;S.lv.band=3;dev()});const kvarDust=await p.evaluate(()=>S.dust);await p.click('[data-dev=perks]');
+kolla('ångra köp i rebirth',await p.evaluate(k=>{const ok=k<300&&S.dust==300&&PERKS.every(u=>S.pk[u.id]===0)&&!Object.keys(S.use).length&&S.money==123&&S.lv.band==3&&S.reb==2&&$('devp').textContent.includes(num(300-k)+' stardust back')||[k,S.dust,$('devp').textContent].join();S=S2;save();dev();return ok},kvarDust));
 await p.click('[data-dev=c4]');await p.click('[data-dev=wipe]');await p.click('[data-dev=wipe]');await p.evaluate(()=>{S.lv.motor=9;dev()});
 await p.click('[data-dev=s1] b');const ett=await p.evaluate(()=>S.lv.motor);await p.click('[data-dev=s1] span');
 kolla('tillbaka till Rebirth 1',await p.evaluate(m=>m==9&&S.money==5&&S.dust==48&&S.reb==1&&S.rebU==230&&S.lv.band==2&&S.lv.motor==0&&mode=='ready'&&$('dev').hidden&&!!getSlots()[2]||JSON.stringify([m,S.money,S.dust,S.reb,mode]),ett));
