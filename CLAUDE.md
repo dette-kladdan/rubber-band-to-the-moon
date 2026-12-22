@@ -245,7 +245,10 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Turbomätare** (ägaren: det är svårt att märka om Turbocharger gör någon skillnad, och ingen mätare visar hur mycket den ger just nu). Ringen runt hastighetsmätaren räcker inte. Att tänka på:
+  - En egen liten rund mätare ovanför hastighetsmätaren, i samma stil, med en nål som stiger med trycket (`P.tb`) och kraften just nu i siffror, till exempel "+23%" (`turbo()`). Ta bort den ljusblå ringen då, så att samma sak inte visas två gånger.
+  - Syns bara när man har köpt Turbocharger. Full mätare lyser och darrar lite, och vid en krock faller nålen till noll så att det syns vad man tappade.
+  - Den får inte skymma saker i luften eller myntpilarna. Kolla smala och låga skärmar.
 
 ## Idélistan: kanske senare
 
