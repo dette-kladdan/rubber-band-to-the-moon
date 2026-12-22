@@ -47,8 +47,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
 #tabs button{position:relative;background:#dff1f3;border-radius:18px;box-shadow:0 3px 0 #b3d6da;padding:10px 14px;min-height:64px;text-align:left;font-size:20px;line-height:1.15}#tabs button:active{transform:translateY(2px)}
 #tabs small{display:block;font:700 14px/1.25 Nunito,sans-serif;opacity:.8}#tabs #tab-up{grid-column:1/-1;background:#9bd9ec;box-shadow:0 3px 0 #6fb6cc;display:flex;align-items:center;gap:14px;font-size:25px;padding:4px 14px}#tabs img{width:66px;height:66px}#tabs #tab-rb{background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}
-#head{display:none;align-items:center;gap:10px;margin-bottom:10px;flex:none}#head h2{flex:1;text-align:left}#back{width:48px;height:48px;padding:0;border-radius:16px;background:#e6e3d8;display:grid;place-items:center;flex:none}#purse .dust{margin:0}
-#sheet.full{top:0;max-height:none;border-radius:0;padding-top:calc(12px + var(--st));padding-bottom:calc(14px + var(--sb))}.full #head{display:flex}.full>#title,.full>#sub,.full>#earn,.full>#tabs,.full #dbl{display:none}.full #acts{order:9;margin:10px 0 0}
+#head{display:none;align-items:center;gap:10px;margin-bottom:10px;flex:none}#head h2{flex:1;text-align:left}#back{display:none;width:72px;height:56px;padding:0;border-radius:18px;background:#e6e3d8;box-shadow:0 4px 0 #c4c0b1;place-items:center;flex:none}.full #back{display:grid}#purse .dust{margin:0}
+#sheet.full{top:0;max-height:none;border-radius:0;padding-top:calc(12px + var(--st));padding-bottom:calc(14px + var(--sb))}.full #head{display:flex;min-height:44px}.full>#title,.full>#sub,.full>#earn,.full>#tabs,.full #dbl{display:none}.full #acts{order:9;margin:10px 0 0}
 .bang{font:400 14px/20px "Lilita One",sans-serif;display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;text-align:center}#tabs .bang{position:absolute;top:-6px;right:-4px}
 .dust{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:4px;background:#e0459b;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
 .pane{overflow-y:auto;min-height:0;flex:1 1 440px}.pane h3{margin:6px 0 0;font:400 20px "Lilita One",sans-serif}.pane h3:first-child{margin-top:0}
@@ -85,8 +85,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <div id="hud"><div><b id="height">0 m</b><span id="best"></span><span id="ever"></span></div>
 <div id="right"><div class="pill"><i class="coin"></i><span id="money">0</span></div><button id="gear" class="pill" aria-label="Settings"><svg width="24" height="24" viewBox="-12 -12 24 24"><g fill="#fff"><circle r="7.6"/><g id="tooth"><rect x="-2.3" y="-11" width="4.6" height="22" rx="1.3"/></g><use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/></g><circle r="3.3" fill="#23233f"/></svg></button></div></div>
 <div id="start"><p id="hint"></p><button id="open">Workshop</button></div>
-<div id="sheet" hidden><div id="head"><button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3L6 11L14 19" fill="none" stroke="#23233f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="where"></h2><div class="pill" id="purse"></div></div><h2 id="title"></h2><p id="sub"></p><div id="earn"><div id="total"><i class="coin"></i><span id="sum"></span></div><div id="parts"></div></div>
-<div id="acts"><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button></div>
+<div id="sheet" hidden><div id="head"><h2 id="where"></h2><div class="pill" id="purse"></div></div><h2 id="title"></h2><p id="sub"></p><div id="earn"><div id="total"><i class="coin"></i><span id="sum"></span></div><div id="parts"></div></div>
+<div id="acts"><button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3L6 11L14 19" fill="none" stroke="#23233f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button></div>
 <div id="tabs"><button id="tab-up"></button><button id="tab-rb"></button><button id="tab-qu"></button><button id="tab-ms"></button><button id="tab-ac"></button></div>
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="quests" class="pane list" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
 <button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
@@ -719,7 +719,7 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=87,BUILT='22 Dec 2026, 17:11';
+const VERSION=88,BUILT='22 Dec 2026, 17:14';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
