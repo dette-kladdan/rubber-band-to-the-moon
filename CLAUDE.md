@@ -220,7 +220,11 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Tydligt att man kan scrolla i menyerna.** Ägaren missade en ny uppgradering längst ner i Upgrades. Förslag:
+  - En mjuk skugga och en liten studsande pil i nederkanten så länge det finns mer nedanför. Den försvinner när man är längst ner, och ett tryck på den scrollar ner.
+  - Pilen säger till om något nedanför är nytt eller går att köpa, till exempel "1 more you can afford".
+  - Nyss upplåsta saker får märket NEW tills man har sett dem.
+  - Samma sak i alla helskärmsmenyer (Rebirth, Milestones, Achievements). Kolla på 320 och 360 px breda skärmar.
 
 ## Idélistan: kanske senare
 
