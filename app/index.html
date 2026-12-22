@@ -124,12 +124,12 @@ const UPS=[
 // Köps med stjärnstoft och ligger kvar för alltid. Kortet visar nivån man kör på nu och vad nästa köp ger.
 const nowNext=(l,max,now,next)=>(l?'<br>Now: '+now(l):'')+(l<max?'<br>Next level: '+next(l+1):'');
 const perkTxt=(id,max,t,f)=>l=>t+nowNext(l,max,()=>pk(id)?f(pk(id)):'off',f);
-const DEAL=.7;
+const DEAL=.7,HAND=1.09;
 const PERKS=[
  // Dunkar och ballonger finns inte från början. Första nivån låser upp dem, resten ger fler
  {id:'mCan',name:'Fuel cans',txt:perkTxt('mCan',6,'Puts cans in the sky that fill up your tank.',l=>l<2?'cans in the sky':'+'+10*(l-1)+'% cans'),max:6,cost:l=>l?25*1.8**(l-1):15},
  {id:'mBalloon',name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons that throw you upwards.',l=>l<2?'balloons in the sky':'+'+8*(l-1)+'% balloons, higher up too'),max:6,cost:l=>l?15*1.8**(l-1):10},
- {id:'hand',name:'Steady hand',txt:perkTxt('hand',8,'Slows down the slingshot meter, so it is easier to hit the middle.',l=>'-'+Math.round(100-100/1.17**l)+'% speed'),max:8,cost:l=>10*1.5**l},
+ {id:'hand',name:'Steady hand',txt:perkTxt('hand',8,'Slows down the slingshot meter, so it is easier to hit the middle.',l=>'-'+Math.round(100-100/HAND**l)+'% speed'),max:8,cost:l=>10*1.5**l},
  {id:'deal',name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less, in every life.',l=>'-'+(100-100*DEAL**l).toFixed(l>9?1:0)+'%'),max:12,cost:l=>7*1.24**l},
  {id:'coinx',name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
  {id:'start',name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
@@ -473,8 +473,9 @@ function boom(f){P.boom=true;const n=.45+f*.75,x=P.x,fl=P.y-.6,b=(col,k,v,l,rad,
  shake=Math.max(shake,.6+f);crash(f)}
 // Mätaren: pilen går mellan 0 = botten och 1 = toppen. aim är träffen, 0 längst ut och 1 exakt i mitten.
 // Kraften ändras steglöst, med en extra topp allra närmast mitten. 100 % är bara en pixel hög.
-// Pilen far över hela mätaren på 0,22 sekunder, så det är riktigt svårt att träffa mitten. Steady hand saktar ner den
-const METER={get sweep(){return .22*1.17**pk('hand')},h:170,perfect:.95},needle=()=>1-Math.abs(1-charge%2),aim=n=>1-Math.abs(n-.5)*2,power=q=>.8+.4*q**1.5+.1*q**20;
+// Pilen hänger kvar ute på sidorna och far genom mitten (zip = hur många gånger fortare än snittet), så att en halvbra start är lätt och en perfekt är svår.
+// Steady hand saktar ner den
+const METER={get sweep(){return .75*HAND**pk('hand')},zip:2.4,h:170,perfect:.95},needle=(t=charge)=>{const x=1-2*Math.abs(1-t%2);return .5+.5*Math.sign(x)*(1-(1-Math.abs(x))**METER.zip)},aim=n=>1-Math.abs(n-.5)*2,power=q=>.8+.4*q**1.5+.1*q**20;
 let shot=null;
 function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp){pull={x:pull.x*mp/len,y:pull.y*mp/len};len=mp}if(len<mp*.25){pull={x:0,y:0};charge=0;return}
  const n=needle(),q=charge?aim(n):0,good=q>=METER.perfect,exact=q>=1-1/METER.h,pct=exact?100:Math.min(99,Math.floor(q*100)),v=STAT.launch(S.lv.band)*len/mp*power(q);
@@ -666,7 +667,7 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=75,BUILT='22 Dec 2026, 16:09';
+const VERSION=76,BUILT='22 Dec 2026, 16:12';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 function settings(open,again){if(open&&!again)checkVersion();$('set').hidden=!open;$('set-fx').setAttribute('aria-checked',!S.mute);$('set-mu').setAttribute('aria-checked',!S.nomus);if(open){inp.down=false;inp.keys={};if(mode=='ready')pull={x:0,y:0};$('set-ok').focus()}else $('gear').blur()}
@@ -941,7 +942,7 @@ function meter(){const live=mode=='ready'&&charge,left=shot?1-(time-shot.at)/1.1
   for(const m of [0,1])E(...xy(m,R),3,3,'#5a3322');E(0,-R-20,8,8,'#fffdf6');E(0,-R-20,5.4,5.4,'#e8473d');E(0,-R-20,2.4,2.4,'#fffdf6');
   // pilen går längs insidan och pekar utåt. Eftersläpet gör att ögat hinner med, och den glöder ju närmare mitten den är
   const pil=(n,ghost)=>{c.save();c.rotate(Math.PI*(n-.5));c.translate(0,-R);if(!ghost){Q('#23233f',[0,-3],[14,20],[14,40],[0,33],[-14,40],[-14,20]);Q('#fffdf6',[0,3],[10.5,21],[10.5,34.5],[0,29],[-10.5,34.5],[-10.5,21]);Q('#d8dde6',[0,3],[10.5,21],[10.5,34.5],[0,29]);L('#23233f',4,[0,2],[0,-13]);L('#fff',2,[0,2],[0,-12])}else{Q('#fffdf6',[0,3],[10.5,21],[10.5,34.5],[0,29],[-10.5,34.5],[-10.5,21]);L('#fffdf6',2,[0,2],[0,-12])}c.restore()};
-  if(live&&!calm)for(let i=6;i;i--){c.globalAlpha=.42-i*.06;pil(1-Math.abs(1-Math.max(0,charge-i*.009/METER.sweep)%2),1)}
+  if(live&&!calm)for(let i=6;i;i--){c.globalAlpha=.42-i*.06;pil(needle(Math.max(0,charge-i*.009/METER.sweep)),1)}
   if(q>.8){c.globalAlpha=al*(q-.8)*3;E(...xy(n,R-20),24,24,'#fff6b0')}c.globalAlpha=al;pil(n)})}
 // Rund hastighetsmätare. Skalan är logaritmisk och slutar långt över ljusets hastighet
 const LIGHT=1.0793e9;

@@ -65,7 +65,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `step()` | Fysik och krockar, ett tidssteg. |
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
-| `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen är med flit så snabb att det är riktigt svårt att träffa mitten (ägarens idé). `hand` (Steady hand) för stjärnstoft saktar ner den. |
+| `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `hand` (Steady hand) för stjärnstoft saktar ner den. |
 | `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
