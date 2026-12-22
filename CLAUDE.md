@@ -154,6 +154,10 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gummibandet:** skottet kastar upp farkosten en egen sträcka (`slingU()`, `P.fling`) som varken luften eller motorns toppfart bromsar. Tidigare åts skottet upp direkt, och ett maxat band gav bara några procent mer höjd med en bra motor. Ägaren vill att varje nivå ska kännas rejält. Bränslet sparas under kastet, hinder kan inte träffa, men mynten går att ta. Kortet visar hur högt ett perfekt skott når. Priset stiger lika fort som motorns, annars går resan för fort. Ägaren vill behålla kraften men tyckte att bandet var för bra för tidigt, därför påslaget nedan.
 
+**Startskärmen (`#intro`):** först loggan för ägarens studio **Dettzon Games** (två T) i knappt två sekunder, sedan titeln ovanpå bakgården tills man trycker. Ett tryck hoppar vidare, och trycket gör att musiken får starta. Testerna sätter `NOINTRO`.
+
+**Spelets namn är inte bestämt.** Titelskärmen visar förslaget "Snap to the Moon" med undertiteln "and Beyond". På alla andra ställen heter spelet fortfarande "Rubber band to the Moon": `<title>`, manifestet och hemskärmsnamnet, README och repot. Byt där först när ägaren har bestämt sig, och fråga innan repot byter namn, för då ändras adressen till spelet.
+
 **Betygsskylten:** efter första Rebirth ber spelet en enda gång om ett betyg på Google Play (`askRate()`, `S.asked`). Den har en knapp och ett litet kryss i hörnet. Den kan visas igen från fuskmenyn. Spelet finns inte på Google Play än: fyll i `PLAY` med adressen till spelets sida när det gör det. Ge aldrig belöning för betyg och fråga inte först om spelaren gillar spelet, det är emot Googles regler.
 
 **Menyerna är egna skärmar:** efter en flygning visas resultatet, Launch again och en stor knapp per meny (`#tabs`). Varje meny öppnas i helskärm (`openPage()`, klassen `full`) med rubrik och pengar överst, listan i mitten, och tillbakaknapp (till vänster) och Launch fast längst ner. Ägaren spelar med en hand, så det man trycker på ofta ska gå att nå med tummen längst ner. Telefonens bakåtknapp stänger menyn. Ägaren tyckte att listan förut var för liten, man såg bara 2,5 uppgraderingar.

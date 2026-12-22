@@ -9,6 +9,7 @@ const app = path.join(__dirname, '..', 'app'), type = { '.html': 'text/html', '.
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const b = await chromium.launch(), x = await b.newContext({ viewport: { width: 390, height: 760 } }), p = await x.newPage(), bad = [];
   p.on('pageerror', e => bad.push(e.message)); p.on('response', r => { if (r.status() >= 400 && r.url().includes('127.0.0.1')) bad.push(r.status() + ' ' + r.url()) });
+  await p.addInitScript(() => window.NOINTRO = 1);
   await p.goto(`http://127.0.0.1:${srv.address().port}${BASE}`);
   await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
   const cdp = await x.newCDPSession(p), m = await cdp.send('Page.getAppManifest'), ins = await cdp.send('Page.getInstallabilityErrors');
