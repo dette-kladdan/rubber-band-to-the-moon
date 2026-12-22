@@ -234,6 +234,7 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden)
 
+- **Bryta sig igenom atmosfären vid 100 km**, som ett litet minispel (ägarens idé). Förslag, inte bestämt: strax före 100 km ligger tre glödande lager tvärs över himlen, vart och ett med en öppning. Man håller gasen och styr med tummen genom öppningarna. Träffar man dem får man en fartknuff, missar man studsar man till och tappar fart som vid en krock. Klarar man alla tre är hålet öppet resten av livet, så att det inte blir tjatigt. Uppmätt: resan från 60 till 170 km tar 8 till 10 sekunder, och man kommer dit 30 till 40 sekunder in i flygningen med ungefär 70 % av tanken kvar.
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
 - **Asteroidfält** att väja igenom (förslag).
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
@@ -241,12 +242,12 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
 
+Läs hur spelet funkar innan du föreslår något (ägaren har fått säga till två gånger). I luften finns bara tummen: håll för att gasa, farkosten flyger mot tummen i sidled, plus raketknappen om man har köpt den. Gummibandet sitter på slangbellan på marken.
+Bortvalt av ägaren, så föreslå det inte: belöning för att flyga tätt förbi hinder, bränsle från krossade hinder, joystick och Shell.
 Finns redan, så föreslå inte igen: magnet, sköld, extraraket och reservraketer, efterbrännare, Second wind, tam skata, tomte, ballonger, dunkar, ramnos, mindre luftmotstånd och gravitation.
 Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför allt bortom månen. Där låses det bara upp "More ..." (fler hinder), fast det är mer än halva resan. Förslag, inget är bestämt:
 
-- **Hook band** (cirka 20 km): skjut ett gummiband i ett hinder och slunga dig förbi det.
-- **Scrap collector** (cirka 60 km): krossade hinder ger lite bränsle.
-- **Close call** (cirka 5 000 km): flyg tätt förbi ett hinder utan att träffa och få en fartknuff.
+- **Hook band** (cirka 20 km): slungas förbi ett hinder med ett band. Måste gå av sig själv när man flyger nära, för tummen är upptagen med att gasa och styra.
 - **Gravity sling** (månen): sväng nära en måne eller planet och bli slungad vidare.
 - **Solar sail** (Mars): lite gratis fart när tanken är tom, så länge man flyger i ljusstråken.
 - **Comet rider** (kometerna): haka på en komet och åk med en bit.
