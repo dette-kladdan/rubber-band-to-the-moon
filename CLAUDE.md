@@ -122,7 +122,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
 
-**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth låser upp minst en ny sak att köpa för stjärnstoft (`after` i `PERKS`): Old blueprints, Flame colours, Shield bubble, Tame magpie, Lucky coins, Second wind, Spare booster och Wrecking crew. Det som är kvar visas bara som "???". Alla nio är framme efter sju Rebirth, så nya saker ska få `after` 8 och uppåt.
+**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth låser upp två nya saker att köpa för stjärnstoft (`after` i `PERKS`): först Fuel cans och Balloons, sedan Steady hand och Haggler, och så vidare. Det som inte är upplåst syns inte, bara en rad med ??? som säger hur många nya saker nästa Rebirth ger. Ägarens önskemål.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 
@@ -138,7 +138,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Booster rocket når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
 
-**Butiken:** farkosten ligger kvar överst när man scrollar bland uppgraderingarna.
+**Butiken:** en uppgradering per rad i en enda kolumn, med priset till höger (ägarens önskemål). Håll texterna korta så att raderna blir låga. Grön prisknapp betyder att man har råd. Farkosten ligger kvar överst när man scrollar bland uppgraderingarna.
 
 **Resultatskärm:** intjänade mynt ska synas stort överst och Launch-knappen ska ligga direkt under, utan att man behöver scrolla.
 

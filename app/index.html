@@ -49,13 +49,15 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 .dust{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:4px;background:#e0459b;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
 .pane{overflow-y:auto;min-height:0;flex:1 1 440px}.pane h3{margin:6px 0 0;font:400 20px "Lilita One",sans-serif}.pane h3:first-child{margin-top:0}
 .pane small{font:700 13px Nunito,sans-serif;opacity:.75}.pane .bar{height:7px;border-radius:4px;background:#23233f26;overflow:hidden}.pane .bar i{display:block;height:100%;background:var(--red)}
-.grid{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:6px}.grid h3,.grid .wide,.big,.ride{grid-column:1/-1}
+.grid{display:grid;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:6px}.grid h3,.grid .wide,.big,.ride{grid-column:1/-1}
 .grid button{background:#dff1f3;border-radius:16px;padding:10px 12px;text-align:left;display:grid;gap:3px;align-content:start;box-shadow:0 3px 0 #b3d6da}
 .grid button:active{transform:translateY(2px)}.grid button[disabled]{background:#ecebe6;box-shadow:0 3px 0 #d8d6cd;color:#5d5c6b;cursor:default}
 .grid span{font:700 14px/1.25 Nunito,sans-serif}.cost{display:flex;align-items:center;gap:6px;font:400 18px "Lilita One",sans-serif}.cost .dust{margin:0}
-.ride{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;background:#9bd9ec;border-radius:18px;padding:3px 14px;box-shadow:0 0 0 6px var(--paper)}.ride img{width:86px;height:86px}.pop{animation:pop .45s}@keyframes pop{30%{transform:scale(1.28) rotate(-7deg)}65%{transform:scale(.94) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.ride{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;background:#9bd9ec;border-radius:18px;padding:3px 14px;box-shadow:0 0 0 6px var(--paper)}.ride img{width:70px;height:70px}.pop{animation:pop .45s}@keyframes pop{30%{transform:scale(1.28) rotate(-7deg)}65%{transform:scale(.94) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 @media(max-height:700px){.ride img{width:64px;height:64px}.ride p{display:none}}
-.perk{display:grid;grid-template-rows:1fr auto;gap:6px}.use{display:flex;align-items:center;justify-content:space-between;gap:4px}.use span{text-align:center}.grid .use button{width:44px;padding:0;place-content:center;text-align:center;font-size:24px;line-height:1;background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}.grid .use button[disabled]{background:#ecebe6;box-shadow:0 3px 0 #d8d6cd}.soon{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:14px}.soon b{font:400 26px "Lilita One",sans-serif;color:var(--sun)}.more{grid-column:1/-1;text-align:center;margin:4px 0;opacity:.75}#miles .all{width:100%;margin-bottom:8px;font-size:20px}.ride b{font-size:22px}.ride p,.big p{margin:2px 0;font:700 14px/1.3 Nunito,sans-serif}
+/* En uppgradering per rad: namn och text till vänster, priset till höger */
+.grid>button:not(.wide),.perk>button{width:100%;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-content:center}.grid>button:not(.wide)>*,.perk>button>*{grid-column:1}.grid button .cost{grid-area:1/2/4/3;align-self:center;justify-content:center;min-width:92px;padding:9px 12px;border-radius:13px;background:#2f8f5b;color:#fff}.grid button:not([disabled]) .cost .dust{background:#fff}.grid button[disabled] .cost{background:#dddbd2;color:#5d5c6b}.pane .bar{margin-top:2px}
+.perk{background:#dff1f3;border-radius:16px;box-shadow:0 3px 0 #b3d6da;padding-bottom:8px}.perk>button{box-shadow:none!important;background:none!important}.perk .use{justify-content:center;gap:12px;padding:0 12px}.perk .use span{min-width:92px}.use{display:flex;align-items:center;justify-content:space-between;gap:4px}.use span{text-align:center}.grid .use button{width:44px;padding:0;place-content:center;text-align:center;font-size:24px;line-height:1;background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}.grid .use button[disabled]{background:#ecebe6;box-shadow:0 3px 0 #d8d6cd}.soon{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:14px}.soon b{flex:none;font:400 26px "Lilita One",sans-serif;color:var(--sun)}.more{grid-column:1/-1;text-align:center;margin:4px 0;opacity:.75}#miles .all{width:100%;margin-bottom:8px;font-size:20px}.ride b{font-size:22px}.ride p,.big p{margin:2px 0;font:700 14px/1.3 Nunito,sans-serif}
 .big{background:#f6d3e6;border-radius:18px;padding:14px;text-align:center}.big button{display:block;width:100%;text-align:center;background:#e0459b;color:#fff;font-size:20px;margin:10px 0 8px;min-height:52px;box-shadow:0 4px 0 #9c2467}.big button .dust{background:#fff}
 .purse{font-size:17px}.purse b{font-size:28px}h3 .purse{float:right}
 .list h3{margin:12px 0 6px}.list>div{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:#dff1f3;border-radius:18px;padding:8px 12px 8px 8px;margin-bottom:8px}
@@ -115,39 +117,39 @@ const steps=(start,grow,k,brake,n=99)=>l=>start*grow**l*brake**clamp(l-k,0,n);
 // Broms på allt utom Ram nose: varje nivå kostar lite mer än den ger tillbaka, så att ett liv blir trögare och trögare. Samma pris i alla liv
 const brake=f=>l=>f(l)*1.38**Math.min(l,12);
 const UPS=[
- {id:'band',name:'Rubber band',txt:l=>'Stretches further, launches harder.'+(l<30?'<br>Perfect shot: '+fmt(slingH(l))+' → '+fmt(slingH(l+1)):'<br>Perfect shot: '+fmt(slingH(l))),max:30,cost:brake(steps(2.2,1.62,5,1.12,11))},
- {id:'wing',name:'Wings',txt:'Lets you actually steer',max:16,cost:brake(steps(5.7,1.45,10,1.12))},
+ {id:'band',name:'Rubber band',txt:l=>(l<30?'Perfect shot: '+fmt(slingH(l))+' → '+fmt(slingH(l+1)):'Perfect shot: '+fmt(slingH(l))),max:30,cost:brake(steps(2.2,1.62,5,1.12,11))},
+ {id:'wing',name:'Wings',txt:'Steer better',max:16,cost:brake(steps(5.7,1.45,10,1.12))},
  {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:brake(steps(35,1.55,5,1.12,11))},
  {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:brake(steps(19,1.61,5,1.12,11)),need:['motor',1,'an engine']},
- {id:'aero',name:'Aerodynamics',txt:l=>'You slow down less when you let go of the gas.<br>'+(l<12?`Braking: -${5*l}% → -${5*l+5}%`:'Braking: -60%'),max:12,cost:brake(steps(24,1.55,5,1.12,11)),need:['motor',1,'an engine']},
+ {id:'aero',name:'Aerodynamics',txt:l=>'Less braking off the gas: '+(l<12?`-${5*l}% → -${5*l+5}%`:'-60%'),max:12,cost:brake(steps(24,1.55,5,1.12,11)),need:['motor',1,'an engine']},
  {id:'magnet',name:'Magnet',txt:'Pulls in coins',max:16,cost:brake(steps(12,1.52,10,1.12))},
  {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?'Next: ???':k?(q<3?'Hitting '+FOE[k][0]+' slows you less':q<5?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:48,cost:l=>RAMCOST[l/RAMSTEP|0]*[1,1.4,1.8,2.3,2.8,3.5][l%RAMSTEP]}];
 // Köps med stjärnstoft och ligger kvar för alltid. Kortet visar nivån man kör på nu och vad nästa köp ger.
-const nowNext=(l,max,now,next)=>(l?'<br>Now: '+now(l):'')+(l<max?'<br>Next level: '+next(l+1):'');
+const nowNext=(l,max,now,next)=>'<br>'+(l?'Now '+now(l):'')+(l&&l<max?', next ':l<max?'First level: ':'')+(l<max?next(l+1):'');
 const perkTxt=(id,max,t,f)=>l=>t+nowNext(l,max,()=>pk(id)?f(pk(id)):'off',f);
 const DEAL=.7,HAND=1.09;
+// after = så många Rebirth innan saken dyker upp: två nya per Rebirth, och inget syns i förväg
 const PERKS=[
  // Dunkar och ballonger finns inte från början. Första nivån låser upp dem, resten ger fler
- {id:'mCan',name:'Fuel cans',txt:perkTxt('mCan',6,'Puts cans in the sky that fill up your tank.',l=>l<2?'cans in the sky':'+'+10*(l-1)+'% cans'),max:6,cost:l=>l?25*1.8**(l-1):15},
- {id:'mBalloon',name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons that throw you upwards.',l=>l<2?'balloons in the sky':'+'+8*(l-1)+'% balloons, higher up too'),max:6,cost:l=>l?15*1.8**(l-1):10},
- {id:'hand',name:'Steady hand',txt:perkTxt('hand',8,'Slows down the slingshot meter, so it is easier to hit the middle.',l=>'-'+Math.round(100-100/HAND**l)+'% speed'),max:8,cost:l=>10*1.5**l},
- {id:'deal',name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less, in every life.',l=>'-'+(100-100*DEAL**l).toFixed(l>9?1:0)+'%'),max:12,cost:l=>7*1.24**l},
- {id:'coinx',name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
- {id:'start',name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
- {id:'boost',name:'Booster rocket',txt:l=>'Launches you again in mid-air. One tap per flight.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
- {id:'lean',name:'Fuel saver',txt:perkTxt('lean',8,'Burns less fuel.',l=>'-'+3*l+'%'),max:8,cost:l=>25*1.6**l},
- {id:'ion',name:'Ion drive',txt:perkTxt('ion',8,'Higher top speed.',l=>'+'+Math.round(150*l/(24+.65*S.lv.motor))+'%'),max:8,cost:l=>35*1.6**l},
- // after = så många Rebirth innan saken dyker upp. Varje Rebirth ska ge något nytt
- {id:'plan',after:1,name:'Old blueprints',txt:perkTxt('plan',8,'Start every new life with upgrades already built. Not the Ram nose.',l=>'level '+3*l),max:5,cost:l=>25*1.9**l},
- {id:'flame',after:2,name:'Flame colours',txt:perkTxt('flame',6,'Just for show. Switch as you like.',l=>GLOW[l-1][0]),max:6,cost:l=>8*1.5**l},
- {id:'shield',after:2,name:'Shield bubble',txt:perkTxt('shield',4,'Shrugs off the first crashes of every flight.',l=>l+(l>1?' crashes':' crash')),max:4,cost:l=>40*1.8**l},
- {id:'pet',after:3,name:'Tame magpie',txt:perkTxt('pet',5,'Flies along and fetches coins and fuel cans.',l=>'every '+petGap(l).toFixed(1)+' s'),max:5,cost:l=>45*1.7**l},
- {id:'lucky',after:4,name:'Lucky coins',txt:perkTxt('lucky',5,'Some coins turn pink and are worth 10 times more.',l=>3*l+'%'),max:5,cost:l=>50*1.7**l},
- {id:'wind',after:5,name:'Second wind',txt:perkTxt('wind',5,'Out of fuel? Once per flight the tank fills up a bit.',l=>8*l+'% of the tank'),max:5,cost:l=>60*1.7**l},
- {id:'spare',after:6,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets on every flight.',l=>'+'+l),max:2,cost:l=>180*3**l},
- {id:'wreck',after:7,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
- {id:'mCoin',sky:1,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
- ...KINDS.map((k,i)=>({id:'m_'+k,sky:1,kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Chance of extra ones, once your Ram nose can smash them.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))];
+ {id:'mCan',after:1,name:'Fuel cans',txt:perkTxt('mCan',6,'Cans in the sky refill your tank.',l=>l<2?'a few':10*(l-1)+'% more'),max:6,cost:l=>l?25*1.8**(l-1):15},
+ {id:'mBalloon',after:1,name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons throw you up.',l=>l<2?'a few':8*(l-1)+'% more'),max:6,cost:l=>l?15*1.8**(l-1):10},
+ {id:'hand',after:2,name:'Steady hand',txt:perkTxt('hand',8,'Slows down the aiming arrow.',l=>'-'+Math.round(100-100/HAND**l)+'%'),max:8,cost:l=>10*1.5**l},
+ {id:'deal',after:2,name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(l>9?1:0)+'%'),max:12,cost:l=>7*1.24**l},
+ {id:'coinx',after:3,name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
+ {id:'start',after:3,name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
+ {id:'boost',after:4,name:'Booster rocket',txt:l=>'One extra launch in mid-air.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
+ {id:'lean',after:4,name:'Fuel saver',txt:perkTxt('lean',8,'Burns less fuel.',l=>'-'+3*l+'%'),max:8,cost:l=>25*1.6**l},
+ {id:'ion',after:5,name:'Ion drive',txt:perkTxt('ion',8,'Higher top speed.',l=>'+'+Math.round(150*l/(24+.65*S.lv.motor))+'%'),max:8,cost:l=>35*1.6**l},
+ {id:'plan',after:5,name:'Old blueprints',txt:perkTxt('plan',8,'Start with upgrades already built.',l=>'level '+3*l),max:5,cost:l=>25*1.9**l},
+ {id:'flame',after:6,name:'Flame colours',txt:perkTxt('flame',6,'Just for show. Switch as you like.',l=>GLOW[l-1][0]),max:6,cost:l=>8*1.5**l},
+ {id:'shield',after:6,name:'Shield bubble',txt:perkTxt('shield',4,'Shrugs off your first crashes.',l=>l+(l>1?' crashes':' crash')),max:4,cost:l=>40*1.8**l},
+ {id:'pet',after:7,name:'Tame magpie',txt:perkTxt('pet',5,'Fetches coins and fuel cans.',l=>'every '+petGap(l).toFixed(1)+' s'),max:5,cost:l=>45*1.7**l},
+ {id:'lucky',after:7,name:'Lucky coins',txt:perkTxt('lucky',5,'Pink coins are worth 10 times more.',l=>3*l+'%'),max:5,cost:l=>50*1.7**l},
+ {id:'wind',after:8,name:'Second wind',txt:perkTxt('wind',5,'Refills an empty tank once.',l=>8*l+'% of the tank'),max:5,cost:l=>60*1.7**l},
+ {id:'spare',after:8,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets.',l=>'+'+l),max:2,cost:l=>180*3**l},
+ {id:'wreck',after:9,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
+ {id:'mCoin',after:9,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
+ ...KINDS.map((k,i)=>({id:'m_'+k,after:10+(i>>1),kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones, once you can smash them.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.after-b.after);
 // Lågornas färger, och hur ofta den tama skatan hämtar något
 const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
 const startCoins=l=>l?Math.round(30*2.5**l):0,boostU=l=>l?50*1.5**(l-1):0;
@@ -617,14 +619,15 @@ function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=mi
 const card=(u,l,cash,icon)=>{const full=l>=u.max,shop=shut(u),lock=!shop&&lockTxt(u),p=price(u);
  return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||shop||cash<p?'disabled':''} ><b>${u.name} <small>${l}/${u.max}</small></b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="bar"><i style="width:${l/u.max*100}%"></i></div><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
 // Minus och plus: kör på en lägre nivå än man har köpt, gratis och när som helst
-const perk=u=>{const l=S.pk[u.id],b=card(u,l,S.dust,DUST);if(!l||u.fixed)return b;const n=pk(u.id),q=(d,t,w)=>`<button data-use="${u.id}" data-d="${d}" aria-label="${w} ${u.name}" ${n+d<0||n+d>l?'disabled':''}>${t}</button>`;return `<div class="perk">${b}<div class="use">${q(-1,'−','Lower')}<span>${n?`Using<br>${n} of ${l}`:'Off'}</span>${q(1,'+','Raise')}</div></div>`};
+const perk=u=>{const l=S.pk[u.id],b=card(u,l,S.dust,DUST);if(!l||u.fixed)return b;const n=pk(u.id),q=(d,t,w)=>`<button data-use="${u.id}" data-d="${d}" aria-label="${w} ${u.name}" ${n+d<0||n+d>l?'disabled':''}>${t}</button>`;return `<div class="perk">${b}<div class="use">${q(-1,'−','Lower')}<span>${n?`Using ${n} of ${l}`:'Off'}</span>${q(1,'+','Raise')}</div></div>`};
 let popped=false;
 const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src="${ridePic()}"><div><b>${RIDES[S.lv.motor]}</b><p>Every upgrade changes how it looks</p></div></div>`+UPS.map(u=>card(u,S.lv[u.id],S.money,COIN)).join('')+
  `<button id="noads" class="wide" ${S.noAds?'disabled':''}><b>Remove ads</b><span>${S.noAds?'Ads are off. Thank you!':'Test purchase: nothing is charged in this version'}</span></button>`;
-function rebHTML(){const g=dustFor(S.life),ok=canReb(),secret=PERKS.filter(u=>u.after>S.reb&&!S.pk[u.id]);
+function rebHTML(){const g=dustFor(S.life),ok=canReb(),shown=PERKS.filter(u=>S.pk[u.id]||!lockTxt(u)),secret=PERKS.filter(u=>u.after==S.reb+1&&!S.pk[u.id]).length;
  return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards.</p>
  <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):`Reach ${metresTxt(rebNeed())} in this life first`}</button><p class="tiny">${ok?`Best this life: ${fmt(S.life)}. Fly higher first and you get more.`:`Best this life: ${fmt(S.life)}. The higher you get, the more stardust you earn.`}${rebNeed(S.reb+1)>rebNeed()?` The rebirth after this one takes ${metresTxt(rebNeed(S.reb+1))}.`:''}</p></div>
- <h3>Yours forever</h3>`+(S.reb?'':'<div class="soon"><span>Opens after your first rebirth. Keep collecting stardust until then.</span></div>')+PERKS.map((u,i)=>(u.sky&&!PERKS[i-1].sky&&secret.length?`<div class="soon"><b>???</b><span>${secret.length} secret ${secret.length>1?'things':'thing'} left. The next one shows up after ${secret[0].after-S.reb} more rebirth${secret[0].after-S.reb>1?'s':''}.</span></div>`:'')+(u.sky&&!PERKS[i-1].sky?'<h3>In the sky</h3>':'')+((u.kind||u.after)&&lockTxt(u)?'':perk(u))).join('')+(PERKS.some(u=>u.kind&&lockTxt(u))?'<p class="more">Fly higher to discover more</p>':'')}
+ <h3>Yours forever</h3>`+shown.map(perk).join('')+
+  (secret?`<div class="soon"><b>???</b><span>${S.reb?`${secret} new thing${secret>1?'s':''} to buy after your next rebirth.`:`Opens after your first rebirth, with ${secret} things to buy.`}</span></div>`:'')+(PERKS.some(u=>u.kind&&u.after<=S.reb&&!S.pk[u.id]&&!seen(u.kind))?'<p class="more">Fly higher to discover more</p>':'')}
 function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARKS.filter(m=>S.paid[m.k]).reverse(),left=MARKS.filter(m=>!is(m)),next=left.shift(),
   row=(m,cls,end)=>`<div class="${cls}"><img alt="" src="${pic(m)}"><span><b>${m.n}</b><p>${m.f}</p></span>${end||`<em>${metresTxt(m.m)}<br>${DUST}${m.d}</em>`}</div>`,sum=todo.reduce((a,m)=>a+m.d,0);
  return (todo.length?`<h3>Ready to claim</h3>`+(todo.length>2?`<button class="all" data-mile="all">Claim all ${DUST}${num(sum)}</button>`:'')+todo.map(m=>row(m,'new',`<button data-mile="${m.k}">Claim<br>${DUST}${m.d}</button>`)).join(''):'')+
@@ -668,7 +671,7 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=77,BUILT='22 Dec 2026, 16:17';
+const VERSION=79,BUILT='22 Dec 2026, 16:20';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
