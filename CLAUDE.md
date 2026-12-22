@@ -259,6 +259,18 @@ Förslag på realistiska zoner från rymden till månen, inget är bestämt:
 - **Tomma rymden** (till 330 000 km): meteorskurar och Apollodelar.
 - **Månens närhet**: damm, stenar från kratrar och månlandare. Landningen på månen blir finalen.
 
+Månvärlden, ägarens idéer. Den ska kännas som en ny bana med nya mekaniker, och vara mer lekfull än den första:
+- **Flygande kossor** som svävar förbi i stället för fåglar, och **ufon**.
+- **Vapen** som man börjar köpa när man har kommit till månen, och **fiender** att möta, till exempel i ufona.
+
+Förslag kring det, inget är bestämt:
+- Vapnen måste skjuta av sig själva, för tummen är upptagen med att gasa och styra. Man siktar genom att flyga: vapnet skjuter rakt fram eller på närmaste fiende.
+- Vapen att köpa och uppgradera: ärtrör, såpbubblor, laser och målsökande raketer. De syns på farkosten, som allt annat man köper.
+- Fienderna gör något, till skillnad från hindren på vägen till månen: ufon som skjuter tillbaka, drar i farkosten med en stråle eller snor kossor och släpper dem i ens väg. Träffar kostar fart eller bränsle, som en krock.
+- En boss i slutet, till exempel ett moderskepp. Passar ihop med bossidén längre ner.
+- Ramnosen finns redan för att krossa hinder. Bestäm om vapnen ersätter den på månen, annars gör de samma sak.
+- Lägre gravitation på månen, så att man svävar längre.
+
 Att bestämma innan bygget:
 - Får man något eget för att nå månen, och väljer man själv när man byter värld? Kan man gå tillbaka till jorden?
 - Vad börjar om på månen: mynt och uppgraderingar som vid en Rebirth, och räknas höjden från noll? Vad är målet där, och hur många världar ska det bli?
