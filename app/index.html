@@ -24,7 +24,7 @@ button{border:0;color:inherit;cursor:pointer;font-size:18px;min-height:44px;touc
 button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #hud{position:fixed;inset:calc(12px + var(--st)) 14px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;color:#fff;text-shadow:0 2px 0 #23233f,0 0 6px #23233f99}
 #height{display:block;font-size:clamp(28px,8.4vw,40px);line-height:40px;white-space:nowrap}
-#best{font-size:15px}
+#best,#ever{display:block;font-size:15px;line-height:20px}#ever{font-size:13px;line-height:16px}
 #right{display:flex;gap:8px;align-items:center}
 .pill{background:var(--ink);color:#fff;border-radius:22px;padding:0 16px;height:44px;display:flex;align-items:center;gap:8px;font:400 20px "Lilita One",sans-serif;text-shadow:none}
 .coin{width:18px;height:18px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 3px #e79a16;flex:none;display:inline-block}
@@ -76,7 +76,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 </style></head><body>
 <canvas id="c" aria-label="Game"></canvas>
-<div id="hud"><div><b id="height">0 m</b><span id="best"></span></div>
+<div id="hud"><div><b id="height">0 m</b><span id="best"></span><span id="ever"></span></div>
 <div id="right"><div class="pill"><i class="coin"></i><span id="money">0</span></div><button id="gear" class="pill" aria-label="Settings"><svg width="24" height="24" viewBox="-12 -12 24 24"><g fill="#fff"><circle r="7.6"/><g id="tooth"><rect x="-2.3" y="-11" width="4.6" height="22" rx="1.3"/></g><use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/></g><circle r="3.3" fill="#23233f"/></svg></button></div></div>
 <div id="fuel" hidden><i></i></div>
 <div id="start"><p id="hint"></p><button id="open">Workshop</button></div>
@@ -400,7 +400,7 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,sx:0,sy:0,keys:{}};
 function reset(){
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,kmh:0};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';fill();ui()}
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';fill();ui()}
 let idle=0;
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
@@ -529,7 +529,7 @@ function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true
  S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);
  if(!run.boosted){if(m<.2)inc('flop');if(!S.lv.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');hi('top',m);for(const x of MARKS)if(x.u<=u)count('past_'+x.k,1);flown();save();
- const rec=u>run.old&&S.runs>1;$('title').textContent=edge?'You left the Solar System!':fmt(u)+(rec?', new best!':'');
+ const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=edge?'You left the Solar System!':fmt(u)+(ever?', highest ever!':rec?', new best!':'');
  $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;
  $('parts').innerHTML=[['Height',short(base)],['Collected',short(run.coins)],['Bonus',short(run.bonus)],...(mult>1?[['Printer','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
  roar(false);if(rec||edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));
@@ -545,7 +545,7 @@ const PANES=['shop','reb','quests','miles','ach'],TABS=['up','rb','qu','ms','ac'
 let tab='up',sure=0;
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>AWARDS.filter(ready).length;
-function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket);$('best').textContent=S.best?'Best '+fmt(S.best):'';$('money').textContent=num(S.money);
+function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('money').textContent=num(S.money);
  $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr?' <em class="bang">!</em>':'');
  if(!shop)return;
@@ -807,7 +807,8 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  for(const m of MARKS)if(m.u>cam-7&&m.u<cam+H/PX+4){const y=H-(m.u+REST-cam)*PX,big=m.m>=12;c.setLineDash([3,11]);L('#ffffffaa',2.5,[0,y],[W,y]);c.setLineDash([]);c.font='400 15px "Lilita One",sans-serif';const w=c.measureText(m.n).width,x=big?W-44:W-8;
   if(big){c.save();c.translate(W-46,y);medal(m,36);c.restore()}
   const X=big?W-90-w:W-w-17;B(MARKS.indexOf(m)<marks?'#57a35a':'#23233f',X-9,y-13,w+18,26,13);c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.fillText(m.n,X,y+1)}
- if(S.best>1){const y=H-(S.best+REST-cam)*PX;if(y>-20&&y<H){L('#ffc933',3,[0,y],[W,y]);B('#ffc933',8,y-13,72,26,13);c.fillStyle='#23233f';c.font='400 15px "Lilita One",sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText('Best',30,y+1)}}
+ // Rekordlinjer: guld för det här livet, rosa för det högsta någonsin
+ for(const [u,t,f,w] of [[S.reb&&S.best>S.life?S.best:0,'Highest ever','#ff9fd6',116],[S.life,'Best','#ffc933',54]])if(u>1){const y=H-(u+REST-cam)*PX;if(y>-20&&y<H){L(f,3,[0,y],[W,y]);B(f,8,y-13,w,26,13);c.fillStyle='#23233f';c.font='400 15px "Lilita One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,8+w/2,y+1)}}
  for(const b of BIG){const p=.45,y=H/2-(b.m.u+REST+2-cam-H/PX/2)*PX*p,q=26*b.z;if(y<-q||y>H+q)continue;c.save();c.translate(W/2+b.x*W*(b.z>6?.5:.34)-camX*PX*p*.6,y);c.scale(b.z,b.z);ICON[b.m.k]();c.restore()}
  for(const i of items)at(i.x,i.y+(i.k=='balloon'&&!calm?Math.sin(i.t*1.7)*.18:0),()=>ART[i.k](i),i.k=='rock'?i.t:i.k=='ice'?i.t*.4:0,i.vx<0&&(i.k=='bird'||i.k=='plane')?-1:1);
  for(const p of bits){c.globalAlpha=1-p.t/p.l;if(p.s){c.globalAlpha=Math.min(1,(p.l-p.t)*3);at(p.x,p.y,()=>PART[p.s](p),p.a,p.z);continue}at(p.x,p.y,()=>E(0,0,p.r*PX,p.r*PX,p.col))}c.globalAlpha=1;

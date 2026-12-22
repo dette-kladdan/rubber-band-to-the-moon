@@ -109,6 +109,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Milstolpar:** ger bara stjärnstoft, en enda gång, och det måste hämtas med Claim. `S.hit` = nådd, `S.paid` = hämtad.
 
+**Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
+
 **Quests:** tre uppdrag om dagen och tre i veckan (nya vid midnatt och på måndagar, telefonens klocka), från 10 avfyrningar. `questPool()` är listan med mallar. Bara de som passar slumpas fram, och målen räknas ut från hur flygningarna brukar gå just nu (`S.avg`) och livets höjd. Ett dagsuppdrag ska ta cirka 12 flygningar och ett veckouppdrag cirka 70. De ger bara stjärnstoft, i proportion till vad en Rebirth är värd (`questPay()`). Klara uppdrag som inte har hämtats betalas ut vid bytet. Efter en Rebirth byts uppdrag ut som man har blivit för svag för. Nya mallar läggs till som en rad i listan och lyssnar på en räknare i `inc()` eller `hi()`. Testa med `QUEST=30 node tools/balance-bot.js .5 900`, där en dag är 30 minuters spel.
 
 **Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
