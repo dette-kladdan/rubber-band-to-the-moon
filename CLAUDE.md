@@ -168,6 +168,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt medan man är borta. Det ska vara marginellt: en full säck efter 24 timmar är värd en halv flygning till livets bästa höjd per nivå (`gnomeFull()`), och sedan är det stopp. Bara uppehåll på minst en halvtimme räknas. Han står vid stugan. Har han samlat något hoppar han med ett utropstecken tills man trycker på honom (`#gnome`, en osynlig knapp över honom, och `collect()`), och då flyger mynten till myntmätaren. Ingen ruta, det ville ägaren inte ha. Värdet räknas på tomtens nivå när han samlade (`S.sackL`).
 
+**Antalet Rebirths** (`S.reb`) syns under rekordet vid slangbellan, överst i Rebirth-menyn och i inställningarna. Det visas först efter den första, utom i inställningarna.
+
 **Nya val vid varje Rebirth** (ägarens idé, ersätter Undo all purchases): vid Rebirth kommer allt stjärnstoft tillbaka och köpen nollas, så att man placerar ut allt på nytt. Mitt i ett liv ligger köpen fast. Annars kunde man maxa Haggler, handla billigt och byta tillbaka. Efter Rebirth öppnas Rebirth-menyn direkt. Knappen "Buy the same as last life" (`same()`, `S.last`) köper samma som i förra livet. Piggy bank och Old blueprints ger allt direkt när man köper dem (`perkNow()`), eftersom man inte har dem kvar vid nästa Rebirth. Fuskmenyns knapp återställer när som helst.
 
 **Zonerna till månen** (`ZONES`, `zoneSpawn()`, `zoneBg()`): sträckan från rymden till månen är uppdelad i sex zoner, med en skylt, egen bakgrund och egna saker i varje. Den här världen ska vara realistisk, det påhittade sparas till månvärlden.
@@ -197,7 +199,7 @@ Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram no
 
 **Speltid:** inställningarna visar total speltid (`S.played`) och tiden i det här livet (`S.lifeT`, nollas vid Rebirth). Bra att fråga ägaren om när starten ska balanseras.
 
-**Nya uppgraderingar efter Rebirth** (ägarens idé): `at` i `UPS`, på samma sätt som i `PERKS`. Efter första Rebirth dyker Feather weight (mindre gravitation, `airy()`) upp längst ner i Upgrades. Den ska märkas direkt. Sedan kommer Turbocharger, Afterburner, Coin polish och sist Aerodynamics, en i taget på allt högre höjd. Tills dess syns bara en rad med ???. Aerodynamics bromsar mindre när gasen är släppt eller tanken är tom (`slip()`, mest på de första nivåerna så att det märks direkt). Turbocharger bygger tryck så länge man gasar (`P.tb`, `turbo()`, fullt efter 4 sekunder) och ger då upp till 5 % mer kraft per nivå. En krock eller släppt gas tömmer trycket, så det lönar sig att väja. En ljusblå ring runt hastighetsmätaren visar trycket. Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den eller `spool()`.
+**Nya uppgraderingar efter Rebirth** (ägarens idé): `at` i `UPS`, på samma sätt som i `PERKS`. Efter första Rebirth dyker Feather weight (mindre gravitation, `airy()`) upp längst ner i Upgrades. Den ska märkas direkt. Sedan kommer Turbocharger, Afterburner, Coin polish och sist Aerodynamics, en i taget på allt högre höjd. Tills dess syns bara en rad med ???. Aerodynamics bromsar mindre när gasen är släppt eller tanken är tom (`slip()`, mest på de första nivåerna så att det märks direkt). Turbocharger bygger tryck så länge man gasar (`P.tb`, `turbo()`, fullt efter 4 sekunder) och ger då upp till 5 % mer kraft per nivå. En krock eller släppt gas tömmer trycket, så det lönar sig att väja. En egen mätare ovanför hastighetsmätaren (`turboGauge()`) visar trycket och hur många procent kraft man får just nu. Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den eller `spool()`.
 
 **Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
 
@@ -245,10 +247,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Turbomätare** (ägaren: det är svårt att märka om Turbocharger gör någon skillnad, och ingen mätare visar hur mycket den ger just nu). Ringen runt hastighetsmätaren räcker inte. Att tänka på:
-  - En egen liten rund mätare ovanför hastighetsmätaren, i samma stil, med en nål som stiger med trycket (`P.tb`) och kraften just nu i siffror, till exempel "+23%" (`turbo()`). Ta bort den ljusblå ringen då, så att samma sak inte visas två gånger.
-  - Syns bara när man har köpt Turbocharger. Full mätare lyser och darrar lite, och vid en krock faller nålen till noll så att det syns vad man tappade.
-  - Den får inte skymma saker i luften eller myntpilarna. Kolla smala och låga skärmar.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
