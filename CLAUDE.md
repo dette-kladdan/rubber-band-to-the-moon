@@ -97,7 +97,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Nedslag:** ju högre fart, desto djupare borrar man sig ner genom jord, sten, magma och till sist jordens mitt. Det tar högst drygt två sekunder och går att trycka bort. Djupet ger inga mynt, bara ett eget rekord (`S.st.deep`). Explosionen slår upp en krater, större ju djupare man kommit. Pappersbollen exploderar inte och gör bara en liten buckla.
 
-**Hastighetsmätare:** rund med visare och stor siffra, nere till vänster. Byter från km/h till ljusets hastighet. I fallet behålls skalan från toppen så att farten stiger hela vägen ner.
+**Hastighetsmätare:** rund med visare och stor siffra, nere till vänster. Visaren har växlar (`GEARS`): när den slår i toppen byter mätaren till nästa skala, som står längst ner till höger på den. Med en enda skala stod visaren nästan still, och ägaren tyckte att det kändes fel. Byter från km/h till ljusets hastighet. Farten som visas (`P.spd`) har tröghet: en dutt på gasen ska inte ge 100 000 km/h direkt, för ägaren tycker att det känns orealistiskt. `P.kmh` är den verkliga farten och styr hettan i fallet. I fallet behålls skalan från toppen så att farten stiger hela vägen ner.
 
 **Före avfyrning:** fåglar, mynt och ballonger rör sig, men bara kring sin egen plats, så att väntan inte ändrar banan.
 
