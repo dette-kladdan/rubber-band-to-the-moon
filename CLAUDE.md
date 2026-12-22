@@ -118,7 +118,9 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Ingen gratis myntbonus per Rebirth:** ägaren tog bort de 20 % mynt man fick för varje Rebirth, för de saknade tak och gick att samla hur mycket som helst. Mer mynt köper man med Coin printer (max 20 nivåer). Lägg inte tillbaka den.
 
-**Kravet för Rebirth ökar:** första kräver 300 m, sedan mer för varje gjord Rebirth (`rebNeed()`, `REBSTEP`), upp till ungefär Jupiter. Kravet ska alltid ligga under väggen, så att man kan göra Rebirth när det tar stopp. Knappen visar vad som krävs nu, och texten under vad nästa kräver. Ägarens önskemål, och det stoppar också den som bara gör Rebirth om och om igen.
+**Stjärnstoftet är knutet till höjden:** varje höjd betalas en enda gång (`dustFor()` är allt upp till en höjd, `S.rebU` den högsta som är betald, `rebGain()` skillnaden). Gör man Rebirth på 350 m och sedan på 360 m får man bara något enstaka stoft andra gången, och alla har fått lika mycket på samma höjd oavsett väg. Man måste därför alltid högre än vid förra Rebirth, och första kräver 300 m. Ägarens idé, som ersatte ett krav som ökade för varje Rebirth. Den som redan har nått kanten får ett fast belopp för varje nytt varv (`EDGEDUST`), annars går de sista sakerna inte att låsa upp.
+
+**Vägen fram till första Rebirth är färdigbalanserad** enligt ägaren. Ändra den inte utan att bli ombedd.
 
 **Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
 

@@ -171,10 +171,13 @@ const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l
 // Mynt för höjden: varje enhet är värd mer ju högre man når
 // Över PAYU (cirka 1 km) ökar det lugnare, annars drar allt iväg.
 const PAYU=450,PAYE=1.6,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PAYU/200)*(u/PAYU)**PAYE);
-const REBIRTH_M=300,REBSTEP=200,REBMAX=6400;
-// Höjden (i meter) som krävs för nästa Rebirth. Den ökar för varje gjord, upp till ungefär Jupiter
-const rebNeed=(n=S.reb)=>n?tidy(metres(Math.min(REBMAX,units(REBIRTH_M)+REBSTEP*n+10*n*n))):REBIRTH_M,canReb=()=>metres(S.life)>=rebNeed()*.999;
-const dustFor=u=>metres(u)<REBIRTH_M*.999?0:Math.floor(35+52*(u/590)**1.5);
+// Stjärnstoft är knutet till höjden: varje höjd betalas en enda gång, så att alla får lika mycket på samma höjd hur många Rebirth de än gör.
+// dustFor = allt stoft upp till höjden u, S.rebU = högsta höjd som redan har betalats. Den som når kanten får ett fast belopp för varje nytt varv dit
+const REBIRTH_M=300,DUSTA=60,DUSTP=1.7,EDGEDUST=500;
+const dustFor=u=>metres(u)<REBIRTH_M*.999?0:Math.floor(35+DUSTA*(u/590)**DUSTP+1e-6);
+const atEdge=u=>u>=END-3,rebGain=()=>{const g=dustFor(S.life)-dustFor(S.rebU);return g>0?g:atEdge(S.life)&&atEdge(S.rebU)?EDGEDUST:0},canReb=()=>rebGain()>0;
+// Lägsta höjd (u) som ger minst ett nytt stjärnstoft
+const rebNeed=()=>!S.rebU?units(REBIRTH_M):atEdge(S.rebU)?END:Math.min(END,590*((dustFor(S.rebU)+1-35)/DUSTA)**(1/DUSTP));
 // Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
 // Skottet: slangbellan kastar upp farkosten en egen sträcka (i u) som varken luften eller motorns toppfart bromsar.
 // Utan den äts skottet upp direkt, och då märks det inte att man uppgraderar.
@@ -299,7 +302,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{}};
+ fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -334,7 +337,7 @@ function questPool(w){const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.
 // Belöningen följer vad en Rebirth är värd, och ökar ju mer stjärnstoft man har handlat för.
 // Roten ur det spenderade, i procent: 100 ger 10 %, 1 000 ger 32 % och precis allt i butiken ger 189 %
 const spent=()=>PERKS.reduce((n,u)=>{for(let l=0;l<(S.pk[u.id]||0);l++)n+=price(u,l);return n},0),questPct=()=>Math.round(Math.sqrt(spent()));
-const questPay=w=>{const r=dustFor(S.best);return Math.ceil(Math.max(w?8:2,Math.round(r*(w?.15:.04)))*(1+questPct()/100)-1e-9)};
+const questPay=w=>{const r=metres(S.best)<REBIRTH_M*.999?0:35+52*(S.best/590)**1.5;return Math.ceil(Math.max(w?8:2,Math.round(r*(w?.15:.04)))*(1+questPct()/100)-1e-9)};
 const QV=2,QUESTS=3,QSTART=10,today=()=>new Date(window.NOW||Date.now());
 const dayKey=(w,d=today())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(w?(d.getDay()+6)%7:0));return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 const nextIn=w=>{const d=today(),e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(w?7-(d.getDay()+6)%7:1)),h=Math.ceil((e-d)/36e5);return h>48?Math.round(h/24)+' days':h>1?h+' hours':'1 hour'};
@@ -359,7 +362,7 @@ function questHTML(){if(S.runs<QSTART)return `<h3>Quests</h3><p class="more">New
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:6,played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:{...d.q},avg:{...d.avg}};
+ S={...structuredClone(fresh),...d,v:6,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:{...d.q},avg:{...d.avg}};
  if((d.v||1)<3){ // före omstarterna: betala tillbaka det som flyttats eller bytt plats
   if(!d.v)lv.ram*=3;S.life=S.best;if(d.won)S.best=S.life=Math.max(S.best,MOON);S.st.runs=S.runs;
   for(let l=6;l<lv.ram;l++)S.money+=Math.round(30*1.75**l);lv.ram=Math.min(lv.ram,6);
@@ -630,9 +633,9 @@ let popped=false;
 const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src="${ridePic()}"><div><b>${RIDES[S.lv.motor]}</b><p>Every upgrade changes how it looks</p></div></div>`+UPS.filter(u=>!(u.after>S.reb)||S.lv[u.id]).map(u=>card(u,S.lv[u.id],S.money,COIN)).join('')+
  (UPS.some(u=>u.after==S.reb+1&&!S.lv[u.id])?`<div class="soon"><b>???</b><span>A new upgrade shows up after your ${S.reb?'next':'first'} rebirth.</span></div>`:'')+
  `<button id="noads" class="wide" ${S.noAds?'disabled':''}><b>Remove ads</b><span>${S.noAds?'Ads are off. Thank you!':'Test purchase: nothing is charged in this version'}</span></button>`;
-function rebHTML(){const g=dustFor(S.life),ok=canReb(),shown=PERKS.filter(u=>S.pk[u.id]||!lockTxt(u)),secret=PERKS.filter(u=>u.after==S.reb+1&&!S.pk[u.id]).length;
+function rebHTML(){const g=rebGain(),ok=canReb(),shown=PERKS.filter(u=>S.pk[u.id]||!lockTxt(u)),secret=PERKS.filter(u=>u.after==S.reb+1&&!S.pk[u.id]).length;
  return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards.</p>
- <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):`Reach ${metresTxt(rebNeed())} in this life first`}</button><p class="tiny">${ok?`Best this life: ${fmt(S.life)}. Fly higher first and you get more.`:`Best this life: ${fmt(S.life)}. The higher you get, the more stardust you earn.`}${rebNeed(S.reb+1)>rebNeed()?` The rebirth after this one takes ${metresTxt(rebNeed(S.reb+1))}.`:''}</p></div>
+ <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):`Reach ${fmt(rebNeed())} in this life first`}</button><p class="tiny">Best this life: ${fmt(S.life)}. ${ok?'Fly higher first and you get more.':''}${S.rebU?` You already got stardust for everything up to ${fmt(S.rebU)}, so only new heights count.`:' Each height pays stardust once, and higher up pays more.'}</p></div>
  <h3>Yours forever</h3>`+shown.map(perk).join('')+
   (secret?`<div class="soon"><b>???</b><span>${S.reb?`${secret} new thing${secret>1?'s':''} to buy after your next rebirth.`:`Opens after your first rebirth, with ${secret} things to buy.`}</span></div>`:'')+(PERKS.some(u=>u.kind&&u.after<=S.reb&&!S.pk[u.id]&&!seen(u.kind))?'<p class="more">Fly higher to discover more</p>':'')}
 function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARKS.filter(m=>S.paid[m.k]).reverse(),left=MARKS.filter(m=>!is(m)),next=left.shift(),
@@ -648,7 +651,7 @@ function achHTML(){const gone=AWARDS.filter(far);const o=a=>ready(a)?0:S.ach[a.i
   return `<div class="${['new','','done'][k]}"><span><b>${hide?'Secret award':a.n}</b><p>${hide?'You will know it when it happens.':a.f}</p>${k==1&&!hide?`<div class="bar"><i style="width:${v(a)/a.goal*100}%"></i></div><small>${q(a,v(a))} / ${q(a,a.goal)}</small>`:''}</span>${k==0?`<button data-claim="${a.id}">Claim<br>${DUST}${a.d}</button>`:`<em>${k==2?'Done':DUST+a.d}</em>`}</div>`}).join('')+(gone.length?`<p class="more">${gone.length} more hidden. Fly to ${fmt(Math.min(...gone.map(awardAt)))} to discover more</p>`:'')}
 function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own?S.lv:S.pk,p=price(u);if((own?S.money:S.dust)<p||lv[id]>=u.max||lockTxt(u))return false;
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
-function rebirth(){const g=dustFor(S.life);if(!g||!canReb())return false;S.dust+=g;S.reb++;inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram'&&!(u.after>S.reb))S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
+function rebirth(){const g=rebGain();if(!g)return false;S.dust+=g;S.rebU=Math.max(S.rebU,S.life);S.reb++;inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram'&&!(u.after>S.reb))S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.buy)buy(b.dataset.buy);
  else if(b.dataset.use){const id=b.dataset.use,n=clamp(pk(id)+ +b.dataset.d,0,S.pk[id]);if(n==S.pk[id])delete S.use[id];else S.use[id]=n;save();audio();beep(b.dataset.d>0?500:420,b.dataset.d>0?640:330,.08,'triangle',.15);ui();document.querySelector(`[data-use="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
@@ -656,7 +659,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  else if(b.dataset.mile){claimMile(b.dataset.mile);audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}
  else if(b.dataset.claim){const a=AWARDS.find(a=>a.id==b.dataset.claim);if(ready(a)){S.ach[a.id]=1;S.dust+=a.d;save();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}}
  else if(b.id.startsWith('tab-')){tab=b.id.slice(4);sure=0;ui();$(PANES[TABS.indexOf(tab)]).scrollTop=0}
- else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=dustFor(S.life);if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=PERKS.filter(u=>u.after==S.reb).map(u=>u.name),m='Reborn with +'+num(g)+' stardust'+(ny.length?'. New to buy: '+ny.join(' and '):'');reset();$('hint').textContent=m}}}
+ else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=rebGain();if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=PERKS.filter(u=>u.after==S.reb).map(u=>u.name),m='Reborn with +'+num(g)+' stardust'+(ny.length?'. New to buy: '+ny.join(' and '):'');reset();$('hint').textContent=m}}}
  else if(b.id=='noads'){S.noAds=true;save();ui()}
  else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;inc('ads');$('dbl').hidden=true;save();ui()});
  else if(b.id=='go'){audio();b.blur();Ads.due()?Ads.show('',reset):reset()}};
@@ -678,7 +681,7 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=81,BUILT='22 Dec 2026, 16:46';
+const VERSION=82,BUILT='22 Dec 2026, 16:55';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
