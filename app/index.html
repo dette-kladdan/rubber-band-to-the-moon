@@ -164,7 +164,7 @@ const UPS=[
 // Köps med stjärnstoft och ligger kvar för alltid. Kortet visar nivån man kör på nu och vad nästa köp ger.
 const nowNext=(l,max,now,next)=>'<br>'+(l?'Now '+now(l):'')+(l&&l<max?', next ':l<max?'First level: ':'')+(l<max?next(l+1):'');
 const perkTxt=(id,max,t,f)=>l=>t+nowNext(l,max,()=>pk(id)?f(pk(id)):'off',f);
-const DEAL=.9,HAND=1.09,SWEET=.08;
+const DEAL=.944,HAND=1.09,SWEET=.08;
 // at = höjden i meter (högsta någonsin) som låser upp saken, två i taget. Inget syns i förväg
 const PERKS=[
  // Dunkar och ballonger finns inte från början. Första nivån låser upp dem, resten ger fler
@@ -172,7 +172,7 @@ const PERKS=[
  {id:'mBalloon',at:300,name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons throw you up.',l=>l<2?'a few':8*(l-1)+'% more'),max:6,cost:l=>20*1.45**l},
  {id:'sweet',at:300,name:'Wider sweet spot',txt:perkTxt('sweet',6,'Easier to hit a perfect launch.',l=>'+'+Math.round(100*SWEET*l)+'%'),max:6,cost:l=>20*1.45**l},
  {id:'hand',at:1500,name:'Steady hand',txt:perkTxt('hand',8,'Slows down the aiming arrow.',l=>'-'+Math.round(100-100/HAND**l)+'%'),max:8,cost:l=>10*1.5**l},
- {id:'deal',at:1500,name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(l>9?1:0)+'%'),max:12,cost:l=>25*1.45**l},
+ {id:'deal',at:1500,name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(0)+'%'),max:12,cost:l=>30*1.6**l},
  {id:'coinx',at:4000,name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
  {id:'start',at:4000,name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
  {id:'boost',at:1e4,name:'Booster rocket',txt:l=>'One extra launch in mid-air.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
@@ -203,7 +203,7 @@ const opened=(u,best=S.best)=>!u.at||S.reb>0&&metres(best)>=u.at*.999;
 const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l/RAMSTEP|0]:u.kind;return shut(u)?'Opens after your first rebirth':!opened(u)&&!l?'??? Reach '+metresTxt(u.at)+' to unlock':u.need&&S.lv[u.need[0]]<u.need[1]?'Needs '+u.need[2]:k&&!seen(k)&&(u.id=='ram'||!l)?'??? Fly to '+fmt(FOE[k][1])+' to unlock':''};
 // Mynt för höjden: varje enhet är värd mer ju högre man når
 // Över PAYU (cirka 1 km) styr PAYE hur fort det ökar. Den bär upp tempot efter första Rebirth, tillsammans med rabatten i DEAL.
-const PAYU=450,PAYE=2.6,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PAYU/200)*(u/PAYU)**PAYE);
+const PAYU=450,PAYE=2.8,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PAYU/200)*(u/PAYU)**PAYE);
 // Stjärnstoft är knutet till höjden: varje höjd betalas en enda gång, så att alla får lika mycket på samma höjd hur många Rebirth de än gör.
 // dustFor = allt stoft upp till höjden u, S.rebU = högsta höjd som redan har betalats. Den som når kanten får ett fast belopp för varje nytt varv dit
 const REBIRTH_M=300,DUSTA=60,DUSTP=1.7,EDGEDUST=500;
@@ -370,7 +370,7 @@ function questPool(w){const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.
  ...KINDS.flatMap(k=>[['k_'+k,'k_'+k,lots('k_'+k),g=>`Smash ${n(g)} ${FOE[k][0]}`],['r_'+k,'r_'+k,most('r_'+k,1.2,x(2.3,3.3)),g=>`Smash ${n(g)} ${FOE[k][0]} in one flight`]])
  ].filter(q=>q[2]>0)}
 // Belöningen följer vad en Rebirth är värd, och ökar ju mer stjärnstoft man har handlat för.
-// Roten ur det spenderade, i procent: 100 ger 10 %, 1 000 ger 32 % och precis allt i butiken ger 189 %
+// Roten ur det spenderade, i procent: 100 ger 10 %, 1 000 ger 32 % och precis allt i butiken ger 221 %
 const spent=()=>PERKS.reduce((n,u)=>{for(let l=0;l<(S.pk[u.id]||0);l++)n+=price(u,l);return n},0),questPct=()=>Math.round(Math.sqrt(spent()));
 const questPay=w=>{const r=metres(S.best)<REBIRTH_M*.999?0:35+52*(S.best/590)**1.5;return Math.ceil(Math.max(w?8:2,Math.round(r*(w?.15:.04)))*(1+questPct()/100)-1e-9)};
 const QV=2,QUESTS=3,today=()=>new Date(window.NOW||Date.now());
@@ -761,7 +761,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=106,BUILT='22 Dec 2026, 20:34';
+const VERSION=107,BUILT='22 Dec 2026, 20:38';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
