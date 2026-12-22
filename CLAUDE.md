@@ -57,6 +57,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `heightPay()` | Mynt för höjden. Den viktigaste ratten för hur lång tid spelet tar. |
 | `STAT` | Formler för fart, styrning, bränsle, magnet och myntfaktor. |
 | `MARKS`, `ICON` | Milstolpar och deras bilder. En ny milstolpe behöver en rad i `MARKS` och en bild i `ICON` med samma id. |
+| `questPool()`, `quests()` | Dagliga och veckovisa uppdrag: mallar, slumpning och byte. |
 | `AWARDS` | Bedrifter. De läser statistik ur `S.st`, som ökas med `inc()` och `hi()`. |
 | `S`, `load()`, `save()` | Sparfilen. |
 | `spawn()`, `fill()`, `foe()` | Vad som dyker upp, i tre spår i sidled. |
@@ -107,6 +108,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 **Mynt:** kommer från höjd, fångade mynt och krossade hinder. Milstolpar ger inga mynt.
 
 **Milstolpar:** ger bara stjärnstoft, en enda gång, och det måste hämtas med Claim. `S.hit` = nådd, `S.paid` = hämtad.
+
+**Quests:** tre uppdrag om dagen och tre i veckan (nya vid midnatt och på måndagar, telefonens klocka), från 10 avfyrningar. `questPool()` är listan med mallar. Bara de som passar slumpas fram, och målen räknas ut från hur flygningarna brukar gå just nu (`S.avg`) och livets höjd. Ett dagsuppdrag ska ta cirka 12 flygningar och ett veckouppdrag cirka 70. De ger bara stjärnstoft, i proportion till vad en Rebirth är värd (`questPay()`). Klara uppdrag som inte har hämtats betalas ut vid bytet. Efter en Rebirth byts uppdrag ut som man har blivit för svag för. Nya mallar läggs till som en rad i listan och lyssnar på en räknare i `inc()` eller `hi()`. Testa med `QUEST=30 node tools/balance-bot.js .5 900`, där en dag är 30 minuters spel.
 
 **Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
 
@@ -163,7 +166,6 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan något av det börjar byggas.
 
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
-- **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
