@@ -23,7 +23,7 @@ console.log(JSON.stringify(await p.evaluate(([w,seed,max])=>{
  let sek=0,n=0,torr=0,leda=0,dag=0,dagSek=0,tidigt=0,slut=null,tr=null,sidst=-1,trötta=0;const linje=[],först={},tråk=[],reb=[],antal={upp:0,uppdrag:0,bedrift:0,rekord:0,plats:0,kross:0,omstart:0,köp:0},flyg=[];let stoft={uppdrag:0,omstart:0,annat:0};
  const nyDag=()=>{dag++;dagSek=0;leda=0;window.NOW=new Date(2026,0,4+dag,18).getTime();quests()};nyDag();
  while(sek/60<max&&performance.now()-t0<150000){n++;const kul={},k=(x,a=1)=>{kul[x]=(kul[x]||0)+a;antal[x]+=a};
-  reset();pull={x:0,y:-MAXPULL*(w.sk?1:.6+.4*Math.random())};charge=clamp(.5+gauss()*w.sikt*.5,.02,.98);launch();const före=S.life,bäst=S.best,hit=Object.keys(S.hit).length,skjut=w.boost=='slump'?Math.random()*12+1:0;let drift=0,kant=0;
+  reset();pull={x:0,y:-MAXPULL*(w.sk?1:.6+.4*Math.random())};charge=clamp(.5+gauss()*w.sikt*.3/METER.sweep,.02,.98);launch();const före=S.life,bäst=S.best,hit=Object.keys(S.hit).length,skjut=w.boost=='slump'?Math.random()*12+1:0;let drift=0,kant=0;
   while(mode=='fly'&&run.t<900){inp.down=true;let tx=P.x;
    if(w.sk>0){let best=1e9;for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1||dy<0||dy>16||Math.abs(i.x-camX)>V+1)continue;const s=dy+Math.abs(i.x-P.x)*1.5-(i.k=='can'?12:0);if(s<best){best=s;tx=i.x}}
     if(Math.random()<w.sk)for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1&&dy>-1&&dy<12){const fx=i.x+i.vx*dy/Math.max(8,P.vy);if(Math.abs(fx-P.x)<i.rx+1.6)tx=P.x+(P.x>fx?1:-1)*5*(Math.abs(P.x)>R-1?-1:1)}}}
