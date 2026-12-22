@@ -1,4 +1,4 @@
-# Rubber band to the Moon
+# Snap to the Moon
 
 Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längre" (jämför Hill Climb Racing och Learn to Fly). Man börjar med en pappersboll och en slangbella på en svensk bakgård och slutar med en raket vid solsystemets kant.
 
@@ -156,7 +156,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Startskärmen (`#intro`):** först loggan för ägarens studio **Dettzon Games** (två T) i knappt två sekunder, sedan titeln ovanpå bakgården tills man trycker. Ett tryck hoppar vidare, och trycket gör att musiken får starta. Testerna sätter `NOINTRO`.
 
-**Spelets namn är inte bestämt.** Titelskärmen visar förslaget "Snap to the Moon" med undertiteln "and Beyond". På alla andra ställen heter spelet fortfarande "Rubber band to the Moon": `<title>`, manifestet och hemskärmsnamnet, README och repot. Byt där först när ägaren har bestämt sig, och fråga innan repot byter namn, för då ändras adressen till spelet.
+**Spelets namn är Snap to the Moon**, med undertiteln "and Beyond" (ägarens beslut i december 2026). Under ikonen på hemskärmen står "Snap to Moon", för längre namn klipps av. Studion heter Dettzon Games. Förut hette spelet Rubber band to the Moon, och repot och adressen heter så fortfarande. Byt inte namn på repot utan att fråga: då slutar adressen som ligger på ägarens hemskärm att fungera. Nyckeln `snodden-v1` till sparfilen ska aldrig ändras.
 
 **Betygsskylten:** efter första Rebirth ber spelet en enda gång om ett betyg på Google Play (`askRate()`, `S.asked`). Den har en knapp och ett litet kryss i hörnet. Den kan visas igen från fuskmenyn. Spelet finns inte på Google Play än: fyll i `PLAY` med adressen till spelets sida när det gör det. Ge aldrig belöning för betyg och fråga inte först om spelaren gillar spelet, det är emot Googles regler.
 

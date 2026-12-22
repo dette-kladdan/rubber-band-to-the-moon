@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Rubber band to the Moon",
-  "short_name": "To the Moon",
+  "name": "Snap to the Moon",
+  "short_name": "Snap to Moon",
   "description": "Launch a paper ball, grab coins, upgrade, and fly to the edge of the Solar System.",
   "lang": "en",
   "start_url": "./",

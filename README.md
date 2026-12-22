@@ -1,4 +1,4 @@
-# Rubber band to the Moon
+# Snap to the Moon
 
 Ett mobilspel för webben: skjut iväg en pappersboll med en slangbella, fånga mynt, uppgradera och ta dig till solsystemets kant.
 
