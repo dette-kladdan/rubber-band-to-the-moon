@@ -113,9 +113,11 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Milstolpar:** ger bara stjärnstoft, en enda gång, och det måste hämtas med Claim. `S.hit` = nådd, `S.paid` = hämtad.
 
-**Botpanelen (`tools/bot-panel.js`):** åtta påhittade spelare med olika träffsäkerhet, speltid per dag, köpvanor och tålamod. `node tools/bot-panel.js 1 1 600` kör nummer 1 med frö 1 i 600 minuter och skriver JSON. `OM=99999` stänger av Rebirth. Kör flera frön, turen spelar stor roll. Mätning i december 2026: Vanliga spelaren når månen på cirka 210 minuter med Rebirth och 170 utan, men tar sig ut ur Solsystemet på cirka 475 minuter medan den som aldrig gör Rebirth inte kommer dit på 600. Före `REBCOIN` och de nya sakerna tog månen 290 minuter med Rebirth. Tråkigast är det efter månen.
+**Botpanelen (`tools/bot-panel.js`):** åtta påhittade spelare med olika träffsäkerhet, speltid per dag, köpvanor och tålamod. `node tools/bot-panel.js 1 1 600` kör nummer 1 med frö 1 i 600 minuter och skriver JSON. `OM=99999` stänger av Rebirth. Kör flera frön, turen spelar stor roll. Mätning i december 2026: Vanliga spelaren når månen på cirka 270 minuter med Rebirth och 175 utan, men tar sig ut ur Solsystemet på cirka 490 minuter medan den som aldrig gör Rebirth inte kommer dit på 600. Tråkigast är det efter månen.
 
-**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth ger 20 % mer mynt för alltid (`REBCOIN`) och låser upp minst en ny sak att köpa för stjärnstoft (`after` i `PERKS`): Old blueprints, Haggler, Flame colours, Shield bubble, Tame magpie, Lucky coins, Second wind, Spare booster och Wrecking crew. Det som är kvar visas bara som "???". Alla nio är framme efter sju Rebirth, så nya saker ska få `after` 8 och uppåt.
+**Ingen gratis myntbonus per Rebirth:** ägaren tog bort de 20 % mynt man fick för varje Rebirth, för de saknade tak och gick att samla hur mycket som helst. Mer mynt köper man med Coin printer (max 20 nivåer). Lägg inte tillbaka den.
+
+**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth låser upp minst en ny sak att köpa för stjärnstoft (`after` i `PERKS`): Old blueprints, Haggler, Flame colours, Shield bubble, Tame magpie, Lucky coins, Second wind, Spare booster och Wrecking crew. Det som är kvar visas bara som "???". Alla nio är framme efter sju Rebirth, så nya saker ska få `after` 8 och uppåt.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 

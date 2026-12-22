@@ -145,8 +145,6 @@ const PERKS=[
  ...KINDS.map((k,i)=>({id:'m_'+k,sky:1,kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Chance of extra ones, once your Ram nose can smash them.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))];
 // Lågornas färger, och hur ofta den tama skatan hämtar något
 const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
-// Varje Rebirth ger dessutom mer mynt för alltid
-const REBCOIN=.2;
 const startCoins=l=>l?Math.round(30*2.5**l):0,boostU=l=>l?50*1.5**(l-1):0;
 // Vald nivå på ett permanent köp. S.use saknar id:t när man kör på allt man har köpt.
 const pk=id=>Math.min(S.pk[id],S.use[id]??99);
@@ -161,7 +159,7 @@ const PAYU=450,PAYE=1.6,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PA
 const REBIRTH_M=1000,dustFor=u=>metres(u)<REBIRTH_M?0:Math.floor(32*(u/590)**1.5);
 // Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
 const maxPull=()=>.5+(MAXPULL-.5)*(S.lv.band/30)**.75;
-const STAT={launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l/2,10)*1.12**Math.max(0,l/2-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx')+REBCOIN*S.reb)*100)/100};
+const STAT={launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l/2,10)*1.12**Math.max(0,l/2-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx'))*100)/100};
 // Milstolpar: [meter, id (bild i ICON), namn, fakta]. Lägg till fritt, listan sorteras på höjd. De ger bara stjärnstoft, som hämtas med Claim.
 const MARKS=[
  [3.05,'hoop','Basketball hoop','Slam dunk height.'],
@@ -587,7 +585,7 @@ let popped=false;
 const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src="${ridePic()}"><div><b>${RIDES[S.lv.motor]}</b><p>Every upgrade changes how it looks</p></div></div>`+UPS.map(u=>card(u,S.lv[u.id],S.money,COIN)).join('')+
  `<button id="noads" class="wide" ${S.noAds?'disabled':''}><b>Remove ads</b><span>${S.noAds?'Ads are off. Thank you!':'Test purchase: nothing is charged in this version'}</span></button>`;
 function rebHTML(){const g=dustFor(S.life),ok=g>0,secret=PERKS.filter(u=>u.after>S.reb&&!S.pk[u.id]);
- return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards. Every rebirth also gives +${Math.round(REBCOIN*100)}% coins forever${S.reb?` (now +${Math.round(REBCOIN*S.reb*100)}%)`:''}.</p>
+ return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards.</p>
  <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):'Reach 1,000 m in this life first'}</button><p class="tiny">${ok?`Best this life: ${fmt(S.life)}. Fly higher first and you get more.`:'The higher you get in one life, the more stardust you earn.'}</p></div>
  <h3>Yours forever</h3>`+PERKS.map((u,i)=>(u.sky&&!PERKS[i-1].sky&&secret.length?`<div class="soon"><b>???</b><span>${secret.length} secret ${secret.length>1?'things':'thing'} left. The next one shows up after ${secret[0].after-S.reb} more rebirth${secret[0].after-S.reb>1?'s':''}.</span></div>`:'')+(u.sky&&!PERKS[i-1].sky?'<h3>In the sky</h3>':'')+((u.kind||u.after)&&lockTxt(u)?'':perk(u))).join('')+(PERKS.some(u=>u.kind&&lockTxt(u))?'<p class="more">Fly higher to discover more</p>':'')}
 function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARKS.filter(m=>S.paid[m.k]).reverse(),left=MARKS.filter(m=>!is(m)),next=left.shift(),
