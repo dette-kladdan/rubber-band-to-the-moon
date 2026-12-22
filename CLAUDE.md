@@ -17,7 +17,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/make-icons.js`: ritar om appikonerna med spelets grafik.
 - `tools/app-test.js`: kontrollerar att appen går att installera, startar utan nät och behåller sparfilen.
 - `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
-- `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, gamla sparfiler, slutet av resan och nollställning.
+- `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
 
 ## Köra och testa
 
@@ -50,7 +50,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 |---|---|
 | `metres()`, `units()` | Världen är komprimerad. Spelets enheter (u) blir fler meter ju högre man kommer: månen ligger på u=4000, slutet på `END`=10400. `FAR` är fasta punkter från rymdgränsen och utåt, valda så att milstolparna kommer jämnt. `metresV3` är den gamla skalan och behövs för gamla sparfiler. |
 | `FOE`, `RAMCOST` | Åtta hinder i den ordning man möter dem, och priserna för Ram nose. |
-| `UPS` | Uppgraderingar för mynt. Nollas vid Rebirth. |
+| `UPS`, `steps()` | Uppgraderingar för mynt. Nollas vid Rebirth. `steps()` ger priset: start, ökning per nivå och en extra broms för mellannivåerna. |
 | `PERKS` | Permanenta köp för stjärnstoft. |
 | `pk()`, `S.use` | Vald nivå på ett permanent köp. Spelets formler läser `pk()`, butiken läser `S.pk`. |
 | `seen()`, `lockTxt()` | Vilka hinder spelaren har nått, och varför ett köp är låst. |
@@ -67,13 +67,15 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
+| `smack()`, `CRASH` | Krockljud för allt som inte är djur: en stöt och en krasch per hinder. |
 | `cry()`, `CRY` | Djurläten efter hur ont det gör. Ett nytt djur behöver en rad i `CRY` och en i `WRECK`. |
 | `wreck()`, `WRECK`, `PART` | Fjädrar och vrakdelar: vad som lossnar och hur bitarna ritas. |
 | `music()`, `tick()`, `MEL`, `CHORDS` | Musiken, en sextondel i taget. |
 | `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
 | `Ads` | Platshållare för reklam. |
 | `dev()`, `DEV` | Utvecklarläget. |
-| `ride()`, `HULL` | Farkostens utseende per uppgradering. |
+| `SHIPS`, `ride()` | De 30 raketerna (namn, färger, mått och bild), en per nivå på Engine. |
+| `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |
 | `draw()`, `peaks()`, `clouds()`, `limb()` | Rendering och parallaxlager. |
 
 `V` är halva skärmens bredd och `R` halva världens bredd, båda i u. `R` är `V*3`.
@@ -94,9 +96,11 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Före avfyrning:** fåglar, mynt och ballonger rör sig, men bara kring sin egen plats, så att väntan inte ändrar banan.
 
-**Ram nose:** tre nivåer per hinder: bromsar mindre, bromsar knappt, krossar. Tanken är att varje ny sorts hinder ska sätta stopp första gången man möter det, så priset hoppar kraftigt mellan sorterna. Krossade hinder ger mynt, inte bränsle. Nästa sort är låst och visas som "???" tills rekordet har nått höjden där den finns. En krock tar 5 % av bränslet och 70 % av farten uppåt. Man får inget för att flyga tätt förbi, det togs bort på ägarens begäran. Uppgraderingen Shell är också borttagen på ägarens begäran.
+**Ram nose:** sex nivåer per hinder (`RAMSTEP`), från att bromsa lite mindre till att krossa. Tanken är att varje ny sorts hinder ska sätta stopp första gången man möter det, så priset hoppar kraftigt mellan sorterna. Krossade hinder ger mynt, inte bränsle. Nästa sort är låst och visas som "???" tills rekordet har nått höjden där den finns. En krock tar 5 % av bränslet och 70 % av farten uppåt. Man får inget för att flyga tätt förbi, det togs bort på ägarens begäran. Uppgraderingen Shell är också borttagen på ägarens begäran.
 
-**Krockar:** fåglar piper, skriker eller vrålar beroende på Ram nose-nivån, och tappar fjädrar. Krossade hinder går sönder i bitar i samma färger som hindret.
+**Krockar:** fåglar piper, skriker eller vrålar beroende på Ram nose-nivån, och tappar fjädrar. Krossade hinder går sönder i bitar i samma färger som hindret. Varje hinder har egna ljud.
+
+**Magnet:** ett mynt som magneten har fått tag i (`i.got`) följer med i farkostens fart och når alltid fram.
 
 **Ljud och musik:** ställs in var för sig under kugghjulet uppe till höger (`S.mute` = effekter av, `S.nomus` = musik av). Musiken är egen och görs i kod: plock på bakgården, trummor och bas i luften, svävande toner och eko i rymden. Den dämpas i fallet och tystnar vid nedslaget.
 
@@ -106,13 +110,15 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Rebirth:** valfri från 1 000 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, permanenta köp, milstolpar och bedrifter behålls.
 
-**Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. Permanenta köp ska vara dyra och ge lite. Nivån kan sänkas till Off och höjas igen gratis. Head start når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
+**Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Head start når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
 
 **Butiken:** farkosten ligger kvar överst när man scrollar bland uppgraderingarna.
 
 **Resultatskärm:** intjänade mynt ska synas stort överst och Launch-knappen ska ligga direkt under, utan att man behöver scrolla.
 
-**Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan.
+**Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
+
+**Många små steg:** ägaren vill ha många nivåer med små prishopp hellre än få och dyra.
 
 ## Balans
 
@@ -122,25 +128,23 @@ Senaste botmätningen, i speltid:
 
 | Mål | Skicklighet 0.5 | Skicklighet 0 |
 |---|---|---|
-| Burj Khalifa (828 m) | 16 till 17 min | 25 min |
-| Mount Everest | 35 till 94 min | 52 min |
-| Rymdgränsen (100 km) | 59 till 136 min | 145 min |
-| Månen | 77 till 144 min | inte nådd på 500 min |
-| Jupiter | 106 till 279 min | inte nådd |
-| Solsystemets kant | inte nådd på 700 min | inte nådd |
+| Burj Khalifa (828 m) | 14 till 16 min | 23 min |
+| Mount Everest | 71 till 155 min | 324 till 528 min |
+| Rymdgränsen (100 km) | 182 till 269 min | inte nådd på 900 min |
+| Månen | 271 till 362 min, efter cirka 5 Rebirth | inte nådd |
+| Jupiter | 572 till 646 min | inte nådd |
+| Solsystemets kant | inte nådd på 900 min | inte nådd |
 
-När Shell togs bort gick det fortare, eftersom mynten går till annat. Månen tog 180 till 300 min innan.
-
-Boten fastnar ibland strax under Everest, där flygplanen och priset på Ram nose sätter stopp. Blir det tråkigt för människor är `heightPay()` rätt ställe att börja.
+Ägaren tyckte att höjden drog iväg för fort efter 3 till 4 km, så första livet ska ta stopp ungefär där och Rebirth är vägen vidare. Botens rad `FÖRDUBBLING` visar när varje fördubbling av höjden nås och efter hur många Rebirth. Den ska vara någorlunda jämn. Rattarna är `steps()`, `RAMCOST`, `heightPay()` och `dustFor()`.
 
 Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth när den kört fast. Människor lär behöva längre tid.
 
 ## Sparfilen: gör inte sönder den
 
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 4). Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 5). Byt inte nyckel.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
-- Version 1 och 2 sparas orörda under `snodden-v1-backup` vid omräkningen, version 3 under `snodden-v1-backup3`.
+- Version 1 och 2 sparas orörda under `snodden-v1-backup` vid omräkningen, version 3 under `snodden-v1-backup3` och version 4 under `snodden-v1-backup4`. Version 5 dubblade antalet nivåer med samma styrka.
 - Sparfilen hör till webbadressen. Flyttar spelet till en ny adress följer framstegen inte med av sig själva.
 
 ## Måste göras före släpp
@@ -155,12 +159,6 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 Det här har kommit upp i samtal men är inte byggt. Stäm av med ägaren innan något av det börjar byggas.
 
 - **Reklam:** ägaren lutar åt att släppa spelet helt utan reklam för att få bra omdömen, och eventuellt lägga till den senare. Platshållaren finns fortfarande kvar i spelet.
-- **Ny önskelista (samlas in, bygg när ägaren säger till):**
-  - **Magneten ska hinna med i hög fart.** I dag dras mynten mot farkosten med en fast takt (`dt*14` i `step()`), så i hög fart flyger man ifrån dem. Ett mynt som magneten har fått tag i ska alltid komma fram, till exempel genom att det följer med i farkostens fart och sugs in därifrån.
-  - **Dubbelt så många nivåer på uppgraderingarna, med tätare priser.** Varje nivå ger ungefär hälften så mycket och prishoppen blir mindre (Engine till exempel 30 nivåer och cirka ×1,55 per nivå i stället för 15 och ×2,4). Gamla sparfiler: nivåerna räknas om till samma styrka (dubbla antalet), så att ingen förlorar något. Ny version av sparfilen. Farkostens utseende och Ram nose (tre steg per hinder) måste följa med.
-  - **Segare väg till månen:** ägaren tycker att det går för snabbt nu. Boten når månen på 77 minuter utan en enda Rebirth. Förslag, inte bekräftat: de högre nivåerna kostar mer totalt, så att månen kräver två till tre Rebirth och cirka 4 till 5 timmar för boten. Början ska vara som nu. Ägaren har provspelat och tycker att höjden drar iväg alldeles för fort efter 3 000 till 4 000 meter, så bromsen ska börja där och inte först vid Everest. Tre saker samverkar: `metres()` ger allt fler meter per u (cirka 12 m vid 3 km, 23 m vid 8 km, 50 m vid 26 km), `heightPay()` växer med höjden i kvadrat och `STAT.fuel` växer med ×1,42 per nivå. Skruva på mynt, bränsle och priser. Ändra helst inte höjdskalan, för då måste rekorden räknas om. Mät med boten hur många försök och minuter varje fördubbling av höjden tar från 1 km och uppåt, och håll det jämnt.
-  - **Fler och tydligare utseenden på farkosten.** Hör ihop med fler nivåer: varje nivå av Engine ska ge en egen raket (30 utseenden plus pappersbollen, med egna namn), med olika form och inte bara ny färg. Samma sak för vingar, tank, magnet, Ram nose och gummibandet: varje köp ska synas tydligt på farkosten eller slangbellan. Kontrollera alla nivåer på bild bredvid varandra, även i liten storlek under flygning och ihop med varandra.
-  - **Egna krockljud för alla hinder**, inte bara fåglarna. Ägaren tycker att de andra fortfarande låter tråkigt. Samma upplägg som `cry()`: ett ljud när man bara stöter till och ett större när det går sönder, tydligt olika för drönare, flygplan, väderballong, satellit, asteroid, komet och isblock. Gärna lite roliga.
 - **Dagliga uppdrag:** till exempel "smash ten birds", gärna med en större belöning för en hel vecka.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.

@@ -12,7 +12,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
     cloud(110, 420, 1.7, 1); cloud(420, 455, 1.5, 1);
     c.translate(232, 262); c.rotate(.5);
     Q('#ff7b2e', [-34, 96], [0, 232], [34, 96]); Q('#ffc933', [-19, 96], [0, 178], [19, 96]);
-    c.scale(5.4, 5.4); ride({ motor: 8, wing: 4, tank: 0, magnet: 0, ram: 0 }); c.restore();
+    c.scale(5.4, 5.4); ride({ motor: 16, wing: 8, tank: 0, magnet: 0, ram: 0 }); c.restore();
     c = was; return o.toDataURL('image/png').split(',')[1];
   }, [size, zoom]);
   for (const [name, size, zoom] of [['icon-192', 192, 1], ['icon-512', 512, 1], ['maskable-512', 512, .8], ['apple-touch-icon', 180, .95]])
