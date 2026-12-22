@@ -237,7 +237,7 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Annat**
 
-- **Tomte som samlar mynt när man inte spelar** (ägarens idé). Köps för stjärnstoft längre fram i spelet. Ägaren har bestämt: det ska vara marginellt, bara en liten bonus när man kommer tillbaka efter ett tag. Tomten går att uppgradera så att den tjänar mer. Den samlar i högst 24 timmar, sedan är säcken full. Förslag: visa vad den har samlat när man startar spelet, och låt mynten följa hur bra man flyger. Telefonens klocka går att ställa fram, men med taket och den lilla bonusen gör det inte så mycket.
+- **Tomte som samlar mynt när man inte spelar** (ägarens idé). Köps för stjärnstoft och låses upp vid 10 km (`at:1e4`, samtidigt som Booster rocket och Fuel saver), inte vid ett visst antal Rebirth. Ägaren har bestämt: det ska vara marginellt, bara en liten bonus när man kommer tillbaka efter ett tag. Tomten går att uppgradera så att den tjänar mer. Den samlar i högst 24 timmar, sedan är säcken full. Förslag: visa vad den har samlat när man startar spelet, och låt mynten följa hur bra man flyger. Telefonens klocka går att ställa fram, men med taket och den lilla bonusen gör det inte så mycket.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 
