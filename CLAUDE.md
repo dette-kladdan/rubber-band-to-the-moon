@@ -117,6 +117,10 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Ingen gratis myntbonus per Rebirth:** ägaren tog bort de 20 % mynt man fick för varje Rebirth, för de saknade tak och gick att samla hur mycket som helst. Mer mynt köper man med Coin printer (max 20 nivåer). Lägg inte tillbaka den.
 
+**Kravet för Rebirth ökar:** första kräver 1 000 m, sedan mer för varje gjord Rebirth (`rebNeed()`, `REBSTEP`), upp till ungefär Jupiter. Knappen visar vad som krävs nu, och texten under vad nästa kräver. Ägarens önskemål, och det stoppar också den som bara gör Rebirth om och om igen.
+
+**Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
+
 **Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth låser upp minst en ny sak att köpa för stjärnstoft (`after` i `PERKS`): Old blueprints, Haggler, Flame colours, Shield bubble, Tame magpie, Lucky coins, Second wind, Spare booster och Wrecking crew. Det som är kvar visas bara som "???". Alla nio är framme efter sju Rebirth, så nya saker ska få `after` 8 och uppåt.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
