@@ -164,6 +164,10 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Pilen i menyerna** (`below()`, `#down`): syns så länge det finns mer nedanför, och säger vad man missar: nya saker, sådant man har råd med eller belöningar att hämta. Nyss upplåsta saker har märket NEW tills de har synts på skärmen (`S.seen`).
 
+**Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt medan man är borta. Det ska vara marginellt: en full säck efter 24 timmar är värd en halv flygning till livets bästa höjd per nivå (`gnomeFull()`), och sedan är det stopp. Bara uppehåll på minst en halvtimme räknas. Han står vid stugan, och en ruta visar vad han har samlat.
+
+**What unlocks when** i fuskmenyn (`whenHTML()`) visar allt som låses upp, i ordning efter höjd. Listan läses ur `UPS`, `PERKS` och `FOE`, men raderna om Rebirth är skrivna för hand.
+
 **Betygsskylten:** efter första Rebirth ber spelet en enda gång om ett betyg på Google Play (`askRate()`, `S.asked`). Den har en knapp och ett litet kryss i hörnet. Den kan visas igen från fuskmenyn. Spelet finns inte på Google Play än: fyll i `PLAY` med adressen till spelets sida när det gör det. Ge aldrig belöning för betyg och fråga inte först om spelaren gillar spelet, det är emot Googles regler.
 
 **Menyerna är egna skärmar:** efter en flygning visas resultatet, Launch again och en stor knapp per meny (`#tabs`). Varje meny öppnas i helskärm (`openPage()`, klassen `full`) med rubrik och pengar överst, listan i mitten, och tillbakaknapp (till vänster) och Launch fast längst ner. Ägaren spelar med en hand, så det man trycker på ofta ska gå att nå med tummen längst ner. Telefonens bakåtknapp stänger menyn. Ägaren tyckte att listan förut var för liten, man såg bara 2,5 uppgraderingar.
@@ -222,11 +226,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Knapp i fuskmenyn som visar när allt låses upp.** Förslag: "What unlocks when" öppnar en lista i ordning efter höjd, byggd direkt ur `UPS`, `PERKS`, `FOE` och Rebirth-stegen, så att den aldrig blir inaktuell. Visa:
-  - vad varje Rebirth öppnar (Achievements vid första, Quests vid andra)
-  - uppgraderingar och Rebirth-köp med höjd och första pris
-  - vilka hinder som dyker upp på vilken höjd
-  - en bock på det som redan är upplåst, och var man själv är just nu
+(tom just nu)
 
 ## Idélistan: kanske senare
 
@@ -241,7 +241,6 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Annat**
 
-- **Tomte som samlar mynt när man inte spelar** (ägarens idé). Köps för stjärnstoft och låses upp vid 10 km (`at:1e4`, samtidigt som Booster rocket och Fuel saver), inte vid ett visst antal Rebirth. Ägaren har bestämt: det ska vara marginellt, bara en liten bonus när man kommer tillbaka efter ett tag. Tomten går att uppgradera så att den tjänar mer. Den samlar i högst 24 timmar, sedan är säcken full. Förslag: visa vad den har samlat när man startar spelet, och låt mynten följa hur bra man flyger. Telefonens klocka går att ställa fram, men med taket och den lilla bonusen gör det inte så mycket.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 
