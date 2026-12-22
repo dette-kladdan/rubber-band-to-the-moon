@@ -154,6 +154,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gummibandet:** skottet kastar upp farkosten en egen sträcka (`slingU()`, `P.fling`) som varken luften eller motorns toppfart bromsar. Tidigare åts skottet upp direkt, och ett maxat band gav bara några procent mer höjd med en bra motor. Ägaren vill att varje nivå ska kännas rejält. Bränslet sparas under kastet, hinder kan inte träffa, men mynten går att ta. Kortet visar hur högt ett perfekt skott når. Priset stiger lika fort som motorns, annars går resan för fort. Ägaren vill behålla kraften men tyckte att bandet var för bra för tidigt, därför påslaget nedan.
 
+**Sparpunkt i fuskmenyn:** Save here lägger en kopia av hela sparfilen under `snodden-v1-point`, och Go back to save point går tillbaka dit hur många gånger som helst. Ägaren använder den för att testa från första Rebirth utan att spela om starten. Fuskmenyn är spärrad tills fingret som öppnade den har lyfts, annars trycker man på något av misstag.
+
 **Speltid:** inställningarna visar total speltid (`S.played`) och tiden i det här livet (`S.lifeT`, nollas vid Rebirth). Bra att fråga ägaren om när starten ska balanseras.
 
 **Nya uppgraderingar efter Rebirth** (ägarens idé): `after` i `UPS`. Efter första dyker Feather weight (mindre gravitation, `airy()`) upp längst ner i Upgrades. Den ska märkas direkt. Sedan kommer Turbocharger, Afterburner, Coin polish och sist Aerodynamics, en i taget. Tills dess syns bara en rad med ???. Aerodynamics bromsar mindre när gasen är släppt eller tanken är tom (`slip()`, mest på de första nivåerna så att det märks direkt). Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den eller `spool()`.
