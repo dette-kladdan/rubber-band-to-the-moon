@@ -633,11 +633,11 @@ const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>AWARDS.filter(ready).length;
 function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('money').textContent=num(S.money);
  $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
- $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr?' <em class="bang">!</em>':'');
+ $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr||canReb()?' <em class="bang">!</em>':'');
  if(!shop)return;
  $('sheet').classList.toggle('full',paged);PANES.forEach((k,i)=>$(k).hidden=!paged||tab!=TABS[i]);
  if(!paged){const can=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&S.money>=price(u)).length,put=(t,name,txt,b)=>$('tab-'+t).innerHTML=(t=='up'?`<img alt="" src="${ridePic()}">`:'')+`<span>${name}<small>${txt}</small></span>`+(b?'<em class="bang">!</em>':'');
-  put('up','Upgrades',can?`You can afford ${can}`:'Fly for more coins');put('rb','Rebirth',canReb()?`${DUST}${num(rebGain())} ready`:`${DUST}${num(S.dust)} stardust`);put('qu','Quests',qr?'Ready to claim':'Daily and weekly',qr);put('ms','Milestones',mr?`${mr} to claim`:`${Object.keys(S.paid).length} found`,mr);put('ac','Awards',n?`${n} to claim`:`${Object.keys(S.ach).length} claimed`,n);return}
+  put('up','Upgrades',can?`You can afford ${can}`:'Fly for more coins');put('rb','Rebirth',canReb()?`${DUST}${num(rebGain())} ready`:`${DUST}${num(S.dust)} stardust`,canReb());put('qu','Quests',qr?'Ready to claim':'Daily and weekly',qr);put('ms','Milestones',mr?`${mr} to claim`:`${Object.keys(S.paid).length} found`,mr);put('ac','Awards',n?`${n} to claim`:`${Object.keys(S.ach).length} claimed`,n);return}
  $('where').textContent={up:'Upgrades',rb:'Rebirth',qu:'Quests',ms:'Milestones',ac:'Awards'}[tab];$('purse').innerHTML=tab=='up'?COIN+num(S.money):DUST+num(S.dust);
  const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y}
 // Kortet avslöjar aldrig hur många nivåer som finns, varken med siffra eller stapel. Först när allt är köpt står det Max
@@ -727,7 +727,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no')$('rate').hidden=true;
  if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').hidden=true;$('rate-no').textContent='Keep playing'}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=89,BUILT='22 Dec 2026, 19:17';
+const VERSION=90,BUILT='22 Dec 2026, 19:22';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
