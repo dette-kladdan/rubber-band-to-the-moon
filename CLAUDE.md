@@ -124,7 +124,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
 
-**Nya saker låses upp på höjder:** varje sak i `PERKS` har en höjd i meter (`at`), två saker per höjd, från 300 m till Neptunus. När rekordet (`S.best`) når dit blir den klar (`waits()`), men den **öppnas först vid nästa Rebirth** (`opened()`, som räknar på `S.openU` = rekordet vid senaste Rebirth). Ägarens idé, så att varje Rebirth ger något nytt. Det som väntar visas med namn och "Unlocks at your next rebirth" i butiken, på resultatskärmen (`news()`) och i Rebirth-rutan. Resten är hemligt, bara en rad med ??? som säger nästa höjd. Sparningar från före version 114 behåller allt de hade. Samma regel gäller uppgraderingarna i `UPS` som har `at`. Förut låstes saker upp per Rebirth, men då kunde man göra många små Rebirth på nästan samma höjd för att få allt. Ägarens önskemål. Höjderna ska vara jämnt fördelade över resan, så kontrollera med boten om du flyttar dem.
+**Nya saker låses upp på höjder:** varje sak i `PERKS` har en höjd i meter (`at`), en sak per höjd och ungefär dubbelt så högt för varje sak, från 300 m till Neptunus (ägarens idé, metrarna tickar på fort högt upp). Bara 300 m har flera, och Garden gnome ska ligga på 10 km. Flyttas en höjd uppåt ska det som redan var öppnat i en sparning ligga kvar (`S.had`, `OLDAT`). När rekordet (`S.best`) når dit blir den klar (`waits()`), men den **öppnas först vid nästa Rebirth** (`opened()`, som räknar på `S.openU` = rekordet vid senaste Rebirth). Ägarens idé, så att varje Rebirth ger något nytt. Det som väntar visas med namn och "Unlocks at your next rebirth" i butiken, på resultatskärmen (`news()`) och i Rebirth-rutan. Resten är hemligt, bara en rad med ??? som säger nästa höjd. Sparningar från före version 114 behåller allt de hade. Samma regel gäller uppgraderingarna i `UPS` som har `at`. Förut låstes saker upp per Rebirth, men då kunde man göra många små Rebirth på nästan samma höjd för att få allt. Ägarens önskemål. Höjderna ska vara jämnt fördelade över resan, så kontrollera med boten om du flyttar dem.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 
@@ -247,12 +247,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Sprid ut det som låses upp i Rebirth-menyn, en sak i taget** (ägarens idé: tre saker på 10 km är tråkigt, och metrarna tickar på så fort högre upp att det måste spridas ut ordentligt). Förslag på höjder (`at`), ungefär dubbelt så högt för varje sak:
-  - 300 m: Fuel cans, Balloons, Wider sweet spot och Feather weight, som i dag. Vägen till första Rebirth ändras inte.
-  - 1 500 m Haggler, 2 500 m Turbocharger, 3 500 m Steady hand, 5 000 m Piggy bank, 7 000 m Coin printer, 8 849 m Afterburner, 10 km Garden gnome (ägaren har bestämt 10 km), 20 km Fuel saver, 40 km Booster rocket, 60 km Coin polish, 100 km Shield bubble, 200 km Old blueprints, 400 km Tame magpie.
-  - 1 000 000 m Aerodynamics, 3 miljoner m Ion drive, 10 miljoner m Lucky coins, 30 miljoner m Flame colours, 100 miljoner m Second wind, 200 miljoner m Spare booster, månen Wrecking crew. Efter månen: en i taget på samma sätt, på eller över höjden där hindret finns.
-  - Det som redan är öppnat i en sparning måste förbli öppet, även om höjden flyttas upp. Annars försvinner saker som spelaren redan har haft.
-  - Kör bottarna före och efter, och rätta testerna som räknar med två saker per höjd.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
