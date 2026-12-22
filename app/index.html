@@ -68,6 +68,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #ad,#dev{position:fixed;inset:0;z-index:5;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(20px + var(--st)) 20px calc(20px + var(--sb));text-align:center}#ad h2,#dev h2{margin:0;font-size:32px}#ad p{margin:0}
 #adx{min-width:120px;margin-top:20px;border-radius:18px;background:var(--sun);color:var(--ink)}#adx[disabled]{opacity:.6}
 #dev{justify-content:flex-start;overflow-y:auto;align-items:stretch}#dev>*{flex:none;width:100%;max-width:420px;margin-inline:auto}#dev button,#dev select{background:#fff;color:var(--ink);border:0;border-radius:12px;min-height:44px;font:800 16px Nunito,sans-serif;padding:0 12px}#dev [data-dev=wipe]{background:var(--red);color:#fff}
+#rocket{position:fixed;right:16px;bottom:calc(20px + var(--sb));width:78px;height:78px;border-radius:50%;background:var(--red);box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6;display:grid;place-items:center;padding:0;touch-action:none;animation:rk 1s infinite}#rocket:active{transform:translateY(3px)}@keyframes rk{50%{box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6,0 0 0 12px #ffc93377}}@media(prefers-reduced-motion:reduce){#rocket{animation:none}}
 #set{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:center;padding:20px}#set>div{width:100%;max-width:340px;background:var(--paper);border-radius:26px;padding:20px 18px;display:grid;gap:10px}#set h2{margin:0 0 4px;font-size:28px;line-height:1.05;text-align:center}
 #set [role=switch]{display:flex;justify-content:space-between;align-items:center;background:#dff1f3;border-radius:16px;padding:0 14px;height:56px;font-size:19px}#set i{width:56px;height:32px;border-radius:16px;background:#b9b6aa;position:relative}#set i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}#set [aria-checked=true] i{background:#57a35a}#set [aria-checked=true] i::after{left:28px}
 #set-ok{height:54px;border-radius:18px;background:var(--red);color:#fff;font-size:22px;box-shadow:0 4px 0 #8d1f19;margin-top:4px}
@@ -83,6 +84,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <div id="acts"><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button></div>
 <div id="tabs" role="tablist"><button id="tab-up" role="tab">Upgrades</button><button id="tab-rb" role="tab">Rebirth</button><button id="tab-ms" role="tab">Milestones</button><button id="tab-ac" role="tab">Awards</button></div>
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
+<button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
 <div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><button id="set-ok">Done</button></div></div>
 <div id="ad" hidden><p id="adwhy"></p><h2>Ad placeholder</h2><p>A real ad would play here in the finished app.</p><button id="adx">5</button></div>
 <div id="dev" hidden><h2>Developer mode</h2><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="max">Max all upgrades</button><button data-dev="ach">Complete all awards</button><button data-dev="ad">Show an ad</button><button data-dev="ads">Turn ads back on</button>
@@ -124,7 +126,7 @@ const perkTxt=(id,max,t,f)=>l=>t+nowNext(l,max,()=>pk(id)?f(pk(id)):'off',f);
 const PERKS=[
  {id:'coinx',name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
  {id:'start',name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
- {id:'boost',name:'Head start',txt:l=>'Blasts you up at every launch.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
+ {id:'boost',name:'Booster rocket',txt:l=>'Launches you again in mid-air. One tap per flight.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
  {id:'lean',name:'Fuel saver',txt:perkTxt('lean',8,'Burns less fuel.',l=>'-'+3*l+'%'),max:8,cost:l=>25*1.6**l},
  {id:'ion',name:'Ion drive',txt:perkTxt('ion',8,'Higher top speed.',l=>'+'+Math.round(150*l/(24+.65*S.lv.motor))+'%'),max:8,cost:l=>35*1.6**l},
  {id:'mBalloon',sky:1,name:'More balloons',txt:perkTxt('mBalloon',5,'Chance of extra balloons, higher up too.',l=>8*l+'%'),max:5,cost:l=>15*1.8**l},
@@ -134,7 +136,7 @@ const PERKS=[
 const startCoins=l=>l?Math.round(30*2.5**l):0,boostU=l=>l?50*1.5**(l-1):0;
 // Vald nivå på ett permanent köp. S.use saknar id:t när man kör på allt man har köpt.
 const pk=id=>Math.min(S.pk[id],S.use[id]??99);
-// Head start tar en aldrig längre än en bit av rekordet
+// Extraraketen (id boost, hette förut Head start) ger så här många u uppåt, aldrig mer än en bit av rekordet
 const boostNow=()=>Math.min(boostU(pk('boost')),S.best*.7);
 // Hinder man inte har nått upp till är dolda och går inte att rusta sig mot
 const seen=k=>S.best>=FOE[k][1];
@@ -397,7 +399,9 @@ function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp
  if(good){inc('perfect');streak++;hi('streak',streak);puff(0,REST,exact?34:14,exact?'#fff':'#7ee06a',exact?11:7)}else streak=0;
  if(charge)say((exact?'EXACTLY ':good?'Perfect! ':q>=.9?'Great! ':q>=.7?'Good ':q>=.4?'Okay ':'Weak ')+pct+'%',0,6,exact?'#fff':meterCol(q));if(exact)[0,1,2].forEach(i=>setTimeout(()=>beep(700+i*250,740+i*250,.14,'triangle',.18),i*70));
  beep(180,620,.18,'triangle',.25);snap=1;mode='fly';S.runs++;inc('runs');if(new Date().getHours()==3)inc('night');
- P.boost=devU||boostNow();run.boosted=P.boost>0;if(P.boost)say(devU?'Dev jump!':'Head start!',0,8,'#ffc933');ui()}
+ run.rocket=boostNow();if(devU){P.boost=devU;run.bv=Math.max(60,devU*.45);run.boosted=true;say('Dev jump!',0,8,'#ffc933')}ui()}
+// Extraraketen: en gång per flygning, när som helst i luften, även i fallet
+function fire(){if(mode!='fly'||!run.rocket||P.boost||paused())return false;const h=run.rocket;run.rocket=0;run.boosted=true;P.boost=P.y+h;run.bv=Math.max(60,h*.45);P.fall=0;P.vy=run.bv;P.spin=0;shake=Math.max(shake,.6);puff(P.x,P.y-1.4,26,'#fff',9);puff(P.x,P.y-1.4,18,'#ffc933',11);say('Second launch!',P.x,P.y+3,'#ffc933');beep(140,900,.45,'sawtooth',.14);beep(180,620,.18,'triangle',.25);ui();return true}
 let streak=0,devU=0,devSpeed=1;
 
 const turn=(a,b,t)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*t};
@@ -422,7 +426,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  P.burn=hold&&S.lv.motor>0&&P.fuel>0;
  if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*dt;bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025),col:FLAME[S.lv.motor<12?0:S.lv.motor<22?1:2][Math.random()*2|0]})}
  if(!plunge)P.fall=0;P.vy-=g*dt;if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
- if(P.boost){if(P.y<P.boost){P.vy=Math.max(60,P.boost*.45);P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);puff(P.x,P.y,20,'#fff',9)}}
+ if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
  P.x+=P.vx*dt;P.y+=P.vy*dt;if(Math.abs(P.x)>R){P.x=Math.sign(P.x)*R;P.vx*=-.4}
  P.safe-=dt;P.a=stage()?turn(P.a,P.vy<-1&&!P.burn?Math.atan2(P.vx,P.vy):clamp(P.vx*.06,-.7,.7),1-Math.exp(-dt*7)):P.a+P.spin*dt;
  run.peak=Math.max(run.peak,P.y-REST);
@@ -455,7 +459,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(P.y-REST>=END-1)end(true);
  else if(P.y<.6&&P.vy<0){const f=clamp(-P.vy/60,.15,1);P.y=.6;hi('crash',Math.round(-P.vy));if(Math.abs(P.x)<1.2&&metres(run.peak)>100)inc('home');run.pit=pitFor(-P.vy);P.vy=0;P.burn=false;shake=f>.4?f*1.6:0;puff(P.x,.6,10+f*40,'#d9c48f',5+f*12);beep(150-f*60,35,.15+f*.5,'sine',.3);roar(false);
   if(run.pit){run.dug=pitMetres(run.pit);run.oldDeep=S.st.deep||0;hi('deep',Math.round(run.dug))}
-  if(run.pit&&!window.FAST){mode='dig';digT=0;digN=0;P.boom=false;P.safe=0;P.a=Math.PI;ui()}else touchdown(f)}}
+  if(run.pit&&!window.FAST){mode='dig';run.rocket=0;digT=0;digN=0;P.boom=false;P.safe=0;P.a=Math.PI;ui()}else touchdown(f)}}
 
 /* ---------- Nedslaget: ju högre fart, desto djupare ner i jorden ---------- */
 // pit = djupet i u på skärmen. Meter ges av PIT, som slutar i jordens mitt.
@@ -474,7 +478,7 @@ function touchdown(f){P.vy=0;run.ct=time;run.cr=stage()?run.pit?36+run.pit*.36:2
  if(stage()){const l=layerAt(P.y),k=run.cr/36;for(let i=0;i<26*k;i++){const a=rnd(.15,Math.PI-.15),v=rnd(5,17)*Math.sqrt(k);bits.push({x:P.x+rnd(-1,1),y:P.y,fl:P.y-run.cr/PX*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:22,t:0,l:rnd(.8,1.7),r:rnd(.14,.42),col:l?l[1+(i&1)]:i&1?'#57a35a':'#7d5538'})}}
  if(stage())boom(f);else{puff(P.x,P.y,14,'#d9c48f',7);if(f>.4)beep(90,30,.6,'sawtooth',.2)}end()}
 
-function end(edge){mode='done';P.burn=false;const u=run.peak,m=metres(u),mult=STAT.mult(),base=heightPay(u);run.sum=Math.round((base+run.coins+run.bonus)*mult);S.money+=run.sum;
+function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true;const u=run.peak,m=metres(u),mult=STAT.mult(),base=heightPay(u);run.sum=Math.round((base+run.coins+run.bonus)*mult);S.money+=run.sum;
  S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);
  if(!run.boosted){if(m<.2)inc('flop');if(!S.lv.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');save();
@@ -494,7 +498,7 @@ const PANES=['shop','reb','miles','ach'],DUST='<i class="dust"></i>',COIN='<i cl
 let tab='up',sure=0;
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>AWARDS.filter(ready).length;
-function ui(){const shop=mode=='shop',n=claims(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('best').textContent=S.best?'Best '+fmt(S.best):'';$('money').textContent=num(S.money);
+function ui(){const shop=mode=='shop',n=claims(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket);$('best').textContent=S.best?'Best '+fmt(S.best):'';$('money').textContent=num(S.money);
  $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr?' <em class="bang">!</em>':'');
  if(!shop)return;
@@ -553,6 +557,7 @@ function settings(open){$('set').hidden=!open;$('set-fx').setAttribute('aria-che
 $('gear').onclick=()=>{audio();settings(true)};
 $('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('set'))settings(false);return}if(b.id=='set-ok')return settings(false);
  if(b.id=='set-fx')S.mute=!S.mute;else S.nomus=!S.nomus;save();audio();settings(true);b.focus();if(b.id=='set-fx')beep(500,900,.15,'triangle',.2)};
+$('rocket').onpointerdown=e=>{e.preventDefault();audio();fire()};$('rocket').onclick=()=>{fire()};
 // Farkosten siktar mot tummens läge i sidled
 const wx=e=>(e.clientX/scale-W/2)/PX;
 cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
@@ -562,7 +567,7 @@ const release=()=>{if(charge&&!window.FAST)charge+=clamp((performance.now()-last
 cv.onpointerup=()=>{if(!inp.down)return;inp.down=false;if(mode=='ready')release()};
 cv.onpointercancel=()=>{inp.down=false;pull={x:0,y:0}};
 const KEYS={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',' ':'up'};
-onkeydown=e=>{if(paused()){if(e.key=='Escape')settings(false);return}const k=KEYS[e.key];if(!k||e.target.closest?.('button'))return;e.preventDefault();audio();if(mode=='dig'&&!e.repeat)digT=1;inp.keys[k]=true};
+onkeydown=e=>{if(paused()){if(e.key=='Escape')settings(false);return}if((e.key=='Enter'||e.key=='Shift')&&!e.repeat&&fire())return e.preventDefault();const k=KEYS[e.key];if(!k||e.target.closest?.('button'))return;e.preventDefault();audio();if(mode=='dig'&&!e.repeat)digT=1;inp.keys[k]=true};
 onkeyup=e=>{const k=KEYS[e.key];if(!k)return;const was=inp.keys[k];inp.keys[k]=false;if(k=='up'&&was&&mode=='ready')release()};
 onblur=()=>{inp.keys={};inp.down=false;if(mode=='ready')pull={x:0,y:0}};
 
@@ -699,7 +704,7 @@ function ride(v){const m=v.motor,[,,fin,top,bw,wy,noz,art]=SHIPS[m];
  const z=1+m*.007;c.scale(z,z);wings(v.wing,fin,bw-3,3);tanks(v.tank,bw);for(const x of noz){Q('#23233f',[x-2.6,14],[x+2.6,14],[x+3.8,20.5],[x-3.8,20.5]);E(x,20.3,3.4,1.2,'#5a6478')}
  art();magnet(v.magnet,9);nose(v.ram,top);face(wy,m>25)}
 function player(){if(P.boom)return;const wait=mode=='ready',r=wait?Math.atan2(-pull.x,Math.max(.1,-pull.y)):P.a;if(P.safe>0&&!P.boost&&(time*14|0)%2)return;
- at(wait?pull.x:P.x,wait?REST+pull.y:P.y,()=>{ride(S.lv);if(P.boost){c.globalAlpha=.5;E(0,-4,30,38,'#ffb3f0');c.globalAlpha=1;ride(S.lv)}},r)}
+ at(wait?pull.x:P.x,wait?REST+pull.y:P.y,()=>{if(mode=='ready'?boostNow():run.rocket||P.boost&&!devU){c.save();c.translate(0,S.lv.motor?25:16);PART.booster();c.restore()}ride(S.lv);if(P.boost){c.globalAlpha=.5;E(0,-4,30,38,'#ffb3f0');c.globalAlpha=1;ride(S.lv)}},r)}
 // Bilden i butiken: rita först, mät vad som syns och passa in det i rutan
 let picKey='',picUrl='';
 function ridePic(){const key=Object.values(S.lv).join();if(key==picKey)return picUrl;const o=document.createElement('canvas'),was=c;o.width=o.height=176;c=o.getContext('2d',{willReadFrequently:true});c.save();c.translate(88,96);c.scale(1.5,1.5);ride(S.lv);c.restore();
@@ -719,6 +724,7 @@ const ART={
  rock(){Q('#8c7f8f',[-20,-6],[-9,-21],[8,-20],[21,-7],[19,10],[5,22],[-13,17]);Q('#665a6e',[21,-7],[19,10],[5,22],[-13,17],[2,9],[12,-3]);E(-7,-6,5,4,'#6f6376');E(3,3,3,2.5,'#554a5e')}};
 // Bitar som flyger när något går sönder, i samma färger som hindren
 const PART={
+ booster(){Q('#23233f',[-5,12],[-12,19],[-5,18]);Q('#23233f',[5,12],[12,19],[5,18]);B('#e8473d',-6,-8,12,26,[5,5,1,1]);B('#fffdf6',-6,1,12,4);B('#23233f33',2,-8,4,26,[0,5,1,0]);Q('#4a4658',[-3.4,18],[3.4,18],[5,23],[-5,23])},
  feather(p){const f=p.h<.45?'#23233f':p.h<.8?'#fff':'#3f5f9f';c.fillStyle=f;c.beginPath();c.moveTo(-10,0);c.quadraticCurveTo(-2,-6,10,-1);c.quadraticCurveTo(-1,5,-10,0);c.fill();L(p.h<.45?'#6f6a86':'#aab3c4',1,[-14,1],[7,-1])},
  wing(){Q('#b9c4d6',[-20,8],[-6,-10],[7,-10],[20,8]);Q('#8b99b3',[-20,8],[20,8],[16,3],[-15,3])},
  tail(){Q('#2f69b8',[-12,10],[-14,-12],[-2,-12],[13,10]);L('#8fc0f5',2,[-10,-6],[-1,-6])},

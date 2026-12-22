@@ -110,13 +110,15 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Rebirth:** valfri från 1 000 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, permanenta köp, milstolpar och bedrifter behålls.
 
-**Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Head start når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
+**Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Booster rocket når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
 
 **Butiken:** farkosten ligger kvar överst när man scrollar bland uppgraderingarna.
 
 **Resultatskärm:** intjänade mynt ska synas stort överst och Launch-knappen ska ligga direkt under, utan att man behöver scrolla.
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
+
+**Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd.
 
 **Många små steg:** ägaren vill ha många nivåer med små prishopp hellre än få och dyra.
 
@@ -130,9 +132,9 @@ Senaste botmätningen, i speltid:
 |---|---|---|
 | Burj Khalifa (828 m) | 14 till 16 min | 23 min |
 | Mount Everest | 71 till 155 min | 324 till 528 min |
-| Rymdgränsen (100 km) | 182 till 269 min | inte nådd på 900 min |
-| Månen | 271 till 362 min, efter cirka 5 Rebirth | inte nådd |
-| Jupiter | 572 till 646 min | inte nådd |
+| Rymdgränsen (100 km) | 182 till 310 min | inte nådd på 900 min |
+| Månen | 271 till 372 min, efter cirka 5 Rebirth | inte nådd |
+| Jupiter | 572 till 763 min | inte nådd |
 | Solsystemets kant | inte nådd på 900 min | inte nådd |
 
 Ägaren tyckte att höjden drog iväg för fort efter 3 till 4 km, så första livet ska ta stopp ungefär där och Rebirth är vägen vidare. Botens rad `FÖRDUBBLING` visar när varje fördubbling av höjden nås och efter hur många Rebirth. Den ska vara någorlunda jämn. Rattarna är `steps()`, `RAMCOST`, `heightPay()` och `dustFor()`.
