@@ -146,7 +146,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
-**Bränsle:** en dunk ger alltid lika mycket (`CANFUEL`, två sekunder), hur stor tanken än är. Ägaren valde det, för med procent av tanken kunde man flyga nästan hur länge som helst. Räckvidden ska komma från Fuel tank, så de högsta nivåerna rymmer extra mycket. Bensinmätaren (`fuelGauge()`) är rund i samma stil som hastighetsmätaren, nere till höger, och siffran är sekunder kvar. Extraraketens knapp ligger i mitten längst ner, mellan mätarna.
+**Bränsle:** en dunk ger två sekunder (`CANFUEL`), hur stor tanken än är, men högst 30 % av tanken (`CANPART`). Utan det taket var en dunk mer än en full tank i början, och man kom nästan dubbelt så långt på en enda. Ägaren valde det, för med procent av tanken kunde man flyga nästan hur länge som helst. Räckvidden ska komma från Fuel tank, så de högsta nivåerna rymmer extra mycket. Bensinmätaren (`fuelGauge()`) är rund i samma stil som hastighetsmätaren, nere till höger, och siffran är sekunder kvar. Extraraketens knapp ligger i mitten längst ner, mellan mätarna.
 
 **Gasen:** motorn varvar upp medan man håller in gasen (`P.thr`, `spool()`, `thrustAt()`) och tappar varv när man släpper. Med bränsle kvar tappar man dessutom fart utan gas (`COAST`), men med tom tank glider man som vanligt. Det finns för att duttande annars gav över 500 gånger längre flygningar än att hålla in gasen. Kontrollera det om thrust, tyngdkraft eller bränsle ändras: att hålla in ska alltid vara bäst.
 

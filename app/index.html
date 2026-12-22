@@ -472,7 +472,7 @@ function spawn(y,cx,m){const q=Math.random(),danger=y<14?0:belt(y)?.85:clamp(.3+
  if(more(m.mBalloon-1,.08,y<325+125*m.mBalloon))bal(ey());
  if(more(m.mCoin,.08,1))coins(ey(),cx);
  for(const k of KINDS)if(more(m['m_'+k],.08,ram(k)==1&&y>FOE[k][1]&&y<FOE[k][2]*1.3))foe(ey(),k,cx)}
-const CANGAP=9,CANFUEL=2; // en dunk räcker i två sekunder, hur stor tanken än är
+const CANGAP=9,CANFUEL=2,CANPART=.3,canFuel=(f=STAT.fuel(S.lv.tank))=>Math.min(CANFUEL,CANPART*f); // en dunk räcker i två sekunder, men ger högst 30 % av tanken
 function coins(y,cx){const n=y<20?3:5,x=cx+rnd(-V,V)*.7,s=rnd(-1,1);for(let i=0;i<n;i++)add('coin',clamp(x+Math.sin(i*.8)*2*s,-R,R),y+i*1.5,{rx:.6,ry:.6,val:1+(y/250|0)})}
 function foe(y,only,cx){const d=Math.random()<.5?-1:1,x=cx+rnd(-V,V);let k=only;
  if(!k){const o=KINDS.filter(k=>y>=FOE[k][1]&&y<FOE[k][2]);let q=Math.random()*o.reduce((a,k)=>a+FOE[k][3],0);k=o.find(k=>(q-=FOE[k][3])<0)||o[0]||'bird'}
@@ -573,7 +573,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
   if((dx/(i.rx+.6))**2+(sy/(i.ry+.6))**2<1){
    if(i.k=='coin'){i.dead=1;run.coins+=i.val*(1+.1*S.lv.polish);run.combo++;inc('coins',i.val);hi('combo',run.combo);beep(700+Math.min(run.combo,14)*50,1100+Math.min(run.combo,14)*60,.08,'sine',.1);puff(i.x,i.y,4,'#ffc933')}
    else if(i.k=='balloon'){i.dead=1;inc('balloons');P.vy=Math.max(P.vy,0)+7;puff(i.x,i.y,12,BAL[i.hue],7);say('Boing!',i.x,i.y);beep(300,900,.12,'square',.07)}
-   else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank);P.fuel=Math.min(f,P.fuel+CANFUEL);run.fuelAt=time;say('Fuel!',i.x,i.y);beep(300,600,.2,'triangle',.2)}
+   else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank);P.fuel=Math.min(f,P.fuel+canFuel(f));run.fuelAt=time;say('Fuel!',i.x,i.y);beep(300,600,.2,'triangle',.2)}
    else if(ram(i.k)==1){i.dead=1;const q=FOE[i.k],b=Math.round((4+P.y/120)*q[4]*(1+.25*pk('wreck')));run.bonus+=b;run.touch++;inc('k_'+i.k);hi('r_'+i.k,run.kills[i.k]=(run.kills[i.k]||0)+1);shake=Math.max(shake,.35);say(q[5]+' +'+b,i.x,i.y);
     puff(i.x,i.y,12,q[6],9);puff(i.x,i.y,10,'#fff',7);wreck(i);if(CRY[i.k])cry(i.k,2);else smack(i.k,2)}
    else if(P.safe<=0&&run.shield>0){run.shield--;P.safe=1;run.touch++;puff(P.x,P.y,22,'#8fe8ff',10);say(run.shield?'Shield! '+run.shield+' left':'Shield gone!',P.x,P.y+2,'#8fe8ff');beep(900,260,.28,'sine',.2);beep(1400,500,.18,'triangle',.12)}
@@ -730,7 +730,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=95,BUILT='22 Dec 2026, 19:34';
+const VERSION=96,BUILT='22 Dec 2026, 19:37';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
