@@ -245,7 +245,12 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Tomten hoppar med ett utropstecken, och man trycker på honom för att hämta mynten** (ägarens idé). I stället för rutan som kommer upp av sig själv när man öppnar spelet (`#gnome`, `away()`). Att tänka på:
+  - Han står vid stugan (-4,6 u) och hoppar, med ett utropstecken över huvudet, så länge det finns något i säcken från ett uppehåll. Utan något att hämta står han stilla som nu.
+  - Trycket får inte börja dra i slangbellan, och ytan ska vara stor nog för en tumme (minst 48 px). Kolla att han syns på smala skärmar när man står på marken.
+  - När man trycker: mynten sprutar ur säcken och flyger upp till myntmätaren, summan visas som text ("+1,240") och ljudet spelas. Är säcken full (24 timmar) står det också.
+  - Mynten ligger kvar tills man hämtar dem, och säcken fylls på till taket. Ingen ruta och inget som stoppar spelet.
+  - Med lugna rörelser (`calm`) hoppar han inte, men utropstecknet syns.
 
 ## Idélistan: kanske senare
 
