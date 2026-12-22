@@ -152,6 +152,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gummibandet:** skottet kastar upp farkosten en egen sträcka (`slingU()`, `P.fling`) som varken luften eller motorns toppfart bromsar. Tidigare åts skottet upp direkt, och ett maxat band gav bara några procent mer höjd med en bra motor. Ägaren vill att varje nivå ska kännas rejält. Bränslet sparas under kastet, hinder kan inte träffa, men mynten går att ta. Kortet visar hur högt ett perfekt skott når. Priset stiger lika fort som motorns, annars går resan för fort. Ägaren vill behålla kraften men tyckte att bandet var för bra för tidigt, därför påslaget nedan.
 
+**Speltid:** inställningarna visar total speltid (`S.played`) och tiden i det här livet (`S.lifeT`, nollas vid Rebirth). Bra att fråga ägaren om när starten ska balanseras.
+
 **Aerodynamics** (`aero`, ägarens idé): man bromsas mindre när gasen är släppt eller tanken är tom (`STAT.glide()`, högst 60 %). Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den.
 
 **Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.

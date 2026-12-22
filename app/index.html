@@ -69,6 +69,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #rocket{position:fixed;left:calc(50% - 39px);bottom:calc(38px + var(--sb));width:78px;height:78px;border-radius:50%;background:var(--red);box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6;display:grid;place-items:center;padding:0;touch-action:none;animation:rk 1s infinite}#rocket:active{transform:translateY(3px)}@keyframes rk{50%{box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6,0 0 0 12px #ffc93377}}@media(prefers-reduced-motion:reduce){#rocket{animation:none}}
 #set{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:center;padding:20px}#set>div{width:100%;max-width:340px;background:var(--paper);border-radius:26px;padding:20px 18px;display:grid;gap:10px}#set h2{margin:0 0 4px;font-size:28px;line-height:1.05;text-align:center}
 #set [role=switch]{display:flex;justify-content:space-between;align-items:center;background:#dff1f3;border-radius:16px;padding:0 14px;height:56px;font-size:19px}#set i{width:56px;height:32px;border-radius:16px;background:#b9b6aa;position:relative}#set i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}#set [aria-checked=true] i{background:#57a35a}#set [aria-checked=true] i::after{left:28px}
+#set-t{margin:2px 0 0;padding:12px 14px;background:#dff1f3;border-radius:16px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font:800 16px/1.25 Nunito,sans-serif}#set-t dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 #set-up{height:54px;border-radius:18px;background:#2f8f5b;color:#fff;font-size:20px;box-shadow:0 4px 0 #1f6640}#ver{margin:4px 0 0;text-align:center;font:700 14px/1.4 Nunito,sans-serif;color:#5d5b6b;min-height:4.2em}
 #set-ok{height:54px;border-radius:18px;background:var(--red);color:#fff;font-size:22px;box-shadow:0 4px 0 #8d1f19;margin-top:4px}
 @media(max-height:540px){#sheet{display:block;overflow-y:auto}#acts{position:sticky;top:0;z-index:3}.ride{position:static}}
@@ -83,7 +84,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <div id="tabs" role="tablist"><button id="tab-up" role="tab">Upgrades</button><button id="tab-rb" role="tab">Rebirth</button><button id="tab-qu" role="tab">Quests</button><button id="tab-ms" role="tab">Milestones</button><button id="tab-ac" role="tab">Awards</button></div>
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="quests" class="pane list" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
 <button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
-<div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><button id="set-up" hidden></button><button id="set-ok">Done</button><p id="ver"></p></div></div>
+<div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><dl id="set-t"></dl><button id="set-up" hidden></button><button id="set-ok">Done</button><p id="ver"></p></div></div>
 <div id="ad" hidden><p id="adwhy"></p><h2>Ad placeholder</h2><p>A real ad would play here in the finished app.</p><button id="adx">5</button></div>
 <div id="dev" hidden><h2>Developer mode</h2><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="max">Max all upgrades</button><button data-dev="ach">Complete all awards</button><button data-dev="ad">Show an ad</button><button data-dev="ads">Turn ads back on</button>
 <label for="devu">Every launch jumps to</label><select id="devu"></select><label for="devs">Game speed</label><select id="devs"><option value="1">Normal</option><option value="2">2x</option><option value="4">4x</option></select>
@@ -290,7 +291,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,time:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{}};
+ fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -350,7 +351,7 @@ function questHTML(){if(S.runs<QSTART)return `<h3>Quests</h3><p class="more">New
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:6,nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:{...d.q},avg:{...d.avg}};
+ S={...structuredClone(fresh),...d,v:6,played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:{...d.q},avg:{...d.avg}};
  if((d.v||1)<3){ // före omstarterna: betala tillbaka det som flyttats eller bytt plats
   if(!d.v)lv.ram*=3;S.life=S.best;if(d.won)S.best=S.life=Math.max(S.best,MOON);S.st.runs=S.runs;
   for(let l=6;l<lv.ram;l++)S.money+=Math.round(30*1.75**l);lv.ram=Math.min(lv.ram,6);
@@ -637,7 +638,7 @@ function achHTML(){const gone=AWARDS.filter(far);const o=a=>ready(a)?0:S.ach[a.i
   return `<div class="${['new','','done'][k]}"><span><b>${hide?'Secret award':a.n}</b><p>${hide?'You will know it when it happens.':a.f}</p>${k==1&&!hide?`<div class="bar"><i style="width:${v(a)/a.goal*100}%"></i></div><small>${q(a,v(a))} / ${q(a,a.goal)}</small>`:''}</span>${k==0?`<button data-claim="${a.id}">Claim<br>${DUST}${a.d}</button>`:`<em>${k==2?'Done':DUST+a.d}</em>`}</div>`}).join('')+(gone.length?`<p class="more">${gone.length} more hidden. Fly to ${fmt(Math.min(...gone.map(awardAt)))} to discover more</p>`:'')}
 function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own?S.lv:S.pk,p=price(u);if((own?S.money:S.dust)<p||lv[id]>=u.max||lockTxt(u))return false;
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
-function rebirth(){const g=dustFor(S.life);if(!g||!canReb())return false;S.dust+=g;S.reb++;inc('reb');S.life=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram')S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
+function rebirth(){const g=dustFor(S.life);if(!g||!canReb())return false;S.dust+=g;S.reb++;inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram')S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.buy)buy(b.dataset.buy);
  else if(b.dataset.use){const id=b.dataset.use,n=clamp(pk(id)+ +b.dataset.d,0,S.pk[id]);if(n==S.pk[id])delete S.use[id];else S.use[id]=n;save();audio();beep(b.dataset.d>0?500:420,b.dataset.d>0?640:330,.08,'triangle',.15);ui();document.querySelector(`[data-use="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
@@ -667,10 +668,11 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=76,BUILT='22 Dec 2026, 16:12';
+const VERSION=77,BUILT='22 Dec 2026, 16:17';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
-function settings(open,again){if(open&&!again)checkVersion();$('set').hidden=!open;$('set-fx').setAttribute('aria-checked',!S.mute);$('set-mu').setAttribute('aria-checked',!S.nomus);if(open){inp.down=false;inp.keys={};if(mode=='ready')pull={x:0,y:0};$('set-ok').focus()}else $('gear').blur()}
+const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
+function settings(open,again){if(open&&!again)checkVersion();$('set').hidden=!open;$('set-t').innerHTML=`<dt>Time played</dt><dd>${span(S.played)}</dd><dt>This life</dt><dd>${span(S.lifeT)}</dd>`;$('set-fx').setAttribute('aria-checked',!S.mute);$('set-mu').setAttribute('aria-checked',!S.nomus);if(open){inp.down=false;inp.keys={};if(mode=='ready')pull={x:0,y:0};$('set-ok').focus()}else $('gear').blur()}
 $('gear').onclick=()=>{audio();settings(true)};
 $('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('set'))settings(false);return}if(b.id=='set-ok')return settings(false);if(b.id=='set-up'){save();location.reload();return}
  if(b.id=='set-fx')S.mute=!S.mute;else S.nomus=!S.nomus;save();audio();settings(true,1);b.focus();if(b.id=='set-fx')beep(500,900,.15,'triangle',.2)};
@@ -1191,7 +1193,10 @@ let dpr=1,safeT=0,safeB=0;function size(){dpr=Math.min(2,devicePixelRatio||1);co
  // Plats för kamerahål och hemstreck när spelet ligger som app
  safeT=Math.max(0,(parseFloat(getComputedStyle($('hud')).top)||12)-12)/scale;safeB=Math.max(0,(parseFloat(getComputedStyle($('start')).paddingBottom)||20)-20)/scale}
 onresize=size;size();reset();
-let last=0;function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();
+// Speltiden: verkstaden räknas med, men inte inställningarna eller när telefonen ligger orörd på startplatsen i mer än en minut
+function clock(t){if(t>1||paused()||mode=='ready'&&idle>60)return;S.played+=t;S.lifeT+=t}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST)clock(gap);if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();
   $('height').textContent=mode=='dig'?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
   wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):0);if(mode=='fly'){$('money').textContent=num(S.money+(run.coins+run.bonus)*STAT.mult());roar(!stop&&(P.burn||P.boost>0))}music();
   if(mode=='shop'&&countT<1){countT=calm?1:Math.min(1,countT+dt/.7);$('sum').textContent='+'+num(lerp(countFrom,countTo,1-(1-countT)**3))}}requestAnimationFrame(frame)}
