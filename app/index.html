@@ -46,6 +46,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 /* Menyn under resultatet: en stor knapp per meny. Varje meny öppnas som en egen helskärm (.full) med rubrik, lista och Launch längst ner */
 #tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
 #tabs button{position:relative;background:#dff1f3;border-radius:18px;box-shadow:0 3px 0 #b3d6da;padding:10px 13px;min-height:64px;text-align:left;font-size:20px;line-height:1.15}#tabs button:active{transform:translateY(2px)}
+#tabs .soon.half{grid-column:auto;margin:0;padding:8px 11px;gap:9px;min-height:64px;font-size:14px;line-height:1.2}#tabs .soon.half b{font-size:21px}
 #tabs small{display:block;font:700 14px/1.25 Nunito,sans-serif;opacity:.8}#tabs #tab-up{grid-column:1/-1;background:#9bd9ec;box-shadow:0 3px 0 #6fb6cc;display:flex;align-items:center;gap:14px;font-size:25px;padding:4px 14px}#tabs img{width:66px;height:66px}#tabs #tab-rb{background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}
 #head{display:none;align-items:center;gap:10px;margin-bottom:10px;flex:none}#head h2{flex:1;text-align:left}#back{display:none;width:72px;height:56px;padding:0;border-radius:18px;background:#e6e3d8;box-shadow:0 4px 0 #c4c0b1;place-items:center;flex:none}.full #back{display:grid}#purse .dust{margin:0}
 #sheet.full{top:0;max-height:none;border-radius:0;padding-top:calc(12px + var(--st));padding-bottom:calc(14px + var(--sb))}.full #head{display:flex;min-height:44px}.full>#title,.full>#sub,.full>#earn,.full>#tabs,.full #dbl{display:none}.full #acts{order:9;margin:10px 0 0}
@@ -378,8 +379,8 @@ function pickQuests(w,keep=[]){const l=[...keep],busy=new Set([...l,...S.q[w?'d'
  const kin=s=>s.replace(/^[kr]_/,'');while(l.length<QUESTS&&pool.length){const [,s,g,txt,m]=pool.splice(Math.random()*pool.length|0,1)[0];if([...busy].some(b=>kin(b)==kin(s)))continue;busy.add(s);l.push({s,g,p:0,m:m||0,n:txt(g),d:questPay(w)})}return l}
 const questDone=q=>q.p>=q.g,questsReady=()=>['d','w'].flatMap(t=>S.q[t]?.l||[]).filter(q=>questDone(q)&&!q.c).length;
 // Ny dag eller ny vecka: slumpa nya. Klara uppdrag som inte hann hämtas betalas ut av sig själva
-// Quests och Achievements är låsta till första Rebirth. Achievements räknas ändå, så att det ligger en hög att hämta då
-function quests(){if(!S.reb||mode=='fly'||mode=='dig')return;let ny=false;
+// Achievements öppnas vid första Rebirth (S.st nollas då) och Quests vid andra. Inget räknas innan dess
+function quests(){if(S.reb<2||mode=='fly'||mode=='dig')return;let ny=false;
  // QV höjs när svårigheten ändras: då byts uppdrag som inte är klara
  if(S.q.v!=QV){S.q.v=QV;for(const t of ['d','w'])if(S.q[t])S.q[t].l=pickQuests(t=='w',S.q[t].l.filter(questDone));ny=true}
  for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;S.dust+=late;S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}
@@ -394,7 +395,7 @@ function questHTML(){ const sp=spent();return (sp?`<p class="more">+${questPct()
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:6,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb?{...d.q}:{},avg:{...d.avg}};
+ S={...structuredClone(fresh),...d,v:6,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg}};
  if((d.v||1)<3){ // före omstarterna: betala tillbaka det som flyttats eller bytt plats
   if(!d.v)lv.ram*=3;S.life=S.best;if(d.won)S.best=S.life=Math.max(S.best,MOON);S.st.runs=S.runs;
   for(let l=6;l<lv.ram;l++)S.money+=Math.round(30*1.75**l);lv.ram=Math.min(lv.ram,6);
@@ -667,7 +668,7 @@ function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=mi
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr||canReb()?' <em class="bang">!</em>':'');
  if(!shop)return;
  $('sheet').classList.toggle('full',paged);PANES.forEach((k,i)=>$(k).hidden=!paged||tab!=TABS[i]);
- for(const t of ['qu','ac'])$('tab-'+t).hidden=!S.reb;$('tab-soon').hidden=S.reb>0;
+ $('tab-ac').hidden=!S.reb;$('tab-qu').hidden=S.reb<2;$('tab-soon').hidden=S.reb>1;$('tab-soon').classList.toggle('half',S.reb==1);$('tab-soon').lastChild.textContent=S.reb?'Opens after your second rebirth':'More menus open after your first rebirth.';
  if(!paged){const can=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&S.money>=price(u)).length,put=(t,name,txt,b)=>$('tab-'+t).innerHTML=(t=='up'?`<img alt="" src="${ridePic()}">`:'')+`<span>${name}<small>${txt}</small></span>`+(b?'<em class="bang">!</em>':'');
   put('up','Upgrades',can?`You can afford ${can}`:'Fly for more coins');put('rb','Rebirth',canReb()?`${DUST}${num(rebGain())} ready`:`${DUST}${num(S.dust)} stardust`,canReb());put('qu','Quests',qr?'Ready to claim':'Daily and weekly',qr);put('ms','Milestones',mr?`${mr} to claim`:`${Object.keys(S.paid).length} found`,mr);put('ac','Achievements',n?`${n} to claim`:`${Object.keys(S.ach).length} claimed`,n);return}
  $('where').textContent={up:'Upgrades',rb:'Rebirth',qu:'Quests',ms:'Milestones',ac:'Achievements'}[tab];$('purse').innerHTML=tab=='up'?COIN+num(S.money):DUST+num(S.dust);
@@ -704,7 +705,7 @@ function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
 // Namnen på det som är upplåst, minus det som var det förut
 const news=(had=[])=>[...PERKS,...UPS].filter(u=>u.at&&opened(u)&&!(u.kind&&!seen(u.kind))).map(u=>u.name).filter(n=>!had.includes(n));
-function rebirth(){const g=rebGain();if(!g)return false;S.dust+=g;S.rebU=Math.max(S.rebU,S.life);S.reb++;inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram'&&opened(u))S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
+function rebirth(){const g=rebGain();if(!g)return false;S.dust+=g;S.rebU=Math.max(S.rebU,S.life);S.reb++;if(S.reb==1)S.st=S.st.deep?{deep:S.st.deep}:{};inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram'&&opened(u))S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;if(S.reb>1)freshQuests();save();return true}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.buy)buy(b.dataset.buy);
  else if(b.dataset.use){const id=b.dataset.use,n=clamp(pk(id)+ +b.dataset.d,0,S.pk[id]);if(n==S.pk[id])delete S.use[id];else S.use[id]=n;save();audio();beep(b.dataset.d>0?500:420,b.dataset.d>0?640:330,.08,'triangle',.15);ui();document.querySelector(`[data-use="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
@@ -712,7 +713,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  else if(b.dataset.mile){claimMile(b.dataset.mile);audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}
  else if(b.dataset.claim){const a=AWARDS.find(a=>a.id==b.dataset.claim);if(ready(a)){S.ach[a.id]=1;S.dust+=a.d;save();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}}
  else if(b.id=='back')closePage();else if(b.id.startsWith('tab-'))openPage(b.id.slice(4));
- else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=rebGain(),had=news();if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=news(had),m=S.reb==1?`Reborn with +${num(g)} stardust! New menus and things to buy are open`:'Reborn with +'+num(g)+' stardust'+(ny.length?'. New to buy: '+ny.join(', '):'');reset();$('hint').textContent=m;if(S.reb==1&&!S.asked)askRate()}}}
+ else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=rebGain(),had=news();if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=news(had),m=S.reb==1?`Reborn with +${num(g)} stardust! Achievements and new things to buy are open`:S.reb==2?`Reborn with +${num(g)} stardust! Quests are open`:'Reborn with +'+num(g)+' stardust'+(ny.length?'. New to buy: '+ny.join(', '):'');reset();$('hint').textContent=m;if(S.reb==1&&!S.asked)askRate()}}}
  else if(b.id=='noads'){S.noAds=true;save();ui()}
  else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;inc('ads');$('dbl').hidden=true;save();ui()});
  else if(b.id=='go'){audio();b.blur();Ads.due()?Ads.show('',reset):reset()}};
@@ -720,10 +721,9 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
 const Ads={gap:()=>clamp(420-S.time/60*3,150,420),due:()=>!S.noAds&&S.runs>=12&&S.time-S.adAt>Ads.gap(),
  show(why,done){let n=5;const e=$('ad'),x=$('adx');e.hidden=false;$('adwhy').textContent=why||'Ad break';x.disabled=true;x.textContent=n;const t=setInterval(()=>{if(--n>0)x.textContent=n;else{clearInterval(t);x.disabled=false;x.textContent='Close'}},1000);
   x.onclick=()=>{e.hidden=true;S.adAt=S.time;save();done()}}};
-/* Utvecklarläge: tre snabba tryck i övre högra hörnet av Achievements (Milestones före första Rebirth). Sätt DEV till false före släpp. */
-const DEV=true;let taps=[];
-$('sheet').addEventListener('pointerdown',e=>{if(!DEV||!paged||tab!=(S.reb?'ac':'ms')||e.target.closest('button'))return;const r=$('sheet').getBoundingClientRect(),q=$(S.reb?'ach':'miles').getBoundingClientRect(),near=t=>e.clientY>=t&&e.clientY<t+56;if(e.clientX<r.right-120||!(near($('head').getBoundingClientRect().top)||near(q.top)))return;
- taps=[...taps.filter(t=>e.timeStamp-t<1200),e.timeStamp];if(taps.length>=3){taps=[];dev(true)}});
+/* Utvecklarläge: öppna inställningarna och tryck tre gånger snabbt högst upp till vänster på skärmen. Sätt DEV till false före släpp. */
+const DEV=true,devSpot=e=>DEV&&e.clientX<140&&e.clientY<140&&!e.target.closest('button');let taps=[];
+$('set').addEventListener('pointerdown',e=>{if(!devSpot(e))return;taps=[...taps.filter(t=>e.timeStamp-t<1200),e.timeStamp];if(taps.length>=3){taps=[];settings(false);dev(true)}});
 // Sparplatser: en kopia av hela sparfilen per antal Rebirth, som man kan gå tillbaka till hur många gånger som helst. Överlever Reset all progress
 const POINT=KEY+'-point',slotName=n=>+n?'Rebirth '+n:'First life';
 // Första versionen hade bara en sparpunkt, {at,s}. Den hamnar på platsen för sitt antal Rebirth
@@ -751,7 +751,7 @@ function dev(held){const e=$('dev');e.hidden=false;e.scrollTop=0;devAt=held?1/0:
   if(k=='close')e.hidden=true;save();ui()}}
 $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn').hidden=true;$('sub').hidden=false;$('dbl').hidden=true;$('sub').textContent='Your ride: '+RIDES[S.lv.motor];mode='shop';ui()};
 // Inställningar: spelet står still så länge rutan är öppen
-const paused=()=>!$('set').hidden||!$('rate').hidden;
+const paused=()=>!$('set').hidden||!$('rate').hidden||!$('dev').hidden;
 // Skylten som ber om ett betyg, en enda gång, efter första Rebirth. PLAY = spelets sida på Google Play, fylls i när spelet finns där.
 // Googles regler: fråga inte först om spelaren gillar spelet, och ge ingen belöning för ett betyg
 const PLAY='';let rateAt=0,rated=false;
@@ -759,13 +759,13 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=102,BUILT='22 Dec 2026, 20:19';
+const VERSION=104,BUILT='22 Dec 2026, 20:26';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
 function settings(open,again){if(open&&!again)checkVersion();$('set').hidden=!open;$('set-t').innerHTML=`<dt>Time played</dt><dd>${span(S.played)}</dd><dt>This life</dt><dd>${span(S.lifeT)}</dd>`;$('set-fx').setAttribute('aria-checked',!S.mute);$('set-mu').setAttribute('aria-checked',!S.nomus);if(open){inp.down=false;inp.keys={};if(mode=='ready')pull={x:0,y:0};$('set-ok').focus()}else $('gear').blur()}
 $('gear').onclick=()=>{audio();settings(true)};
-$('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('set'))settings(false);return}if(b.id=='set-ok')return settings(false);if(b.id=='set-up'){save();location.reload();return}
+$('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('set')&&!devSpot(e))settings(false);return}if(b.id=='set-ok')return settings(false);if(b.id=='set-up'){save();location.reload();return}
  if(b.id=='set-fx')S.mute=!S.mute;else S.nomus=!S.nomus;save();audio();settings(true,1);b.focus();if(b.id=='set-fx')beep(500,900,.15,'triangle',.2)};
 $('rocket').onpointerdown=e=>{e.preventDefault();audio();fire()};$('rocket').onclick=()=>{fire()};
 // Farkosten siktar mot tummens läge i sidled

@@ -128,7 +128,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 
-**Quests:** tre uppdrag om dagen och tre i veckan (nya vid midnatt och på måndagar, telefonens klocka), från första Rebirth. `questPool()` är listan med mallar. Bara de som passar slumpas fram, och målen räknas ut från hur flygningarna brukar gå just nu (`S.avg`) och livets höjd. Ägaren vill att man ska få nöta: ett dagsuppdrag siktar på cirka 35 flygningar och ett veckouppdrag på cirka 200 (`F`). Höj `QV` när svårigheten ändras, så byts gamla uppdrag ut. De ger bara stjärnstoft, i proportion till vad en Rebirth är värd (`questPay()`), plus en bonus som följer hur mycket stjärnstoft man har handlat för (`questPct()`, roten ur `spent()` i procent, högst 189 % när allt är köpt). Ägaren vill inte ha bonus per Rebirth, för den gick att samla utan tak. Klara uppdrag som inte har hämtats betalas ut vid bytet. Efter en Rebirth byts uppdrag ut som man har blivit för svag för. Nya mallar läggs till som en rad i listan och lyssnar på en räknare i `inc()` eller `hi()`. Testa med `QUEST=30 node tools/balance-bot.js .5 900`, där en dag är 30 minuters spel.
+**Quests:** tre uppdrag om dagen och tre i veckan (nya vid midnatt och på måndagar, telefonens klocka), från andra Rebirth. `questPool()` är listan med mallar. Bara de som passar slumpas fram, och målen räknas ut från hur flygningarna brukar gå just nu (`S.avg`) och livets höjd. Ägaren vill att man ska få nöta: ett dagsuppdrag siktar på cirka 35 flygningar och ett veckouppdrag på cirka 200 (`F`). Höj `QV` när svårigheten ändras, så byts gamla uppdrag ut. De ger bara stjärnstoft, i proportion till vad en Rebirth är värd (`questPay()`), plus en bonus som följer hur mycket stjärnstoft man har handlat för (`questPct()`, roten ur `spent()` i procent, högst 189 % när allt är köpt). Ägaren vill inte ha bonus per Rebirth, för den gick att samla utan tak. Klara uppdrag som inte har hämtats betalas ut vid bytet. Efter en Rebirth byts uppdrag ut som man har blivit för svag för. Nya mallar läggs till som en rad i listan och lyssnar på en räknare i `inc()` eller `hi()`. Testa med `QUEST=30 node tools/balance-bot.js .5 900`, där en dag är 30 minuters spel.
 
 **Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
 
@@ -158,7 +158,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Spelets namn är Snap to the Moon**, med undertiteln "and Beyond" (ägarens beslut i december 2026). Under ikonen på hemskärmen står "Snap to Moon", för längre namn klipps av. Studion heter Dettzon Games. Förut hette spelet Rubber band to the Moon, och repot och adressen heter så fortfarande. Byt inte namn på repot utan att fråga: då slutar adressen som ligger på ägarens hemskärm att fungera. Nyckeln `snodden-v1` till sparfilen ska aldrig ändras.
 
-**Quests och Achievements är låsta till första Rebirth** (ägarens idé), så att första livet är enkelt och första Rebirth öppnar något nytt. I menyn visas en rad med ??? så länge. Achievements räknas i bakgrunden, så att det finns en hög att hämta efteråt, och den behövs för att man ska ha råd med de tre första sakerna. Milestones syns från början. Fuskmenyn öppnas från Milestones i första livet.
+**Achievements öppnas vid första Rebirth och Quests vid andra** (ägarens idé), så att första livet är enkelt och varje Rebirth öppnar något nytt. I menyn visas en ruta med ??? så länge. Inget räknas i förväg: `S.st` nollas vid första Rebirth, så Achievements börjar på noll då (ägarens beslut, en hög att hämta provades först). Milestones syns från början.
 
 **Betygsskylten:** efter första Rebirth ber spelet en enda gång om ett betyg på Google Play (`askRate()`, `S.asked`). Den har en knapp och ett litet kryss i hörnet. Den kan visas igen från fuskmenyn. Spelet finns inte på Google Play än: fyll i `PLAY` med adressen till spelets sida när det gör det. Ge aldrig belöning för betyg och fråga inte först om spelaren gillar spelet, det är emot Googles regler.
 
@@ -174,7 +174,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
 
-**Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Tillsammans med Wider sweet spot är det de tre första sakerna. Ägaren hade 93 stoft vid sin första Rebirth (uppdrag och bedrifter ger lika mycket som själva höjden), men alla har inte så mycket. Rebirth vid 300 m och milstolparna dit ger 57 utan ett enda uppdrag. Därför kostar de 20 var, så att nästan alla har råd med en av varje. Uppdrag om dem dyker bara upp när de är upplåsta.
+**Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Tillsammans med Wider sweet spot är det de tre första sakerna. Rebirth vid 300 m och milstolparna dit ger 57, och bedriften för första Rebirth ger 5 till. Därför kostar de 20 var, så att nästan alla har råd med en av varje. Uppdrag om dem dyker bara upp när de är upplåsta.
 
 **Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd.
 
@@ -209,7 +209,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 ## Måste göras före släpp
 
-- Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till höger i Achievements (i första livet Milestones) (hette förut Awards, i koden fortfarande `AWARDS`).
+- Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till vänster på skärmen när inställningarna är öppna.
 - Ta bort `noindex` i `app/index.html`.
 - Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
 - Ljud, musik och prestanda är inte testade på riktiga telefoner.
