@@ -239,6 +239,20 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
 
+**Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
+
+Finns redan, så föreslå inte igen: magnet, sköld, extraraket och reservraketer, efterbrännare, Second wind, tam skata, tomte, ballonger, dunkar, ramnos, mindre luftmotstånd och gravitation.
+Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför allt bortom månen. Där låses det bara upp "More ..." (fler hinder), fast det är mer än halva resan. Förslag, inget är bestämt:
+
+- **Hook band** (cirka 20 km): skjut ett gummiband i ett hinder och slunga dig förbi det.
+- **Scrap collector** (cirka 60 km): krossade hinder ger lite bränsle.
+- **Close call** (cirka 5 000 km): flyg tätt förbi ett hinder utan att träffa och få en fartknuff.
+- **Gravity sling** (månen): sväng nära en måne eller planet och bli slungad vidare.
+- **Solar sail** (Mars): lite gratis fart när tanken är tom, så länge man flyger i ljusstråken.
+- **Comet rider** (kometerna): haka på en komet och åk med en bit.
+- **Wormholes** (Saturnus): sällsynta hål som hoppar en framåt, men är svåra att träffa.
+- **Overheat** (Neptunus): kör motorn över max, men släpp innan den kokar.
+
 **Annat**
 
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
