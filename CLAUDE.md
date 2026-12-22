@@ -138,7 +138,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Stjärnstoftsbutiken är stängd till första Rebirth** (`shut()`). Milstolpar, uppdrag och bedrifter ger stoft innan dess, men det går inte att handla för det. Ägarens önskemål.
 
-**Rebirth:** möjlig från 300 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, permanenta köp, milstolpar och bedrifter behålls.
+**Rebirth:** möjlig från 300 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, milstolpar och bedrifter behålls. Köpen för stjärnstoft nollas och stoftet kommer tillbaka (se **Nya val vid varje Rebirth**).
 
 **Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Booster rocket når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
 
@@ -168,7 +168,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt medan man är borta. Det ska vara marginellt: en full säck efter 24 timmar är värd en halv flygning till livets bästa höjd per nivå (`gnomeFull()`), och sedan är det stopp. Bara uppehåll på minst en halvtimme räknas. Han står vid stugan. Har han samlat något hoppar han med ett utropstecken tills man trycker på honom (`#gnome`, en osynlig knapp över honom, och `collect()`), och då flyger mynten till myntmätaren. Ingen ruta, det ville ägaren inte ha. Värdet räknas på tomtens nivå när han samlade (`S.sackL`).
 
-**Undo all purchases** (`undoPerks()`, ägarens idé) längst ner i Rebirth-menyn ger tillbaka allt stjärnstoft man har handlat för. Det kostar en reklamfilm, är gratis med Remove ads och har ingen gräns. Den frågar en gång till först. Piggy bank och Old blueprints betalar vid Rebirth, så vid nästa Rebirth räknas högst den nivå man hade vid återställningen (`S.held`, `atReb()`), annars kunde man byta till dem precis innan. Fuskmenyns knapp har ingen sådan spärr.
+**Nya val vid varje Rebirth** (ägarens idé, ersätter Undo all purchases): vid Rebirth kommer allt stjärnstoft tillbaka och köpen nollas, så att man placerar ut allt på nytt. Mitt i ett liv ligger köpen fast. Annars kunde man maxa Haggler, handla billigt och byta tillbaka. Efter Rebirth öppnas Rebirth-menyn direkt. Knappen "Buy the same as last life" (`same()`, `S.last`) köper samma som i förra livet. Piggy bank och Old blueprints ger allt direkt när man köper dem (`perkNow()`), eftersom man inte har dem kvar vid nästa Rebirth. Fuskmenyns knapp återställer när som helst.
 
 **Zonerna till månen** (`ZONES`, `zoneSpawn()`, `zoneBg()`): sträckan från rymden till månen är uppdelad i sex zoner, med en skylt, egen bakgrund och egna saker i varje. Den här världen ska vara realistisk, det påhittade sparas till månvärlden.
 
