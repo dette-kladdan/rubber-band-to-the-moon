@@ -69,6 +69,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #rocket{position:fixed;left:calc(50% - 39px);bottom:calc(38px + var(--sb));width:78px;height:78px;border-radius:50%;background:var(--red);box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6;display:grid;place-items:center;padding:0;touch-action:none;animation:rk 1s infinite}#rocket:active{transform:translateY(3px)}@keyframes rk{50%{box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6,0 0 0 12px #ffc93377}}@media(prefers-reduced-motion:reduce){#rocket{animation:none}}
 #set{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:center;padding:20px}#set>div{width:100%;max-width:340px;background:var(--paper);border-radius:26px;padding:20px 18px;display:grid;gap:10px}#set h2{margin:0 0 4px;font-size:28px;line-height:1.05;text-align:center}
 #set [role=switch]{display:flex;justify-content:space-between;align-items:center;background:#dff1f3;border-radius:16px;padding:0 14px;height:56px;font-size:19px}#set i{width:56px;height:32px;border-radius:16px;background:#b9b6aa;position:relative}#set i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}#set [aria-checked=true] i{background:#57a35a}#set [aria-checked=true] i::after{left:28px}
+#set-up{height:54px;border-radius:18px;background:#2f8f5b;color:#fff;font-size:20px;box-shadow:0 4px 0 #1f6640}#ver{margin:4px 0 0;text-align:center;font:700 14px/1.4 Nunito,sans-serif;color:#5d5b6b;min-height:4.2em}
 #set-ok{height:54px;border-radius:18px;background:var(--red);color:#fff;font-size:22px;box-shadow:0 4px 0 #8d1f19;margin-top:4px}
 @media(max-height:540px){#sheet{display:block;overflow-y:auto}#acts{position:sticky;top:0;z-index:3}.ride{position:static}}
 [hidden]{display:none!important}
@@ -82,7 +83,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <div id="tabs" role="tablist"><button id="tab-up" role="tab">Upgrades</button><button id="tab-rb" role="tab">Rebirth</button><button id="tab-qu" role="tab">Quests</button><button id="tab-ms" role="tab">Milestones</button><button id="tab-ac" role="tab">Awards</button></div>
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="quests" class="pane list" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
 <button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
-<div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><button id="set-ok">Done</button></div></div>
+<div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><button id="set-up" hidden></button><button id="set-ok">Done</button><p id="ver"></p></div></div>
 <div id="ad" hidden><p id="adwhy"></p><h2>Ad placeholder</h2><p>A real ad would play here in the finished app.</p><button id="adx">5</button></div>
 <div id="dev" hidden><h2>Developer mode</h2><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="max">Max all upgrades</button><button data-dev="ach">Complete all awards</button><button data-dev="ad">Show an ad</button><button data-dev="ads">Turn ads back on</button>
 <label for="devu">Every launch jumps to</label><select id="devu"></select><label for="devs">Game speed</label><select id="devs"><option value="1">Normal</option><option value="2">2x</option><option value="4">4x</option></select>
@@ -661,10 +662,14 @@ function dev(){const e=$('dev');e.hidden=false;let wipe=0;
 $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn').hidden=true;$('sub').hidden=false;$('dbl').hidden=true;$('sub').textContent='Your ride: '+RIDES[S.lv.motor];mode='shop';ui()};
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
-function settings(open){$('set').hidden=!open;$('set-fx').setAttribute('aria-checked',!S.mute);$('set-mu').setAttribute('aria-checked',!S.nomus);if(open){inp.down=false;inp.keys={};if(mode=='ready')pull={x:0,y:0};$('set-ok').focus()}else $('gear').blur()}
+// Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
+const VERSION=72,BUILT='22 Dec 2026, 15:57';
+async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
+ try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
+function settings(open,again){if(open&&!again)checkVersion();$('set').hidden=!open;$('set-fx').setAttribute('aria-checked',!S.mute);$('set-mu').setAttribute('aria-checked',!S.nomus);if(open){inp.down=false;inp.keys={};if(mode=='ready')pull={x:0,y:0};$('set-ok').focus()}else $('gear').blur()}
 $('gear').onclick=()=>{audio();settings(true)};
-$('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('set'))settings(false);return}if(b.id=='set-ok')return settings(false);
- if(b.id=='set-fx')S.mute=!S.mute;else S.nomus=!S.nomus;save();audio();settings(true);b.focus();if(b.id=='set-fx')beep(500,900,.15,'triangle',.2)};
+$('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('set'))settings(false);return}if(b.id=='set-ok')return settings(false);if(b.id=='set-up'){save();location.reload();return}
+ if(b.id=='set-fx')S.mute=!S.mute;else S.nomus=!S.nomus;save();audio();settings(true,1);b.focus();if(b.id=='set-fx')beep(500,900,.15,'triangle',.2)};
 $('rocket').onpointerdown=e=>{e.preventDefault();audio();fire()};$('rocket').onclick=()=>{fire()};
 // Farkosten siktar mot tummens läge i sidled
 const wx=e=>(e.clientX/scale-W/2)/PX;

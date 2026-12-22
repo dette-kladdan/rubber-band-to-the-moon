@@ -12,6 +12,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 
 - `app/`: allt som läggs ut på webben. Lägg inget privat här.
 - `app/index.html`: hela spelet, med HTML, CSS och JavaScript i en fil. Inga bibliotek, bara Google Fonts (Lilita One och Nunito). All grafik ritas i kod på canvas och allt ljud görs med WebAudio.
+- **Versionsnummer:** kör `node tools/version.js` före varje push som ändrar något i `app/`. Numret och tiden visas i inställningarna, så att ägaren ser att telefonen har fått rätt version. Finns en nyare ute visas en uppdateringsknapp (`checkVersion()`).
 - `app/manifest.webmanifest`, `app/sw.js`, `app/icons/`: gör att spelet kan läggas på hemskärmen som en egen app och starta utan nät.
 - `.github/workflows/pages.yml`: lägger ut `app/` på GitHub Pages vid varje push till `main`. Hoppas över om repot görs privat.
 - `tools/make-icons.js`: ritar om appikonerna med spelets grafik.

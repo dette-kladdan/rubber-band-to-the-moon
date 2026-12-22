@@ -27,6 +27,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // Versionskollen i inställningarna ska alltid fråga nätet, aldrig cachen
+  if (url.searchParams.has('fresh')) return;
   // Allt annat: nätet först, cachen om nätet är borta eller segt
   e.respondWith((async () => {
     const net = fetch(req, { cache: 'no-cache' }).then(res => store(req, res));
