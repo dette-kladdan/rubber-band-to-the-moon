@@ -132,6 +132,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
 
+**Haggler** ger 10 % lägre priser per nivå (`DEAL=.9`) och kostar från 25 stoft. Förut var det 30 % för 8 stoft, och då kunde ägaren köpa sig till -83 % på en gång. Den starka rabatten bar upp hela resan efter Everest, så i stället betalar höjder över 1 km bättre (`PAYE=2.6`, förut 1,6). Ändrar man den ena måste man köra bottarna och justera den andra. Första livet påverkas inte, för det slutar under 1 km.
+
 **Väggen:** ägaren vill att det ska ta stopp ungefär vid Eiffeltornet, så att man nästan måste göra Rebirth. Det ska komma av att priserna är rätt balanserade. En nivå har samma pris i alla liv (`brake()`: 1,38 gånger extra per nivå till nivå 12, sedan 1,12), och inget i butiken ska be om ursäkt för priset. Ägaren ogillade en tidigare version med texten "Much cheaper after a rebirth" och priser som sjönk av antalet Rebirth. Vägen förbi väggen är det man köper för stjärnstoft, främst Haggler (30 % billigare per nivå, `DEAL`). Haggler ska stiga brant i pris, annars rusar man till månen redan i tredje livet. Den vanliga boten når Eiffeltornet på ungefär 22 minuter, månen på cirka 170 efter 5 Rebirth, och inte ens Everest på 450 minuter utan.
 
 **Stjärnstoftsbutiken är stängd till första Rebirth** (`shut()`). Milstolpar, uppdrag och bedrifter ger stoft innan dess, men det går inte att handla för det. Ägarens önskemål.
