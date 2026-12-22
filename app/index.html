@@ -114,16 +114,19 @@ const steps=(start,grow,k,brake,n=99)=>l=>start*grow**l*brake**clamp(l-k,0,n);
 // Det krymper för varje Rebirth, så att det går fortare att ta sig tillbaka än det gjorde första gången
 const early=(m,a,f,z=11)=>l=>f(l)*(1+m/(1+S.reb)*clamp((l-a)/4,0,1)*clamp((z-l)/(z/2),0,1));
 const UPS=[
- {id:'band',name:'Rubber band',txt:l=>'Stretches further, launches harder.'+(l<30?'<br>Perfect shot: '+fmt(slingH(l))+' → '+fmt(slingH(l+1)):'<br>Perfect shot: '+fmt(slingH(l))),max:30,cost:early(2.5,3,steps(2.2,1.62,5,1.12,11))},
- {id:'wing',name:'Wings',txt:'Lets you actually steer',max:16,cost:early(.8,2,steps(5.7,1.45,10,1.12),12)},
- {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:early(2.5,1,steps(35,1.55,5,1.12,11))},
- {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:early(2.0,1,steps(19,1.61,5,1.12,11)),need:['motor',1,'an engine']},
- {id:'magnet',name:'Magnet',txt:'Pulls in coins',max:16,cost:early(.8,2,steps(12,1.52,10,1.12),12)},
+ {id:'band',name:'Rubber band',txt:l=>'Stretches further, launches harder.'+(l<30?'<br>Perfect shot: '+fmt(slingH(l))+' → '+fmt(slingH(l+1)):'<br>Perfect shot: '+fmt(slingH(l))),max:30,cost:early(1.2,3,steps(2.2,1.62,5,1.12,11))},
+ {id:'wing',name:'Wings',txt:'Lets you actually steer',max:16,cost:early(.4,2,steps(5.7,1.45,10,1.12),12)},
+ {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:early(1.2,1,steps(35,1.55,5,1.12,11))},
+ {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:early(1,1,steps(19,1.61,5,1.12,11)),need:['motor',1,'an engine']},
+ {id:'magnet',name:'Magnet',txt:'Pulls in coins',max:16,cost:early(.4,2,steps(12,1.52,10,1.12),12)},
  {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?'Next: ???':k?(q<3?'Hitting '+FOE[k][0]+' slows you less':q<5?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:48,cost:l=>RAMCOST[l/RAMSTEP|0]*[1,1.4,1.8,2.3,2.8,3.5][l%RAMSTEP]}];
 // Köps med stjärnstoft och ligger kvar för alltid. Kortet visar nivån man kör på nu och vad nästa köp ger.
 const nowNext=(l,max,now,next)=>(l?'<br>Now: '+now(l):'')+(l<max?'<br>Next level: '+next(l+1):'');
 const perkTxt=(id,max,t,f)=>l=>t+nowNext(l,max,()=>pk(id)?f(pk(id)):'off',f);
 const PERKS=[
+ // Dunkar och ballonger finns inte från början. Första nivån låser upp dem, resten ger fler
+ {id:'mCan',name:'Fuel cans',txt:perkTxt('mCan',6,'Puts cans in the sky that fill up your tank.',l=>l<2?'cans in the sky':'+'+10*(l-1)+'% cans'),max:6,cost:l=>l?25*1.8**(l-1):15},
+ {id:'mBalloon',name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons that throw you upwards.',l=>l<2?'balloons in the sky':'+'+8*(l-1)+'% balloons, higher up too'),max:6,cost:l=>l?15*1.8**(l-1):10},
  {id:'coinx',name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
  {id:'start',name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
  {id:'boost',name:'Booster rocket',txt:l=>'Launches you again in mid-air. One tap per flight.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
@@ -139,9 +142,7 @@ const PERKS=[
  {id:'wind',after:5,name:'Second wind',txt:perkTxt('wind',5,'Out of fuel? Once per flight the tank fills up a bit.',l=>8*l+'% of the tank'),max:5,cost:l=>60*1.7**l},
  {id:'spare',after:6,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets on every flight.',l=>'+'+l),max:2,cost:l=>180*3**l},
  {id:'wreck',after:7,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
- {id:'mBalloon',sky:1,name:'More balloons',txt:perkTxt('mBalloon',5,'Chance of extra balloons, higher up too.',l=>8*l+'%'),max:5,cost:l=>15*1.8**l},
  {id:'mCoin',sky:1,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
- {id:'mCan',sky:1,name:'More fuel cans',txt:perkTxt('mCan',5,'More refills on the way.',l=>'+'+10*l+'%'),max:5,cost:l=>25*1.8**l},
  ...KINDS.map((k,i)=>({id:'m_'+k,sky:1,kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Chance of extra ones, once your Ram nose can smash them.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))];
 // Lågornas färger, och hur ofta den tama skatan hämtar något
 const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
@@ -284,7 +285,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:5,money:0,best:0,life:0,runs:0,dust:0,reb:0,time:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{}};
+ fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,time:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -303,8 +304,8 @@ function questPool(w){const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.
  ['streak','streak',x(3,5),g=>`Make ${g} perfect launches in a row`],
  ['coins','coins',lots('coins',2),g=>`Collect ${n(g)} coins in the air`],
  ['combo','combo',most('combo',5,x(2.2,3.2)),g=>`Grab ${n(g)} coins without hitting anything`],
- ['cans','cans',lots('cans'),g=>`Grab ${n(g)} fuel cans`],
- ['pop','balloons',lots('balloons'),g=>`Bounce on ${n(g)} balloons`],
+ ['cans','cans',S.pk.mCan?lots('cans'):0,g=>`Grab ${n(g)} fuel cans`],
+ ['pop','balloons',S.pk.mBalloon?lots('balloons'):0,g=>`Bounce on ${n(g)} balloons`],
  ['bump','hits',lots('hits',.4),g=>`Crash into ${n(g)} things`],
  ['top','top',Math.min(tidy(metres(up*x(1.06,1.45))),metres(END-30)),g=>`Reach ${mt(g)}`,1],
  ['clean','clean',S.life>30?tidy(metres(Math.min(S.life*x(.4,.55),x(320,500)))):0,g=>`Reach ${mt(g)} without touching any obstacle${S.pk.boost?' or using the booster':''}`,1],
@@ -342,7 +343,9 @@ function questHTML(){if(S.runs<QSTART)return `<h3>Quests</h3><p class="more">New
   return `<h3>${name} <small>New in ${nextIn(t=='w')}</small>${j?'':`<span class="purse">${DUST}${num(S.dust)}</span>`}</h3>`+(o.late?`<p class="more">+${num(o.late)} stardust from finished quests you had not claimed</p>`:'')+
   o.l.map((q,i)=>[q,i]).sort((a,b)=>r(a[0])-r(b[0])).map(([q,i])=>`<div class="${['new','','done'][r(q)]}"><span><b>${q.n}</b>${r(q)==1?`<div class="bar"><i style="width:${q.p/q.g*100}%"></i></div><small>${f(q,Math.min(q.p,q.g))} / ${f(q,q.g)}</small>`:''}</span>${r(q)==0?`<button data-quest="${t}${i}">Claim<br>${DUST}${q.d}</button>`:`<em>${q.c?'Done':DUST+q.d}</em>`}</div>`).join('')}).join('')}
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
- S={...structuredClone(fresh),...d,v:5,nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:{...d.q},avg:{...d.avg}};
+ // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
+ if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
+ S={...structuredClone(fresh),...d,v:6,nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:{...d.q},avg:{...d.avg}};
  if((d.v||1)<3){ // före omstarterna: betala tillbaka det som flyttats eller bytt plats
   if(!d.v)lv.ram*=3;S.life=S.best;if(d.won)S.best=S.life=Math.max(S.best,MOON);S.st.runs=S.runs;
   for(let l=6;l<lv.ram;l++)S.money+=Math.round(30*1.75**l);lv.ram=Math.min(lv.ram,6);
@@ -356,7 +359,7 @@ function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old
  if((d.v||1)<5)for(const k in lv)lv[k]=Math.min(lv[k]*2,UPS.find(u=>u.id==k).max);
  // hit = nådd, paid = stjärnstoftet är hämtat. Varje milstolpe ger stjärnstoft en enda gång
  for(const m of MARKS)if(m.u<=S.best+.01||S.paid[m.k])S.hit[m.k]=1}
-try{const raw=localStorage.getItem(KEY),d=JSON.parse(raw);if(d){if((d.v||1)<5)localStorage.setItem(KEY+(['','-backup','-backup','-backup3','-backup4'][d.v||1]),raw);load(d)}}catch{}
+try{const raw=localStorage.getItem(KEY),d=JSON.parse(raw);if(d){if((d.v||1)<6)localStorage.setItem(KEY+(['','-backup','-backup','-backup3','-backup4','-backup5'][d.v||1]),raw);load(d)}}catch{}
 const passed=()=>MARKS.filter(m=>m.u<=S.life).length;
 let marks=passed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -437,14 +440,14 @@ const belt=y=>y>5400&&y<5720;
 function fill(){const lim=Math.min(cam+H/PX+8,END-25),m=Object.fromEntries(PERKS.map(u=>[u.id,pk(u.id)]));
  while(nextY<lim){for(const lane of [-2,0,2])spawn(nextY+(lane?rnd(-2,2):0),lane*V,m);const y=nextY;
   nextY+=(y<30?rnd(4,6):rnd(8,12)+Math.min(8,y/160))*(belt(y)?.6:1)}
- while(nextCan<lim){if(S.lv.motor){let n=0;for(const lane of [-2,2,0])if(Math.random()<.85||!lane&&!n){n++;add('can',lane*V+rnd(-V,V)*.85,nextCan+rnd(-4,4),{rx:.8,ry:.9})}}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*m.mCan)}}
+ while(nextCan<lim){if(S.lv.motor&&m.mCan){let n=0;for(const lane of [-2,2,0])if(Math.random()<.85||!lane&&!n){n++;add('can',lane*V+rnd(-V,V)*.85,nextCan+rnd(-4,4),{rx:.8,ry:.9})}}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*Math.max(0,m.mCan-1))}}
 function spawn(y,cx,m){const q=Math.random(),danger=y<14?0:belt(y)?.85:clamp(.3+y/900,.3,.62),bal=y=>add('balloon',cx+rnd(-V,V)*.85,y,{rx:.9,ry:1.1,hue:Math.random()*4|0});
- if(q<danger)foe(y,0,cx);else if(y<450&&q<danger+.34)bal(y);else coins(y,cx);
+ if(q<danger)foe(y,0,cx);else if(y<450&&q<danger+.34){if(m.mBalloon)bal(y)}else coins(y,cx);
  const ey=()=>y+rnd(1,8),more=(l,p,ok)=>ok&&Math.random()<l*p;
- if(more(m.mBalloon,.08,y<450+125*m.mBalloon))bal(ey());
+ if(more(m.mBalloon-1,.08,y<325+125*m.mBalloon))bal(ey());
  if(more(m.mCoin,.08,1))coins(ey(),cx);
  for(const k of KINDS)if(more(m['m_'+k],.08,ram(k)==1&&y>FOE[k][1]&&y<FOE[k][2]*1.3))foe(ey(),k,cx)}
-const CANGAP=9,CANFUEL=1.2; // en dunk räcker i drygt en sekund, hur stor tanken än är
+const CANGAP=9,CANFUEL=2; // en dunk räcker i två sekunder, hur stor tanken än är
 function coins(y,cx){const n=y<20?3:5,x=cx+rnd(-V,V)*.7,s=rnd(-1,1);for(let i=0;i<n;i++)add('coin',clamp(x+Math.sin(i*.8)*2*s,-R,R),y+i*1.5,{rx:.6,ry:.6,val:1+(y/250|0)})}
 function foe(y,only,cx){const d=Math.random()<.5?-1:1,x=cx+rnd(-V,V);let k=only;
  if(!k){const o=KINDS.filter(k=>y>=FOE[k][1]&&y<FOE[k][2]);let q=Math.random()*o.reduce((a,k)=>a+FOE[k][3],0);k=o.find(k=>(q-=FOE[k][3])<0)||o[0]||'bird'}

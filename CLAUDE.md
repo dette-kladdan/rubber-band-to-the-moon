@@ -139,7 +139,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
-**Bränsle:** en dunk ger alltid lika mycket (`CANFUEL`, drygt en sekund), hur stor tanken än är. Ägaren valde det, för med procent av tanken kunde man flyga nästan hur länge som helst. Räckvidden ska komma från Fuel tank, så de högsta nivåerna rymmer extra mycket. Bensinmätaren (`fuelGauge()`) är rund i samma stil som hastighetsmätaren, nere till höger, och siffran är sekunder kvar. Extraraketens knapp ligger i mitten längst ner, mellan mätarna.
+**Bränsle:** en dunk ger alltid lika mycket (`CANFUEL`, två sekunder), hur stor tanken än är. Ägaren valde det, för med procent av tanken kunde man flyga nästan hur länge som helst. Räckvidden ska komma från Fuel tank, så de högsta nivåerna rymmer extra mycket. Bensinmätaren (`fuelGauge()`) är rund i samma stil som hastighetsmätaren, nere till höger, och siffran är sekunder kvar. Extraraketens knapp ligger i mitten längst ner, mellan mätarna.
 
 **Gasen:** motorn varvar upp medan man håller in gasen (`P.thr`, `spool()`, `thrustAt()`) och tappar varv när man släpper. Med bränsle kvar tappar man dessutom fart utan gas (`COAST`), men med tom tank glider man som vanligt. Det finns för att duttande annars gav över 500 gånger längre flygningar än att hålla in gasen. Kontrollera det om thrust, tyngdkraft eller bränsle ändras: att hålla in ska alltid vara bäst.
 
@@ -147,7 +147,9 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gummibandet:** skottet kastar upp farkosten en egen sträcka (`slingU()`, `P.fling`) som varken luften eller motorns toppfart bromsar. Tidigare åts skottet upp direkt, och ett maxat band gav bara några procent mer höjd med en bra motor. Ägaren vill att varje nivå ska kännas rejält. Bränslet sparas under kastet, hinder kan inte träffa, men mynten går att ta. Kortet visar hur högt ett perfekt skott når. Priset stiger lika fort som motorns, annars går resan för fort. Ägaren vill behålla kraften men tyckte att bandet var för bra för tidigt, därför påslaget nedan.
 
-**Starten:** ägaren tyckte att det gick för fort i början (Eiffeltornet på tre minuter). Alla uppgraderingar utom Ram nose har därför ett påslag på priset på nivåerna fram till ungefär 11 (`early()`), mest på Engine, Fuel tank och Rubber band. Påslaget krymper för varje Rebirth, annars blir varje nytt liv en lång seg start. En tumregel är att en vanlig spelare ska behöva 8 till 10 minuter till Eiffeltornet i första livet. Dunkarnas storlek (`CANFUEL`) påverkar starten mer än priserna, för tanken är så liten då.
+**Starten:** ägaren tyckte att det gick för fort i början (Eiffeltornet på tre minuter). Alla uppgraderingar utom Ram nose har därför ett påslag på priset på nivåerna fram till ungefär 11 (`early()`), mest på Engine, Fuel tank och Rubber band. Påslaget krymper för varje Rebirth, annars blir varje nytt liv en lång seg start. En tumregel är att en vanlig spelare ska behöva 8 till 10 minuter till Eiffeltornet i första livet. 
+
+**Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Uppdrag om dem dyker bara upp när de är upplåsta.
 
 **Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd.
 
@@ -174,10 +176,10 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 ## Sparfilen: gör inte sönder den
 
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 5). Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 6). Byt inte nyckel.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
-- Version 1 och 2 sparas orörda under `snodden-v1-backup` vid omräkningen, version 3 under `snodden-v1-backup3` och version 4 under `snodden-v1-backup4`. Version 5 dubblade antalet nivåer med samma styrka.
+- Version 1 och 2 sparas orörda under `snodden-v1-backup` vid omräkningen, version 3 under `snodden-v1-backup3` och version 4 under `snodden-v1-backup4`. Version 5 dubblade antalet nivåer med samma styrka och sparas under `snodden-v1-backup5`. Version 6 gjorde dunkar och ballonger till upplåsningar, och den som redan hade köpt fler av dem behåller sina.
 - Sparfilen hör till webbadressen. Flyttar spelet till en ny adress följer framstegen inte med av sig själva.
 
 ## Måste göras före släpp
