@@ -234,7 +234,12 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden)
 
-- **Bryta sig igenom atmosfären vid 100 km**, som ett litet minispel (ägarens idé). Förslag, inte bestämt: strax före 100 km ligger tre glödande lager tvärs över himlen, vart och ett med en öppning. Man håller gasen och styr med tummen genom öppningarna. Träffar man dem får man en fartknuff, missar man studsar man till och tappar fart som vid en krock. Klarar man alla tre är hålet öppet resten av livet, så att det inte blir tjatigt. Uppmätt: resan från 60 till 170 km tar 8 till 10 sekunder, och man kommer dit 30 till 40 sekunder in i flygningen med ungefär 70 % av tanken kvar.
+- **Bryta sig igenom atmosfären vid 100 km** (ägarens idé, inte byggt). Ägarens beskrivning:
+  - Ett tjockt band av luft som är olika tätt på olika ställen, med mjuka övergångar. Där det är tjockt går det trögt.
+  - Genom bandet slingrar sig en gång med tunn luft. Följer man den kommer man igenom så lätt som möjligt, utanför bromsas man mycket mer.
+  - Är man tillräckligt mäktig plöjer man rakt igenom var som helst, och bromsas bara lite.
+  - Förslag på bygget: bandet ligger mellan 60 och 100 km (cirka 380 u, 6 till 7 sekunder). Tätheten är ett mjukt fält, ritat som dis som är ljusare i gången och tjockare och varmare i färgen utanför. Bromsen är en fast kraft gånger tätheten, så att en starkare motor klarar den av sig själv utan någon särskild regel. Gången är ny vid varje skott. Ingen krock och inget bränsle dras. Styrningen måste hinna med gången på de vingnivåer man brukar ha där. Bottarna måste lära sig följa gången, och balansen måste mätas om.
+  - Ägaren sa nej till lager med öppningar som man studsar mot.
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
 - **Asteroidfält** att väja igenom (förslag).
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
