@@ -507,9 +507,10 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  run.peak=Math.max(run.peak,P.y-REST);
  // Farten i km/h. I fallet behålls skalan från toppen, så att mätaren stiger hela vägen ner
  if(!plunge)run.sl=metres(Math.max(1,P.y)+.5)-metres(Math.max(1,P.y)-.5);P.kmh=Math.abs(P.vy)*run.sl*3.6;if(!run.boosted||!P.boost)hi('kmh',Math.round(P.kmh));
- // Hettan i fallet: 0 vid 400 km/h och 1 vid ljusets hastighet
- {const q=plunge?clamp((Math.log10(Math.max(1,P.kmh))-2.6)/(Math.log10(LIGHT)-2.6),0,1.2):0;P.heat=lerp(P.heat,q,1-Math.exp(-dt*(q>P.heat?5:9)));if(!calm)shake=Math.max(shake,P.heat*.3);
-  if(plunge&&P.kmh>=LIGHT&&!P.warp){P.warp=true;run.warpAt=time;say('LIGHT SPEED!',P.x,P.y+5,'#ffffff');beep(180,2400,.7,'sine',.16);beep(90,1200,.7,'triangle',.12)}}
+ // Hettan i fallet: farten bestämmer hur het smällen blir (0 vid 400 km/h, 1 vid ljusets hastighet),
+ // men hettan smyger alltid igång från noll och byggs upp hela vägen från där fallet började till marken
+ {if(P.fall<=dt)run.fs=P.y;const q=plunge?clamp(1-(P.y-REST)/Math.max(1,run.fs-REST),0,1)**.7*clamp((Math.log10(Math.max(1,P.kmh))-2.6)/(Math.log10(LIGHT)-2.6),0,1.2):0;P.heat=lerp(P.heat,q,1-Math.exp(-dt*(q>P.heat?5:9)));if(!calm)shake=Math.max(shake,P.heat*.3);
+  if(P.heat>=1&&!P.warp){P.warp=true;run.warpAt=time;say('LIGHT SPEED!',P.x,P.y+5,'#ffffff');beep(180,2400,.7,'sine',.16);beep(90,1200,.7,'triangle',.12)}}
  while(marks<MARKS.length&&run.peak>=MARKS[marks].u){const m=MARKS[marks++];if(!S.hit[m.k]){S.hit[m.k]=1;run.dust+=m.d;run.news.push(m.k);toasts.push(m)}else if(!P.boost)toasts.push(m);if(toasts.length>4)toasts.splice(1,1);beep(520,1040,.35,'triangle',.2)}
 if(pk('pet')){pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=null}
   if(pet.t<=0&&!P.boost){const i=items.filter(i=>(i.k=='coin'||i.k=='can')&&!i.got&&!i.dead&&Math.abs(i.y-P.y)<13&&Math.abs(i.x-P.x)<13).sort((a,b)=>(b.k=='can')-(a.k=='can')||Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];if(i){i.got=1;pet.go=i;pet.a=0;pet.t=petGap(pk('pet'))}}}
@@ -806,7 +807,7 @@ function blaze(front){const q=P.heat;if(q<.02||mode=='ready'||P.boom)return;cons
    if(warp&&hash(i+19)<warp){const a=hash(i)*6.283,d=26+f*f*Math.max(W,H),e=d+len*(.25+f*1.4);c.globalAlpha=Math.min(1,f*3)*.85;c.strokeStyle=i%3?heatCol(q+(hash(i+2)-.5)*.3):'#fff';c.beginPath();c.moveTo(X+Math.cos(a)*d,Y+Math.sin(a)*d);c.lineTo(X+Math.cos(a)*e,Y+Math.sin(a)*e);c.stroke()}
    else{const x=hash(i)*W,y=H+len-f*(H+len*2);c.globalAlpha=.16+q*.4;c.strokeStyle=i%2?'#fff':heatCol(q);c.beginPath();c.moveTo(x,y);c.lineTo(x,y-len);c.stroke()}}}
  c.translate(X,Y);c.rotate(clamp(Math.atan2(P.vx,-P.vy),-.5,.5));
- const w=(24+q*20)*(.6+fire*.4),l=90+q*430,fl=k=>1+Math.sin(time*31*slow+k)*.05+Math.sin(time*47*slow+k*2)*.04,sw=k=>Math.sin(time*13*slow+k)*(3+q*9);
+ const w=(24+q*20)*(.6+fire*.4),l=(90+q*430)*(.25+fire*.75),fl=k=>1+Math.sin(time*31*slow+k)*.05+Math.sin(time*47*slow+k*2)*.04,sw=k=>Math.sin(time*13*slow+k)*(3+q*9);
  if(!front&&fire){
   c.globalAlpha=.4*fire;plume(w*1.5,l*fl(0),heatCol(q),sw(0));for(const d of [-1,1]){c.globalAlpha=.55*fire;c.save();c.translate(d*w*.55,-4);c.rotate(d*(.16+Math.sin(time*11*slow+d)*.05));plume(w*.5,l*.5*fl(6+d),heatCol(q+.02),sw(d*2));c.restore()}
   c.globalAlpha=.75*fire;plume(w*1.12,l*.78*fl(2),heatCol(q+.04),sw(1.4));c.globalAlpha=.92*fire;plume(w*.8,l*.5*fl(4),heatCol(q+.16),sw(2.6));c.globalAlpha=.8*fire;plume(w*.46,l*.3*fl(5),'#fff',sw(3));
