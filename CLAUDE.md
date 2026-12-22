@@ -238,6 +238,12 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden)
 
+- **Återställ stjärnstoftsköpen mot en reklamfilm** (ägarens idé): en knapp i Rebirth-menyn som ger tillbaka allt stoft man har handlat för, så att man vågar prova andra val. Priset är att se en reklam. Att tänka på:
+  - Fuskmenyn har redan samma sak gratis ("Undo rebirth purchases": `spent()`, `S.pk`, `S.use`), så räkningen finns. Bygg på `Ads.show()`.
+  - Fråga två gånger, som Rebirth-knappen, och säg hur mycket stoft man får tillbaka. Visa inte knappen om man inte har köpt något.
+  - Uppdragen betalar mer ju mer stoft man har handlat för (`questPct()`), så det sjunker tills man har handlat igen.
+  - Kolla att tomtens säck, Piggy bank och Old blueprints inte går att utnyttja genom att byta fram och tillbaka.
+  - Bestäm vad som gäller för den som har köpt Remove ads: gratis, eller ändå en frivillig film.
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
 - **Asteroidfält** att väja igenom (förslag).
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
