@@ -29,8 +29,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 .pill{background:var(--ink);color:#fff;border-radius:22px;padding:0 16px;height:44px;display:flex;align-items:center;gap:8px;font:400 20px "Lilita One",sans-serif;text-shadow:none}
 .coin{width:18px;height:18px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 3px #e79a16;flex:none;display:inline-block}
 #gear{pointer-events:auto;width:44px;justify-content:center;padding:0}
-#fuel{position:fixed;left:14px;right:14px;top:calc(88px + var(--st));max-width:260px;height:14px;border-radius:7px;background:#23233f88;overflow:hidden;pointer-events:none}
-#fuel i{display:block;height:100%;background:var(--sun);border-radius:7px}
 #start{position:fixed;inset:auto 0 0;padding:0 16px calc(20px + var(--sb));text-align:center;pointer-events:none;color:#fff}
 #start p{margin:0 0 10px;font-size:17px;text-shadow:0 2px 0 #23233f99}
 #start button{pointer-events:auto;background:var(--sun);color:var(--ink);padding:0 26px;border-radius:24px;box-shadow:0 4px 0 #d18a10;height:48px}
@@ -78,7 +76,6 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <canvas id="c" aria-label="Game"></canvas>
 <div id="hud"><div><b id="height">0 m</b><span id="best"></span><span id="ever"></span></div>
 <div id="right"><div class="pill"><i class="coin"></i><span id="money">0</span></div><button id="gear" class="pill" aria-label="Settings"><svg width="24" height="24" viewBox="-12 -12 24 24"><g fill="#fff"><circle r="7.6"/><g id="tooth"><rect x="-2.3" y="-11" width="4.6" height="22" rx="1.3"/></g><use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/></g><circle r="3.3" fill="#23233f"/></svg></button></div></div>
-<div id="fuel" hidden><i></i></div>
 <div id="start"><p id="hint"></p><button id="open">Workshop</button></div>
 <div id="sheet" hidden><h2 id="title"></h2><p id="sub"></p><div id="earn"><div id="total"><i class="coin"></i><span id="sum"></span></div><div id="parts"></div></div>
 <div id="acts"><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button></div>
@@ -164,7 +161,7 @@ const slingU=l=>.75*Math.max(0,l-1)**2;
 // Ungefär hur högt ett perfekt skott når utan motor, till kortet i butiken
 const slingH=l=>{const q=power(METER.perfect);let v=STAT.launch(l)*q,y=0;while(v>0){v-=(14+v*v*STAT.drag(S.lv.wing))/60;y+=v/60}return y+slingU(l)*q*q};
 const maxPull=()=>.5+(MAXPULL-.5)*(S.lv.band/30)**.75;
-const STAT={launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l/2,10)*1.12**Math.max(0,l/2-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx'))*100)/100};
+const STAT={launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**(Math.min(l,20)/2)*1.06**clamp(l-11,0,9)*1.09**Math.max(0,l-20),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx'))*100)/100};
 // Milstolpar: [meter, id (bild i ICON), namn, fakta]. Lägg till fritt, listan sorteras på höjd. De ger bara stjärnstoft, som hämtas med Claim.
 const MARKS=[
  [3.05,'hoop','Basketball hoop','Slam dunk height.'],
@@ -440,7 +437,7 @@ function spawn(y,cx,m){const q=Math.random(),danger=y<14?0:belt(y)?.85:clamp(.3+
  if(more(m.mBalloon,.08,y<450+125*m.mBalloon))bal(ey());
  if(more(m.mCoin,.08,1))coins(ey(),cx);
  for(const k of KINDS)if(more(m['m_'+k],.08,ram(k)==1&&y>FOE[k][1]&&y<FOE[k][2]*1.3))foe(ey(),k,cx)}
-const CANGAP=9;
+const CANGAP=9,CANFUEL=2; // en dunk räcker i två sekunder, hur stor tanken än är
 function coins(y,cx){const n=y<20?3:5,x=cx+rnd(-V,V)*.7,s=rnd(-1,1);for(let i=0;i<n;i++)add('coin',clamp(x+Math.sin(i*.8)*2*s,-R,R),y+i*1.5,{rx:.6,ry:.6,val:1+(y/250|0)})}
 function foe(y,only,cx){const d=Math.random()<.5?-1:1,x=cx+rnd(-V,V);let k=only;
  if(!k){const o=KINDS.filter(k=>y>=FOE[k][1]&&y<FOE[k][2]);let q=Math.random()*o.reduce((a,k)=>a+FOE[k][3],0);k=o.find(k=>(q-=FOE[k][3])<0)||o[0]||'bird'}
@@ -530,7 +527,7 @@ if(pk('pet')){pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=nul
   if((dx/(i.rx+.6))**2+(sy/(i.ry+.6))**2<1){
    if(i.k=='coin'){i.dead=1;run.coins+=i.val;run.combo++;inc('coins',i.val);hi('combo',run.combo);beep(700+Math.min(run.combo,14)*50,1100+Math.min(run.combo,14)*60,.08,'sine',.1);puff(i.x,i.y,4,'#ffc933')}
    else if(i.k=='balloon'){i.dead=1;inc('balloons');P.vy=Math.max(P.vy,0)+7;puff(i.x,i.y,12,BAL[i.hue],7);say('Boing!',i.x,i.y);beep(300,900,.12,'square',.07)}
-   else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank);P.fuel=Math.min(f,P.fuel+f*.12);say('Fuel!',i.x,i.y);beep(300,600,.2,'triangle',.2)}
+   else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank);P.fuel=Math.min(f,P.fuel+CANFUEL);run.fuelAt=time;say('Fuel!',i.x,i.y);beep(300,600,.2,'triangle',.2)}
    else if(ram(i.k)==1){i.dead=1;const q=FOE[i.k],b=Math.round((4+P.y/120)*q[4]*(1+.25*pk('wreck')));run.bonus+=b;run.touch++;inc('k_'+i.k);hi('r_'+i.k,run.kills[i.k]=(run.kills[i.k]||0)+1);shake=Math.max(shake,.35);say(q[5]+' +'+b,i.x,i.y);
     puff(i.x,i.y,12,q[6],9);puff(i.x,i.y,10,'#fff',7);wreck(i);if(CRY[i.k])cry(i.k,2);else smack(i.k,2)}
    else if(P.safe<=0&&run.shield>0){run.shield--;P.safe=1;run.touch++;puff(P.x,P.y,22,'#8fe8ff',10);say(run.shield?'Shield! '+run.shield+' left':'Shield gone!',P.x,P.y+2,'#8fe8ff');beep(900,260,.28,'sine',.2);beep(1400,500,.18,'triangle',.12)}
@@ -887,7 +884,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);c.font='400 24px "Lilita One",sans-serif';const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;toast()}
 // Karta över sidled, och pilar mot bränsle utanför bild
 function hudmap(){if(mode!='fly')return;for(const i of items)if(i.k=='can'&&i.y>P.y-4){const y=H-(i.y-cam)*PX,d=(i.x-camX)*PX;if(Math.abs(d)<W/2||y<130||y>H)continue;const q=Math.sign(d);c.save();c.translate(W/2+q*(W/2-24),y);c.globalAlpha=.9;E(0,0,17,17,'#fff');Q('#fff',[q*13,-10],[q*23,0],[q*13,10]);c.scale(.6,.6);ART.can();c.restore()}
- const w=120,x=W/2-w/2,y=H-20-safeB;c.globalAlpha=.55;B('#23233f',x-4,y-7,w+8,14,7);c.globalAlpha=.5;B('#fff',x+(camX-V+R)/(2*R)*w,y-3,V/R*w,6,3);c.globalAlpha=1;E(x+(P.x+R)/(2*R)*w,y,5,5,'#ffc933');gauge()}
+ fuelGauge();const w=120,x=W/2-w/2,y=H-20-safeB;c.globalAlpha=.55;B('#23233f',x-4,y-7,w+8,14,7);c.globalAlpha=.5;B('#fff',x+(camX-V+R)/(2*R)*w,y-3,V/R*w,6,3);c.globalAlpha=1;E(x+(P.x+R)/(2*R)*w,y,5,5,'#ffc933');gauge()}
 // Siktmätaren: en trästolpe på gräsmattan med steglös färgskala. Stannar kvar en stund efter skottet och visar träffen
 const AIMCOL=[[0,[190,45,38]],[.4,[240,112,44]],[.68,[255,201,51]],[.88,[126,216,98]],[1,[196,255,170]]];
 function meterCol(q){let i=0;while(i<AIMCOL.length-2&&q>AIMCOL[i+1][0])i++;const [a,x]=AIMCOL[i],[b,y]=AIMCOL[i+1];return mix(x,y,clamp((q-a)/(b-a),0,1))}
@@ -914,6 +911,20 @@ let gear=0,gearAt=-9;
 const shift=(g,k)=>{while(g<GEARS.length-1&&k>GEARS[g][0])g++;while(g>0&&k<GEARS[g-1][0]*.6)g--;return g},dial=(g,k)=>clamp(k/GEARS[g][0],0,1)**.75;
 const kmhTxt=k=>{if(k>=LIGHT){const x=k/LIGHT;return[(x<10?x.toFixed(1):num(x<1000?x:Math.round(x/10)*10))+'x','light speed']}return[k<1e4?num(k):k<1e6?num(Math.round(k/100)*100):(k/1e6).toFixed(k<1e7?1:0)+'M','km/h']};
 let kmhT=0,kmhNow=['0','km/h'],needleAt=0;
+// Bensinmätaren: samma stil som hastighetsmätaren, nere till höger. Siffran är hur många sekunder bränslet räcker.
+// När extraraketen visas ligger dess knapp där, och då flyttar mätaren upp ovanför den.
+let fuelShow=1,fuelUp=0;
+function fuelGauge(){if(!S.lv.motor)return;const f=STAT.fuel(S.lv.tank),q=clamp(P.fuel/f,0,1),got=1-(time-(run.fuelAt??-9))/.6,ute=P.fuel<=0,lite=!ute&&P.fuel<Math.max(1.2,f*.2);fuelShow=run.t<.1?q:lerp(fuelShow,q,.25);fuelUp=lerp(fuelUp,$('rocket').hidden?0:1,run.t<.1?1:.2);
+ const x=W-61,y=H-66-safeB-fuelUp*(ROCKH/scale),a0=Math.PI*.75,sw=Math.PI*1.5,col=fuelShow>.5?mix([255,201,51],[126,216,98],clamp((fuelShow-.5)*3,0,1)):mix([232,71,61],[255,201,51],clamp((fuelShow-.12)*3.4,0,1)),arc=(r,w,k,a,b)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(x,y,r,a0+sw*a,a0+sw*b);c.stroke()};
+ const blink=lite&&!calm?.5+.5*Math.sin(time*9):0;if(blink){c.globalAlpha=blink*.7;E(x,y,57,57,'#e8473d')}c.globalAlpha=.82;E(x,y,51,51,'#23233f');c.globalAlpha=1;
+ arc(44,6,'#ffffff30',0,1);arc(44,6,'#e8473d88',0,.2);if(fuelShow>.002)arc(44,6,col,0,fuelShow);
+ if(got>0&&got<=1){c.globalAlpha=got;arc(48+(1-got)*9,4,'#7ed862',0,1);c.globalAlpha=1}
+ for(let i=0;i<=4;i++){const a=a0+sw*i/4;L('#ffffffaa',2,[x+Math.cos(a)*37,y+Math.sin(a)*37],[x+Math.cos(a)*33,y+Math.sin(a)*33])}
+ const a=a0+sw*fuelShow,X=Math.cos(a),Y=Math.sin(a);Q('#e8473d',[x+X*49,y+Y*49],[x+X*29-Y*4.5,y+Y*29+X*4.5],[x+X*29+Y*4.5,y+Y*29-X*4.5]);
+ c.save();c.translate(x+1,y-13);c.scale(.52,.52);c.globalAlpha=ute?.4:1;ART.can();c.restore();
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle=ute?'#ff8a7a':'#fff';const t=ute?'Empty':P.fuel<9.95?P.fuel.toFixed(1):Math.round(P.fuel)+'';c.font=`400 ${ute?17:21}px "Lilita One",sans-serif`;c.fillText(t,x,y+13);if(!ute){c.font='800 11px Nunito,sans-serif';c.fillText('sec',x,y+27)}
+ c.font='800 11px Nunito,sans-serif';c.fillStyle='#ff8a7a';c.fillText('E',x-24,y+33);c.fillStyle='#7ed862';c.fillText('F',x+24,y+33)}
+const ROCKH=104;
 function gauge(){if(mode!='fly'){gear=0;needleAt=0;gearAt=-9;return}{const g=shift(gear,P.spd);if(g>gear)gearAt=time;gear=g}if(time-kmhT>.12||time<kmhT){kmhT=time;kmhNow=kmhTxt(P.spd)}needleAt=lerp(needleAt,dial(gear,P.spd),.22);
  const x=61,y=H-66-safeB,a0=Math.PI*.75,sw=Math.PI*1.5,arc=(q,w,f,a,b)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(x,y,q,a0+sw*a,a0+sw*b);c.stroke()};
  c.globalAlpha=.82;E(x,y,51,51,'#23233f');c.globalAlpha=1;arc(44,6,'#ffffff30',0,1);arc(44,6,GEARS[gear][0]>LIGHT?'#ff6fa8':needleAt>.85?'#ff7b2e':'#ffc933',0,Math.max(.004,needleAt));{const f=1-(time-gearAt)/.35;if(f>0&&f<=1){c.globalAlpha=f;arc(48+(1-f)*8,3,'#fff',0,1);c.globalAlpha=1}}
@@ -1142,8 +1153,7 @@ onresize=size;size();reset();
 let last=0;function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();
   $('height').textContent=mode=='dig'?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
   wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):0);if(mode=='fly'){$('money').textContent=num(S.money+(run.coins+run.bonus)*STAT.mult());roar(!stop&&(P.burn||P.boost>0))}music();
-  if(mode=='shop'&&countT<1){countT=calm?1:Math.min(1,countT+dt/.7);$('sum').textContent='+'+num(lerp(countFrom,countTo,1-(1-countT)**3))}
-  $('fuel').hidden=!S.lv.motor||mode=='shop';$('fuel').firstChild.style.width=clamp(P.fuel/STAT.fuel(S.lv.tank),0,1)*100+'%'}requestAnimationFrame(frame)}
+  if(mode=='shop'&&countT<1){countT=calm?1:Math.min(1,countT+dt/.7);$('sum').textContent='+'+num(lerp(countFrom,countTo,1-(1-countT)**3))}}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 /* ---------- Som app på hemskärmen ---------- */
 if(navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches){navigator.storage?.persist?.().catch(()=>{})}
