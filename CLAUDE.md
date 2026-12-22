@@ -96,7 +96,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Fallet:** ju fortare man faller, desto mer händer runt farkosten: vindstrimmor, eld, vitglödgat, blå plasma och en stjärntunnel vid ljusets hastighet, med "LIGHT SPEED!" (`blaze()`, `HEAT`, `P.heat` 0 till 1). Tanken är att det ska locka en att flyga högre. Effekten gäller bara fallet, inte vägen upp. Hettan smyger alltid igång från noll där fallet börjar (`run.fs`) och byggs upp hela vägen till marken, hur fort man än faller från början. Farten bestämmer bara hur het den är vid nedslaget.
 
-**Nedslag:** ju högre fart, desto djupare borrar man sig ner genom jord, sten, magma och till sist jordens mitt. Det tar högst drygt två sekunder och går att trycka bort. Djupet ger inga mynt, bara ett eget rekord (`S.st.deep`). Explosionen slår upp en krater, större ju djupare man kommit. Pappersbollen exploderar inte och gör bara en liten buckla.
+**Nedslag:** ju högre fart, desto djupare borrar man sig ner genom jord, sten, magma och till sist jordens mitt. Det tar högst drygt två sekunder och går att trycka bort. Djupet ger inga mynt, bara ett eget rekord (`S.st.deep`). Explosionen slår upp en krater, större ju djupare man kommit. Pappersbollen exploderar inte och gör bara en liten buckla. **Träffen vid ytan** (`slam()`, `gravel()`, `bowl()`, ägarens idé) växer med farten (`run.slam`, 0 till 1): grus och sten sprutar upp, en krater med vallar och sprickor slås upp i gräset, slangbellan slungas iväg och kameran dröjer kvar upp till 0,6 sekunder innan den följer med ner. Allt är helt igen vid nästa skott.
 
 **Hastighetsmätare:** rund med visare och stor siffra, nere till vänster. Visaren har växlar (`GEARS`): när den slår i toppen byter mätaren till nästa skala, som står längst ner till höger på den. Med en enda skala stod visaren nästan still, och ägaren tyckte att det kändes fel. Byter från km/h till ljusets hastighet. Farten som visas (`P.spd`) har tröghet: en dutt på gasen ska inte ge 100 000 km/h direkt, för ägaren tycker att det känns orealistiskt. `P.kmh` är den verkliga farten och styr hettan i fallet. I fallet behålls skalan från toppen så att farten stiger hela vägen ner.
 
@@ -124,7 +124,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
 
-**Nya saker låses upp på höjder:** varje sak i `PERKS` har en höjd i meter (`at`), två saker per höjd, från 300 m till Neptunus. Den låses upp när rekordet (`S.best`) når dit, men aldrig före första Rebirth. Det som inte är upplåst syns inte, bara en rad med ??? som säger nästa höjd. När något låses upp står det på resultatskärmen (`news()`). Förut låstes saker upp per Rebirth, men då kunde man göra många små Rebirth på nästan samma höjd för att få allt. Ägarens önskemål. Höjderna ska vara jämnt fördelade över resan, så kontrollera med boten om du flyttar dem.
+**Nya saker låses upp på höjder:** varje sak i `PERKS` har en höjd i meter (`at`), två saker per höjd, från 300 m till Neptunus. När rekordet (`S.best`) når dit blir den klar (`waits()`), men den **öppnas först vid nästa Rebirth** (`opened()`, som räknar på `S.openU` = rekordet vid senaste Rebirth). Ägarens idé, så att varje Rebirth ger något nytt. Det som väntar visas med namn och "Unlocks at your next rebirth" i butiken, på resultatskärmen (`news()`) och i Rebirth-rutan. Resten är hemligt, bara en rad med ??? som säger nästa höjd. Sparningar från före version 114 behåller allt de hade. Samma regel gäller uppgraderingarna i `UPS` som har `at`. Förut låstes saker upp per Rebirth, men då kunde man göra många små Rebirth på nästan samma höjd för att få allt. Ägarens önskemål. Höjderna ska vara jämnt fördelade över resan, så kontrollera med boten om du flyttar dem.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 
@@ -230,13 +230,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Nya saker låses upp först vid nästa Rebirth** (ägarens idé). I dag öppnas de direkt när rekordet når höjden. I stället ska höjden bara göra dem klara, och de öppnas när man gör nästa Rebirth. Gäller både `UPS` och `PERKS` med `at`. Att tänka på:
-  - `opened()` ska räkna på höjden vid senaste Rebirth, troligen `S.rebU`, i stället för `S.best`. Kolla att `rebU` stämmer i alla lägen, även med fuskmenyns hopp.
-  - Tre lägen att visa: "Reach 10 km to unlock", sedan "Unlocks at your next rebirth", sedan öppen. Texten ska stå i butiken (`soon()`, `lockTxt()`), på resultatskärmen (`news()`) och i Rebirth-rutan, så att det lockar till nästa Rebirth. Namnen får visas när höjden är nådd.
-  - NEW-märkena och `whenHTML()` ska följa samma regel.
-  - Sparningar som redan har låst upp saker får inte förlora dem, så de behöver en engångsflytt.
-  - Vägen till första Rebirth är oförändrad. Mät med bottarna hur resan efter den påverkas, för saker kommer senare.
-  - Rammens nivåer och `kind` (hinder man har sett) rörs inte.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
