@@ -150,6 +150,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Bränsle:** en dunk ger två sekunder (`CANFUEL`), hur stor tanken än är, men högst 30 % av tanken (`CANPART`). Utan det taket var en dunk mer än en full tank i början, och man kom nästan dubbelt så långt på en enda. Ägaren valde det, för med procent av tanken kunde man flyga nästan hur länge som helst. Räckvidden ska komma från Fuel tank, så de högsta nivåerna rymmer extra mycket. Bensinmätaren (`fuelGauge()`) är rund i samma stil som hastighetsmätaren, nere till höger, och siffran är sekunder kvar. Extraraketens knapp ligger i mitten längst ner, mellan mätarna.
 
+**Pilar mot dunkar** (`canTips()`, ägarens idé): i full fart hann man inte styra mot dunkarna. En liten dunk med pil i skärmkanten visar var nästa är, ungefär en halv sekund (`TIPS`) innan den syns. Bara dunkar man hinner nå, högst två, och bara i hög fart uppåt. Dunkar utanför skärmen åt sidan, i samma höjd, visas av `hudmap()` med samma märke.
+
 **Gasen:** motorn varvar upp medan man håller in gasen (`P.thr`, `spool()`, `thrustAt()`) och tappar varv när man släpper. Med bränsle kvar tappar man dessutom fart utan gas (`COAST`), men med tom tank glider man som vanligt. Det finns för att duttande annars gav över 500 gånger längre flygningar än att hålla in gasen. Kontrollera det om thrust, tyngdkraft eller bränsle ändras: att hålla in ska alltid vara bäst.
 
 **Kameran:** på väg upp ligger skeppet ungefär en tredjedel upp på skärmen, även i hög fart, så att man hinner se och reagera på det som kommer. I fallet ligger det högre, så att man ser nedåt.
@@ -228,11 +230,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Pil som varnar för bränsledunkar i hög fart** (ägarens idé). I full fart hinner man inte styra mot dem. En liten pil i skärmkanten visar kort var nästa dunk är, någon tiondels sekund innan den syns: i överkanten för dem rakt fram, på sidorna för dem som ligger utanför skärmen åt sidan. Att tänka på:
-  - Visa den efter tid kvar till dunken, inte avstånd, så att den hjälper lika mycket i alla farter. I låg fart behövs den inte.
-  - Farkosten ligger en tredjedel upp, så man ser cirka 24 u framåt, ungefär 0,4 s i 60 u/s. `fill()` lägger bara ut saker 8 u ovanför skärmen, så den måste titta längre fram i hög fart.
-  - Liten dunk med pil i samma röda färg som dunken. Bara dunkar man hinner nå, och högst två på en gång. Pilarna får inte ligga bakom höjdmätaren, mynten eller mätarna.
-  - Bara på väg upp, inte i fallet eller under slangbellans kast. Kolla med bottarna att det inte blir för mycket bränsle.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
