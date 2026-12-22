@@ -203,10 +203,16 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 ## Måste göras före släpp
 
-- Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till höger i Awards.
+- Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till höger i Achievements (hette förut Awards, i koden fortfarande `AWARDS`).
 - Ta bort `noindex` i `app/index.html`.
 - Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
 - Ljud, musik och prestanda är inte testade på riktiga telefoner.
+
+## Listan: att bygga i ett svep
+
+Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
+
+(tom just nu)
 
 ## Idéer och öppna frågor
 
