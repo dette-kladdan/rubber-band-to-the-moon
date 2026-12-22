@@ -212,7 +212,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Byt plats på flygplan och väderballonger.** Ägaren tycker att flygplanen kommer för tidigt och vill ha ordningen fåglar, drönare, väderballonger, flygplan. Tänk på: höjderna i `FOE`, ordningen i `KINDS` styr också Ram nose (sex nivåer per hinder, priser i `RAMCOST`), och gamla sparfiler ska behålla sina nivåer. Se även uppdrag, bedrifter och `m_*` i `PERKS`.
 
 ## Idéer och öppna frågor
 
