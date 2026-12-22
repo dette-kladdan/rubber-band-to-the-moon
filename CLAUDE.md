@@ -238,7 +238,38 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget härifrån förrän ägaren säger till, och stäm av hur det ska fungera först. "Bygg listan" gäller bara bygglistan ovanför.
 
-**Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden)
+**Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan, ska tänkas igenom innan något byggs)
+
+Så här vill ägaren ha det:
+- **Första världen: jorden till månen.** Månen är målet och slutet på varvet. Allt efter månen (planeterna, solsystemets kant) ska bort.
+- **Sedan börjar spelet om på månen**, med samma spel men ny grafik och nya hinder. Man behåller stjärnstoft och det man har gjort med sina Rebirth.
+- **Realistiskt upp till månen, skojigt och påhittat efter.** På månen kommer ufon, utomjordingar och hittepådjur i stället för fåglar.
+- **Längre väg till månen än i dag**, för att den är slutet. Ägaren har inte sagt hur lång. Bottarna behöver nu ungefär 3,5 till 4,5 timmar. Assistentens gissning är det dubbla.
+- **Mer händelserikt på vägen, särskilt i rymden**: flera miljöombyten och fler sorters hinder. Ägaren tycker att det går väldigt fort från rymden till månen och att det mest är satelliter.
+
+Så ser det ut i dag:
+- Från rymdens kant till månen är det 1 620 u, alltså 40 % av hela vägen till månen, men där finns bara två hinder: satelliter (från 51 km) och asteroider (från 171 km). Kometer och isblock kommer först efter månen.
+- Efter månen ligger 41 milstolpar, hindren komet och isblock, tio saker att låsa upp ("More ..."), några bedrifter och alla stora smällar (`TIERS`: jorden går i bitar först vid Mars avstånd).
+
+Förslag på realistiska zoner från rymden till månen, inget är bestämt:
+- **Låg bana** (100 till 850 km): norrsken, rymdstationen med solpaneler och astronauter.
+- **Skrotbältet** (cirka 850 till 3 000 km): moln av rymdskrot, skruvar, raketsteg och gamla satelliter.
+- **Strålningsbältet** (3 000 till 20 000 km): solstorm som skakar och stör sikten.
+- **Satellitringen** (20 000 till 36 000 km): stora tv-satelliter på rad.
+- **Tomma rymden** (till 330 000 km): meteorskurar och Apollodelar.
+- **Månens närhet**: damm, stenar från kratrar och månlandare. Landningen på månen blir finalen.
+
+Att bestämma innan bygget:
+- Får man något eget för att nå månen, och väljer man själv när man byter värld? Kan man gå tillbaka till jorden?
+- Vad börjar om på månen: mynt och uppgraderingar som vid en Rebirth, och räknas höjden från noll? Vad är målet där, och hur många världar ska det bli?
+- Hur blir vägen längre utan att bli seg: dyrare uppgraderingar, fler Rebirth eller fler steg? **Vägen till första Rebirth rörs inte.**
+- Vart tar de saker som i dag låses upp efter månen vägen, och ska de stora smällarna flyttas ner så att de syns före månen eller sparas till månvärlden? Ägaren vill att de ska locka uppåt.
+- Undertiteln "and Beyond" passar bra: det är månvärlden.
+- Spara den nuvarande versionen som en git-tagg innan solsystemet tas bort, och bestäm vad som händer med sparningar som redan är förbi månen.
+
+Bygg i steg: först zonerna mellan rymden och månen (nytta direkt, inget tas bort), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
+
+**Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
 
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
 - **Asteroidfält** att väja igenom (förslag).
