@@ -95,6 +95,11 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 .ti #t-3{animation:stiga .8s .4s both cubic-bezier(.3,1.5,.5,1)}@keyframes stiga{0%{opacity:0;transform:translateY(120px)}}
 .ti #t-4{animation:upp .5s .9s both ease-out}.ti #t-ball{animation:gung 3.2s 1.2s infinite ease-in-out}@keyframes gung{50%{transform:translateY(-7px) rotate(9deg)}}#t-ball{transform-box:fill-box;transform-origin:center}
 .ti #play{animation:upp .5s 1s both,puls 1.5s 1.5s infinite ease-in-out}@keyframes puls{50%{opacity:.55}}.ti .tw{animation:puls 2.4s infinite}}
+/* Pilen som visar att det finns mer längre ner i en meny */
+#acts{position:relative}#down{position:absolute;left:0;right:0;bottom:100%;padding:34px 0 10px;margin-bottom:10px;display:grid;place-items:center;pointer-events:none;background:linear-gradient(#fffdf600,#fffdf6 85%)}
+#down button{pointer-events:auto;min-height:44px;min-width:56px;border-radius:22px;padding:0 16px;background:var(--ink);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;gap:9px}#down .hot{background:#2f8f5b}
+@media(prefers-reduced-motion:no-preference){#down svg{animation:hopp 1.1s infinite ease-in-out}@keyframes hopp{50%{transform:translateY(5px)}}}
+.ny{display:inline-block;font:400 13px/20px "Lilita One",sans-serif;background:var(--red);color:#fff;border-radius:10px;padding:0 8px;vertical-align:2px}
 [hidden]{display:none!important}
 </style></head><body>
 <canvas id="c" aria-label="Game"></canvas>
@@ -102,7 +107,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <div id="right"><div class="pill"><i class="coin"></i><span id="money">0</span></div><button id="gear" class="pill" aria-label="Settings"><svg width="24" height="24" viewBox="-12 -12 24 24"><g fill="#fff"><circle r="7.6"/><g id="tooth"><rect x="-2.3" y="-11" width="4.6" height="22" rx="1.3"/></g><use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/></g><circle r="3.3" fill="#23233f"/></svg></button></div></div>
 <div id="start"><p id="hint"></p><button id="open">Workshop</button></div>
 <div id="sheet" hidden><div id="head"><h2 id="where"></h2><div class="pill" id="purse"></div></div><h2 id="title"></h2><p id="sub"></p><div id="earn"><div id="total"><i class="coin"></i><span id="sum"></span></div><div id="parts"></div></div>
-<div id="acts"><button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3L6 11L14 19" fill="none" stroke="#23233f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button></div>
+<div id="acts"><button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3L6 11L14 19" fill="none" stroke="#23233f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button><div id="down" hidden><button></button></div></div>
 <div id="tabs"><button id="tab-up"></button><button id="tab-rb"></button><button id="tab-qu"></button><button id="tab-ms"></button><button id="tab-ac"></button><div class="soon" id="tab-soon"><b>???</b><span>More menus open after your first rebirth.</span></div></div>
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="quests" class="pane list" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
 <button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
@@ -337,7 +342,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{}};
+ fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -397,7 +402,8 @@ function questHTML(){ const sp=spent();return (sp?`<p class="more">+${questPct()
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:6,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg}};
+ S={...structuredClone(fresh),...d,v:6,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
+ if(!d.seen)for(const u of [...UPS,...PERKS])if(u.at&&opened(u))S.seen[u.id]=1;
  if((d.v||1)<3){ // före omstarterna: betala tillbaka det som flyttats eller bytt plats
   if(!d.v)lv.ram*=3;S.life=S.best;if(d.won)S.best=S.life=Math.max(S.best,MOON);S.st.runs=S.runs;
   for(let l=6;l<lv.ram;l++)S.money+=Math.round(30*1.75**l);lv.ram=Math.min(lv.ram,6);
@@ -660,8 +666,23 @@ const PANES=['shop','reb','quests','miles','ach'],TABS=['up','rb','qu','ms','ac'
 // paged: en meny är öppen som egen skärm. Annars visas resultatet och knapparna till menyerna
 let tab='up',sure=0,paged=false;
 // Telefonens bakåtknapp stänger menyn i stället för spelet
-function openPage(t){tab=t;paged=true;sure=0;try{if(!history.state?.page)history.pushState({page:1},'')}catch{}ui();$(PANES[TABS.indexOf(t)]).scrollTop=0}
-function closePage(){paged=false;sure=0;if(mode=='shop')ui()}
+function openPage(t){tab=t;paged=true;sure=0;nya=new Set([...UPS,...PERKS].filter(isNew).map(u=>u.id));try{if(!history.state?.page)history.pushState({page:1},'')}catch{}ui();$(PANES[TABS.indexOf(t)]).scrollTop=0;below()}
+// Nyss upplåst och inte sett än. S.seen = det som har varit synligt på skärmen, nya = det som har märket NEW så länge menyn är öppen
+let nya=new Set();
+const isNew=u=>!!u.at&&opened(u)&&!(u.kind&&!seen(u.kind))&&!(u.id in S.lv?S.lv:S.pk)[u.id]&&!S.seen[u.id];
+// Pilen längst ner: syns så länge det finns mer nedanför, och säger vad man missar
+let nextDown=null;
+function below(){const d=$('down'),p=$(PANES[TABS.indexOf(tab)]);nextDown=null;if(!paged||mode!='shop'){d.hidden=true;return}
+ const slut=p.scrollHeight-p.scrollTop-p.clientHeight<14,end=p.getBoundingClientRect().bottom-(slut?0:46),under=b=>b.getBoundingClientRect().bottom>end+6;
+ for(const id of nya){const b=p.querySelector('#up-'+id);if(b&&!under(b))S.seen[id]=1}
+ d.hidden=slut;if(d.hidden)return;
+ const q=x=>[...p.querySelectorAll(x)].filter(under),ny=q('[data-buy]').filter(b=>nya.has(b.dataset.buy)&&!S.seen[b.dataset.buy]),can=q('[data-buy]:not([disabled])'),get=q('[data-claim],[data-quest],[data-mile]:not(.all)'),l=ny.length?ny:can.length?can:get,
+  txt=ny.length?`${ny.length} new below`:can.length?`${can.length} more you can afford`:get.length?`${get.length} more to claim`:'';nextDown=l[0]||null;
+ const b=d.firstChild,h=txt+'<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M3 3L10 10L17 3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ b.className=txt?'hot':'';b.setAttribute('aria-label',txt||'Scroll down');if(b.dataset.t!=txt||!b.firstChild){b.dataset.t=txt;b.innerHTML=h}}
+for(const k of PANES)$(k).addEventListener('scroll',below,{passive:true});addEventListener('resize',below);
+$('down').onclick=e=>{e.stopPropagation();const p=$(PANES[TABS.indexOf(tab)]),r=p.getBoundingClientRect(),n=nextDown?.getBoundingClientRect();p.scrollBy({top:n?n.bottom-r.bottom+90:r.height*.7,behavior:calm?'auto':'smooth'})};
+function closePage(){if(paged)save();paged=false;sure=0;if(mode=='shop')ui()}
 addEventListener('popstate',()=>{if(paged)closePage()});
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>S.reb?AWARDS.filter(ready).length:0;
@@ -671,13 +692,13 @@ function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=mi
  if(!shop)return;
  $('sheet').classList.toggle('full',paged);PANES.forEach((k,i)=>$(k).hidden=!paged||tab!=TABS[i]);
  $('tab-ac').hidden=!S.reb;$('tab-qu').hidden=S.reb<2;$('tab-soon').hidden=S.reb>1;$('tab-soon').classList.toggle('half',S.reb==1);$('tab-soon').lastChild.textContent=S.reb?'Opens after your second rebirth':'More menus open after your first rebirth.';
- if(!paged){const can=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&S.money>=price(u)).length,put=(t,name,txt,b)=>$('tab-'+t).innerHTML=(t=='up'?`<img alt="" src="${ridePic()}">`:'')+`<span>${name}<small>${txt}</small></span>`+(b?'<em class="bang">!</em>':'');
-  put('up','Upgrades',can?`You can afford ${can}`:'Fly for more coins');put('rb','Rebirth',canReb()?`${DUST}${num(rebGain())} ready`:`${DUST}${num(S.dust)} stardust`,canReb());put('qu','Quests',qr?'Ready to claim':'Daily and weekly',qr);put('ms','Milestones',mr?`${mr} to claim`:`${Object.keys(S.paid).length} found`,mr);put('ac','Achievements',n?`${n} to claim`:`${Object.keys(S.ach).length} claimed`,n);return}
+ if(!paged){below();const fräsch=UPS.filter(isNew).length,can=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&S.money>=price(u)).length,put=(t,name,txt,b)=>$('tab-'+t).innerHTML=(t=='up'?`<img alt="" src="${ridePic()}">`:'')+`<span>${name}<small>${txt}</small></span>`+(b?'<em class="bang">!</em>':'');
+  put('up','Upgrades',fräsch?`${fräsch} new to try!`:can?`You can afford ${can}`:'Fly for more coins');put('rb','Rebirth',canReb()?`${DUST}${num(rebGain())} ready`:`${DUST}${num(S.dust)} stardust`,canReb());put('qu','Quests',qr?'Ready to claim':'Daily and weekly',qr);put('ms','Milestones',mr?`${mr} to claim`:`${Object.keys(S.paid).length} found`,mr);put('ac','Achievements',n?`${n} to claim`:`${Object.keys(S.ach).length} claimed`,n);return}
  $('where').textContent={up:'Upgrades',rb:'Rebirth',qu:'Quests',ms:'Milestones',ac:'Achievements'}[tab];$('purse').innerHTML=tab=='up'?COIN+num(S.money):DUST+num(S.dust);
- const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y}
+ const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y;below()}
 // Kortet avslöjar aldrig hur många nivåer som finns, varken med siffra eller stapel. Först när allt är köpt står det Max
 const card=(u,l,cash,icon)=>{const full=l>=u.max,shop=shut(u),lock=!shop&&lockTxt(u),p=price(u);
- return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||shop||cash<p?'disabled':''} ><b>${u.name} ${l?`<small>Level ${l}</small>`:''}</b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
+ return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||shop||cash<p?'disabled':''} ><b>${u.name} ${l?`<small>Level ${l}</small>`:nya.has(u.id)?'<i class="ny">NEW</i>':''}</b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
 // Minus och plus: kör på en lägre nivå än man har köpt, gratis och när som helst
 const perk=u=>{const l=S.pk[u.id],b=card(u,l,S.dust,DUST);if(!l||u.fixed)return b;const n=pk(u.id),q=(d,t,w)=>`<button data-use="${u.id}" data-d="${d}" aria-label="${w} ${u.name}" ${n+d<0||n+d>l?'disabled':''}>${t}</button>`;return `<div class="perk">${b}<div class="use">${q(-1,'−','Lower')}<span>${n?`Using ${n} of ${l}`:'Off'}</span>${q(1,'+','Raise')}</div></div>`};
 let popped=false;
@@ -761,7 +782,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=107,BUILT='22 Dec 2026, 20:38';
+const VERSION=108,BUILT='22 Dec 2026, 20:52';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};

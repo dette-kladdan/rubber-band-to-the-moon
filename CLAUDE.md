@@ -162,6 +162,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Achievements öppnas vid första Rebirth och Quests vid andra** (ägarens idé), så att första livet är enkelt och varje Rebirth öppnar något nytt. I menyn visas en ruta med ??? så länge. Inget räknas i förväg: `S.st` nollas vid första Rebirth, så Achievements börjar på noll då (ägarens beslut, en hög att hämta provades först). Milestones syns från början.
 
+**Pilen i menyerna** (`below()`, `#down`): syns så länge det finns mer nedanför, och säger vad man missar: nya saker, sådant man har råd med eller belöningar att hämta. Nyss upplåsta saker har märket NEW tills de har synts på skärmen (`S.seen`).
+
 **Betygsskylten:** efter första Rebirth ber spelet en enda gång om ett betyg på Google Play (`askRate()`, `S.asked`). Den har en knapp och ett litet kryss i hörnet. Den kan visas igen från fuskmenyn. Spelet finns inte på Google Play än: fyll i `PLAY` med adressen till spelets sida när det gör det. Ge aldrig belöning för betyg och fråga inte först om spelaren gillar spelet, det är emot Googles regler.
 
 **Menyerna är egna skärmar:** efter en flygning visas resultatet, Launch again och en stor knapp per meny (`#tabs`). Varje meny öppnas i helskärm (`openPage()`, klassen `full`) med rubrik och pengar överst, listan i mitten, och tillbakaknapp (till vänster) och Launch fast längst ner. Ägaren spelar med en hand, så det man trycker på ofta ska gå att nå med tummen längst ner. Telefonens bakåtknapp stänger menyn. Ägaren tyckte att listan förut var för liten, man såg bara 2,5 uppgraderingar.
@@ -220,11 +222,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Tydligt att man kan scrolla i menyerna.** Ägaren missade en ny uppgradering längst ner i Upgrades. Förslag:
-  - En mjuk skugga och en liten studsande pil i nederkanten så länge det finns mer nedanför. Den försvinner när man är längst ner, och ett tryck på den scrollar ner.
-  - Pilen säger till om något nedanför är nytt eller går att köpa, till exempel "1 more you can afford".
-  - Nyss upplåsta saker får märket NEW tills man har sett dem.
-  - Samma sak i alla helskärmsmenyer (Rebirth, Milestones, Achievements). Kolla på 320 och 360 px breda skärmar.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
@@ -239,6 +237,7 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Annat**
 
+- **Tomte som samlar mynt när man inte spelar** (ägarens idé). Köps för stjärnstoft längre fram i spelet. Ägaren har bestämt: det ska vara marginellt, bara en liten bonus när man kommer tillbaka efter ett tag. Tomten går att uppgradera så att den tjänar mer. Den samlar i högst 24 timmar, sedan är säcken full. Förslag: visa vad den har samlat när man startar spelet, och låt mynten följa hur bra man flyger. Telefonens klocka går att ställa fram, men med taket och den lilla bonusen gör det inte så mycket.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 
