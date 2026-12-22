@@ -232,7 +232,11 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Booster rocket ska följa motorn** (ägarens idé). I dag ger den en fast skjuts per nivå (`boostU()`, 50 u på nivå 1). I stället ska skjutsen vara en procent av motorstyrkan, så att den växer när man köper Engine. Ägaren sa 1 %. Att tänka på:
+  - Motorns dragkraft och toppfart skiljer bara cirka 1,8 till 2,8 gånger mellan nivå 1 och 30, så procent av dem märks inte. Räkna i stället på hur långt motorn orkar på en full tank (ungefär toppfart gånger tanktid, i u).
+  - Kortet är missvisande i dag: det visar 50 u räknat från marken (51 m), men uppe vid 10 km är samma skjuts ungefär 1,3 km. Visa procenten på kortet, och gärna vad det blir i höjd där man brukar vara.
+  - 1 % på nivå 1 blir ungefär 10 u, alltså en femtedel av dagens skjuts. 5 % per nivå är ungefär lika mycket som nu när den låses upp. **Fråga ägaren om procenten innan bygget.**
+  - Taket på 70 % av rekordet, reservraketerna (35 %) och bottarna ska stämma efteråt. Mät resan till månen före och efter.
 
 ## Idélistan: kanske senare
 
