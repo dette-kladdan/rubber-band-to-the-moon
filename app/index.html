@@ -535,7 +535,8 @@ if(pk('pet')){pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=nul
     if(CRY[i.k]){cry(i.k,soft);wreck(i,.15+soft*.4);say(soft>.5?'Squawk!':'Tweet!',i.x,i.y+1)}else say(soft?'Bump!':'Ouch!',P.x,P.y+1,soft?'#fff':'#ff8a7a')}
   }}
  items=items.filter(i=>!i.dead&&i.y>cam-6);
- const hu=H/PX;cam=lerp(cam,P.y-hu*(P.vy<-12?.6:.34),1-Math.exp(-dt*7));cam=Math.max(-7,clamp(cam,P.y-hu*.78,P.y-hu*.2));
+ // Uppåt ligger skeppet i den nedre delen av skärmen, så att man hinner se vad som kommer. Tillägget motverkar att kameran släpar efter i hög fart
+ const hu=H/PX;cam=lerp(cam,P.y-hu*(P.vy<-12?.6:.31)+clamp(P.vy,0,60)*.1,1-Math.exp(-dt*7));cam=Math.max(-7,clamp(cam,P.y-hu*(P.vy>0?.6:.78),P.y-hu*.2));
  // I sidled följer kameran först när farkosten lämnar mitten av skärmen
  {const d=P.x-camX,o=Math.abs(d)-V*.38;if(o>0)camX=clamp(camX+Math.sign(d)*o*(1-Math.exp(-dt*3.2)),V-R,R-V)}fill();
  if(P.y-REST>=END-1)end(true);
