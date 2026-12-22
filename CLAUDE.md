@@ -166,7 +166,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Pilen i menyerna** (`below()`, `#down`): syns så länge det finns mer nedanför, och säger vad man missar: nya saker, sådant man har råd med eller belöningar att hämta. Nyss upplåsta saker har märket NEW tills de har synts på skärmen (`S.seen`).
 
-**Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt medan man är borta. Det ska vara marginellt: en full säck efter 24 timmar är värd en halv flygning till livets bästa höjd per nivå (`gnomeFull()`), och sedan är det stopp. Bara uppehåll på minst en halvtimme räknas. Han står vid stugan, och en ruta visar vad han har samlat.
+**Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt medan man är borta. Det ska vara marginellt: en full säck efter 24 timmar är värd en halv flygning till livets bästa höjd per nivå (`gnomeFull()`), och sedan är det stopp. Bara uppehåll på minst en halvtimme räknas. Han står vid stugan. Har han samlat något hoppar han med ett utropstecken tills man trycker på honom (`#gnome`, en osynlig knapp över honom, och `collect()`), och då flyger mynten till myntmätaren. Ingen ruta, det ville ägaren inte ha. Värdet räknas på tomtens nivå när han samlade (`S.sackL`).
 
 **Undo all purchases** (`undoPerks()`, ägarens idé) längst ner i Rebirth-menyn ger tillbaka allt stjärnstoft man har handlat för. Det kostar en reklamfilm, är gratis med Remove ads och har ingen gräns. Den frågar en gång till först. Piggy bank och Old blueprints betalar vid Rebirth, så vid nästa Rebirth räknas högst den nivå man hade vid återställningen (`S.held`, `atReb()`), annars kunde man byta till dem precis innan. Fuskmenyns knapp har ingen sådan spärr.
 
@@ -245,12 +245,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Tomten hoppar med ett utropstecken, och man trycker på honom för att hämta mynten** (ägarens idé). I stället för rutan som kommer upp av sig själv när man öppnar spelet (`#gnome`, `away()`). Att tänka på:
-  - Han står vid stugan (-4,6 u) och hoppar, med ett utropstecken över huvudet, så länge det finns något i säcken från ett uppehåll. Utan något att hämta står han stilla som nu.
-  - Trycket får inte börja dra i slangbellan, och ytan ska vara stor nog för en tumme (minst 48 px). Kolla att han syns på smala skärmar när man står på marken.
-  - När man trycker: mynten sprutar ur säcken och flyger upp till myntmätaren, summan visas som text ("+1,240") och ljudet spelas. Är säcken full (24 timmar) står det också.
-  - Mynten ligger kvar tills man hämtar dem, och säcken fylls på till taket. Ingen ruta och inget som stoppar spelet.
-  - Med lugna rörelser (`calm`) hoppar han inte, men utropstecknet syns.
+(tom just nu)
 
 ## Idélistan: kanske senare
 

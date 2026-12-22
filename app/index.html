@@ -80,8 +80,9 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #set-t{margin:2px 0 0;padding:12px 14px;background:#dff1f3;border-radius:16px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font:800 16px/1.25 Nunito,sans-serif}#set-t dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 #set-up{height:54px;border-radius:18px;background:#2f8f5b;color:#fff;font-size:20px;box-shadow:0 4px 0 #1f6640}#ver{margin:4px 0 0;text-align:center;font:700 14px/1.4 Nunito,sans-serif;color:#5d5b6b;min-height:4.2em}
 #rate{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:end center;padding:16px 16px calc(16px + var(--sb))}#rate>div{position:relative;width:100%;max-width:420px;background:var(--paper);border-radius:26px;padding:22px 18px 18px;text-align:center}#rate h2{margin:10px 0 6px;font-size:28px;line-height:1.05}#rate p{margin:0 0 16px;font-size:16px}#rate button{display:block;width:100%;height:56px;border-radius:18px;font-size:22px;background:#2f8f5b;color:#fff;box-shadow:0 4px 0 #1f6640}#rate #rate-no{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;box-shadow:none}#stars{display:block;margin:auto}
-#gnome{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:end center;padding:16px 16px calc(16px + var(--sb))}#gnome>div{position:relative;width:100%;max-width:420px;background:var(--paper);border-radius:26px;padding:22px 18px 18px;text-align:center}#gnome h2{margin:10px 0 6px;font-size:28px;line-height:1.05}#gnome p{margin:0 0 16px;font-size:16px}#gnome button{display:block;width:100%;height:56px;border-radius:18px;font-size:22px;background:#2f8f5b;color:#fff;box-shadow:0 4px 0 #1f6640}#gnome #gnome-no{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;box-shadow:none}#stars{display:block;margin:auto}#gnome img{display:block;width:150px;height:130px;margin:0 auto}#gnome p b{font:400 34px/1.2 "Lilita One",sans-serif;display:block}
-#when .coin,#gnome .coin{vertical-align:-3px;margin-right:6px}
+#gnome{position:fixed;z-index:1;width:96px;height:112px;margin:-96px 0 0 -52px;background:none;border-radius:24px;padding:0;touch-action:none}
+#stars{display:block;margin:auto}
+#when .coin{vertical-align:-3px;margin-right:6px}
 #when{text-align:left;font:700 15px/1.35 Nunito,sans-serif;background:#ffffff14;border-radius:12px;padding:4px 12px 12px}#when h3{margin:12px 0 2px;font:400 18px "Lilita One",sans-serif;color:var(--sun)}#when div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}#when div.no{opacity:.62}#when em{font-style:normal;text-align:right;flex:none}#when .me{background:#2f8f5b;border-radius:8px;padding:4px 10px;margin:10px 0 0;opacity:1}
 #set-ok{height:54px;border-radius:18px;background:var(--red);color:#fff;font-size:22px;box-shadow:0 4px 0 #8d1f19;margin-top:4px}
 @media(max-height:540px){#sheet:not(.full){display:block;overflow-y:auto}#sheet:not(.full) #acts{position:sticky;top:0;z-index:3}.ride{position:static}}
@@ -116,7 +117,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="quests" class="pane list" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
 <button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
 <div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><dl id="set-t"></dl><button id="set-up" hidden></button><button id="set-ok">Done</button><p id="ver"></p></div></div>
-<div id="gnome" hidden role="dialog" aria-modal="true" aria-labelledby="gnome-h"><div><img alt="" id="gnome-i"><h2 id="gnome-h">Your gnome kept busy!</h2><p id="gnome-p"></p><button id="gnome-ok">Collect</button></div></div>
+<button id="gnome" hidden aria-label="Collect coins from the gnome"></button>
 <div id="rate" hidden role="dialog" aria-modal="true" aria-labelledby="rate-h"><div><button id="rate-no" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14" stroke="#6b6978" stroke-width="3.4" stroke-linecap="round"/></svg></button><svg id="stars" width="200" height="40" viewBox="-23 -23 230 46" aria-hidden="true"><defs><path id="star" d="M0 -20L5.9 -8.1L19 -6.2L9.5 3.1L11.8 16.2L0 10L-11.8 16.2L-9.5 3.1L-19 -6.2L-5.9 -8.1Z"/></defs><g fill="#ffc933" stroke="#e79a16" stroke-width="3" stroke-linejoin="round"><use href="#star" x="0"/><use href="#star" x="46"/><use href="#star" x="92"/><use href="#star" x="138"/><use href="#star" x="184"/></g></svg><h2 id="rate-h">Your first rebirth!</h2><p id="rate-p"></p><button id="rate-yes">Rate on Google Play</button></div></div>
 <button id="intro" hidden aria-label="Dettzon Games presents Snap to the Moon and Beyond. Tap to play">
 <span id="title-s"><svg viewBox="0 0 340 345" aria-hidden="true"><g fill="#fff" opacity=".85"><circle class="tw" cx="110" cy="131" r="1"/><circle cx="192" cy="221" r="1"/><circle cx="36" cy="10" r="1"/><circle cx="195" cy="257" r="1.3"/><circle class="tw" cx="20" cy="89" r="1.8"/><circle cx="264" cy="160" r="1.3"/><circle cx="78" cy="30" r="1.3"/><circle cx="99" cy="-11" r="1.8"/><circle class="tw" cx="123" cy="115" r="1"/><circle cx="74" cy="134" r="1.3"/><circle cx="311" cy="166" r="1"/><circle cx="300" cy="148" r="1.8"/><circle class="tw" cx="188" cy="235" r="1"/><circle cx="81" cy="102" r="1.3"/><circle cx="133" cy="21" r="1.8"/><circle cx="143" cy="-21" r="1.3"/><circle class="tw" cx="283" cy="135" r="1.8"/><circle cx="89" cy="187" r="1.3"/><circle cx="296" cy="123" r="1.3"/><circle cx="221" cy="58" r="1"/><circle class="tw" cx="146" cy="108" r="1"/><circle cx="31" cy="-1" r="1.3"/><circle cx="310" cy="119" r="1.8"/><circle cx="263" cy="217" r="1.8"/><circle class="tw" cx="165" cy="50" r="1.8"/><circle cx="90" cy="10" r="1.3"/><circle cx="93" cy="299" r="1.3"/><circle cx="131" cy="70" r="1.3"/><circle class="tw" cx="213" cy="277" r="1.3"/><circle cx="314" cy="261" r="1"/><circle cx="155" cy="27" r="1"/><circle cx="107" cy="118" r="1.8"/><circle class="tw" cx="305" cy="97" r="1"/><circle cx="159" cy="66" r="1.3"/><circle cx="225" cy="-11" r="1"/><circle cx="172" cy="18" r="1.3"/><circle class="tw" cx="335" cy="143" r="1"/><circle cx="155" cy="123" r="1.3"/><circle cx="68" cy="186" r="1.8"/><circle cx="338" cy="15" r="1.3"/><circle class="tw" cx="306" cy="74" r="1.3"/><circle cx="139" cy="45" r="1.3"/><circle cx="185" cy="282" r="1"/><circle cx="159" cy="269" r="1"/><circle class="tw" cx="176" cy="-2" r="1.3"/><circle cx="76" cy="162" r="1.3"/></g><g font-family="Lilita One,Arial Black,sans-serif" text-anchor="middle">
@@ -357,7 +358,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,gnomeAt:0,held:null};
+ fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackL:0,gnomeAt:0,held:null};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -858,20 +859,28 @@ function dev(held){const e=$('dev');$('when').hidden=true;e.hidden=false;e.scrol
   if(/^s\d+$/.test(k)){if(ask!=k){ask=k;return point()}ask='';if(loadSlot(k.slice(1)))e.hidden=true;return}
   if(ask){ask='';point()}
   if(k=='when'){const w=$('when');w.hidden=!w.hidden;if(!w.hidden)w.innerHTML=whenHTML();return}
-  if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='perks'){const g=undoPerks(true);point(g?`Rebirth purchases undone. You got ${num(g)} stardust back.`:'No rebirth purchases to undo.');e.scrollTop=0}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sack=SACKMAX;sackNew=true;e.hidden=true}if(k=='max')for(const u of UPS)S.lv[u.id]=u.max;if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
+  if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='perks'){const g=undoPerks(true);point(g?`Rebirth purchases undone. You got ${num(g)} stardust back.`:'No rebirth purchases to undo.');e.scrollTop=0}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sack=SACKMAX;S.sackL=S.pk.gnome;e.hidden=true}if(k=='max')for(const u of UPS)S.lv[u.id]=u.max;if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
   if(k=='wipe'){if(!wipe){wipe=1;x.target.textContent='Tap again to wipe everything';return}S=structuredClone(fresh);devU=0;x.target.textContent='Reset all progress';e.hidden=true;save();reset();return}
   if(k=='close')e.hidden=true;save();ui()}}
 $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn').hidden=true;$('sub').hidden=false;$('dbl').hidden=true;$('sub').textContent='Your ride: '+RIDES[S.lv.motor];mode='shop';ui()};
 // Inställningar: spelet står still så länge rutan är öppen
-const paused=()=>!$('set').hidden||!$('rate').hidden||!$('gnome').hidden||!$('dev').hidden;
+const paused=()=>!$('set').hidden||!$('rate').hidden||!$('dev').hidden;
 // Tomten samlar mynt medan man är borta: S.sack = timmar i säcken, högst SACKMAX. En full säck är värd en halv flygning per nivå, räknat på livets bästa höjd.
 // S.gnomeAt = när spelet senast var igång. Bara uppehåll på minst en halvtimme räknas
-const SACKMAX=24,SACKMIN=.5,gnomeFull=l=>Math.round(.5*l*heightPay(Math.max(S.life,units(100)))*STAT.mult()),gnomePay=()=>Math.round(gnomeFull(S.pk.gnome)*S.sack/SACKMAX);
-let sackNew=false,sackAt=0;
-function away(){const n=+today(),h=(n-(S.gnomeAt||n))/36e5;S.gnomeAt=n;if(h>=SACKMIN&&S.pk.gnome){S.sack=Math.min(SACKMAX,S.sack+h);sackNew=true;save()}
- if(!sackNew||mode!='ready'&&mode!='shop'||paused()||introOn())return;sackNew=false;sackAt=performance.now()+500;
- $('gnome-i').src=gnomePic(S.sack/SACKMAX);$('gnome-p').innerHTML=`<b>${COIN}+${num(gnomePay())}</b>${S.sack>=SACKMAX?'The sack is full! It holds 24 hours of coins.':`${span(S.sack*3600)} of coins in the sack.`}`;$('gnome').hidden=false}
-$('gnome').onclick=e=>{if(performance.now()<sackAt||!e.target.closest('button'))return;S.money+=gnomePay();S.sack=0;sackNew=false;save();$('gnome').hidden=true;audio();[0,1,2,3].forEach(i=>setTimeout(()=>beep(700+i*150,740+i*150,.12,'triangle',.18),i*70));ui()};
+const SACKMAX=24,SACKMIN=.5,gnomeFull=l=>Math.round(.5*l*heightPay(Math.max(S.life,units(100)))*STAT.mult()),gnomePay=()=>Math.round(gnomeFull(Math.min(S.pk.gnome,S.sackL||S.pk.gnome))*S.sack/SACKMAX);
+// S.sackL = tomtens nivå när han samlade, så att man inte kan höja honom precis innan man hämtar
+function away(){const n=+today(),h=(n-(S.gnomeAt||n))/36e5;S.gnomeAt=n;if(h>=SACKMIN&&S.pk.gnome){S.sack=Math.min(SACKMAX,S.sack+h);S.sackL=S.pk.gnome;save()}}
+// Har han något hoppar han med ett utropstecken tills man trycker på honom. Knappen (#gnome) är osynlig och ligger över honom, så att man inte drar i slangbellan
+const GNOMEX=-4.6,GNOMEY=-.75,sackReady=()=>S.sack>0&&S.pk.gnome>0&&gnomePay()>0;
+let loot=[],lootAt=0;
+function gnomeSpot(){const b=$('gnome'),on=mode=='ready'&&sackReady()&&!introOn();if(b.hidden==on)b.hidden=!on;if(on){b.style.left=(W/2+(GNOMEX-camX)*PX)*scale+'px';b.style.top=(H-(GNOMEY-cam)*PX)*scale+'px'}}
+function drawGnome(){const on=sackReady(),h=on&&!calm?Math.abs(Math.sin(time*5.5)):0;at(GNOMEX,GNOMEY,()=>{E(-6,2,22-h*6,4-h,'#23233f33');c.translate(0,-h*17);const q=on&&!calm?1+.09*(h-.5):1;c.scale(1/q,q);gnome(Math.max(.15,S.sack/SACKMAX));
+ if(on){const p=calm?1:1+.08*Math.sin(time*11);c.translate(0,-70);c.scale(p,p);Q('#ffc933',[-6,12],[6,12],[0,22]);E(0,0,15,15,'#ffc933');E(0,0,12.5,12.5,'#fffdf6');B('#e8473d',-2.6,-9,5.2,11,2.4);E(0,6,2.9,2.9,'#e8473d')}},0,1.15)}
+function collect(){if(!sackReady())return;const n=gnomePay(),full=S.sack>=SACKMAX;S.money+=n;S.sack=0;save();audio();say('+'+num(n),GNOMEX,3.4,'#ffc933');if(full)say('The sack was full!',GNOMEX,1.6);
+ if(!calm)for(let i=0;i<18;i++)loot.push({t:-i*.035,x:rnd(-46,46),y:rnd(50,120)});puff(GNOMEX-1,.6,10,'#ffc933',5);for(let i=0;i<5;i++)setTimeout(()=>beep(700+i*130,740+i*130,.12,'triangle',.18),i*70);ui()}
+// Mynten ur säcken hoppar först upp och flyger sedan till myntmätaren
+function drawLoot(dt){if(!loot.length)return;const x0=W/2+(GNOMEX-1-camX)*PX,y0=H-(.2-cam)*PX,x1=W-120,y1=28+safeT;for(const l of loot){l.t+=dt;if(l.t<0)continue;const k=Math.min(1,l.t/.85),q=k*k*(3-2*k),ax=x0+l.x,ay=y0-l.y;const u=1-q;c.save();c.translate(u*u*x0+2*u*q*ax+q*q*x1,u*u*y0+2*u*q*(ay-90)+q*q*y1);c.scale(Math.cos(l.t*9),1);E(0,0,10,10,'#d18a10');E(0,0,8,8,'#ffc933');c.restore()}loot=loot.filter(l=>l.t<.85)}
+$('gnome').onclick=collect;
 // Skylten som ber om ett betyg, en enda gång, efter första Rebirth. PLAY = spelets sida på Google Play, fylls i när spelet finns där.
 // Googles regler: fråga inte först om spelaren gillar spelet, och ge ingen belöning för ett betyg
 const PLAY='';let rateAt=0,rated=false;
@@ -879,7 +888,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=118,BUILT='23 Dec 2026, 00:08';
+const VERSION=120,BUILT='23 Dec 2026, 00:13';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -932,7 +941,6 @@ function fir(x,h,dark){at(x,0,()=>{const w=h*PX*.2,t=h*PX;B('#6b4630',-5,-t*.12,
 // Tomten med sin säck, f = hur full den är (0 till 1)
 function gnome(f){if(f>0){const w=7+6*f,h=8+7*f;E(-19,-h+2,w,h,'#b98a55');E(-19,-h*2+3,4,3,'#a07443');L('#7a5532',2,[-23,-h*2+5],[-15,-h*2+5]);E(-19,-h+2,4.5,4.5,'#ffc933')}
  E(-5,0,6,3.5,'#23233f');E(5,0,6,3.5,'#23233f');Q('#3f6fa8',[-10,-1],[-7,-19],[7,-19],[10,-1]);E(0,-22,8,7,'#f3c7a0');Q('#fffdf6',[-9,-21],[-6,-10],[0,-4],[6,-10],[9,-21]);E(-3,-24,1.3,1.6,'#23233f');E(3,-24,1.3,1.6,'#23233f');E(0,-21,2.8,2.4,'#e89a7a');Q('#d8392f',[-10,-25],[-3,-40],[5,-49],[6,-36],[10,-25]);L('#b52a22',3,[-9,-25],[9,-25])}
-function gnomePic(f){const o=document.createElement('canvas'),was=c;o.width=300;o.height=260;c=o.getContext('2d');c.translate(175,235);c.scale(4,4);gnome(f);c=was;return o.toDataURL()}
 function yard(){
  fir(-15.5,17,1);fir(12.5,22.2,1);fir(16,15);fir(-20,12);fir(-23,19,1);fir(-26,14);fir(-31,20,1);fir(-35,15);fir(26.5,18,1);fir(30,13);fir(34,21,1);
  at(21.5,0,()=>{ // ladan
@@ -1168,7 +1176,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  if(cam<90){hills('#8fcfc0',6.2,26,.009,1,.22);forest('#6fb8a0',4.6,46,26,.36,5);hills('#5fb287',3.6,20,.014,3,.52);forest('#43916f',1.7,62,40,.74,71)}
  if(ca)clouds(14,1.1,.8,360,ca);
  if(cam<34){yard();
-  at(0,0,()=>{const w=R*PX+W;B('#57a35a',-w,0,w*2,H);B('#7cc46a',-w,0,w*2,16);B('#c79f63',-46,6,92,12,6)});under();if(S.pk.gnome)at(-4.6,-.75,()=>gnome(Math.max(.15,S.sack/SACKMAX)),0,1.15);hole();crater();sling(false)}
+  at(0,0,()=>{const w=R*PX+W;B('#57a35a',-w,0,w*2,H);B('#7cc46a',-w,0,w*2,16);B('#c79f63',-46,6,92,12,6)});under();if(S.pk.gnome)drawGnome();hole();crater();sling(false)}
  haze();
  if(!document.body.classList.contains('intro'))for(const m of MARKS)if(m.u>cam-7&&m.u<cam+H/PX+4){const y=H-(m.u+REST-cam)*PX,big=m.m>=12;c.setLineDash([3,11]);L('#ffffffaa',2.5,[0,y],[W,y]);c.setLineDash([]);c.font='400 15px "Lilita One",sans-serif';const w=c.measureText(m.n).width,x=big?W-44:W-8;
   if(big){c.save();c.translate(W-46,y);medal(m,36);c.restore()}
@@ -1181,7 +1189,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  meter();blaze(false);petDraw(false);player();petDraw(true);blaze(true);if(cam<34)sling(true);
  if(ca&&cam>25)clouds(34,2.1,.2,900,ca*clamp((cam-25)/40,0,1));dust();storm();hudmap();drawTips();
  doom();
- c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);c.font='400 24px "Lilita One",sans-serif';const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;toast()}
+ c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);c.font='400 24px "Lilita One",sans-serif';const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;toast();gnomeSpot();drawLoot(clamp(time-lootAt,0,.05));lootAt=time}
 // Karta över sidled, och pilar mot bränsle utanför bild
 function hudmap(){if(mode!='fly')return;for(const i of items)if(i.k=='can'&&i.y>P.y-4){const y=H-(i.y-cam)*PX,d=(i.x-camX)*PX;if(Math.abs(d)<W/2||y<130||y>H)continue;tipIcon(i,W/2+Math.sign(d)*(W/2-32),y,d>0?0:Math.PI)}
  fuelGauge();const w=120,x=W/2-w/2,y=H-20-safeB;c.globalAlpha=.55;B('#23233f',x-4,y-7,w+8,14,7);c.globalAlpha=.5;B('#fff',x+(camX-V+R)/(2*R)*w,y-3,V/R*w,6,3);c.globalAlpha=1;E(x+(P.x+R)/(2*R)*w,y,5,5,'#ffc933');gauge()}
