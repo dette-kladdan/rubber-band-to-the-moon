@@ -296,8 +296,9 @@ function questPool(w){const F=w?70:12,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.r
  ['pass',m?'past_'+m.k:'',m?x(6,35):0,g=>`Fly past ${m.n.replace(/^The /,'the ')} ${g} times`],
  ...KINDS.flatMap(k=>[['k_'+k,'k_'+k,lots('k_'+k),g=>`Smash ${n(g)} ${FOE[k][0]}`],['r_'+k,'r_'+k,most('r_'+k,1.2,x(1.7,2.6)),g=>`Smash ${n(g)} ${FOE[k][0]} in one flight`]])
  ].filter(q=>q[2]>0)}
-// Belöningen följer vad en Rebirth är värd, så att den alltid känns
-const questPay=w=>{const r=dustFor(S.best);return Math.max(w?8:2,Math.round(r*(w?.15:.04)))};
+// Belöningen följer vad en Rebirth är värd, och varje gjord Rebirth ger 20 % till
+const QREB=.2;
+const questPay=w=>{const r=dustFor(S.best);return Math.ceil(Math.max(w?8:2,Math.round(r*(w?.15:.04)))*(1+QREB*S.reb)-1e-9)};
 const QUESTS=3,QSTART=10,today=()=>new Date(window.NOW||Date.now());
 const dayKey=(w,d=today())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(w?(d.getDay()+6)%7:0));return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 const nextIn=w=>{const d=today(),e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(w?7-(d.getDay()+6)%7:1)),h=Math.ceil((e-d)/36e5);return h>48?Math.round(h/24)+' days':h>1?h+' hours':'1 hour'};
@@ -306,12 +307,14 @@ function pickQuests(w,keep=[]){const l=[...keep],busy=new Set([...l,...S.q[w?'d'
  const kin=s=>s.replace(/^[kr]_/,'');while(l.length<QUESTS&&pool.length){const [,s,g,txt,m]=pool.splice(Math.random()*pool.length|0,1)[0];if([...busy].some(b=>kin(b)==kin(s)))continue;busy.add(s);l.push({s,g,p:0,m:m||0,n:txt(g),d:questPay(w)})}return l}
 const questDone=q=>q.p>=q.g,questsReady=()=>['d','w'].flatMap(t=>S.q[t]?.l||[]).filter(q=>questDone(q)&&!q.c).length;
 // Ny dag eller ny vecka: slumpa nya. Klara uppdrag som inte hann hämtas betalas ut av sig själva
-function quests(){if(S.runs<QSTART||mode=='fly'||mode=='dig')return;let ny=false;for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;S.dust+=late;S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}if(ny)save()}
+function quests(){if(S.runs<QSTART||mode=='fly'||mode=='dig')return;let ny=false;for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;S.dust+=late;S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}
+ // Uppdrag som inte är klara följer med när belöningen stiger
+ for(const t of ['d','w'])for(const q of S.q[t].l)if(!questDone(q))q.d=Math.max(q.d,questPay(t=='w'));if(ny)save()}
 // Efter en Rebirth kan man vara för svag för de gamla uppdragen: byt ut dem man inte har börjat på
 function freshQuests(){for(const t of ['d','w'])if(S.q[t]){const w=t=='w';S.avg={};for(const k of QKEEP)S.avg[k]=0;S.q[t].l=pickQuests(w,S.q[t].l.filter(q=>questDone(q)||q.c||q.p>0&&/^(runs|perfect|coins|balloons|cans|hits|buys|rocket)$/.test(q.s)))}}
 function claimQuest(t,i){const q=S.q[t]?.l[i];if(!q||q.c||!questDone(q))return false;q.c=1;S.dust+=q.d;save();return true}
 function questHTML(){if(S.runs<QSTART)return `<h3>Quests</h3><p class="more">New quests every day and every week. They start after ${QSTART} launches, ${QSTART-S.runs} to go.</p>`;
- return [['d','Today'],['w','This week']].map(([t,name],j)=>{const o=S.q[t],f=(q,v)=>q.m?metresTxt(v):num(Math.floor(v)),r=q=>q.c?2:questDone(q)?0:1;
+ return (S.reb?`<p class="more">+${Math.round(S.reb*QREB*100)}% stardust from ${S.reb} rebirth${S.reb>1?'s':''}</p>`:'<p class="more">Every rebirth makes quests pay 20% more</p>')+[['d','Today'],['w','This week']].map(([t,name],j)=>{const o=S.q[t],f=(q,v)=>q.m?metresTxt(v):num(Math.floor(v)),r=q=>q.c?2:questDone(q)?0:1;
   return `<h3>${name} <small>New in ${nextIn(t=='w')}</small>${j?'':`<span class="purse">${DUST}${num(S.dust)}</span>`}</h3>`+(o.late?`<p class="more">+${num(o.late)} stardust from finished quests you had not claimed</p>`:'')+
   o.l.map((q,i)=>[q,i]).sort((a,b)=>r(a[0])-r(b[0])).map(([q,i])=>`<div class="${['new','','done'][r(q)]}"><span><b>${q.n}</b>${r(q)==1?`<div class="bar"><i style="width:${q.p/q.g*100}%"></i></div><small>${f(q,Math.min(q.p,q.g))} / ${f(q,q.g)}</small>`:''}</span>${r(q)==0?`<button data-quest="${t}${i}">Claim<br>${DUST}${q.d}</button>`:`<em>${q.c?'Done':DUST+q.d}</em>`}</div>`).join('')}).join('')}
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
