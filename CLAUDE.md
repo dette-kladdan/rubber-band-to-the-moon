@@ -230,7 +230,13 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Nya saker låses upp först vid nästa Rebirth** (ägarens idé). I dag öppnas de direkt när rekordet når höjden. I stället ska höjden bara göra dem klara, och de öppnas när man gör nästa Rebirth. Gäller både `UPS` och `PERKS` med `at`. Att tänka på:
+  - `opened()` ska räkna på höjden vid senaste Rebirth, troligen `S.rebU`, i stället för `S.best`. Kolla att `rebU` stämmer i alla lägen, även med fuskmenyns hopp.
+  - Tre lägen att visa: "Reach 10 km to unlock", sedan "Unlocks at your next rebirth", sedan öppen. Texten ska stå i butiken (`soon()`, `lockTxt()`), på resultatskärmen (`news()`) och i Rebirth-rutan, så att det lockar till nästa Rebirth. Namnen får visas när höjden är nådd.
+  - NEW-märkena och `whenHTML()` ska följa samma regel.
+  - Sparningar som redan har låst upp saker får inte förlora dem, så de behöver en engångsflytt.
+  - Vägen till första Rebirth är oförändrad. Mät med bottarna hur resan efter den påverkas, för saker kommer senare.
+  - Rammens nivåer och `kind` (hinder man har sett) rörs inte.
 
 ## Idélistan: kanske senare
 
