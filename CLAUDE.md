@@ -168,6 +168,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt medan man är borta. Det ska vara marginellt: en full säck efter 24 timmar är värd en halv flygning till livets bästa höjd per nivå (`gnomeFull()`), och sedan är det stopp. Bara uppehåll på minst en halvtimme räknas. Han står vid stugan, och en ruta visar vad han har samlat.
 
+**Undo all purchases** (`undoPerks()`, ägarens idé) längst ner i Rebirth-menyn ger tillbaka allt stjärnstoft man har handlat för. Det kostar en reklamfilm, är gratis med Remove ads och har ingen gräns. Den frågar en gång till först. Piggy bank och Old blueprints betalar vid Rebirth, så vid nästa Rebirth räknas högst den nivå man hade vid återställningen (`S.held`, `atReb()`), annars kunde man byta till dem precis innan. Fuskmenyns knapp har ingen sådan spärr.
+
 **What unlocks when** i fuskmenyn (`whenHTML()`) visar allt som låses upp, i ordning efter höjd. Listan läses ur `UPS`, `PERKS` och `FOE`, men raderna om Rebirth är skrivna för hand.
 
 **Atmosfären** (`airAt()`, `airX()`, `haze()`, ägarens idé): mellan 60 och 100 km ligger ett tjockt band av glödande dis som är olika tätt, med mjuka övergångar. En slingrande gång med tunn luft går igenom det, ny vid varje skott och alltid med början rakt ovanför farkosten. Mynten följer gången och hindren hålls utanför den. Utanför bromsas man mycket, men man kryper fram i stället för att fastna. Bromsen (`airPow()`) sjunker fort med motorn: motor 17 måste hålla sig i gången, 19 till 21 klarar misstag men tappar mycket, och från 24 plöjer man rakt igenom nästan gratis. Slangbellans kast och extraraketen påverkas inte. Bottarna följer gången, och resan till månen blev ungefär en halvtimme längre för dem. Ägaren sa nej till lager med öppningar som man studsar mot.
@@ -238,12 +240,6 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden)
 
-- **Återställ stjärnstoftsköpen mot en reklamfilm** (ägarens idé): en knapp i Rebirth-menyn som ger tillbaka allt stoft man har handlat för, så att man vågar prova andra val. Priset är att se en reklam. Att tänka på:
-  - Fuskmenyn har redan samma sak gratis ("Undo rebirth purchases": `spent()`, `S.pk`, `S.use`), så räkningen finns. Bygg på `Ads.show()`.
-  - Fråga två gånger, som Rebirth-knappen, och säg hur mycket stoft man får tillbaka. Visa inte knappen om man inte har köpt något.
-  - Uppdragen betalar mer ju mer stoft man har handlat för (`questPct()`), så det sjunker tills man har handlat igen.
-  - Kolla att tomtens säck, Piggy bank och Old blueprints inte går att utnyttja genom att byta fram och tillbaka.
-  - Bestämt av ägaren: den som har köpt Remove ads (`S.noAds`) slipper filmen och gör det gratis. Ingen gräns för hur många gånger man får göra det, varken med eller utan reklam.
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
 - **Asteroidfält** att väja igenom (förslag).
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
