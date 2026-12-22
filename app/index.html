@@ -43,9 +43,13 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #acts{display:flex;gap:8px;margin-bottom:12px;flex:none}
 #go{flex:1;height:56px;border-radius:18px;background:var(--red);color:#fff;font-size:24px;box-shadow:0 4px 0 #8d1f19}
 #dbl{height:56px;border-radius:18px;background:#3f7fd9;color:#fff;font-size:17px;line-height:1.1;padding:0 14px;box-shadow:0 4px 0 #2a5aa0}#dbl small{display:block;font:700 13px Nunito,sans-serif}
-#tabs{display:grid;grid-template-columns:repeat(5,auto);gap:1px;background:#e6e3d8;border-radius:14px;padding:4px;margin-bottom:10px;flex:none}
-#tabs button{position:relative;background:none;border-radius:11px;font-size:clamp(12.5px,3.75vw,15px);padding:0 2px;white-space:nowrap}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
-.bang{font:400 14px/20px "Lilita One",sans-serif;display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;text-align:center}#tabs .bang{position:absolute;top:-6px;right:-2px}
+/* Menyn under resultatet: en stor knapp per meny. Varje meny öppnas som en egen helskärm (.full) med rubrik, lista och Launch längst ner */
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+#tabs button{position:relative;background:#dff1f3;border-radius:18px;box-shadow:0 3px 0 #b3d6da;padding:10px 14px;min-height:64px;text-align:left;font-size:20px;line-height:1.15}#tabs button:active{transform:translateY(2px)}
+#tabs small{display:block;font:700 14px/1.25 Nunito,sans-serif;opacity:.8}#tabs #tab-up{grid-column:1/-1;background:#9bd9ec;box-shadow:0 3px 0 #6fb6cc;display:flex;align-items:center;gap:14px;font-size:25px;padding:4px 14px}#tabs img{width:66px;height:66px}#tabs #tab-rb{background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}
+#head{display:none;align-items:center;gap:10px;margin-bottom:10px;flex:none}#head h2{flex:1;text-align:left}#back{width:48px;height:48px;padding:0;border-radius:16px;background:#e6e3d8;display:grid;place-items:center;flex:none}#purse .dust{margin:0}
+#sheet.full{top:0;max-height:none;border-radius:0;padding-top:calc(12px + var(--st));padding-bottom:calc(14px + var(--sb))}.full #head{display:flex}.full>#title,.full>#sub,.full>#earn,.full>#tabs,.full #dbl{display:none}.full #acts{order:9;margin:10px 0 0}
+.bang{font:400 14px/20px "Lilita One",sans-serif;display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;text-align:center}#tabs .bang{position:absolute;top:-6px;right:-4px}
 .dust{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:4px;background:#e0459b;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
 .pane{overflow-y:auto;min-height:0;flex:1 1 440px}.pane h3{margin:6px 0 0;font:400 20px "Lilita One",sans-serif}.pane h3:first-child{margin-top:0}
 .pane small{font:700 13px Nunito,sans-serif;opacity:.75}.pane .bar{height:7px;border-radius:4px;background:#23233f26;overflow:hidden}.pane .bar i{display:block;height:100%;background:var(--red)}
@@ -74,16 +78,16 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #set-t{margin:2px 0 0;padding:12px 14px;background:#dff1f3;border-radius:16px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font:800 16px/1.25 Nunito,sans-serif}#set-t dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 #set-up{height:54px;border-radius:18px;background:#2f8f5b;color:#fff;font-size:20px;box-shadow:0 4px 0 #1f6640}#ver{margin:4px 0 0;text-align:center;font:700 14px/1.4 Nunito,sans-serif;color:#5d5b6b;min-height:4.2em}
 #set-ok{height:54px;border-radius:18px;background:var(--red);color:#fff;font-size:22px;box-shadow:0 4px 0 #8d1f19;margin-top:4px}
-@media(max-height:540px){#sheet{display:block;overflow-y:auto}#acts{position:sticky;top:0;z-index:3}.ride{position:static}}
+@media(max-height:540px){#sheet:not(.full){display:block;overflow-y:auto}#sheet:not(.full) #acts{position:sticky;top:0;z-index:3}.ride{position:static}}
 [hidden]{display:none!important}
 </style></head><body>
 <canvas id="c" aria-label="Game"></canvas>
 <div id="hud"><div><b id="height">0 m</b><span id="best"></span><span id="ever"></span></div>
 <div id="right"><div class="pill"><i class="coin"></i><span id="money">0</span></div><button id="gear" class="pill" aria-label="Settings"><svg width="24" height="24" viewBox="-12 -12 24 24"><g fill="#fff"><circle r="7.6"/><g id="tooth"><rect x="-2.3" y="-11" width="4.6" height="22" rx="1.3"/></g><use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/></g><circle r="3.3" fill="#23233f"/></svg></button></div></div>
 <div id="start"><p id="hint"></p><button id="open">Workshop</button></div>
-<div id="sheet" hidden><h2 id="title"></h2><p id="sub"></p><div id="earn"><div id="total"><i class="coin"></i><span id="sum"></span></div><div id="parts"></div></div>
+<div id="sheet" hidden><div id="head"><button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3L6 11L14 19" fill="none" stroke="#23233f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="where"></h2><div class="pill" id="purse"></div></div><h2 id="title"></h2><p id="sub"></p><div id="earn"><div id="total"><i class="coin"></i><span id="sum"></span></div><div id="parts"></div></div>
 <div id="acts"><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button></div>
-<div id="tabs" role="tablist"><button id="tab-up" role="tab">Upgrades</button><button id="tab-rb" role="tab">Rebirth</button><button id="tab-qu" role="tab">Quests</button><button id="tab-ms" role="tab">Milestones</button><button id="tab-ac" role="tab">Awards</button></div>
+<div id="tabs"><button id="tab-up"></button><button id="tab-rb"></button><button id="tab-qu"></button><button id="tab-ms"></button><button id="tab-ac"></button></div>
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="quests" class="pane list" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
 <button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
 <div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><dl id="set-t"></dl><button id="set-up" hidden></button><button id="set-ok">Done</button><p id="ver"></p></div></div>
@@ -449,7 +453,7 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,sx:0,sy:0,keys:{}};
 function reset(){
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,kmh:0,spd:0,heat:0,warp:false};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';pet.go=null;fill();ui()}
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';pet.go=null;fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
@@ -617,14 +621,22 @@ const short=n=>n>=1e5&&n<1e6?Math.round(n/1e3)+'K':num(n);
 const metresTxt=m=>m<10?m.toFixed(1)+' m':m<1e4?num(m)+' m':m<1e5?(m/1e3).toFixed(1)+' km':m<1e9?Math.round(m/1e3).toLocaleString('en-US')+' km':m<1e12?(m/1e9).toFixed(m<1e11?1:0)+'M km':(m/1e12).toFixed(2)+'B km',fmt=u=>metresTxt(metres(Math.max(0,u)));
 const price=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>Math.max(1,Math.round(u.cost(l)*(u.id in S.lv?DEAL**pk('deal'):1)));
 const PANES=['shop','reb','quests','miles','ach'],TABS=['up','rb','qu','ms','ac'],DUST='<i class="dust"></i>',COIN='<i class="coin"></i>';
-let tab='up',sure=0;
+// paged: en meny är öppen som egen skärm. Annars visas resultatet och knapparna till menyerna
+let tab='up',sure=0,paged=false;
+// Telefonens bakåtknapp stänger menyn i stället för spelet
+function openPage(t){tab=t;paged=true;sure=0;try{if(!history.state?.page)history.pushState({page:1},'')}catch{}ui();$(PANES[TABS.indexOf(t)]).scrollTop=0}
+function closePage(){paged=false;sure=0;if(mode=='shop')ui()}
+addEventListener('popstate',()=>{if(paged)closePage()});
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>AWARDS.filter(ready).length;
 function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('money').textContent=num(S.money);
  $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr?' <em class="bang">!</em>':'');
  if(!shop)return;
- [['up','Upgrades'],['rb','Rebirth'],['qu','Quests',qr],['ms','Milestones',mr],['ac','Awards',n]].forEach(([t,name,b],i)=>{const e=$('tab-'+t);e.setAttribute('aria-selected',tab==t);e.innerHTML=name+(b?'<em class="bang">!</em>':'');$(PANES[i]).hidden=tab!=t});
+ $('sheet').classList.toggle('full',paged);PANES.forEach((k,i)=>$(k).hidden=!paged||tab!=TABS[i]);
+ if(!paged){const can=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&S.money>=price(u)).length,put=(t,name,txt,b)=>$('tab-'+t).innerHTML=(t=='up'?`<img alt="" src="${ridePic()}">`:'')+`<span>${name}<small>${txt}</small></span>`+(b?'<em class="bang">!</em>':'');
+  put('up','Upgrades',can?`You can afford ${can}`:'Fly for more coins');put('rb','Rebirth',canReb()?`${DUST}${num(rebGain())} ready`:`${DUST}${num(S.dust)} stardust`);put('qu','Quests',qr?'Ready to claim':'Daily and weekly',qr);put('ms','Milestones',mr?`${mr} to claim`:`${Object.keys(S.paid).length} found`,mr);put('ac','Awards',n?`${n} to claim`:`${Object.keys(S.ach).length} claimed`,n);return}
+ $('where').textContent={up:'Upgrades',rb:'Rebirth',qu:'Quests',ms:'Milestones',ac:'Awards'}[tab];$('purse').innerHTML=tab=='up'?COIN+num(S.money):DUST+num(S.dust);
  const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y}
 // Kortet avslöjar aldrig hur många nivåer som finns, varken med siffra eller stapel. Först när allt är köpt står det Max
 const card=(u,l,cash,icon)=>{const full=l>=u.max,shop=shut(u),lock=!shop&&lockTxt(u),p=price(u);
@@ -652,7 +664,7 @@ function claimMile(k){for(const m of milesReady())if(k=='all'||m.k==k){S.paid[m.
 const awardAt=a=>{const k=a.s.slice(2),m={santa:'santa',moon:'moon',end:'neptune'}[a.s];return /^[kr]_/.test(a.s)&&FOE[k]?FOE[k][1]:m?MARKS.find(x=>x.k==m).u:0};
 const far=a=>!S.ach[a.id]&&!ready(a)&&S.best<awardAt(a);
 function achHTML(){const gone=AWARDS.filter(far);const o=a=>ready(a)?0:S.ach[a.id]?2:1,v=a=>Math.min(a.goal,S.st[a.s]||0),q=(a,x)=>a.unit?metresTxt(x):num(x);
- return `<h3>${AWARDS.filter(a=>S.ach[a.id]).length} of ${AWARDS.length} claimed <span class="purse">${DUST}${num(S.dust)}</span></h3>`+AWARDS.filter(a=>!far(a)).sort((a,b)=>o(a)-o(b)).map(a=>{const k=o(a),hide=a.secret&&k==1;
+ return `<h3>${AWARDS.filter(a=>S.ach[a.id]).length} of ${AWARDS.length} claimed</h3>`+AWARDS.filter(a=>!far(a)).sort((a,b)=>o(a)-o(b)).map(a=>{const k=o(a),hide=a.secret&&k==1;
   return `<div class="${['new','','done'][k]}"><span><b>${hide?'Secret award':a.n}</b><p>${hide?'You will know it when it happens.':a.f}</p>${k==1&&!hide?`<div class="bar"><i style="width:${v(a)/a.goal*100}%"></i></div><small>${q(a,v(a))} / ${q(a,a.goal)}</small>`:''}</span>${k==0?`<button data-claim="${a.id}">Claim<br>${DUST}${a.d}</button>`:`<em>${k==2?'Done':DUST+a.d}</em>`}</div>`}).join('')+(gone.length?`<p class="more">${gone.length} more hidden. Fly to ${fmt(Math.min(...gone.map(awardAt)))} to discover more</p>`:'')}
 function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own?S.lv:S.pk,p=price(u);if((own?S.money:S.dust)<p||lv[id]>=u.max||lockTxt(u))return false;
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
@@ -665,7 +677,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  else if(b.dataset.quest){if(claimQuest(b.dataset.quest[0],+b.dataset.quest.slice(1))){audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}}
  else if(b.dataset.mile){claimMile(b.dataset.mile);audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}
  else if(b.dataset.claim){const a=AWARDS.find(a=>a.id==b.dataset.claim);if(ready(a)){S.ach[a.id]=1;S.dust+=a.d;save();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}}
- else if(b.id.startsWith('tab-')){tab=b.id.slice(4);sure=0;ui();$(PANES[TABS.indexOf(tab)]).scrollTop=0}
+ else if(b.id=='back')closePage();else if(b.id.startsWith('tab-'))openPage(b.id.slice(4));
  else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=rebGain(),had=news();if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=news(had),m='Reborn with +'+num(g)+' stardust'+(ny.length?'. New to buy: '+ny.join(', '):'');reset();$('hint').textContent=m}}}
  else if(b.id=='noads'){S.noAds=true;save();ui()}
  else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;inc('ads');$('dbl').hidden=true;save();ui()});
@@ -676,7 +688,7 @@ const Ads={gap:()=>clamp(420-S.time/60*3,150,420),due:()=>!S.noAds&&S.runs>=12&&
   x.onclick=()=>{e.hidden=true;S.adAt=S.time;save();done()}}};
 /* Utvecklarläge: tre snabba tryck i övre högra hörnet av Awards. Sätt DEV till false före släpp. */
 const DEV=true;let taps=[];
-$('sheet').addEventListener('pointerdown',e=>{if(!DEV||tab!='ac'||e.target.closest('button'))return;const r=$('sheet').getBoundingClientRect(),q=$('ach').getBoundingClientRect(),near=t=>e.clientY>=t&&e.clientY<t+56;if(e.clientX<r.right-120||!(near(r.top)||near(q.top)))return;
+$('sheet').addEventListener('pointerdown',e=>{if(!DEV||!paged||tab!='ac'||e.target.closest('button'))return;const r=$('sheet').getBoundingClientRect(),q=$('ach').getBoundingClientRect(),near=t=>e.clientY>=t&&e.clientY<t+56;if(e.clientX<r.right-120||!(near($('head').getBoundingClientRect().top)||near(q.top)))return;
  taps=[...taps.filter(t=>e.timeStamp-t<1200),e.timeStamp];if(taps.length>=3){taps=[];dev(true)}});
 // Sparplatser: en kopia av hela sparfilen per antal Rebirth, som man kan gå tillbaka till hur många gånger som helst. Överlever Reset all progress
 const POINT=KEY+'-point',slotName=n=>+n?'Rebirth '+n:'First life';
@@ -707,7 +719,7 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=86,BUILT='22 Dec 2026, 17:05';
+const VERSION=87,BUILT='22 Dec 2026, 17:11';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
