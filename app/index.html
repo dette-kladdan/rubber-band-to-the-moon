@@ -155,7 +155,7 @@ const PERKS=[
  {id:'spare',at:2e7,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets.',l=>'+'+l),max:2,cost:l=>180*3**l},
  {id:'wreck',at:3.844e8,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
  {id:'mCoin',at:3.844e8,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
- ...KINDS.map((k,i)=>({id:'m_'+k,at:[1.5e9,54.6e9,628e9,4.5e12][i>>1],kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones, once you can smash them.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.at-b.at);
+ ...KINDS.map((k,i)=>({id:'m_'+k,at:[1.5e9,54.6e9,628e9,4.5e12][i>>1],kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones to smash.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.at-b.at);
 // Lågornas färger, och hur ofta den tama skatan hämtar något
 const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
 const startCoins=l=>l?Math.round(30*2.5**l):0,boostU=l=>l?50*1.5**(l-1):0;
@@ -626,8 +626,9 @@ function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=mi
  if(!shop)return;
  [['up','Upgrades'],['rb','Rebirth'],['qu','Quests',qr],['ms','Milestones',mr],['ac','Awards',n]].forEach(([t,name,b],i)=>{const e=$('tab-'+t);e.setAttribute('aria-selected',tab==t);e.innerHTML=name+(b?'<em class="bang">!</em>':'');$(PANES[i]).hidden=tab!=t});
  const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y}
+// Kortet avslöjar aldrig hur många nivåer som finns, varken med siffra eller stapel. Först när allt är köpt står det Max
 const card=(u,l,cash,icon)=>{const full=l>=u.max,shop=shut(u),lock=!shop&&lockTxt(u),p=price(u);
- return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||shop||cash<p?'disabled':''} ><b>${u.name} <small>${l}/${u.max}</small></b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="bar"><i style="width:${l/u.max*100}%"></i></div><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
+ return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||shop||cash<p?'disabled':''} ><b>${u.name} ${l?`<small>Level ${l}</small>`:''}</b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
 // Minus och plus: kör på en lägre nivå än man har köpt, gratis och när som helst
 const perk=u=>{const l=S.pk[u.id],b=card(u,l,S.dust,DUST);if(!l||u.fixed)return b;const n=pk(u.id),q=(d,t,w)=>`<button data-use="${u.id}" data-d="${d}" aria-label="${w} ${u.name}" ${n+d<0||n+d>l?'disabled':''}>${t}</button>`;return `<div class="perk">${b}<div class="use">${q(-1,'−','Lower')}<span>${n?`Using ${n} of ${l}`:'Off'}</span>${q(1,'+','Raise')}</div></div>`};
 let popped=false;
@@ -706,7 +707,7 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=85,BUILT='22 Dec 2026, 17:03';
+const VERSION=86,BUILT='22 Dec 2026, 17:05';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
