@@ -362,7 +362,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackL:0,gnomeAt:0,last:null,had:{},resp:0};
+ fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackL:0,gnomeAt:0,last:null,had:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -400,9 +400,10 @@ const spent=()=>PERKS.reduce((n,u)=>{for(let l=0;l<(S.pk[u.id]||0);l++)n+=price(
 // Vid varje Rebirth kommer allt stoft tillbaka och får placeras ut på nytt. Mitt i ett liv ligger köpen fast, annars kan man byta
 // till Haggler, handla billigt och byta tillbaka. S.last = köpen i förra livet, för knappen som köper samma igen
 function undoPerks(){const g=spent();S.dust+=g;S.pk=zero(PERKS);S.use={};save();return g}
-// Man får lägga om köpen mitt i ett liv. Första gången kostar en reklamfilm, sedan 1 %, 2 %, 3 % och så vidare av allt stoft (S.resp = antal gånger i det här livet). Piggy bank och Old blueprints har redan betalat ut och ligger kvar
-const KEPT=['start','plan'],respBack=()=>PERKS.reduce((a,u)=>{if(!KEPT.includes(u.id))for(let l=0;l<S.pk[u.id];l++)a+=price(u,l);return a},0),respCost=()=>S.resp?Math.min(respBack()+S.dust,Math.max(1,Math.ceil((S.dust+spent())*S.resp/100))):0;
-function respec(){const g=respBack();if(!g)return 0;const cost=respCost();S.dust=Math.max(0,S.dust+g-cost);for(const u of PERKS)if(!KEPT.includes(u.id)){S.pk[u.id]=0;delete S.use[u.id]}S.resp++;save();return g}
+// Har man kört fast kan man börja om samma liv mot en reklamfilm: mynt, uppgraderingar och livets höjd nollas och allt stoft kommer tillbaka.
+// Det räknas inte som en Rebirth. Kan man göra en Rebirth är den alltid bättre, så då syns inte knappen
+const canRestart=()=>S.reb>0&&!canReb()&&(spent()>0||S.life>0||UPS.some(u=>S.lv[u.id]));
+function restart(){if(!canRestart())return false;if(spent()){S.last={...S.pk};undoPerks()}S.life=0;S.lifeT=0;S.lv=zero(UPS);S.money=0;save();return true}
 // Piggy bank och Old blueprints ger allt direkt när man köper dem
 function perkNow(id){const l=S.pk[id];if(id=='start')S.money+=startCoins(l)-startCoins(l-1);if(id=='plan')for(const u of UPS)if(u.id!='ram'&&opened(u))S.lv[u.id]=Math.max(S.lv[u.id],Math.min(u.max,3*l))}
 const canSame=()=>S.last&&!spent()&&PERKS.some(u=>S.last[u.id]);
@@ -803,7 +804,7 @@ function rebHTML(){const väntar=news([],waits),g=rebGain(),ok=canReb(),shown=PE
  <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for +${DUST}${num(g)}`):`Reach ${fmt(rebNeed())} in this life first`}</button>${väntar.length?`<p class="gets">Your next rebirth unlocks <b>${väntar.join(', ')}</b></p>`:''}<p class="tiny">Best this life: ${fmt(S.life)}. ${ok?'Fly higher first and you get more.':''}${S.rebU?` You already got stardust for everything up to ${fmt(S.rebU)}, so only new heights count.${ok?'':` At ${fmt(rebNeed())} you get ${DUST}${num(dustFor(rebNeed())-dustFor(S.rebU)||EDGEDUST)}.`}`:' Each height pays stardust once, and higher up pays more.'}</p></div>`}
  <h3>${spent()?'Yours until your next rebirth':'Spend your stardust'}</h3>`+(canSame()?`<button id="same" class="wide"><b>Buy the same as last life</b><span>Everything you had, in one tap</span></button>`:'')+shown.map(perk).join('')+
   soon(PERKS)+(PERKS.some(u=>u.kind&&opened(u)&&!S.pk[u.id]&&!seen(u.kind))?'<p class="more">Fly higher to discover more</p>':'')+
-  (respBack()?`<button id="respec" class="wide"><b>${sureR?'Tap again to change':'Change your purchases'}</b><span>Get ${DUST}${num(respBack())} back and choose again. ${S.resp?`Fee: ${S.resp}% of your stardust, ${DUST}${num(respCost())}. It goes up each time.`:(S.noAds?'Free the first time.':'Watch an ad, free the first time.')}${KEPT.some(k=>S.pk[k])?' Piggy bank and Old blueprints stay, they have already paid out.':''}</span></button>`:'')}
+  (canRestart()&&!reborn?`<button id="restart" class="wide"><b>${sureR?'Tap again to restart':'Restart this life'}</b><span>Stuck? Start over from the paper ball. You lose coins and upgrades, and get all your stardust back.${S.noAds?'':' Watch an ad'}</span></button>`:'')}
 function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARKS.filter(m=>S.paid[m.k]).reverse(),left=MARKS.filter(m=>!is(m)),next=left.shift(),
   row=(m,cls,end)=>`<div class="${cls}"><img alt="" src="${pic(m)}"><span><b>${m.n}</b><p>${m.f}</p></span>${end||`<em>${metresTxt(m.m)}<br>${DUST}${m.d}</em>`}</div>`,sum=todo.reduce((a,m)=>a+m.d,0);
  return (todo.length?`<h3>Ready to claim</h3>`+(todo.length>2?`<button class="all" data-mile="all">Claim all ${DUST}${num(sum)}</button>`:'')+todo.map(m=>row(m,'new',`<button data-mile="${m.k}">Claim<br>${DUST}${m.d}</button>`)).join(''):'')+
@@ -819,16 +820,16 @@ function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;if(!own)perkNow(id);save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
 // Namnen på det som är upplåst, minus det som var det förut
 const news=(had=[],ok=opened)=>[...PERKS,...UPS].filter(u=>u.at&&ok(u)&&!(u.kind&&!seen(u.kind))&&!(ok==waits&&(S.lv[u.id]||S.pk[u.id]))).map(u=>u.name).filter(n=>!had.includes(n));
-function rebirth(){const g=rebGain();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.pk};undoPerks()}S.resp=0;S.rebU=Math.max(S.rebU,S.life);S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=S.st.deep?{deep:S.st.deep}:{};inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);S.money=0;marks=0;if(S.reb>1)freshQuests();save();return true}
-$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id!='respec')sureR=0;
+function rebirth(){const g=rebGain();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.pk};undoPerks()}S.rebU=Math.max(S.rebU,S.life);S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=S.st.deep?{deep:S.st.deep}:{};inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);S.money=0;marks=0;if(S.reb>1)freshQuests();save();return true}
+$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id!='restart')sureR=0;
  if(b.dataset.buy)buy(b.dataset.buy);
  else if(b.dataset.use){const id=b.dataset.use,n=clamp(pk(id)+ +b.dataset.d,0,S.pk[id]);if(n==S.pk[id])delete S.use[id];else S.use[id]=n;save();audio();beep(b.dataset.d>0?500:420,b.dataset.d>0?640:330,.08,'triangle',.15);ui();document.querySelector(`[data-use="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
  else if(b.dataset.quest){if(claimQuest(b.dataset.quest[0],+b.dataset.quest.slice(1))){audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}}
  else if(b.dataset.mile){claimMile(b.dataset.mile);audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}
  else if(b.dataset.claim){const a=AWARDS.find(a=>a.id==b.dataset.claim);if(ready(a)){S.ach[a.id]=1;S.dust+=a.d;save();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}}
  else if(b.id=='back')closePage();else if(b.id.startsWith('tab-'))openPage(b.id.slice(4));
- else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=rebGain(),had=news();if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=news(had),m=`Reborn with +${DUST}${num(g)}! `+(S.last?'All your stardust is back. Spend it any way you like, you can change your mind later too.':'Spend your stardust on whatever you like.')+(S.reb==1?' Achievements are open too.':S.reb==2?' Quests are open too.':'')+(ny.length?` New: <b>${ny.join(', ')}</b>`:'');reset();workshop();openPage('rb');reborn=m;ui();below();if(S.reb==1&&!S.asked)askRate()}}}
- else if(b.id=='respec'){if(!sureR){sureR=1;ui();$('respec').focus({preventScroll:true})}else{sureR=0;const go=()=>{if(respec()){audio();beep(900,300,.35,'triangle',.2);ui();$('reb').scrollTop=0;below()}};if(S.resp||S.noAds)go();else Ads.show('Watch to change your purchases',()=>{inc('ads');go()})}}
+ else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=rebGain(),had=news();if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=news(had),m=`Reborn with +${DUST}${num(g)}! `+(S.last?'All your stardust is back. Spend it any way you like, if you regret it you can restart the life from here.':'Spend your stardust on whatever you like.')+(S.reb==1?' Achievements are open too.':S.reb==2?' Quests are open too.':'')+(ny.length?` New: <b>${ny.join(', ')}</b>`:'');reset();workshop();openPage('rb');reborn=m;ui();below();if(S.reb==1&&!S.asked)askRate()}}}
+ else if(b.id=='restart'){if(!sureR){sureR=1;ui();$('restart').focus({preventScroll:true})}else{sureR=0;const go=()=>{if(restart()){audio();beep(900,300,.35,'triangle',.2);reset();workshop();openPage('rb');reborn='This life starts over. '+(S.last?'All your stardust is back, spend it any way you like.':'Good luck!');ui();below()}};if(S.noAds)go();else Ads.show('Watch to restart this life',()=>{inc('ads');go()})}}
  else if(b.id=='same'){same();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(500+i*150,540+i*150,.12,'triangle',.18),i*70));ui()}
  else if(b.id=='noads'){S.noAds=true;save();ui()}
  else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;inc('ads');$('dbl').hidden=true;save();ui()});
@@ -900,7 +901,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=127,BUILT='23 Dec 2026, 00:48';
+const VERSION=128,BUILT='23 Dec 2026, 00:55';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
