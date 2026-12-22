@@ -275,31 +275,31 @@ const QKEEP=['coins','balloons','cans','hits','combo','kmh','deep',...KINDS.flat
 const flown=()=>{for(const k of QKEEP)S.avg[k]=lerp(S.avg[k]??((S.st[k]||0)/(/^(r_|combo|kmh|deep)/.test(k)?2:Math.max(1,S.runs))),gain[k]||0,.15);gain={}};
 const tidy=n=>{n=Math.max(1,n);const e=n<20?1:n<100?5:10**(Math.floor(Math.log10(n))-1);return Math.round(n/e)*e};
 // Varje mall: [id, räknare, mål, text, enhet i meter]. Mål 0 = passar inte just nu. w = veckouppdrag, F = så många flygningar det ska räcka till
-function questPool(w){const F=w?70:12,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.runs),n=v=>num(v),x=(d,v)=>w?v:d,up=Math.max(S.life,14),mt=v=>metresTxt(v),lots=(k,min=.12)=>a(k)>=min?tidy(Math.max(2,a(k)*F*rnd(.8,1.2))):0,
+function questPool(w){const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.runs),n=v=>num(v),x=(d,v)=>w?v:d,up=Math.max(S.life,14),mt=v=>metresTxt(v),lots=(k,min=.12)=>a(k)>=min?tidy(Math.max(2,a(k)*F*rnd(.8,1.2))):0,
  most=(k,min,q)=>a(k)>=min?tidy(a(k)*q*rnd(.9,1.1)):0,left=UPS.reduce((q,u)=>q+u.max-S.lv[u.id],0),old=MARKS.filter(m=>m.u<S.life*.75&&m.u>S.life*.2),m=old[Math.random()*old.length|0];
  return [
- ['launch','runs',x(15,100),g=>`Launch ${n(g)} times`],
- ['aim','perfect',x(4,30),g=>`Make ${g} perfect launches, 95% or better`],
- ['streak','streak',x(2,3),g=>`Make ${g} perfect launches in a row`],
+ ['launch','runs',x(35,200),g=>`Launch ${n(g)} times`],
+ ['aim','perfect',x(10,60),g=>`Make ${g} perfect launches, 95% or better`],
+ ['streak','streak',x(3,5),g=>`Make ${g} perfect launches in a row`],
  ['coins','coins',lots('coins',2),g=>`Collect ${n(g)} coins in the air`],
- ['combo','combo',most('combo',5,x(1.6,2.4)),g=>`Grab ${n(g)} coins without hitting anything`],
+ ['combo','combo',most('combo',5,x(2.2,3.2)),g=>`Grab ${n(g)} coins without hitting anything`],
  ['cans','cans',lots('cans'),g=>`Grab ${n(g)} fuel cans`],
  ['pop','balloons',lots('balloons'),g=>`Bounce on ${n(g)} balloons`],
  ['bump','hits',lots('hits',.4),g=>`Crash into ${n(g)} things`],
- ['top','top',Math.min(tidy(metres(up*x(.92,1.25))),metres(END-30)),g=>`Reach ${mt(g)}`,1],
- ['clean','clean',S.life>30?tidy(metres(Math.min(S.life*x(.3,.45),x(250,400)))):0,g=>`Reach ${mt(g)} without touching any obstacle${S.pk.boost?' or using the booster':''}`,1],
- ['fast','kmh',most('kmh',40,x(1.15,1.5)),g=>`Reach ${n(g)} km/h. Falling counts.`],
- ['dig','deep',most('deep',4,x(1.3,1.8)),g=>`Dig ${mt(g)} into the ground`,1],
- ['home','home',S.lv.wing>5?x(1,4):0,g=>g>1?`Land on the slingshot ${g} times after passing 100 metres`:'Land on the slingshot after passing 100 metres'],
- ['buy','buys',left>x(12,60)?x(5,30):0,g=>`Buy ${g} upgrades`],
- ['again','rocket',S.pk.boost?x(8,50):0,g=>`Fire the booster rocket ${g} times`],
- ['pass',m?'past_'+m.k:'',m?x(6,35):0,g=>`Fly past ${m.n.replace(/^The /,'the ')} ${g} times`],
- ...KINDS.flatMap(k=>[['k_'+k,'k_'+k,lots('k_'+k),g=>`Smash ${n(g)} ${FOE[k][0]}`],['r_'+k,'r_'+k,most('r_'+k,1.2,x(1.7,2.6)),g=>`Smash ${n(g)} ${FOE[k][0]} in one flight`]])
+ ['top','top',Math.min(tidy(metres(up*x(1.06,1.45))),metres(END-30)),g=>`Reach ${mt(g)}`,1],
+ ['clean','clean',S.life>30?tidy(metres(Math.min(S.life*x(.4,.55),x(320,500)))):0,g=>`Reach ${mt(g)} without touching any obstacle${S.pk.boost?' or using the booster':''}`,1],
+ ['fast','kmh',most('kmh',40,x(1.35,1.8)),g=>`Reach ${n(g)} km/h. Falling counts.`],
+ ['dig','deep',most('deep',4,x(1.6,2.3)),g=>`Dig ${mt(g)} into the ground`,1],
+ ['home','home',S.lv.wing>5?x(2,8):0,g=>g>1?`Land on the slingshot ${g} times after passing 100 metres`:'Land on the slingshot after passing 100 metres'],
+ ['buy','buys',left>x(20,80)?x(10,45):0,g=>`Buy ${g} upgrades`],
+ ['again','rocket',S.pk.boost?x(20,120):0,g=>`Fire the booster rocket ${g} times`],
+ ['pass',m?'past_'+m.k:'',m?x(20,100):0,g=>`Fly past ${m.n.replace(/^The /,'the ')} ${g} times`],
+ ...KINDS.flatMap(k=>[['k_'+k,'k_'+k,lots('k_'+k),g=>`Smash ${n(g)} ${FOE[k][0]}`],['r_'+k,'r_'+k,most('r_'+k,1.2,x(2.3,3.3)),g=>`Smash ${n(g)} ${FOE[k][0]} in one flight`]])
  ].filter(q=>q[2]>0)}
 // Belöningen följer vad en Rebirth är värd, och varje gjord Rebirth ger 20 % till
 const QREB=.2;
 const questPay=w=>{const r=dustFor(S.best);return Math.ceil(Math.max(w?8:2,Math.round(r*(w?.15:.04)))*(1+QREB*S.reb)-1e-9)};
-const QUESTS=3,QSTART=10,today=()=>new Date(window.NOW||Date.now());
+const QV=2,QUESTS=3,QSTART=10,today=()=>new Date(window.NOW||Date.now());
 const dayKey=(w,d=today())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(w?(d.getDay()+6)%7:0));return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 const nextIn=w=>{const d=today(),e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(w?7-(d.getDay()+6)%7:1)),h=Math.ceil((e-d)/36e5);return h>48?Math.round(h/24)+' days':h>1?h+' hours':'1 hour'};
 function pickQuests(w,keep=[]){const l=[...keep],busy=new Set([...l,...S.q[w?'d':'w']?.l||[]].map(q=>q.s)),pool=questPool(w);
@@ -307,7 +307,10 @@ function pickQuests(w,keep=[]){const l=[...keep],busy=new Set([...l,...S.q[w?'d'
  const kin=s=>s.replace(/^[kr]_/,'');while(l.length<QUESTS&&pool.length){const [,s,g,txt,m]=pool.splice(Math.random()*pool.length|0,1)[0];if([...busy].some(b=>kin(b)==kin(s)))continue;busy.add(s);l.push({s,g,p:0,m:m||0,n:txt(g),d:questPay(w)})}return l}
 const questDone=q=>q.p>=q.g,questsReady=()=>['d','w'].flatMap(t=>S.q[t]?.l||[]).filter(q=>questDone(q)&&!q.c).length;
 // Ny dag eller ny vecka: slumpa nya. Klara uppdrag som inte hann hämtas betalas ut av sig själva
-function quests(){if(S.runs<QSTART||mode=='fly'||mode=='dig')return;let ny=false;for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;S.dust+=late;S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}
+function quests(){if(S.runs<QSTART||mode=='fly'||mode=='dig')return;let ny=false;
+ // QV höjs när svårigheten ändras: då byts uppdrag som inte är klara
+ if(S.q.v!=QV){S.q.v=QV;for(const t of ['d','w'])if(S.q[t])S.q[t].l=pickQuests(t=='w',S.q[t].l.filter(questDone));ny=true}
+ for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;S.dust+=late;S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}
  // Uppdrag som inte är klara följer med när belöningen stiger
  for(const t of ['d','w'])for(const q of S.q[t].l)if(!questDone(q))q.d=Math.max(q.d,questPay(t=='w'));if(ny)save()}
 // Efter en Rebirth kan man vara för svag för de gamla uppdragen: byt ut dem man inte har börjat på
