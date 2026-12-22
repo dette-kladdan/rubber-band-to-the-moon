@@ -118,7 +118,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Ingen gratis myntbonus per Rebirth:** ägaren tog bort de 20 % mynt man fick för varje Rebirth, för de saknade tak och gick att samla hur mycket som helst. Mer mynt köper man med Coin printer (max 20 nivåer). Lägg inte tillbaka den.
 
-**Stjärnstoftet är knutet till höjden:** varje höjd betalas en enda gång (`dustFor()` är allt upp till en höjd, `S.rebU` den högsta som är betald, `rebGain()` skillnaden). Gör man Rebirth på 350 m och sedan på 360 m får man bara något enstaka stoft andra gången, och alla har fått lika mycket på samma höjd oavsett väg. Man måste därför alltid högre än vid förra Rebirth, och första kräver 300 m. Ägarens idé, som ersatte ett krav som ökade för varje Rebirth. Den som redan har nått kanten får ett fast belopp för varje nytt varv (`EDGEDUST`), annars går de sista sakerna inte att låsa upp.
+**Stjärnstoftet är knutet till höjden:** varje höjd betalas en enda gång (`dustFor()` är allt upp till en höjd, `S.rebU` den högsta som är betald, `rebGain()` skillnaden). Alla har fått lika mycket på samma höjd oavsett väg. Första Rebirth kräver 300 m. Nästa måste ge minst 25 % mer än allt som redan är betalt (`REBMORE`), och minst 20 stoft (`REBMIN`, räcker till en ny sak), så efter 350 m är det runt 930 m. Förut räckte ett enda nytt stoft, och då kändes Rebirth meningslös. Ägarens idé, som ersatte ett krav som ökade för varje Rebirth. Den som redan har nått kanten får ett fast belopp för varje nytt varv (`EDGEDUST`), annars går de sista sakerna inte att låsa upp.
 
 **Vägen fram till första Rebirth är färdigbalanserad** enligt ägaren. Ändra den inte utan att bli ombedd.
 

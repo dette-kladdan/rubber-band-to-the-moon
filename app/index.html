@@ -208,9 +208,11 @@ const PAYU=450,PAYE=1.6,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PA
 // dustFor = allt stoft upp till höjden u, S.rebU = högsta höjd som redan har betalats. Den som når kanten får ett fast belopp för varje nytt varv dit
 const REBIRTH_M=300,DUSTA=60,DUSTP=1.7,EDGEDUST=500;
 const dustFor=u=>metres(u)<REBIRTH_M*.999?0:Math.floor(35+DUSTA*(u/590)**DUSTP+1e-6);
-const atEdge=u=>u>=END-3,rebGain=()=>{const g=dustFor(S.life)-dustFor(S.rebU);return g>0?g:atEdge(S.life)&&atEdge(S.rebU)?EDGEDUST:0},canReb=()=>rebGain()>0;
-// Lägsta höjd (u) som ger minst ett nytt stjärnstoft
-const rebNeed=()=>!S.rebU?units(REBIRTH_M):atEdge(S.rebU)?END:Math.min(END,590*((dustFor(S.rebU)+1-35)/DUSTA)**(1/DUSTP));
+// Nästa Rebirth måste ge minst REBMORE mer än allt som redan är betalt, och aldrig under REBMIN (räcker till en ny sak), så att den alltid är värd att göra.
+// rebNeed = höjden (u) det tar, uppåt till en jämn siffra
+const REBMORE=.25,REBMIN=20,atEdge=u=>u>=END-3;
+const rebNeed=()=>{if(!S.rebU)return units(REBIRTH_M);if(atEdge(S.rebU))return END;const d=dustFor(S.rebU),u=590*((d+Math.max(REBMIN,Math.ceil(d*REBMORE))-35)/DUSTA)**(1/DUSTP);if(u>=END)return END;const m=metres(u),e=10**(Math.floor(Math.log10(m))-1);return Math.min(END,units(Math.ceil(m/e)*e))};
+const canReb=()=>atEdge(S.life)||metres(S.life)>=metres(rebNeed())*.999,rebGain=()=>canReb()?dustFor(S.life)-dustFor(S.rebU)||EDGEDUST:0;
 // Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
 // Skottet: slangbellan kastar upp farkosten en egen sträcka (i u) som varken luften eller motorns toppfart bromsar.
 // Utan den äts skottet upp direkt, och då märks det inte att man uppgraderar.
@@ -687,7 +689,7 @@ const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src
  `<button id="noads" class="wide" ${S.noAds?'disabled':''}><b>Remove ads</b><span>${S.noAds?'Ads are off. Thank you!':'Test purchase: nothing is charged in this version'}</span></button>`;
 function rebHTML(){const g=rebGain(),ok=canReb(),shown=PERKS.filter(u=>S.pk[u.id]||!lockTxt(u));
  return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here${S.reb?', milestones and achievements':' and milestones'}.</p>
- <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):`Reach ${fmt(rebNeed())} in this life first`}</button><p class="tiny">Best this life: ${fmt(S.life)}. ${ok?'Fly higher first and you get more.':''}${S.rebU?` You already got stardust for everything up to ${fmt(S.rebU)}, so only new heights count.`:' Each height pays stardust once, and higher up pays more.'}</p></div>
+ <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):`Reach ${fmt(rebNeed())} in this life first`}</button><p class="tiny">Best this life: ${fmt(S.life)}. ${ok?'Fly higher first and you get more.':''}${S.rebU?` You already got stardust for everything up to ${fmt(S.rebU)}, so only new heights count.${ok?'':` At ${fmt(rebNeed())} you get ${DUST}${num(dustFor(rebNeed())-dustFor(S.rebU)||EDGEDUST)}.`}`:' Each height pays stardust once, and higher up pays more.'}</p></div>
  <h3>Yours forever</h3>`+shown.map(perk).join('')+
   soon(PERKS)+(PERKS.some(u=>u.kind&&opened(u)&&!S.pk[u.id]&&!seen(u.kind))?'<p class="more">Fly higher to discover more</p>':'')}
 function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARKS.filter(m=>S.paid[m.k]).reverse(),left=MARKS.filter(m=>!is(m)),next=left.shift(),
@@ -759,7 +761,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=104,BUILT='22 Dec 2026, 20:26';
+const VERSION=105,BUILT='22 Dec 2026, 20:29';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
