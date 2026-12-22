@@ -168,7 +168,7 @@ const UPS=[
  {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?'Next: ???':k?(q<3?'Hitting '+FOE[k][0]+' slows you less':q<5?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:48,cost:l=>RAMCOST[l/RAMSTEP|0]*[1,1.4,1.8,2.3,2.8,3.5][l%RAMSTEP]},
  // at = höjden i meter (högsta någonsin) som låser upp uppgraderingen. Kräver också en första Rebirth
  {id:'light',at:300,name:'Feather weight',txt:l=>'Lighter and faster. Gravity: '+upTo(l,12,l=>'-'+Math.round(100*airy(l))+'%'),max:12,cost:brake(steps(24,1.62,5,1.12,11))},
- {id:'turbo',at:2500,name:'Turbocharger',txt:l=>'The engine revs up faster: '+upTo(l,8,l=>'-'+Math.round(100-100*.9**l)+'% time'),max:8,cost:brake(steps(30,1.7,5,1.12,11)),need:['motor',1,'an engine']},
+ {id:'turbo',at:2500,name:'Turbocharger',txt:l=>'Hold the gas and pressure builds. Full power: '+upTo(l,8,l=>'+'+Math.round(100*TURBO*l)+'%')+'. A crash resets it',max:8,cost:brake(steps(30,1.7,5,1.12,11)),need:['motor',1,'an engine']},
  {id:'burner',at:8849,name:'Afterburner',txt:l=>'More thrust on the last quarter tank: '+upTo(l,10,l=>'+'+6*l+'%'),max:10,cost:brake(steps(40,1.65,5,1.12,11)),need:['motor',1,'an engine']},
  {id:'polish',at:6e4,name:'Coin polish',txt:l=>'Coins you pick up are worth more: '+upTo(l,10,l=>'+'+10*l+'%'),max:10,cost:brake(steps(40,1.65,5,1.12,11))},
  {id:'aero',at:1e6,name:'Aerodynamics',txt:l=>'Less braking off the gas: '+upTo(l,12,l=>'-'+Math.round(100*slip(l))+'%'),max:12,cost:brake(steps(24,1.55,5,1.12,11)),need:['motor',1,'an engine']}];
@@ -204,6 +204,8 @@ const PERKS=[
 const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
 const startCoins=l=>l?Math.round(30*2.5**l):0;
 // Extraraketen ger BOOST % av motorstyrkan per nivå. Motorstyrkan är ungefär hur långt motorn orkar (i u) med en lika bra tank, minst 200
+// Turbon bygger tryck (P.tb 0 till 1) så länge man gasar. En krock eller släppt gas tömmer det
+const TURBO=.05,TURBOT=4,turbo=()=>P.burn?TURBO*S.lv.turbo*P.tb:0;
 const BOOST=5,engineU=(l=S.lv.motor)=>Math.max(200,1.4*STAT.top(l)*STAT.fuel(l)),boostU=l=>BOOST/100*l*engineU();
 // Vald nivå på ett permanent köp. S.use saknar id:t när man kör på allt man har köpt.
 const pk=id=>Math.min(S.pk[id],S.use[id]??99);
@@ -453,7 +455,7 @@ function beep(f,to,t=.12,type='sine',v=.12){if(!ac||S.mute)return;const o=ac.cre
 function crash(f){if(!ac||S.mute)return;roar(false);const n=ac.currentTime,s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),t=.5+f*.7;s.buffer=noise;q.frequency.setValueAtTime(2400,n);q.frequency.exponentialRampToValueAtTime(80,n+t);g.gain.setValueAtTime(.25+f*.2,n);g.gain.exponentialRampToValueAtTime(.001,n+t);s.connect(q).connect(g).connect(ac.destination);s.start();s.stop(n+t)}
 let noise;
 let engF=null;
-function roar(on){if(!ac)return;if(!eng){const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();eng=ac.createGain();s.buffer=noise=b;s.loop=true;f.frequency.value=420;engF=f;eng.gain.value=0;s.connect(f).connect(eng).connect(ac.destination);s.start()}const v=P.boost?1:P.thr;engF.frequency.setTargetAtTime(230+250*v,ac.currentTime,.08);eng.gain.setTargetAtTime(on&&!S.mute?.09+.08*v:0,ac.currentTime,.05)}
+function roar(on){if(!ac)return;if(!eng){const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();eng=ac.createGain();s.buffer=noise=b;s.loop=true;f.frequency.value=420;engF=f;eng.gain.value=0;s.connect(f).connect(eng).connect(ac.destination);s.start()}const v=(P.boost?1:P.thr)+P.tb*.35;engF.frequency.setTargetAtTime(230+250*v,ac.currentTime,.08);eng.gain.setTargetAtTime(on&&!S.mute?.09+.08*v:0,ac.currentTime,.05)}
 
 // Lätt sus när man faller, 0 = tyst, 1 = snabbast
 let air;
@@ -515,7 +517,7 @@ document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidd
 let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,items=[],bits=[],texts=[],toasts=[],toastT=0,nextY,nextCan,run,pull={x:0,y:0},charge=0,snap=0;
 const inp={down:false,x:0,sx:0,sy:0,keys:{}};
 function reset(){
- P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,kmh:0,spd:0,heat:0,warp:false,thick:0};
+ P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,tb:0,kmh:0,spd:0,heat:0,warp:false,thick:0};
  items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{x:null,p:rnd(0,6.3),q:rnd(0,6.3)}};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';pet.go=null;fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
@@ -637,11 +639,12 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  // Motorn varvar upp när man håller in gasen och tappar varv när man släpper, så att det inte lönar sig att dutta (P.thr 0 till 1).
  // Under slangbellans kast kan man varva upp i förväg utan att det kostar bränsle
  P.thr=clamp(P.thr+(hold&&S.lv.motor&&P.fuel>0?dt/spool(S.lv.motor):-dt/.45),0,1);
- if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*(1+P.ab)*thrustAt(P.thr)*dt;if(P.ab&&!calm)for(const d of [-1,1])bits.push({x:P.x-Math.sin(P.a)*1.2+d*.25,y:P.y-Math.cos(P.a)*1.2,vx:d*rnd(.5,2.5)-P.vx*.2,vy:P.vy*.4-rnd(9,16),t:0,l:rnd(.2,.5),r:rnd(.18,.4)*(1+P.ab),col:Math.random()<.5?'#ff8a3c':'#ffd23f'});bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025)*(.45+.55*P.thr),col:flameCol()})}
+ if(S.lv.turbo){const t=P.tb;P.tb=P.fling||P.boost?t:clamp(t+(P.burn?dt/TURBOT:-dt/.5),0,1);if(t<1&&P.tb==1&&!run.tb){run.tb=1;say('Full turbo!',P.x,P.y+3,'#8fe8ff');beep(520,1300,.25,'triangle',.16)}}
+ if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*(1+P.ab+turbo())*thrustAt(P.thr)*dt;if(P.ab&&!calm)for(const d of [-1,1])bits.push({x:P.x-Math.sin(P.a)*1.2+d*.25,y:P.y-Math.cos(P.a)*1.2,vx:d*rnd(.5,2.5)-P.vx*.2,vy:P.vy*.4-rnd(9,16),t:0,l:rnd(.2,.5),r:rnd(.18,.4)*(1+P.ab),col:Math.random()<.5?'#ff8a3c':'#ffd23f'});bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025)*(.45+.55*P.thr)*(1+turbo()),col:S.lv.turbo&&Math.random()<P.tb*.5?'#8fe8ff':flameCol()})}
  if(!plunge)P.fall=0;P.vy-=g*dt;
  // Släpper man gasen med bränsle kvar tappar man fart. När tanken är tom glider man som vanligt
  if(run.gas&&!P.burn&&!P.fling&&!P.boost&&P.fuel>0&&P.vy>0)P.vy*=Math.exp(-dt*COAST*(1+STAT.glide())/2);
- if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(P.burn?1:STAT.glide())*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor)*(1+(P.ab||0)/2+airy(S.lv.light)*.5);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
+ if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(P.burn?1:STAT.glide())*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor)*(1+((P.ab||0)+turbo())/2+airy(S.lv.light)*.5);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
  // Atmosfären bromsar bara på väg upp, och mindre ju långsammare man går, så att man kryper fram i stället för att fastna
  if(run.air.x==null&&P.y>AIR0-45)run.air.x=clamp(P.x,-14,14);
  {const d=P.vy>0?airAt(P.x,P.y):0;P.thick+=(d-P.thick)*(1-Math.exp(-dt*6));if(d&&!P.fling&&!P.boost){P.vy-=d*airPow()*Math.min(1,P.vy/14)*dt;if(!calm)shake=Math.max(shake,Math.min(.4,d*.4));
@@ -688,7 +691,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
     puff(i.x,i.y,12,q[6],9);puff(i.x,i.y,10,'#fff',7);wreck(i);if(CRY[i.k])cry(i.k,2);else smack(i.k,2)}
    else if(P.safe<=0&&run.shield>0){run.shield--;P.safe=1;run.touch++;puff(P.x,P.y,22,'#8fe8ff',10);say(run.shield?'Shield! '+run.shield+' left':'Shield gone!',P.x,P.y+2,'#8fe8ff');beep(900,260,.28,'sine',.2);beep(1400,500,.18,'triangle',.12)}
    else if(P.safe<=0){i.hit=1;P.safe=1;run.combo=0;run.touch++;inc('hits');const soft=Math.max(ram(i.k),i.v=='junk'?.55:0),k=1-soft;shake=Math.max(shake,k);puff(P.x,P.y,4+10*k,'#fff',8);if(CRY[i.k])beep(160+soft*160,50+soft*60,.3-soft*.15,soft?'triangle':'sawtooth',.14);else smack(i.k,soft);
-    if(P.vy>0)P.vy*=.3+.7*soft;P.vx=lerp(P.vx,-Math.sign(dx||1)*7,k);P.fuel*=1-.05*k;P.spin=rnd(-14,14)*k;
+    if(P.vy>0)P.vy*=.3+.7*soft;P.vx=lerp(P.vx,-Math.sign(dx||1)*7,k);P.fuel*=1-.05*k;P.tb*=soft;P.spin=rnd(-14,14)*k;
     if(CRY[i.k]){cry(i.k,soft);wreck(i,.15+soft*.4);say(soft>.5?'Squawk!':'Tweet!',i.x,i.y+1)}else say(soft?'Bump!':'Ouch!',P.x,P.y+1,soft?'#fff':'#ff8a7a')}
   }}
  items=items.filter(i=>!i.dead&&i.y>cam-6);
@@ -889,7 +892,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=121,BUILT='23 Dec 2026, 00:24';
+const VERSION=122,BUILT='23 Dec 2026, 00:29';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1235,6 +1238,7 @@ function fuelGauge(){if(!S.lv.motor)return;const f=STAT.fuel(S.lv.tank),q=clamp(
 function gauge(){if(mode!='fly'){gear=0;needleAt=0;gearAt=-9;return}{const g=shift(gear,P.spd);if(g>gear)gearAt=time;gear=g}if(time-kmhT>.12||time<kmhT){kmhT=time;kmhNow=kmhTxt(P.spd)}needleAt=lerp(needleAt,dial(gear,P.spd),.22);
  const x=61,y=H-66-safeB,a0=Math.PI*.75,sw=Math.PI*1.5,arc=(q,w,f,a,b)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(x,y,q,a0+sw*a,a0+sw*b);c.stroke()};
  c.globalAlpha=.82;E(x,y,51,51,'#23233f');c.globalAlpha=1;arc(44,6,'#ffffff30',0,1);arc(44,6,GEARS[gear][0]>LIGHT?'#ff6fa8':needleAt>.85?'#ff7b2e':'#ffc933',0,Math.max(.004,needleAt));{const f=1-(time-gearAt)/.35;if(f>0&&f<=1){c.globalAlpha=f;arc(48+(1-f)*8,3,'#fff',0,1);c.globalAlpha=1}}
+ if(S.lv.turbo&&P.tb>.01)arc(50,4,P.tb<1?'#8fe8ff':Math.sin(time*14)>0||calm?'#fff':'#8fe8ff',0,P.tb);
  for(let i=0;i<=8;i++){const a=a0+sw*i/8;L('#ffffffaa',2,[x+Math.cos(a)*37,y+Math.sin(a)*37],[x+Math.cos(a)*(i%2?35:33),y+Math.sin(a)*(i%2?35:33)])}
  const a=a0+sw*needleAt,X=Math.cos(a),Y=Math.sin(a);Q('#e8473d',[x+X*49,y+Y*49],[x+X*29-Y*4.5,y+Y*29+X*4.5],[x+X*29+Y*4.5,y+Y*29-X*4.5]);
  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';const [n,u]=kmhNow;c.font=`400 ${n.length<5?25:n.length<7?20:17}px "Lilita One",sans-serif`;c.fillText(n,x,y-1);c.font='800 12px Nunito,sans-serif';c.fillText(u,x,y+(u=='km/h'?17:20));c.font='800 10px Nunito,sans-serif';c.fillStyle='#ffffffa8';c.fillText('0',x-24,y+34);c.fillText(GEARS[gear][1],x+22,y+34)}
