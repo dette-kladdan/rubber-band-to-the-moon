@@ -216,7 +216,12 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Quests och Achievements är låsta till första Rebirth** (ägarens idé). Att tänka på:
+  - Knapparna syns inte, eller visar ???, och utropstecknen på Workshop får inte räkna dem innan dess.
+  - Förslag: bedrifterna räknas i bakgrunden, så att man har en hög att hämta direkt efter första Rebirth. Uppdragen börjar då.
+  - Stoftet: Rebirth vid 300 m och milstolparna ger 57, och de tre första sakerna kostar 60 tillsammans. Med bedrifterna att hämta efteråt räcker det. Utan dem måste priserna ner.
+  - Fuskmenyn öppnas i dag från Achievements. Den måste gå att öppna någon annanstans i första livet.
+  - Vägen till första Rebirth ska inte ändras.
 
 ## Idéer och öppna frågor
 
