@@ -124,7 +124,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
 
-**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth låser upp två nya saker att köpa för stjärnstoft (`after` i `PERKS`): först Fuel cans och Balloons, sedan Steady hand och Haggler, och så vidare. Det som inte är upplåst syns inte, bara en rad med ??? som säger hur många nya saker nästa Rebirth ger. Ägarens önskemål.
+**Nya saker låses upp på höjder:** varje sak i `PERKS` har en höjd i meter (`at`), två saker per höjd, från 300 m till Neptunus. Den låses upp när rekordet (`S.best`) når dit, men aldrig före första Rebirth. Det som inte är upplåst syns inte, bara en rad med ??? som säger nästa höjd. När något låses upp står det på resultatskärmen (`news()`). Förut låstes saker upp per Rebirth, men då kunde man göra många små Rebirth på nästan samma höjd för att få allt. Ägarens önskemål. Höjderna ska vara jämnt fördelade över resan, så kontrollera med boten om du flyttar dem.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 
@@ -158,7 +158,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Speltid:** inställningarna visar total speltid (`S.played`) och tiden i det här livet (`S.lifeT`, nollas vid Rebirth). Bra att fråga ägaren om när starten ska balanseras.
 
-**Nya uppgraderingar efter Rebirth** (ägarens idé): `after` i `UPS`. Efter första dyker Feather weight (mindre gravitation, `airy()`) upp längst ner i Upgrades. Den ska märkas direkt. Sedan kommer Turbocharger, Afterburner, Coin polish och sist Aerodynamics, en i taget. Tills dess syns bara en rad med ???. Aerodynamics bromsar mindre när gasen är släppt eller tanken är tom (`slip()`, mest på de första nivåerna så att det märks direkt). Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den eller `spool()`.
+**Nya uppgraderingar efter Rebirth** (ägarens idé): `at` i `UPS`, på samma sätt som i `PERKS`. Efter första Rebirth dyker Feather weight (mindre gravitation, `airy()`) upp längst ner i Upgrades. Den ska märkas direkt. Sedan kommer Turbocharger, Afterburner, Coin polish och sist Aerodynamics, en i taget på allt högre höjd. Tills dess syns bara en rad med ???. Aerodynamics bromsar mindre när gasen är släppt eller tanken är tom (`slip()`, mest på de första nivåerna så att det märks direkt). Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den eller `spool()`.
 
 **Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
 
