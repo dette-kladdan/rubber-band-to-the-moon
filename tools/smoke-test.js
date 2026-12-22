@@ -76,8 +76,13 @@ await p.evaluate(()=>{window.S0=S;S=structuredClone(fresh);S.money=5;S.dust=48;S
 const R=await p.evaluate(()=>{const q=$('ach').getBoundingClientRect(),s=$('sheet').getBoundingClientRect();return [[s.right-40,s.top+20],[q.right-30,q.top+20]]});let öppen=0;
 for(const [x,y] of R){for(let i=0;i<5;i++){await p.mouse.move(x,y);await p.mouse.down();await p.waitForTimeout(40);await p.mouse.up();await p.waitForTimeout(90)}öppen+=await p.evaluate(()=>{const o=!$('dev').hidden;return +o});kolla('fuskmenyn trycker inte på något',await p.evaluate(()=>S.money==5&&S.dust==48&&!localStorage.getItem(POINT)||[S.money,S.dust].join()));await p.waitForTimeout(500);if(öppen&&x==R[0][0])await p.click('[data-dev=close]')}
 kolla('fuskmenyn öppnas',öppen>0||öppen);await p.evaluate(()=>{dev();$('dev').scrollTop=0});await p.click('[data-dev=keep]');
-kolla('sparpunkt sparad',await p.evaluate(()=>getPoint().s.dust==48&&$('devp').textContent.includes('1 rebirth,')));await p.click('[data-dev=c4]');await p.click('[data-dev=wipe]');await p.click('[data-dev=wipe]');await p.evaluate(()=>{S.lv.motor=9;dev()});
-await p.click('[data-dev=back]');const ett=await p.evaluate(()=>S.lv.motor);await p.click('[data-dev=back]');
-kolla('tillbaka till sparpunkten',await p.evaluate(m=>m==9&&S.money==5&&S.dust==48&&S.reb==1&&S.rebU==230&&S.lv.band==2&&S.lv.motor==0&&mode=='ready'&&$('dev').hidden&&!!getPoint()||JSON.stringify([m,S.money,S.dust,S.reb,mode]),ett));
+kolla('sparad som Rebirth 1',await p.evaluate(()=>getSlots()[1].s.dust==48&&$('slots').textContent.includes('Rebirth 1')&&$('devp').textContent=='Saved as Rebirth 1!'));
+await p.evaluate(()=>{S.reb=2;S.dust=77;S.money=9;dev()});await p.click('[data-dev=keep]');await p.evaluate(()=>{S.dust=78;dev()});await p.click('[data-dev=keep]');const kvar=await p.evaluate(()=>getSlots()[2].s.dust);await p.click('[data-dev=keep]');
+kolla('en plats per rebirth',await p.evaluate(k=>k==77&&getSlots()[2].s.dust==78&&getSlots()[1].s.dust==48&&document.querySelectorAll('#slots button').length==2||k,kvar));
+await p.click('[data-dev=c4]');await p.click('[data-dev=wipe]');await p.click('[data-dev=wipe]');await p.evaluate(()=>{S.lv.motor=9;dev()});
+await p.click('[data-dev=s1] b');const ett=await p.evaluate(()=>S.lv.motor);await p.click('[data-dev=s1] span');
+kolla('tillbaka till Rebirth 1',await p.evaluate(m=>m==9&&S.money==5&&S.dust==48&&S.reb==1&&S.rebU==230&&S.lv.band==2&&S.lv.motor==0&&mode=='ready'&&$('dev').hidden&&!!getSlots()[2]||JSON.stringify([m,S.money,S.dust,S.reb,mode]),ett));
+kolla('fram till Rebirth 2',await p.evaluate(()=>loadSlot(2)&&S.reb==2&&S.dust==78&&getSlots()[1].s.dust==48));
+kolla('gammal sparpunkt följer med',await p.evaluate(()=>{localStorage.setItem(POINT,JSON.stringify({at:1,s:{...S,reb:1,dust:33}}));const a=getSlots()[1].s.dust==33;keepSlot();return a&&getSlots()[1].s.dust==33&&getSlots()[2].s.dust==78}));
 await p.evaluate(()=>{S=S0;localStorage.removeItem(POINT);save();reset()});
 await p.evaluate(()=>dev());await p.click('[data-dev=wipe]');console.log('ett tryck',await p.evaluate(()=>S.lv.motor));await p.click('[data-dev=wipe]');console.log('två',await p.evaluate(()=>[S.lv.motor,S.money,S.dust,S.best,mode]));await p.reload();console.log('efter omladdning',await p.evaluate(()=>[S.money,S.best]));await b.close()})().catch(e=>{console.log(e);process.exit(1)})
