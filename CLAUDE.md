@@ -130,7 +130,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
 
-**Väggen:** ägaren vill att det ska ta stopp ungefär vid Eiffeltornet, så att man nästan måste göra Rebirth. Det ska komma av att priserna är rätt balanserade. En nivå har samma pris i alla liv (`brake()`: 1,38 gånger extra per nivå till nivå 12), och inget i butiken ska be om ursäkt för priset. Ägaren ogillade en tidigare version med texten "Much cheaper after a rebirth" och priser som sjönk av antalet Rebirth. Vägen förbi väggen är det man köper för stjärnstoft, främst Haggler (30 % billigare per nivå, `DEAL`). Den vanliga boten når Eiffeltornet på ungefär 22 minuter, månen på cirka 250 med Rebirth, och inte ens Everest på 450 minuter utan.
+**Väggen:** ägaren vill att det ska ta stopp ungefär vid Eiffeltornet, så att man nästan måste göra Rebirth. Det ska komma av att priserna är rätt balanserade. En nivå har samma pris i alla liv (`brake()`: 1,38 gånger extra per nivå till nivå 12, sedan 1,12), och inget i butiken ska be om ursäkt för priset. Ägaren ogillade en tidigare version med texten "Much cheaper after a rebirth" och priser som sjönk av antalet Rebirth. Vägen förbi väggen är det man köper för stjärnstoft, främst Haggler (30 % billigare per nivå, `DEAL`). Haggler ska stiga brant i pris, annars rusar man till månen redan i tredje livet. Den vanliga boten når Eiffeltornet på ungefär 22 minuter, månen på cirka 170 efter 5 Rebirth, och inte ens Everest på 450 minuter utan.
 
 **Stjärnstoftsbutiken är stängd till första Rebirth** (`shut()`). Milstolpar, uppdrag och bedrifter ger stoft innan dess, men det går inte att handla för det. Ägarens önskemål.
 
@@ -154,7 +154,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Speltid:** inställningarna visar total speltid (`S.played`) och tiden i det här livet (`S.lifeT`, nollas vid Rebirth). Bra att fråga ägaren om när starten ska balanseras.
 
-**Aerodynamics** (`aero`, ägarens idé): man bromsas mindre när gasen är släppt eller tanken är tom (`STAT.glide()`, högst 60 %). Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den.
+**Nya uppgraderingar efter Rebirth** (ägarens idé): `after` i `UPS`. Efter första dyker Feather weight (mindre gravitation, `airy()`) upp längst ner i Upgrades. Den ska märkas direkt. Sedan kommer Turbocharger, Afterburner, Coin polish och sist Aerodynamics, en i taget. Tills dess syns bara en rad med ???. Aerodynamics bromsar mindre när gasen är släppt eller tanken är tom (`slip()`, mest på de första nivåerna så att det märks direkt). Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den eller `spool()`.
 
 **Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
 

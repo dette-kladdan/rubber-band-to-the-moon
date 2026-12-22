@@ -115,15 +115,21 @@ const RAMSTEP=6,RAMSOFT=[0,.2,.4,.58,.75,.88,1],RAMCOST=[12,120,3500,14000,40000
 // Pris: start * ökning^nivå, och från nivå k ökar det snabbare (broms). Bromsen är till för höjder över cirka 3 km.
 const steps=(start,grow,k,brake,n=99)=>l=>start*grow**l*brake**clamp(l-k,0,n);
 // Broms på allt utom Ram nose: varje nivå kostar lite mer än den ger tillbaka, så att ett liv blir trögare och trögare. Samma pris i alla liv
-const brake=f=>l=>f(l)*1.38**Math.min(l,12);
+const brake=f=>l=>f(l)*1.38**Math.min(l,12)*1.12**clamp(l-12,0,10);
+const upTo=(l,max,f)=>l?f(l)+(l<max?' → '+f(l+1):''):f(1),slip=l=>.55*(1-.83**l),airy=l=>.6*(1-.85**l);
 const UPS=[
  {id:'band',name:'Rubber band',txt:l=>(l<30?'Perfect shot: '+fmt(slingH(l))+' → '+fmt(slingH(l+1)):'Perfect shot: '+fmt(slingH(l))),max:30,cost:brake(steps(2.2,1.62,5,1.12,11))},
  {id:'wing',name:'Wings',txt:'Steer better',max:16,cost:brake(steps(5.7,1.45,10,1.12))},
  {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:brake(steps(35,1.55,5,1.12,11))},
  {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:brake(steps(19,1.61,5,1.12,11)),need:['motor',1,'an engine']},
- {id:'aero',name:'Aerodynamics',txt:l=>'Less braking off the gas: '+(l<12?`-${5*l}% → -${5*l+5}%`:'-60%'),max:12,cost:brake(steps(24,1.55,5,1.12,11)),need:['motor',1,'an engine']},
  {id:'magnet',name:'Magnet',txt:'Pulls in coins',max:16,cost:brake(steps(12,1.52,10,1.12))},
- {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?'Next: ???':k?(q<3?'Hitting '+FOE[k][0]+' slows you less':q<5?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:48,cost:l=>RAMCOST[l/RAMSTEP|0]*[1,1.4,1.8,2.3,2.8,3.5][l%RAMSTEP]}];
+ {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?'Next: ???':k?(q<3?'Hitting '+FOE[k][0]+' slows you less':q<5?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:48,cost:l=>RAMCOST[l/RAMSTEP|0]*[1,1.4,1.8,2.3,2.8,3.5][l%RAMSTEP]},
+ // after = så många Rebirth innan uppgraderingen dyker upp längst ner i listan. En ny i taget
+ {id:'light',after:1,name:'Feather weight',txt:l=>'Lighter and faster. Gravity: '+upTo(l,12,l=>'-'+Math.round(100*airy(l))+'%'),max:12,cost:brake(steps(24,1.62,5,1.12,11))},
+ {id:'turbo',after:2,name:'Turbocharger',txt:l=>'The engine revs up faster: '+upTo(l,8,l=>'-'+Math.round(100-100*.9**l)+'% time'),max:8,cost:brake(steps(30,1.7,5,1.12,11)),need:['motor',1,'an engine']},
+ {id:'burner',after:3,name:'Afterburner',txt:l=>'More thrust on the last quarter tank: '+upTo(l,10,l=>'+'+6*l+'%'),max:10,cost:brake(steps(40,1.65,5,1.12,11)),need:['motor',1,'an engine']},
+ {id:'polish',after:4,name:'Coin polish',txt:l=>'Coins you pick up are worth more: '+upTo(l,10,l=>'+'+10*l+'%'),max:10,cost:brake(steps(40,1.65,5,1.12,11))},
+ {id:'aero',after:5,name:'Aerodynamics',txt:l=>'Less braking off the gas: '+upTo(l,12,l=>'-'+Math.round(100*slip(l))+'%'),max:12,cost:brake(steps(24,1.55,5,1.12,11)),need:['motor',1,'an engine']}];
 // Köps med stjärnstoft och ligger kvar för alltid. Kortet visar nivån man kör på nu och vad nästa köp ger.
 const nowNext=(l,max,now,next)=>'<br>'+(l?'Now '+now(l):'')+(l&&l<max?', next ':l<max?'First level: ':'')+(l<max?next(l+1):'');
 const perkTxt=(id,max,t,f)=>l=>t+nowNext(l,max,()=>pk(id)?f(pk(id)):'off',f);
@@ -134,7 +140,7 @@ const PERKS=[
  {id:'mCan',after:1,name:'Fuel cans',txt:perkTxt('mCan',6,'Cans in the sky refill your tank.',l=>l<2?'a few':10*(l-1)+'% more'),max:6,cost:l=>l?25*1.8**(l-1):15},
  {id:'mBalloon',after:1,name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons throw you up.',l=>l<2?'a few':8*(l-1)+'% more'),max:6,cost:l=>l?15*1.8**(l-1):10},
  {id:'hand',after:2,name:'Steady hand',txt:perkTxt('hand',8,'Slows down the aiming arrow.',l=>'-'+Math.round(100-100/HAND**l)+'%'),max:8,cost:l=>10*1.5**l},
- {id:'deal',after:2,name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(l>9?1:0)+'%'),max:12,cost:l=>7*1.24**l},
+ {id:'deal',after:2,name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(l>9?1:0)+'%'),max:12,cost:l=>8*1.5**l},
  {id:'coinx',after:3,name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
  {id:'start',after:3,name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
  {id:'boost',after:4,name:'Booster rocket',txt:l=>'One extra launch in mid-air.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
@@ -174,9 +180,9 @@ const dustFor=u=>metres(u)<REBIRTH_M*.999?0:Math.floor(35+52*(u/590)**1.5);
 // Utan den äts skottet upp direkt, och då märks det inte att man uppgraderar.
 const slingU=l=>.75*Math.max(0,l-1)**2;
 // Ungefär hur högt ett perfekt skott når utan motor, till kortet i butiken
-const slingH=l=>{const q=power(METER.perfect);let v=STAT.launch(l)*q,y=0;while(v>0){v-=(14+v*v*STAT.drag(S.lv.wing)*STAT.glide())/60;y+=v/60}return y+slingU(l)*q*q};
+const slingH=l=>{const q=power(METER.perfect);let v=STAT.launch(l)*q,y=0;while(v>0){v-=(14*(1-airy(S.lv.light))+v*v*STAT.drag(S.lv.wing)*STAT.glide())/60;y+=v/60}return y+slingU(l)*q*q};
 const maxPull=()=>.5+(MAXPULL-.5)*(S.lv.band/30)**.75;
-const STAT={glide:()=>1-.05*S.lv.aero,launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**(Math.min(l,20)/2)*1.075**clamp(l-11,0,9)*1.09**Math.max(0,l-20),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx'))*100)/100};
+const STAT={glide:()=>1-slip(S.lv.aero),launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**(Math.min(l,20)/2)*1.075**clamp(l-11,0,9)*1.09**Math.max(0,l-20),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx'))*100)/100};
 // Milstolpar: [meter, id (bild i ICON), namn, fakta]. Lägg till fritt, listan sorteras på höjd. De ger bara stjärnstoft, som hämtas med Claim.
 const MARKS=[
  [3.05,'hoop','Basketball hoop','Slam dunk height.'],
@@ -305,7 +311,7 @@ const flown=()=>{for(const k of QKEEP)S.avg[k]=lerp(S.avg[k]??((S.st[k]||0)/(/^(
 const tidy=n=>{n=Math.max(1,n);const e=n<20?1:n<100?5:10**(Math.floor(Math.log10(n))-1);return Math.round(n/e)*e};
 // Varje mall: [id, räknare, mål, text, enhet i meter]. Mål 0 = passar inte just nu. w = veckouppdrag, F = så många flygningar det ska räcka till
 function questPool(w){const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.runs),n=v=>num(v),x=(d,v)=>w?v:d,up=Math.max(S.life,14),mt=v=>metresTxt(v),lots=(k,min=.12)=>a(k)>=min?tidy(Math.max(2,a(k)*F*rnd(.8,1.2))):0,
- most=(k,min,q)=>a(k)>=min?tidy(a(k)*q*rnd(.9,1.1)):0,left=UPS.reduce((q,u)=>q+u.max-S.lv[u.id],0),old=MARKS.filter(m=>m.u<S.life*.75&&m.u>S.life*.2),m=old[Math.random()*old.length|0];
+ most=(k,min,q)=>a(k)>=min?tidy(a(k)*q*rnd(.9,1.1)):0,left=UPS.reduce((q,u)=>q+(lockTxt(u)?0:u.max-S.lv[u.id]),0),old=MARKS.filter(m=>m.u<S.life*.75&&m.u>S.life*.2),m=old[Math.random()*old.length|0];
  return [
  ['launch','runs',x(35,200),g=>`Launch ${n(g)} times`],
  ['aim','perfect',lots('perfect'),g=>`Make ${g} perfect launches, 95% or better`],
@@ -510,19 +516,19 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(toasts.length&&(toastT+=dt)>(toasts.length>1?.8:2.2)){toasts.shift();toastT=0}
  if(mode!='fly')return;
  run.t+=dt;
- const alt=clamp(P.y/SPACE,0,1),plunge=P.vy<0&&!P.burn&&run.peak-(P.y-REST)>6,g=plunge?(16+11*(P.fall+=dt))*(1+Math.max(0,run.peak-2000)/2500):14*(1-.72*alt),steer=STAT.steer(S.lv.wing),hold=inp.down||K.up;
+ const alt=clamp(P.y/SPACE,0,1),plunge=P.vy<0&&!P.burn&&run.peak-(P.y-REST)>6,g=plunge?(16+11*(P.fall+=dt))*(1+Math.max(0,run.peak-2000)/2500):14*(1-.72*alt)*(1-airy(S.lv.light)),steer=STAT.steer(S.lv.wing),hold=inp.down||K.up;
  let want=0;if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)/2.2-P.vx*.09,-1,1);
  P.vx+=want*steer*dt;P.vx*=Math.exp(-dt*1.7);
  if(run.wind&&hold&&S.lv.motor&&P.fuel<=0){P.fuel=STAT.fuel(S.lv.tank)*.08*run.wind;run.wind=0;say('Second wind!',P.x,P.y+3,'#8fe8ff');puff(P.x,P.y,16,'#8fe8ff',7);beep(320,960,.3,'triangle',.2)}
- P.burn=hold&&S.lv.motor>0&&P.fuel>0&&!P.fling;
+ P.burn=hold&&S.lv.motor>0&&P.fuel>0&&!P.fling;P.ab=P.burn&&S.lv.burner&&P.fuel<STAT.fuel(S.lv.tank)*.25?.06*S.lv.burner:0;
  // Motorn varvar upp när man håller in gasen och tappar varv när man släpper, så att det inte lönar sig att dutta (P.thr 0 till 1).
  // Under slangbellans kast kan man varva upp i förväg utan att det kostar bränsle
  P.thr=clamp(P.thr+(hold&&S.lv.motor&&P.fuel>0?dt/spool(S.lv.motor):-dt/.45),0,1);
- if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*thrustAt(P.thr)*dt;bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025)*(.45+.55*P.thr),col:flameCol()})}
+ if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*(1+P.ab)*thrustAt(P.thr)*dt;if(P.ab&&!calm)for(const d of [-1,1])bits.push({x:P.x-Math.sin(P.a)*1.2+d*.25,y:P.y-Math.cos(P.a)*1.2,vx:d*rnd(.5,2.5)-P.vx*.2,vy:P.vy*.4-rnd(9,16),t:0,l:rnd(.2,.5),r:rnd(.18,.4)*(1+P.ab),col:Math.random()<.5?'#ff8a3c':'#ffd23f'});bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025)*(.45+.55*P.thr),col:flameCol()})}
  if(!plunge)P.fall=0;P.vy-=g*dt;
  // Släpper man gasen med bränsle kvar tappar man fart. När tanken är tom glider man som vanligt
- if(run.gas&&!P.burn&&!P.fling&&!P.boost&&P.fuel>0&&P.vy>0)P.vy*=Math.exp(-dt*COAST*STAT.glide());
- if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(P.burn?1:STAT.glide())*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
+ if(run.gas&&!P.burn&&!P.fling&&!P.boost&&P.fuel>0&&P.vy>0)P.vy*=Math.exp(-dt*COAST*(1+STAT.glide())/2);
+ if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(P.burn?1:STAT.glide())*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor)*(1+(P.ab||0)/2+airy(S.lv.light)*.5);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
  // Slangbellans kast: fort i början och mjukt över i vanlig flygning. Hinder studsar av, men mynten kan man ta
  if(P.fling){if(P.y<P.fling-.5){P.vy=run.flv+1.4*(P.fling-P.y);P.safe=Math.max(P.safe,.3);const k=clamp(P.vy/300,.2,1);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.5,.5),y:P.y-1-rnd(0,P.vy*dt),vx:rnd(-1.5,1.5),vy:P.vy*.25,t:0,l:.25+k*.35,r:rnd(.15,.3)+k*.25,col:i?'#fff':'#ffc933'})}else{P.fling=0;P.vy=run.flv;if(run.fl0>25)say('Slingshot: '+fmt(P.y-REST)+'!',P.x,P.y+3,'#ffc933')}}
  if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);if(run.rocket)ui();puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
@@ -552,7 +558,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
   // Mynt och bränsle räknas längs hela sträckan sedan förra steget, annars kan man flyga förbi dem mellan två bilder
   const sy=i.k=='coin'||i.k=='can'?i.y-clamp(i.y,Math.min(y0,P.y),Math.max(y0,P.y)):dy;
   if((dx/(i.rx+.6))**2+(sy/(i.ry+.6))**2<1){
-   if(i.k=='coin'){i.dead=1;run.coins+=i.val;run.combo++;inc('coins',i.val);hi('combo',run.combo);beep(700+Math.min(run.combo,14)*50,1100+Math.min(run.combo,14)*60,.08,'sine',.1);puff(i.x,i.y,4,'#ffc933')}
+   if(i.k=='coin'){i.dead=1;run.coins+=i.val*(1+.1*S.lv.polish);run.combo++;inc('coins',i.val);hi('combo',run.combo);beep(700+Math.min(run.combo,14)*50,1100+Math.min(run.combo,14)*60,.08,'sine',.1);puff(i.x,i.y,4,'#ffc933')}
    else if(i.k=='balloon'){i.dead=1;inc('balloons');P.vy=Math.max(P.vy,0)+7;puff(i.x,i.y,12,BAL[i.hue],7);say('Boing!',i.x,i.y);beep(300,900,.12,'square',.07)}
    else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank);P.fuel=Math.min(f,P.fuel+CANFUEL);run.fuelAt=time;say('Fuel!',i.x,i.y);beep(300,600,.2,'triangle',.2)}
    else if(ram(i.k)==1){i.dead=1;const q=FOE[i.k],b=Math.round((4+P.y/120)*q[4]*(1+.25*pk('wreck')));run.bonus+=b;run.touch++;inc('k_'+i.k);hi('r_'+i.k,run.kills[i.k]=(run.kills[i.k]||0)+1);shake=Math.max(shake,.35);say(q[5]+' +'+b,i.x,i.y);
@@ -595,7 +601,7 @@ function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');hi('top',m);for(const x of MARKS)if(x.u<=u)count('past_'+x.k,1);flown();save();
  const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=edge?'You left the Solar System!':fmt(u)+(ever?', highest ever!':rec?', new best!':'');
  $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;
- $('parts').innerHTML=[['Height',short(base)],['Collected',short(run.coins)],['Bonus',short(run.bonus)],...(mult>1?[['Coin boost','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
+ $('parts').innerHTML=[['Height',short(base)],['Collected',short(Math.round(run.coins))],['Bonus',short(run.bonus)],...(mult>1?[['Coin boost','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
  roar(false);if(rec||edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));
  clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?sceneOn()?(CUT+sceneLen())*1000:1300+(run.hot||0)*1200:650)}
 let endT=0;const toShop=()=>{clearTimeout(endT);if(mode=='done'){mode='shop';ui()}};
@@ -621,7 +627,8 @@ const card=(u,l,cash,icon)=>{const full=l>=u.max,shop=shut(u),lock=!shop&&lockTx
 // Minus och plus: kör på en lägre nivå än man har köpt, gratis och när som helst
 const perk=u=>{const l=S.pk[u.id],b=card(u,l,S.dust,DUST);if(!l||u.fixed)return b;const n=pk(u.id),q=(d,t,w)=>`<button data-use="${u.id}" data-d="${d}" aria-label="${w} ${u.name}" ${n+d<0||n+d>l?'disabled':''}>${t}</button>`;return `<div class="perk">${b}<div class="use">${q(-1,'−','Lower')}<span>${n?`Using ${n} of ${l}`:'Off'}</span>${q(1,'+','Raise')}</div></div>`};
 let popped=false;
-const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src="${ridePic()}"><div><b>${RIDES[S.lv.motor]}</b><p>Every upgrade changes how it looks</p></div></div>`+UPS.map(u=>card(u,S.lv[u.id],S.money,COIN)).join('')+
+const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src="${ridePic()}"><div><b>${RIDES[S.lv.motor]}</b><p>Every upgrade changes how it looks</p></div></div>`+UPS.filter(u=>!(u.after>S.reb)||S.lv[u.id]).map(u=>card(u,S.lv[u.id],S.money,COIN)).join('')+
+ (UPS.some(u=>u.after==S.reb+1&&!S.lv[u.id])?`<div class="soon"><b>???</b><span>A new upgrade shows up after your ${S.reb?'next':'first'} rebirth.</span></div>`:'')+
  `<button id="noads" class="wide" ${S.noAds?'disabled':''}><b>Remove ads</b><span>${S.noAds?'Ads are off. Thank you!':'Test purchase: nothing is charged in this version'}</span></button>`;
 function rebHTML(){const g=dustFor(S.life),ok=canReb(),shown=PERKS.filter(u=>S.pk[u.id]||!lockTxt(u)),secret=PERKS.filter(u=>u.after==S.reb+1&&!S.pk[u.id]).length;
  return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards.</p>
@@ -641,7 +648,7 @@ function achHTML(){const gone=AWARDS.filter(far);const o=a=>ready(a)?0:S.ach[a.i
   return `<div class="${['new','','done'][k]}"><span><b>${hide?'Secret award':a.n}</b><p>${hide?'You will know it when it happens.':a.f}</p>${k==1&&!hide?`<div class="bar"><i style="width:${v(a)/a.goal*100}%"></i></div><small>${q(a,v(a))} / ${q(a,a.goal)}</small>`:''}</span>${k==0?`<button data-claim="${a.id}">Claim<br>${DUST}${a.d}</button>`:`<em>${k==2?'Done':DUST+a.d}</em>`}</div>`}).join('')+(gone.length?`<p class="more">${gone.length} more hidden. Fly to ${fmt(Math.min(...gone.map(awardAt)))} to discover more</p>`:'')}
 function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own?S.lv:S.pk,p=price(u);if((own?S.money:S.dust)<p||lv[id]>=u.max||lockTxt(u))return false;
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
-function rebirth(){const g=dustFor(S.life);if(!g||!canReb())return false;S.dust+=g;S.reb++;inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram')S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
+function rebirth(){const g=dustFor(S.life);if(!g||!canReb())return false;S.dust+=g;S.reb++;inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram'&&!(u.after>S.reb))S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.buy)buy(b.dataset.buy);
  else if(b.dataset.use){const id=b.dataset.use,n=clamp(pk(id)+ +b.dataset.d,0,S.pk[id]);if(n==S.pk[id])delete S.use[id];else S.use[id]=n;save();audio();beep(b.dataset.d>0?500:420,b.dataset.d>0?640:330,.08,'triangle',.15);ui();document.querySelector(`[data-use="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
@@ -671,7 +678,7 @@ $('open').onclick=()=>{inc('window');$('title').textContent='Workshop';$('earn')
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden;
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=79,BUILT='22 Dec 2026, 16:20';
+const VERSION=81,BUILT='22 Dec 2026, 16:46';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -825,10 +832,16 @@ const face=(y,gold)=>{if(y!=null){E(0,y,5.8,5.8,gold?'#ffc933':INK);E(0,y,4.4,4.
 // Aerodynamics: strömlinjeformade nosfenor och fartstrimmor, som blir längre och byter färg
 function sleek(l,w){if(!l)return;const t=Math.min(3,(l-1)/3|0),col=['#e6ebf2','#3fc1b0','#ff8a3c','#ffd23f'][t],dark=['#a9b4c4','#23877a','#c4561a','#c9930f'][t],o=2.5+l*.85;
  for(const d of [-1,1]){Q(col,[d*(w-3),-17],[d*(w+o),-5],[d*(w+o-1),-1],[d*(w-2),-7]);Q(dark,[d*(w-2),-9.5],[d*(w+o-.5),-2.6],[d*(w+o-1),-1],[d*(w-2),-7]);if(t)L(col,1.6,[d*(w-3),0],[d*(w-3),9+l*.3])}}
+// Turbocharger: snurrande fläkthus på sidorna. Afterburner: glödande ringar runt munstyckena. Coin polish: glitter
+// Feather weight: små heliumballonger i snören, fler och fler
+function floats(l,w){if(l)for(let i=0;i<Math.min(6,2+l/3|0);i++){const d=i&1?1:-1,k=i>>1,x=d*(w+5+k*5.5),y=-19+k*7+(calm?0:Math.sin(time*2.2+i*1.7)*1.2);L('#ffffffcc',1,[d*(w-3),0],[x,y+5]);E(x,y,4.4,5.4,BAL[(i+k)%BAL.length]);E(x-1.4,y-1.8,1.1,1.7,'#ffffffa0')}}
+function extras(v,w,noz){if(v.turbo)for(const d of [-1,1]){const x=d*(w+.5),z=2.6+v.turbo*.22;E(x,10,z+1.2,z+1.2,INK);E(x,10,z,z,v.turbo>4?'#ffd23f':'#c3ccd8');for(let i=0;i<3;i++){const a=i*2.09+(calm?0:time*9)*d;L(INK,1.1,[x,10],[x+Math.cos(a)*z*.85,10+Math.sin(a)*z*.85])}E(x,10,.9,.9,'#e8473d')}
+ if(v.burner)for(const x of noz){B(v.burner>5?'#8fe8ff':'#ff8a3c',x-4.6,17.4,9.2,2.2+v.burner*.12,1);B('#fff6b0',x-3,17.9,6,.9,.4)}
+ if(v.polish)for(let i=0;i<Math.min(5,1+v.polish/2|0);i++){const x=(hash(i+71)-.5)*w*1.7,y=-10+hash(i+77)*22,q=calm?1:.5+.5*Math.sin(time*3+i*2),k=1.2+2.2*q;Q('#fff',[x,y-k],[x+k*.3,y-k*.3],[x+k,y],[x+k*.3,y+k*.3],[x,y+k],[x-k*.3,y+k*.3],[x-k,y],[x-k*.3,y-k*.3])}}
 function ride(v){const m=v.motor,[,,fin,top,bw,wy,noz,art]=SHIPS[m];
- if(!m){wings(v.wing,fin,7,3);Q('#fff',[-12,-3],[-6,-12],[3,-11],[11,-7],[13,3],[7,11],[-3,13],[-11,8]);Q('#d8dde6',[13,3],[7,11],[-3,13],[-11,8],[-2,5],[4,-2]);L('#aab3c4',1.5,[-6,-12],[-2,-3],[-12,-3]);L('#aab3c4',1.5,[-2,-3],[4,-2],[11,-7]);L('#aab3c4',1.5,[4,-2],[7,11]);magnet(v.magnet,7);nose(v.ram,top);E(-4,-1,2,2.6,INK);E(4,-1,2,2.6,INK);return}
+ if(!m){floats(v.light,10);wings(v.wing,fin,7,3);Q('#fff',[-12,-3],[-6,-12],[3,-11],[11,-7],[13,3],[7,11],[-3,13],[-11,8]);Q('#d8dde6',[13,3],[7,11],[-3,13],[-11,8],[-2,5],[4,-2]);L('#aab3c4',1.5,[-6,-12],[-2,-3],[-12,-3]);L('#aab3c4',1.5,[-2,-3],[4,-2],[11,-7]);L('#aab3c4',1.5,[4,-2],[7,11]);magnet(v.magnet,7);nose(v.ram,top);E(-4,-1,2,2.6,INK);E(4,-1,2,2.6,INK);return}
  const z=1+m*.007;c.scale(z,z);wings(v.wing,fin,bw-3,3);tanks(v.tank,bw);for(const x of noz){Q('#23233f',[x-2.6,14],[x+2.6,14],[x+3.8,20.5],[x-3.8,20.5]);E(x,20.3,3.4,1.2,'#5a6478')}
- art();magnet(v.magnet,9);sleek(v.aero,bw);nose(v.ram,top);face(wy,m>25)}
+ art();magnet(v.magnet,9);sleek(v.aero,bw);floats(v.light,bw);extras(v,bw,noz);nose(v.ram,top);face(wy,m>25)}
 function player(){if(P.boom)return;const wait=mode=='ready',r=wait?Math.atan2(-pull.x,Math.max(.1,-pull.y)):P.a;if(P.safe>0&&!P.boost&&(time*14|0)%2)return;
  at(wait?pull.x:P.x,wait?REST+pull.y:P.y,()=>{if(mode=='ready'?boostNow():run.rocket||P.boost&&!devU){c.save();c.translate(0,S.lv.motor?25:16);PART.booster();c.restore()}ride(S.lv);if(P.boost){c.globalAlpha=.5;E(0,-4,30,38,'#ffb3f0');c.globalAlpha=1;ride(S.lv)}const sh=wait?pk('shield'):mode=='fly'?run.shield:0;if(sh){c.globalAlpha=.16;E(0,-4,40,44,'#8fe8ff');c.globalAlpha=.9;c.strokeStyle='#c9f4ff';c.lineWidth=1.5+sh*.8;c.beginPath();c.ellipse(0,-4,40,44,0,0,7);c.stroke();E(-20,-28,6,4,'#ffffffcc');c.globalAlpha=1}},r);}
 // Skatan flyger runt farkosten i en oregelbunden bana: framför, bakom och ibland ett varv ut. Läget räknas från farkosten
@@ -953,7 +966,7 @@ function meter(){const live=mode=='ready'&&charge,left=shot?1-(time-shot.at)/1.1
 const LIGHT=1.0793e9;
 // Mätaren har växlar: visaren går upp till toppen av skalan, växlar till nästa och börjar om en bit ner. Med en enda skala stod den nästan still.
 const GEARS=[[100,'100'],[500,'500'],[2500,'2.5K'],[1e4,'10K'],[5e4,'50K'],[2.5e5,'250K'],[1e6,'1M'],[5e6,'5M'],[2.5e7,'25M'],[1e8,'100M'],[LIGHT,'1x'],...[5,25,100,500,2500,1e4].map(x=>[LIGHT*x,(x<1e3?x:x/1e3+'K')+'x'])];
-const COAST=.6,spool=m=>Math.min(1.6,.08+.08*m),thrustAt=t=>.04+.96*t**1.5;
+const COAST=.6,spool=m=>Math.min(1.6,.08+.08*m)*.9**S.lv.turbo,thrustAt=t=>.04+.96*t**1.5;
 let gear=0,gearAt=-9;
 // Växlar ner först en bra bit under gränsen, så att den inte hoppar fram och tillbaka
 const shift=(g,k)=>{while(g<GEARS.length-1&&k>GEARS[g][0])g++;while(g>0&&k<GEARS[g-1][0]*.6)g--;return g},dial=(g,k)=>clamp(k/GEARS[g][0],0,1)**.75;
