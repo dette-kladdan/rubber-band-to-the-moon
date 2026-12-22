@@ -114,7 +114,7 @@ const RAMSTEP=6,RAMSOFT=[0,.2,.4,.58,.75,.88,1],RAMCOST=[12,120,3500,14000,40000
 // Pris: start * ökning^nivå, och från nivå k ökar det snabbare (broms). Bromsen är till för höjder över cirka 3 km.
 const steps=(start,grow,k,brake,n=99)=>l=>start*grow**l*brake**clamp(l-k,0,n);
 const UPS=[
- {id:'band',name:'Rubber band',txt:'Stretches further, launches harder',max:30,cost:steps(2.2,1.33,20,1.1)},
+ {id:'band',name:'Rubber band',txt:l=>'Stretches further, launches harder.'+(l<30?'<br>Perfect shot: '+fmt(slingH(l))+' → '+fmt(slingH(l+1)):'<br>Perfect shot: '+fmt(slingH(l))),max:30,cost:steps(2.2,1.62,5,1.12,11)},
  {id:'wing',name:'Wings',txt:'Lets you actually steer',max:16,cost:steps(5.7,1.45,10,1.12)},
  {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:steps(35,1.55,5,1.12,11)},
  {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:steps(19,1.61,5,1.12,11),need:['motor',1,'an engine']},
@@ -158,6 +158,11 @@ const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l
 const PAYU=450,PAYE=1.6,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PAYU/200)*(u/PAYU)**PAYE);
 const REBIRTH_M=1000,dustFor=u=>metres(u)<REBIRTH_M?0:Math.floor(32*(u/590)**1.5);
 // Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
+// Skottet: slangbellan kastar upp farkosten en egen sträcka (i u) som varken luften eller motorns toppfart bromsar.
+// Utan den äts skottet upp direkt, och då märks det inte att man uppgraderar.
+const slingU=l=>.75*Math.max(0,l-1)**2;
+// Ungefär hur högt ett perfekt skott når utan motor, till kortet i butiken
+const slingH=l=>{const q=power(METER.perfect);let v=STAT.launch(l)*q,y=0;while(v>0){v-=(14+v*v*STAT.drag(S.lv.wing))/60;y+=v/60}return y+slingU(l)*q*q};
 const maxPull=()=>.5+(MAXPULL-.5)*(S.lv.band/30)**.75;
 const STAT={launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l/2,10)*1.12**Math.max(0,l/2-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx'))*100)/100};
 // Milstolpar: [meter, id (bild i ICON), namn, fakta]. Lägg till fritt, listan sorteras på höjd. De ger bara stjärnstoft, som hämtas med Claim.
@@ -418,7 +423,7 @@ document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidd
 let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,items=[],bits=[],texts=[],toasts=[],toastT=0,nextY,nextCan,run,pull={x:0,y:0},charge=0,snap=0;
 const inp={down:false,x:0,sx:0,sy:0,keys:{}};
 function reset(){
- P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,kmh:0,heat:0,warp:false};
+ P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,kmh:0,heat:0,warp:false};
  items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';pet.go=null;fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:0,y:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
@@ -462,12 +467,13 @@ function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp
  const n=needle(),q=charge?aim(n):0,good=q>=METER.perfect,exact=q>=1-1/METER.h,pct=exact?100:Math.min(99,Math.floor(q*100)),v=STAT.launch(S.lv.band)*len/mp*power(q);
  shot=charge?{n,at:time}:null;
  P.vx=-pull.x/len*v;P.vy=-pull.y/len*v;P.x=pull.x;P.y=REST+pull.y;P.spin=rnd(-4,4);
+ P.fling=slingU(S.lv.band)*(len/mp*power(q))**2*Math.max(0,-pull.y/len);run.flv=v;run.fl0=P.fling;if(P.fling<4||devU)P.fling=0;else{P.fling+=REST;const k=clamp(run.fl0/400,.1,1);shake=Math.max(shake,.3+k*.9);puff(0,REST,Math.round(10+k*30),'#ffc933',8+k*8);beep(90+k*60,500+k*1300,.3+k*.5,'sawtooth',.05+k*.08)}
  if(good){inc('perfect');streak++;hi('streak',streak);puff(0,REST,exact?34:14,exact?'#fff':'#7ee06a',exact?11:7)}else streak=0;
  if(charge)say((exact?'EXACTLY ':good?'Perfect! ':q>=.9?'Great! ':q>=.7?'Good ':q>=.4?'Okay ':'Weak ')+pct+'%',0,6,exact?'#fff':meterCol(q));if(exact)[0,1,2].forEach(i=>setTimeout(()=>beep(700+i*250,740+i*250,.14,'triangle',.18),i*70));
  beep(180,620,.18,'triangle',.25);snap=1;mode='fly';S.runs++;inc('runs');if(new Date().getHours()==3)inc('night');
  run.rocket=boostNow();run.spare=pk('spare');run.shield=pk('shield');run.wind=pk('wind');pet.t=petGap(pk('pet'));if(devU){P.boost=devU;run.bv=Math.max(60,devU*.45);run.boosted=true;say('Dev jump!',0,8,'#ffc933')}ui()}
 // Extraraketen: en gång per flygning, när som helst i luften, även i fallet
-function fire(){if(mode!='fly'||!run.rocket||P.boost||paused())return false;const h=run.rocket;run.rocket=run.spare-->0?boostNow()*.35:0;inc('rocket');run.boosted=true;P.boost=P.y+h;run.bv=Math.max(60,h*.45);P.fall=0;P.vy=run.bv;P.spin=0;shake=Math.max(shake,.6);puff(P.x,P.y-1.4,26,'#fff',9);puff(P.x,P.y-1.4,18,'#ffc933',11);say('Second launch!',P.x,P.y+3,'#ffc933');beep(140,900,.45,'sawtooth',.14);beep(180,620,.18,'triangle',.25);ui();return true}
+function fire(){if(mode!='fly'||!run.rocket||P.boost||paused())return false;const h=run.rocket;run.rocket=run.spare-->0?boostNow()*.35:0;inc('rocket');run.boosted=true;P.boost=Math.max(P.y,P.fling)+h;P.fling=0;run.bv=Math.max(60,h*.45);P.fall=0;P.vy=run.bv;P.spin=0;shake=Math.max(shake,.6);puff(P.x,P.y-1.4,26,'#fff',9);puff(P.x,P.y-1.4,18,'#ffc933',11);say('Second launch!',P.x,P.y+3,'#ffc933');beep(140,900,.45,'sawtooth',.14);beep(180,620,.18,'triangle',.25);ui();return true}
 let streak=0,devU=0,devSpeed=1;
 
 const turn=(a,b,t)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*t};
@@ -490,9 +496,11 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  let want=0;if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)/2.2-P.vx*.09,-1,1);
  P.vx+=want*steer*dt;P.vx*=Math.exp(-dt*1.7);
  if(run.wind&&hold&&S.lv.motor&&P.fuel<=0){P.fuel=STAT.fuel(S.lv.tank)*.08*run.wind;run.wind=0;say('Second wind!',P.x,P.y+3,'#8fe8ff');puff(P.x,P.y,16,'#8fe8ff',7);beep(320,960,.3,'triangle',.2)}
- P.burn=hold&&S.lv.motor>0&&P.fuel>0;
+ P.burn=hold&&S.lv.motor>0&&P.fuel>0&&!P.fling;
  if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*dt;bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025),col:flameCol()})}
  if(!plunge)P.fall=0;P.vy-=g*dt;if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
+ // Slangbellans kast: fort i början och mjukt över i vanlig flygning. Hinder studsar av, men mynten kan man ta
+ if(P.fling){if(P.y<P.fling-.5){P.vy=run.flv+1.4*(P.fling-P.y);P.safe=Math.max(P.safe,.3);const k=clamp(P.vy/300,.2,1);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.5,.5),y:P.y-1-rnd(0,P.vy*dt),vx:rnd(-1.5,1.5),vy:P.vy*.25,t:0,l:.25+k*.35,r:rnd(.15,.3)+k*.25,col:i?'#fff':'#ffc933'})}else{P.fling=0;P.vy=run.flv;if(run.fl0>25)say('Slingshot: '+fmt(P.y-REST)+'!',P.x,P.y+3,'#ffc933')}}
  if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);if(run.rocket)ui();puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
  P.x+=P.vx*dt;P.y+=P.vy*dt;if(Math.abs(P.x)>R){P.x=Math.sign(P.x)*R;P.vx*=-.4}
  P.safe-=dt;P.a=stage()?turn(P.a,P.vy<-1&&!P.burn?Math.atan2(P.vx,P.vy):clamp(P.vx*.06,-.7,.7),1-Math.exp(-dt*7)):P.a+P.spin*dt;
@@ -509,7 +517,7 @@ if(pk('pet')){pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=nul
  for(const i of items){i.t+=dt;i.x+=i.vx*dt;i.y+=i.vy*dt;if(i.vx&&Math.abs(i.x)>R+1&&i.x*i.vx>0)i.vx*=-1;
   // Ett mynt som magneten har fått tag i följer med i farkostens fart, så att det alltid hinner fram
   if(i.got){i.x+=P.vx*dt;i.y+=P.vy*dt;const s=1-Math.exp(-dt*13);i.x+=(P.x-i.x)*s;i.y+=(P.y-i.y)*s;i.g=(i.g||0)+dt;if(i.g>.45){i.x=P.x;i.y=P.y}}
-  if((P.vy<-30||P.boost)&&!i.got)continue;
+  if((P.vy<-30||P.boost||P.fling&&i.k!='coin'&&i.k!='can')&&!i.got)continue;
   const dx=i.x-P.x,dy=i.y-P.y,d=Math.hypot(dx,dy);
   if(i.k=='coin'&&mag&&d<mag+.8)i.got=1;
   // Mynt och bränsle räknas längs hela sträckan sedan förra steget, annars kan man flyga förbi dem mellan två bilder
