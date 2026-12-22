@@ -185,7 +185,7 @@ const PERKS=[
  {id:'deal',at:1500,name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(0)+'%'),max:12,cost:l=>30*1.6**l},
  {id:'coinx',at:4000,name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
  {id:'start',at:4000,name:'Piggy bank',txt:l=>'Coins at the start of each life.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
- {id:'boost',at:1e4,name:'Booster rocket',txt:l=>'One extra launch in mid-air.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
+ {id:'boost',at:1e4,name:'Booster rocket',txt:l=>{const n=pk('boost'),h=boostNow(),b=Math.max(S.life,units(100));return 'A push in mid-air, by engine power. '+(l?`Now ${n?BOOST*n+'%':'off'}${l<10?`, next ${BOOST*(l+1)}%`:''}`:`First level: ${BOOST}%`)+(n?`<br>+${metresTxt(metres(b+h)-metres(b))} at ${fmt(b)}`:'')},max:10,cost:l=>40*1.6**l},
  {id:'gnome',at:1e4,name:'Garden gnome',txt:perkTxt('gnome',6,'Gathers coins while you are away.',l=>num(gnomeFull(l))+' a day'),max:6,cost:l=>30*1.6**l,fixed:1},
  {id:'lean',at:1e4,name:'Fuel saver',txt:perkTxt('lean',8,'Burns less fuel.',l=>'-'+3*l+'%'),max:8,cost:l=>25*1.6**l},
  {id:'ion',at:3e4,name:'Ion drive',txt:perkTxt('ion',8,'Higher top speed.',l=>'+'+Math.round(150*l/(24+.65*S.lv.motor))+'%'),max:8,cost:l=>35*1.6**l},
@@ -201,7 +201,9 @@ const PERKS=[
  ...KINDS.map((k,i)=>({id:'m_'+k,at:[1.5e9,54.6e9,628e9,4.5e12][i>>1],kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones to smash.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.at-b.at);
 // Lågornas färger, och hur ofta den tama skatan hämtar något
 const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
-const startCoins=l=>l?Math.round(30*2.5**l):0,boostU=l=>l?50*1.5**(l-1):0;
+const startCoins=l=>l?Math.round(30*2.5**l):0;
+// Extraraketen ger BOOST % av motorstyrkan per nivå. Motorstyrkan är ungefär hur långt motorn orkar (i u) med en lika bra tank, minst 200
+const BOOST=5,engineU=(l=S.lv.motor)=>Math.max(200,1.4*STAT.top(l)*STAT.fuel(l)),boostU=l=>BOOST/100*l*engineU();
 // Vald nivå på ett permanent köp. S.use saknar id:t när man kör på allt man har köpt.
 const pk=id=>Math.min(S.pk[id],S.use[id]??99);
 // Extraraketen (id boost, hette förut Head start) ger så här många u uppåt, aldrig mer än en bit av rekordet
@@ -850,7 +852,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=115,BUILT='22 Dec 2026, 21:53';
+const VERSION=117,BUILT='22 Dec 2026, 22:31';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};

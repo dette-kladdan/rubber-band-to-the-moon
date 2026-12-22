@@ -190,7 +190,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Tillsammans med Wider sweet spot är det de tre första sakerna. Rebirth vid 300 m och milstolparna dit ger 57, och bedriften för första Rebirth ger 5 till. Därför kostar de 20 var, så att nästan alla har råd med en av varje. Uppdrag om dem dyker bara upp när de är upplåsta.
 
-**Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd.
+**Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd. Skjutsen är 5 % av motorstyrkan per nivå (`BOOST`, `engineU()`, ägarens idé), så den växer när man köper Engine. Motorstyrkan är ungefär hur långt motorn orkar med en lika bra tank, minst 200 u så att raketen aldrig är helt död i början av ett liv. Kortet visar procenten och vad skjutsen blir uppe vid livets bästa höjd.
 
 **Många små steg:** ägaren vill ha många nivåer med små prishopp hellre än få och dyra.
 
@@ -232,11 +232,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Booster rocket ska följa motorn** (ägarens idé). I dag ger den en fast skjuts per nivå (`boostU()`, 50 u på nivå 1). I stället ska skjutsen vara en procent av motorstyrkan, så att den växer när man köper Engine. Ägaren sa 1 %. Att tänka på:
-  - Motorns dragkraft och toppfart skiljer bara cirka 1,8 till 2,8 gånger mellan nivå 1 och 30, så procent av dem märks inte. Räkna i stället på hur långt motorn orkar på en full tank (ungefär toppfart gånger tanktid, i u).
-  - Kortet är missvisande i dag: det visar 50 u räknat från marken (51 m), men uppe vid 10 km är samma skjuts ungefär 1,3 km. Visa procenten på kortet, och gärna vad det blir i höjd där man brukar vara.
-  - 1 % på nivå 1 blir ungefär 10 u, alltså en femtedel av dagens skjuts. 5 % per nivå är ungefär lika mycket som nu när den låses upp. **Fråga ägaren om procenten innan bygget.**
-  - Taket på 70 % av rekordet, reservraketerna (35 %) och bottarna ska stämma efteråt. Mät resan till månen före och efter.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
