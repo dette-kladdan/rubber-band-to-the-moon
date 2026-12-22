@@ -65,7 +65,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `step()` | Fysik och krockar, ett tidssteg. |
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
-| `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `hand` (Steady hand) för stjärnstoft saktar ner den. |
+| `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `hand` (Steady hand) för stjärnstoft saktar ner den, och `sweet` (Wider sweet spot) breddar den perfekta zonen lite grann (`SWEET`, ägaren vill att den bara ska vara marginellt bättre), men 100 % är fortfarande bara mitten. |
 | `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
@@ -168,7 +168,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
 
-**Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Uppdrag om dem dyker bara upp när de är upplåsta.
+**Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Tillsammans med Wider sweet spot är det de tre första sakerna. Ägaren hade 93 stoft vid sin första Rebirth (uppdrag och bedrifter ger lika mycket som själva höjden), men alla har inte så mycket. Rebirth vid 300 m och milstolparna dit ger 57 utan ett enda uppdrag. Därför kostar de 20 var, så att nästan alla har råd med en av varje. Uppdrag om dem dyker bara upp när de är upplåsta.
 
 **Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd.
 

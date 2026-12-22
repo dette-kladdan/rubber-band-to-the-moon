@@ -139,12 +139,13 @@ const UPS=[
 // Köps med stjärnstoft och ligger kvar för alltid. Kortet visar nivån man kör på nu och vad nästa köp ger.
 const nowNext=(l,max,now,next)=>'<br>'+(l?'Now '+now(l):'')+(l&&l<max?', next ':l<max?'First level: ':'')+(l<max?next(l+1):'');
 const perkTxt=(id,max,t,f)=>l=>t+nowNext(l,max,()=>pk(id)?f(pk(id)):'off',f);
-const DEAL=.7,HAND=1.09;
+const DEAL=.7,HAND=1.09,SWEET=.08;
 // at = höjden i meter (högsta någonsin) som låser upp saken, två i taget. Inget syns i förväg
 const PERKS=[
  // Dunkar och ballonger finns inte från början. Första nivån låser upp dem, resten ger fler
- {id:'mCan',at:300,name:'Fuel cans',txt:perkTxt('mCan',6,'Cans in the sky refill your tank.',l=>l<2?'a few':10*(l-1)+'% more'),max:6,cost:l=>l?25*1.8**(l-1):15},
- {id:'mBalloon',at:300,name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons throw you up.',l=>l<2?'a few':8*(l-1)+'% more'),max:6,cost:l=>l?15*1.8**(l-1):10},
+ {id:'mCan',at:300,name:'Fuel cans',txt:perkTxt('mCan',6,'Cans in the sky refill your tank.',l=>l<2?'a few':10*(l-1)+'% more'),max:6,cost:l=>20*1.55**l},
+ {id:'mBalloon',at:300,name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons throw you up.',l=>l<2?'a few':8*(l-1)+'% more'),max:6,cost:l=>20*1.45**l},
+ {id:'sweet',at:300,name:'Wider sweet spot',txt:perkTxt('sweet',6,'Easier to hit a perfect launch.',l=>'+'+Math.round(100*SWEET*l)+'%'),max:6,cost:l=>20*1.45**l},
  {id:'hand',at:1500,name:'Steady hand',txt:perkTxt('hand',8,'Slows down the aiming arrow.',l=>'-'+Math.round(100-100/HAND**l)+'%'),max:8,cost:l=>10*1.5**l},
  {id:'deal',at:1500,name:'Haggler',txt:perkTxt('deal',12,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(l>9?1:0)+'%'),max:12,cost:l=>8*1.5**l},
  {id:'coinx',at:4000,name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
@@ -494,7 +495,9 @@ function boom(f){P.boom=true;const n=.45+f*.75,x=P.x,fl=P.y-.6,b=(col,k,v,l,rad,
 // Kraften ändras steglöst, med en extra topp allra närmast mitten. 100 % är bara en pixel hög.
 // Pilen hänger kvar ute på sidorna och far genom mitten (zip = hur många gånger fortare än snittet), så att en halvbra start är lätt och en perfekt är svår.
 // Steady hand saktar ner den
-const METER={get sweep(){return .75*HAND**pk('hand')},zip:2.4,h:170,perfect:.95},needle=(t=charge)=>{const x=1-2*Math.abs(1-t%2);return .5+.5*Math.sign(x)*(1-(1-Math.abs(x))**METER.zip)},aim=n=>1-Math.abs(n-.5)*2,power=q=>.8+.4*q**1.5+.1*q**20;
+const METER={get sweep(){return .75*HAND**pk('hand')},zip:2.4,h:170,perfect:.95},needle=(t=charge)=>{const x=1-2*Math.abs(1-t%2);return .5+.5*Math.sign(x)*(1-(1-Math.abs(x))**METER.zip)},
+ // Wider sweet spot drar ut den perfekta zonen (och färgerna) runt mitten. 100 % är fortfarande bara själva mitten
+ aim=n=>{const d=Math.abs(n-.5)*2,a=1-METER.perfect,z=a*(1+SWEET*pk('sweet'));return 1-(d<z?d*a/z:a+(d-z)*(1-a)/(1-z))},power=q=>.8+.4*q**1.5+.1*q**20;
 let shot=null;
 function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp){pull={x:pull.x*mp/len,y:pull.y*mp/len};len=mp}if(len<mp*.25){pull={x:0,y:0};charge=0;return}
  const n=needle(),q=charge?aim(n):0,good=q>=METER.perfect,exact=q>=1-1/METER.h,pct=exact?100:Math.min(99,Math.floor(q*100)),v=STAT.launch(S.lv.band)*len/mp*power(q);
@@ -727,7 +730,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=91,BUILT='22 Dec 2026, 19:26';
+const VERSION=94,BUILT='22 Dec 2026, 19:32';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
