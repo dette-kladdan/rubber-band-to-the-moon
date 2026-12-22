@@ -243,7 +243,7 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
   - Fråga två gånger, som Rebirth-knappen, och säg hur mycket stoft man får tillbaka. Visa inte knappen om man inte har köpt något.
   - Uppdragen betalar mer ju mer stoft man har handlat för (`questPct()`), så det sjunker tills man har handlat igen.
   - Kolla att tomtens säck, Piggy bank och Old blueprints inte går att utnyttja genom att byta fram och tillbaka.
-  - Bestäm vad som gäller för den som har köpt Remove ads: gratis, eller ändå en frivillig film.
+  - Bestämt av ägaren: den som har köpt Remove ads (`S.noAds`) slipper filmen och gör det gratis. Ingen gräns för hur många gånger man får göra det, varken med eller utan reklam.
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
 - **Asteroidfält** att väja igenom (förslag).
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
