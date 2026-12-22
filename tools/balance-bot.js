@@ -6,6 +6,7 @@ while(secs/60<maxMin&&performance.now()-t0<52000){n++;reset();pull={x:0,y:-MAXPU
  while(mode=='fly'&&run.t<900){inp.down=true;let tx=P.x;
   if(sk>0){let best=1e9;for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1||dy<0||dy>16||Math.abs(i.x-camX)>V+1)continue;const s=dy+Math.abs(i.x-P.x)*1.5-(i.k=='can'?12:0);if(s<best){best=s;tx=i.x}}
    if(Math.random()<sk)for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1&&dy>-1&&dy<12){const fx=i.x+i.vx*dy/Math.max(8,P.vy);if(Math.abs(fx-P.x)<i.rx+1.6)tx=P.x+(P.x>fx?1:-1)*5*(Math.abs(P.x)>R-1?-1:1)}}}
+  if(P.y>AIR0-5&&P.y<AIR1&&P.vy>0)tx=airX(P.y+P.vy*.2);
   inp.x=clamp(tx-camX,-V,V);if(P.vy<3)fire();bits.length=0;step(D)}
  inp.down=false;mode='done';secs+=run.t+8;
  for(const k of ['burj','everest','space','moon','mars','jupiter','saturn','pluto','edge'])if(S.hit[k])note(k);for(const [i,k] of KINDS.entries())if(S.lv.ram>=(i+1)*RAMSTEP)note('smash '+k);

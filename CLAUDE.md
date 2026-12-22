@@ -168,6 +168,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **What unlocks when** i fuskmenyn (`whenHTML()`) visar allt som låses upp, i ordning efter höjd. Listan läses ur `UPS`, `PERKS` och `FOE`, men raderna om Rebirth är skrivna för hand.
 
+**Atmosfären** (`airAt()`, `airX()`, `haze()`, ägarens idé): mellan 60 och 100 km ligger ett tjockt band av glödande dis som är olika tätt, med mjuka övergångar. En slingrande gång med tunn luft går igenom det, ny vid varje skott och alltid med början rakt ovanför farkosten. Mynten följer gången och hindren hålls utanför den. Utanför bromsas man mycket, men man kryper fram i stället för att fastna. Bromsen (`airPow()`) sjunker fort med motorn: motor 17 måste hålla sig i gången, 19 till 21 klarar misstag men tappar mycket, och från 24 plöjer man rakt igenom nästan gratis. Slangbellans kast och extraraketen påverkas inte. Bottarna följer gången, och resan till månen blev ungefär en halvtimme längre för dem. Ägaren sa nej till lager med öppningar som man studsar mot.
+
 **Betygsskylten:** efter första Rebirth ber spelet en enda gång om ett betyg på Google Play (`askRate()`, `S.asked`). Den har en knapp och ett litet kryss i hörnet. Den kan visas igen från fuskmenyn. Spelet finns inte på Google Play än: fyll i `PLAY` med adressen till spelets sida när det gör det. Ge aldrig belöning för betyg och fråga inte först om spelaren gillar spelet, det är emot Googles regler.
 
 **Menyerna är egna skärmar:** efter en flygning visas resultatet, Launch again och en stor knapp per meny (`#tabs`). Varje meny öppnas i helskärm (`openPage()`, klassen `full`) med rubrik och pengar överst, listan i mitten, och tillbakaknapp (till vänster) och Launch fast längst ner. Ägaren spelar med en hand, så det man trycker på ofta ska gå att nå med tummen längst ner. Telefonens bakåtknapp stänger menyn. Ägaren tyckte att listan förut var för liten, man såg bara 2,5 uppgraderingar.
@@ -234,12 +236,6 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden)
 
-- **Bryta sig igenom atmosfären vid 100 km** (ägarens idé, inte byggt). Ägarens beskrivning:
-  - Ett tjockt band av luft som är olika tätt på olika ställen, med mjuka övergångar. Där det är tjockt går det trögt.
-  - Genom bandet slingrar sig en gång med tunn luft. Följer man den kommer man igenom så lätt som möjligt, utanför bromsas man mycket mer.
-  - Är man tillräckligt mäktig plöjer man rakt igenom var som helst, och bromsas bara lite.
-  - Förslag på bygget: bandet ligger mellan 60 och 100 km (cirka 380 u, 6 till 7 sekunder). Tätheten är ett mjukt fält, ritat som dis som är ljusare i gången och tjockare och varmare i färgen utanför. Bromsen är en fast kraft gånger tätheten, så att en starkare motor klarar den av sig själv utan någon särskild regel. Gången är ny vid varje skott. Ingen krock och inget bränsle dras. Styrningen måste hinna med gången på de vingnivåer man brukar ha där. Bottarna måste lära sig följa gången, och balansen måste mätas om.
-  - Ägaren sa nej till lager med öppningar som man studsar mot.
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
 - **Asteroidfält** att väja igenom (förslag).
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
