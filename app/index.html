@@ -455,21 +455,24 @@ function cry(k,ont){if(!ac||S.mute||ac.currentTime-cried<.07)return;const n=crie
  for(const [x,z] of [[o,1],[o2,1.51]]){d.connect(x.frequency);x.frequency.setValueAtTime(f*z*.75,n);x.frequency.exponentialRampToValueAtTime(f*z*(dead?1.55:1.3),n+t*.22);x.frequency.exponentialRampToValueAtTime(f*z*(dead?.42:.8),n+t);x.connect(b);x.start(n);x.stop(n+t)}
  g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.setValueAtTime(v,n+t*.5);g.gain.exponentialRampToValueAtTime(.001,n+t);b.connect(g).connect(ac.destination);m.start(n);m.stop(n+t)}
 
+// Varje krock spelas genom en egen volym (ut), så att nästa krock kan tona ner den förra i stället för att ljuden staplas
+let ut=null,förra=null;
 // Krockljud per hinder. ont: 0 till 1 = stöt, 2 = går sönder. to = ton som glider, sus = filtrerat brus, at = fördröjning
 function to(type,f,t,v,at=0,vib=0,dep=0){const n=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;f.forEach((x,i)=>i?o.frequency.exponentialRampToValueAtTime(x,n+t*i/(f.length-1)):o.frequency.setValueAtTime(x,n));
  if(vib){const m=ac.createOscillator(),d=ac.createGain();m.frequency.value=vib;d.gain.value=dep;m.connect(d).connect(o.frequency);m.start(n);m.stop(n+t)}
- g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.0008,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t+.01)}
-function sus(type,a,b,t,v,at=0,q=.8){if(!noise)return;const n=ac.currentTime+at,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(a,n);f.frequency.exponentialRampToValueAtTime(b,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);s.connect(f).connect(g).connect(ac.destination);s.start(n,Math.random()*.8);s.stop(n+t+.01)}
+ g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.0008,n+t);o.connect(g).connect(ut||ac.destination);o.start(n);o.stop(n+t+.01)}
+function sus(type,a,b,t,v,at=0,q=.8){if(!noise)return;const n=ac.currentTime+at,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(a,n);f.frequency.exponentialRampToValueAtTime(b,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);s.connect(f).connect(g).connect(ut||ac.destination);s.start(n,Math.random()*.8);s.stop(n+t+.01)}
 const klang=(n,lo,hi,v,span,type='triangle')=>{for(let i=0;i<n;i++)to(type,[rnd(lo,hi)],rnd(.12,.4),v,rnd(0,span))};
 const CRASH={
  drone:(d,p)=>{if(!d)return to('square',[190*p,95*p],.2,.1,0,46,60);to('sawtooth',[220*p,1500*p,180],.5,.08,0,60,40);for(let i=0;i<3;i++)to('square',[1900*p,1700*p],.05,.07,.12+i*.1);sus('bandpass',2600,500,.3,.22,.02);klang(3,900,2200,.05,.35)},
- plane:(d,p)=>{if(!d){sus('lowpass',700,140,.2,.4);return to('triangle',[190*p,75*p],.24,.22)}sus('lowpass',2400,70,.9,.42);to('sine',[130,34],.5,.3);klang(5,420,1300,.06,.6,'square');to('sawtooth',[760*p,85],1.1,.07,.08,14,18)},
+ // Planet: en mörk, kort smäll. Inga gälla toner, ägaren tyckte att det förra tjutet var jobbigt
+ plane:(d,p)=>{if(!d){sus('lowpass',700,140,.2,.4);return to('triangle',[190*p,75*p],.24,.22)}sus('lowpass',1500,90,.34,.42);to('sine',[125*p,36],.38,.3);to('triangle',[340*p,110*p],.2,.24);sus('lowpass',620,150,.26,.14,.13);klang(2,240,420,.035,.1)},
  probe:(d,p)=>{if(!d)return to('sine',[210*p,560*p,240*p,420*p],.38,.22);sus('highpass',900,500,.07,.36);to('sine',[320,60],.12,.3);to('sawtooth',[950*p,620*p,210*p],.75,.06,.07,17,90);sus('bandpass',4200,1100,.7,.13,.06,2)},
  sat:(d,p)=>{if(!d){for(const [q,v] of [[1,.14],[1.52,.08],[2.41,.05]])to('triangle',[610*p*q],.4,v);return}sus('bandpass',3200,900,.25,.24);klang(8,520,2600,.07,.5);for(let i=0;i<6;i++)to('square',[[523,784,1047,659,1319,392][Math.random()*6|0]*p],.06,.05,.12+i*.085)},
  rock:(d,p)=>{sus('lowpass',d?1300:560,85,d?.55:.24,d?.5:.36);to('sine',[(d?115:95)*p,38],d?.45:.22,.32);if(d)for(let i=0;i<9;i++)sus('lowpass',rnd(500,1500),180,rnd(.05,.13),.24,.1+i*.07+rnd(0,.05))},
  comet:(d,p)=>{sus('bandpass',d?7000:5000,d?700:1500,d?1.1:.35,d?.3:.18,0,1.4);if(d)for(let i=0;i<9;i++)to('sine',[rnd(1900,4800)*p],rnd(.25,.6),.05,i*.055)},
  ice:(d,p)=>{if(!d){for(let i=0;i<3;i++)sus('highpass',2600,2200,.035,.24,i*.045);return}sus('highpass',2200,4200,.2,.34);for(let i=0;i<13;i++)to('sine',[rnd(2300,6200)*p],rnd(.08,.3),.055,rnd(0,.45))}};
-function smack(k,ont){if(!ac||S.mute||ac.currentTime-cried<.05)return;cried=ac.currentTime;CRASH[k](ont>1,rnd(.86,1.16)*(1-Math.min(ont,1)*.12))}
+function smack(k,ont){if(!ac||S.mute||ac.currentTime-cried<.05)return;const n=cried=ac.currentTime;förra?.gain.setTargetAtTime(0,n,.03);förra=ut=ac.createGain();ut.connect(ac.destination);CRASH[k](ont>1,rnd(.86,1.16)*(1-Math.min(ont,1)*.12));ut=null}
 
 /* Musik: egen slinga på åtta takter. Plock på bakgården, trummor och bas i luften, stråk och eko i rymden. */
 const CHORDS=[0,2,3,4,5,2,3,4],_=null,MEL=[[4,_,7,_,9,_,7,_],[6,_,4,_,_,4,6,_],[7,_,5,_,3,_,5,7],[8,_,_,6,4,_,_,_],[9,_,7,_,5,_,7,9],[9,_,6,_,4,_,6,_],[7,_,5,_,10,_,9,7],[8,_,6,_,4,_,_,_]],BEAT=.15;
@@ -828,7 +831,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=112,BUILT='22 Dec 2026, 21:30';
+const VERSION=113,BUILT='22 Dec 2026, 21:34';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};

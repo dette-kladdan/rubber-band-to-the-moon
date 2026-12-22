@@ -104,7 +104,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Ram nose:** sex nivåer per hinder (`RAMSTEP`), från att bromsa lite mindre till att krossa. Tanken är att varje ny sorts hinder ska sätta stopp första gången man möter det, så priset hoppar kraftigt mellan sorterna. Krossade hinder ger mynt, inte bränsle. Nästa sort är låst och visas som "???" tills rekordet har nått höjden där den finns. En krock tar 5 % av bränslet och 70 % av farten uppåt. Man får inget för att flyga tätt förbi, det togs bort på ägarens begäran. Uppgraderingen Shell är också borttagen på ägarens begäran.
 
-**Krockar:** fåglar piper, skriker eller vrålar beroende på Ram nose-nivån, och tappar fjädrar. Krossade hinder går sönder i bitar i samma färger som hindret. Varje hinder har egna ljud.
+**Krockar:** fåglar piper, skriker eller vrålar beroende på Ram nose-nivån, och tappar fjädrar. Krossade hinder går sönder i bitar i samma färger som hindret. Varje hinder har egna ljud. Planet ska vara en mörk, kort smäll: ägaren tyckte att det gamla tjutet och klangerna var väldigt jobbiga. Krockar i rad staplas inte, nästa tonar ner den förra (`ut`, `förra`).
 
 **Magnet:** ett mynt som magneten har fått tag i (`i.got`) följer med i farkostens fart och når alltid fram.
 
@@ -230,7 +230,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Skönare ljud när man kraschar genom flygplan.** Ägaren tycker att ljudet är väldigt jobbigt. Gör det mörkare, kortare och lägre, utan gälla toner, och se till att flera plan i rad inte staplar ljud på varandra. Jämför styrka och ljushet med de andra hindren, och kolla att inget annat krockljud har samma problem.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
