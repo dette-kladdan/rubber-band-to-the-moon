@@ -109,7 +109,9 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Milstolpar:** ger bara stjärnstoft, en enda gång, och det måste hämtas med Claim. `S.hit` = nådd, `S.paid` = hämtad.
 
-**Botpanelen (`tools/bot-panel.js`):** åtta påhittade spelare med olika träffsäkerhet, speltid per dag, köpvanor och tålamod. `node tools/bot-panel.js 1 1 600` kör nummer 1 med frö 1 i 600 minuter och skriver JSON. `OM=99999` stänger av Rebirth. Kör flera frön, turen spelar stor roll. Mätningen i december 2026 (fem omgångar per bot): Vanliga spelaren når månen på cirka 290 minuter med 4 Rebirth men på cirka 180 utan. Rebirth är alltså en omväg i dag, fast det ska vara vägen vidare. Utan Rebirth blir det däremot mycket tråkigare, och tråkigast är det efter månen. Inget av detta är åtgärdat än.
+**Botpanelen (`tools/bot-panel.js`):** åtta påhittade spelare med olika träffsäkerhet, speltid per dag, köpvanor och tålamod. `node tools/bot-panel.js 1 1 600` kör nummer 1 med frö 1 i 600 minuter och skriver JSON. `OM=99999` stänger av Rebirth. Kör flera frön, turen spelar stor roll. Mätning i december 2026: Vanliga spelaren når månen på cirka 210 minuter med Rebirth och 170 utan, men tar sig ut ur Solsystemet på cirka 475 minuter medan den som aldrig gör Rebirth inte kommer dit på 600. Före `REBCOIN` och de nya sakerna tog månen 290 minuter med Rebirth. Tråkigast är det efter månen.
+
+**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth ger 20 % mer mynt för alltid (`REBCOIN`) och låser upp minst en ny sak att köpa för stjärnstoft (`after` i `PERKS`): Old blueprints, Haggler, Flame colours, Shield bubble, Tame magpie, Lucky coins, Second wind, Spare booster och Wrecking crew. Det som är kvar visas bara som "???". Alla nio är framme efter sju Rebirth, så nya saker ska få `after` 8 och uppåt.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 

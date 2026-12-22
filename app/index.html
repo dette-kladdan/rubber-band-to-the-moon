@@ -57,7 +57,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 .grid span{font:700 14px/1.25 Nunito,sans-serif}.cost{display:flex;align-items:center;gap:6px;font:400 18px "Lilita One",sans-serif}.cost .dust{margin:0}
 .ride{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;background:#9bd9ec;border-radius:18px;padding:3px 14px;box-shadow:0 0 0 6px var(--paper)}.ride img{width:86px;height:86px}.pop{animation:pop .45s}@keyframes pop{30%{transform:scale(1.28) rotate(-7deg)}65%{transform:scale(.94) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 @media(max-height:700px){.ride img{width:64px;height:64px}.ride p{display:none}}
-.perk{display:grid;grid-template-rows:1fr auto;gap:6px}.use{display:flex;align-items:center;justify-content:space-between;gap:4px}.use span{text-align:center}.grid .use button{width:44px;padding:0;place-content:center;text-align:center;font-size:24px;line-height:1;background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}.grid .use button[disabled]{background:#ecebe6;box-shadow:0 3px 0 #d8d6cd}.more{grid-column:1/-1;text-align:center;margin:4px 0;opacity:.75}#miles .all{width:100%;margin-bottom:8px;font-size:20px}.ride b{font-size:22px}.ride p,.big p{margin:2px 0;font:700 14px/1.3 Nunito,sans-serif}
+.perk{display:grid;grid-template-rows:1fr auto;gap:6px}.use{display:flex;align-items:center;justify-content:space-between;gap:4px}.use span{text-align:center}.grid .use button{width:44px;padding:0;place-content:center;text-align:center;font-size:24px;line-height:1;background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}.grid .use button[disabled]{background:#ecebe6;box-shadow:0 3px 0 #d8d6cd}.soon{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:14px}.soon b{font:400 26px "Lilita One",sans-serif;color:var(--sun)}.more{grid-column:1/-1;text-align:center;margin:4px 0;opacity:.75}#miles .all{width:100%;margin-bottom:8px;font-size:20px}.ride b{font-size:22px}.ride p,.big p{margin:2px 0;font:700 14px/1.3 Nunito,sans-serif}
 .big{background:#f6d3e6;border-radius:18px;padding:14px;text-align:center}.big button{display:block;width:100%;text-align:center;background:#e0459b;color:#fff;font-size:20px;margin:10px 0 8px;min-height:52px;box-shadow:0 4px 0 #9c2467}.big button .dust{background:#fff}
 .purse{font-size:17px}.purse b{font-size:28px}h3 .purse{float:right}
 .list h3{margin:12px 0 6px}.list>div{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:#dff1f3;border-radius:18px;padding:8px 12px 8px 8px;margin-bottom:8px}
@@ -129,10 +129,24 @@ const PERKS=[
  {id:'boost',name:'Booster rocket',txt:l=>'Launches you again in mid-air. One tap per flight.'+nowNext(l,10,()=>{const w=boostU(pk('boost')),h=boostNow();return pk('boost')?fmt(h)+(h<w?' (limited by your best)':''):'off'},l=>fmt(boostU(l))),max:10,cost:l=>40*1.6**l},
  {id:'lean',name:'Fuel saver',txt:perkTxt('lean',8,'Burns less fuel.',l=>'-'+3*l+'%'),max:8,cost:l=>25*1.6**l},
  {id:'ion',name:'Ion drive',txt:perkTxt('ion',8,'Higher top speed.',l=>'+'+Math.round(150*l/(24+.65*S.lv.motor))+'%'),max:8,cost:l=>35*1.6**l},
+ // after = så många Rebirth innan saken dyker upp. Varje Rebirth ska ge något nytt
+ {id:'plan',after:1,name:'Old blueprints',txt:perkTxt('plan',8,'Start every new life with upgrades already built. Not the Ram nose.',l=>'level '+3*l),max:5,cost:l=>25*1.9**l},
+ {id:'deal',after:1,name:'Haggler',txt:perkTxt('deal',10,'Cheaper upgrades.',l=>'-'+4*l+'%'),max:10,cost:l=>22*1.4**l},
+ {id:'flame',after:2,name:'Flame colours',txt:perkTxt('flame',6,'Just for show. Switch as you like.',l=>GLOW[l-1][0]),max:6,cost:l=>8*1.5**l},
+ {id:'shield',after:2,name:'Shield bubble',txt:perkTxt('shield',4,'Shrugs off the first crashes of every flight.',l=>l+(l>1?' crashes':' crash')),max:4,cost:l=>40*1.8**l},
+ {id:'pet',after:3,name:'Tame magpie',txt:perkTxt('pet',5,'Flies along and fetches coins and fuel cans.',l=>'every '+petGap(l).toFixed(1)+' s'),max:5,cost:l=>45*1.7**l},
+ {id:'lucky',after:4,name:'Lucky coins',txt:perkTxt('lucky',5,'Some coins turn pink and are worth 10 times more.',l=>3*l+'%'),max:5,cost:l=>50*1.7**l},
+ {id:'wind',after:5,name:'Second wind',txt:perkTxt('wind',5,'Out of fuel? Once per flight the tank fills up a bit.',l=>8*l+'% of the tank'),max:5,cost:l=>60*1.7**l},
+ {id:'spare',after:6,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets on every flight.',l=>'+'+l),max:2,cost:l=>180*3**l},
+ {id:'wreck',after:7,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
  {id:'mBalloon',sky:1,name:'More balloons',txt:perkTxt('mBalloon',5,'Chance of extra balloons, higher up too.',l=>8*l+'%'),max:5,cost:l=>15*1.8**l},
  {id:'mCoin',sky:1,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
  {id:'mCan',sky:1,name:'More fuel cans',txt:perkTxt('mCan',5,'More refills on the way.',l=>'+'+10*l+'%'),max:5,cost:l=>25*1.8**l},
  ...KINDS.map((k,i)=>({id:'m_'+k,sky:1,kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Chance of extra ones, once your Ram nose can smash them.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))];
+// Lågornas färger, och hur ofta den tama skatan hämtar något
+const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
+// Varje Rebirth ger dessutom mer mynt för alltid
+const REBCOIN=.2;
 const startCoins=l=>l?Math.round(30*2.5**l):0,boostU=l=>l?50*1.5**(l-1):0;
 // Vald nivå på ett permanent köp. S.use saknar id:t när man kör på allt man har köpt.
 const pk=id=>Math.min(S.pk[id],S.use[id]??99);
@@ -140,14 +154,14 @@ const pk=id=>Math.min(S.pk[id],S.use[id]??99);
 const boostNow=()=>Math.min(boostU(pk('boost')),S.best*.7);
 // Hinder man inte har nått upp till är dolda och går inte att rusta sig mot
 const seen=k=>S.best>=FOE[k][1];
-const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l/RAMSTEP|0]:u.kind;return u.need&&S.lv[u.need[0]]<u.need[1]?'Needs '+u.need[2]:k&&!seen(k)&&(u.id=='ram'||!l)?'??? Fly to '+fmt(FOE[k][1])+' to unlock':''};
+const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l/RAMSTEP|0]:u.kind;return u.after>S.reb&&!l?'??? Rebirth '+u.after+' times to unlock':u.need&&S.lv[u.need[0]]<u.need[1]?'Needs '+u.need[2]:k&&!seen(k)&&(u.id=='ram'||!l)?'??? Fly to '+fmt(FOE[k][1])+' to unlock':''};
 // Mynt för höjden: varje enhet är värd mer ju högre man når
 // Över PAYU (cirka 1 km) ökar det lugnare, annars drar allt iväg.
 const PAYU=450,PAYE=1.6,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PAYU/200)*(u/PAYU)**PAYE);
 const REBIRTH_M=1000,dustFor=u=>metres(u)<REBIRTH_M?0:Math.floor(32*(u/590)**1.5);
 // Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
 const maxPull=()=>.5+(MAXPULL-.5)*(S.lv.band/30)**.75;
-const STAT={launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l/2,10)*1.12**Math.max(0,l/2-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>1+.05*pk('coinx')};
+const STAT={launch:l=>Math.min(5.5+2.1*l,15+1.3*l),steer:l=>3+2*l+l*l/4,drag:l=>.012-.0004*l,thrust:l=>l?17+1.15*l:0,top:l=>24+.65*l+1.5*pk('ion'),fuel:l=>1.6*1.42**Math.min(l/2,10)*1.12**Math.max(0,l/2-10),burn:()=>1-.03*pk('lean'),magnet:l=>l?1.2+l*.3:0,mult:()=>Math.round((1+.05*pk('coinx')+REBCOIN*S.reb)*100)/100};
 // Milstolpar: [meter, id (bild i ICON), namn, fakta]. Lägg till fritt, listan sorteras på höjd. De ger bara stjärnstoft, som hämtas med Claim.
 const MARKS=[
  [3.05,'hoop','Basketball hoop','Slam dunk height.'],
@@ -406,11 +420,11 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,sx:0,sy:0,keys:{}};
 function reset(){
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,kmh:0};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';fill();ui()}
-let idle=0;
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';pet.go=null;fill();ui()}
+let idle=0;const pet={t:0,a:0,go:null,x:0,y:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
-function add(k,x,y,o={}){items.push({k,x,y,vx:0,vy:0,t:rnd(0,9),rx:.7,ry:.7,...o,x0:x})}
+function add(k,x,y,o={}){if(k=='coin'&&Math.random()<.03*pk('lucky'))o={...o,val:o.val*10,lucky:1};items.push({k,x,y,vx:0,vy:0,t:rnd(0,9),rx:.7,ry:.7,...o,x0:x})}
 const belt=y=>y>5400&&y<5720;
 function fill(){const lim=Math.min(cam+H/PX+8,END-25),m=Object.fromEntries(PERKS.map(u=>[u.id,pk(u.id)]));
  while(nextY<lim){for(const lane of [-2,0,2])spawn(nextY+(lane?rnd(-2,2):0),lane*V,m);const y=nextY;
@@ -452,9 +466,9 @@ function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp
  if(good){inc('perfect');streak++;hi('streak',streak);puff(0,REST,exact?34:14,exact?'#fff':'#7ee06a',exact?11:7)}else streak=0;
  if(charge)say((exact?'EXACTLY ':good?'Perfect! ':q>=.9?'Great! ':q>=.7?'Good ':q>=.4?'Okay ':'Weak ')+pct+'%',0,6,exact?'#fff':meterCol(q));if(exact)[0,1,2].forEach(i=>setTimeout(()=>beep(700+i*250,740+i*250,.14,'triangle',.18),i*70));
  beep(180,620,.18,'triangle',.25);snap=1;mode='fly';S.runs++;inc('runs');if(new Date().getHours()==3)inc('night');
- run.rocket=boostNow();if(devU){P.boost=devU;run.bv=Math.max(60,devU*.45);run.boosted=true;say('Dev jump!',0,8,'#ffc933')}ui()}
+ run.rocket=boostNow();run.spare=pk('spare');run.shield=pk('shield');run.wind=pk('wind');pet.t=petGap(pk('pet'));if(devU){P.boost=devU;run.bv=Math.max(60,devU*.45);run.boosted=true;say('Dev jump!',0,8,'#ffc933')}ui()}
 // Extraraketen: en gång per flygning, när som helst i luften, även i fallet
-function fire(){if(mode!='fly'||!run.rocket||P.boost||paused())return false;const h=run.rocket;run.rocket=0;inc('rocket');run.boosted=true;P.boost=P.y+h;run.bv=Math.max(60,h*.45);P.fall=0;P.vy=run.bv;P.spin=0;shake=Math.max(shake,.6);puff(P.x,P.y-1.4,26,'#fff',9);puff(P.x,P.y-1.4,18,'#ffc933',11);say('Second launch!',P.x,P.y+3,'#ffc933');beep(140,900,.45,'sawtooth',.14);beep(180,620,.18,'triangle',.25);ui();return true}
+function fire(){if(mode!='fly'||!run.rocket||P.boost||paused())return false;const h=run.rocket;run.rocket=run.spare-->0?boostNow()*.35:0;inc('rocket');run.boosted=true;P.boost=P.y+h;run.bv=Math.max(60,h*.45);P.fall=0;P.vy=run.bv;P.spin=0;shake=Math.max(shake,.6);puff(P.x,P.y-1.4,26,'#fff',9);puff(P.x,P.y-1.4,18,'#ffc933',11);say('Second launch!',P.x,P.y+3,'#ffc933');beep(140,900,.45,'sawtooth',.14);beep(180,620,.18,'triangle',.25);ui();return true}
 let streak=0,devU=0,devSpeed=1;
 
 const turn=(a,b,t)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*t};
@@ -476,16 +490,19 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  const alt=clamp(P.y/SPACE,0,1),plunge=P.vy<0&&!P.burn&&run.peak-(P.y-REST)>6,g=plunge?(16+11*(P.fall+=dt))*(1+Math.max(0,run.peak-2000)/2500):14*(1-.72*alt),steer=STAT.steer(S.lv.wing),hold=inp.down||K.up;
  let want=0;if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)/2.2-P.vx*.09,-1,1);
  P.vx+=want*steer*dt;P.vx*=Math.exp(-dt*1.7);
+ if(run.wind&&hold&&S.lv.motor&&P.fuel<=0){P.fuel=STAT.fuel(S.lv.tank)*.08*run.wind;run.wind=0;say('Second wind!',P.x,P.y+3,'#8fe8ff');puff(P.x,P.y,16,'#8fe8ff',7);beep(320,960,.3,'triangle',.2)}
  P.burn=hold&&S.lv.motor>0&&P.fuel>0;
- if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*dt;bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025),col:FLAME[S.lv.motor<12?0:S.lv.motor<22?1:2][Math.random()*2|0]})}
+ if(P.burn){run.gas=true;P.fuel-=dt*STAT.burn();P.vy+=STAT.thrust(S.lv.motor)*dt;bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1)-P.vx*.2,vy:P.vy*.4-rnd(5,9),t:0,l:rnd(.15,.4),r:rnd(.2,.42)*(1+S.lv.motor*.025),col:flameCol()})}
  if(!plunge)P.fall=0;P.vy-=g*dt;if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
- if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
+ if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);if(run.rocket)ui();puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
  P.x+=P.vx*dt;P.y+=P.vy*dt;if(Math.abs(P.x)>R){P.x=Math.sign(P.x)*R;P.vx*=-.4}
  P.safe-=dt;P.a=stage()?turn(P.a,P.vy<-1&&!P.burn?Math.atan2(P.vx,P.vy):clamp(P.vx*.06,-.7,.7),1-Math.exp(-dt*7)):P.a+P.spin*dt;
  run.peak=Math.max(run.peak,P.y-REST);
  // Farten i km/h. I fallet behålls skalan från toppen, så att mätaren stiger hela vägen ner
  if(!plunge)run.sl=metres(Math.max(1,P.y)+.5)-metres(Math.max(1,P.y)-.5);P.kmh=Math.abs(P.vy)*run.sl*3.6;if(!run.boosted||!P.boost)hi('kmh',Math.round(P.kmh));
  while(marks<MARKS.length&&run.peak>=MARKS[marks].u){const m=MARKS[marks++];if(!S.hit[m.k]){S.hit[m.k]=1;run.dust+=m.d;run.news.push(m.k);toasts.push(m)}else if(!P.boost)toasts.push(m);if(toasts.length>4)toasts.splice(1,1);beep(520,1040,.35,'triangle',.2)}
+if(pk('pet')){pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=null}
+  if(pet.t<=0&&!P.boost){const i=items.filter(i=>(i.k=='coin'||i.k=='can')&&!i.got&&!i.dead&&Math.abs(i.y-P.y)<13&&Math.abs(i.x-P.x)<13).sort((a,b)=>(b.k=='can')-(a.k=='can')||Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];if(i){i.got=1;pet.go=i;pet.a=0;pet.t=petGap(pk('pet'))}}}
  const mag=STAT.magnet(S.lv.magnet),y0=P.y-P.vy*dt;
  for(const i of items){i.t+=dt;i.x+=i.vx*dt;i.y+=i.vy*dt;if(i.vx&&Math.abs(i.x)>R+1&&i.x*i.vx>0)i.vx*=-1;
   // Ett mynt som magneten har fått tag i följer med i farkostens fart, så att det alltid hinner fram
@@ -499,8 +516,9 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
    if(i.k=='coin'){i.dead=1;run.coins+=i.val;run.combo++;inc('coins',i.val);hi('combo',run.combo);beep(700+Math.min(run.combo,14)*50,1100+Math.min(run.combo,14)*60,.08,'sine',.1);puff(i.x,i.y,4,'#ffc933')}
    else if(i.k=='balloon'){i.dead=1;inc('balloons');P.vy=Math.max(P.vy,0)+7;puff(i.x,i.y,12,BAL[i.hue],7);say('Boing!',i.x,i.y);beep(300,900,.12,'square',.07)}
    else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank);P.fuel=Math.min(f,P.fuel+f*.12);say('Fuel!',i.x,i.y);beep(300,600,.2,'triangle',.2)}
-   else if(ram(i.k)==1){i.dead=1;const q=FOE[i.k],b=Math.round((4+P.y/120)*q[4]);run.bonus+=b;run.touch++;inc('k_'+i.k);hi('r_'+i.k,run.kills[i.k]=(run.kills[i.k]||0)+1);shake=Math.max(shake,.35);say(q[5]+' +'+b,i.x,i.y);
+   else if(ram(i.k)==1){i.dead=1;const q=FOE[i.k],b=Math.round((4+P.y/120)*q[4]*(1+.25*pk('wreck')));run.bonus+=b;run.touch++;inc('k_'+i.k);hi('r_'+i.k,run.kills[i.k]=(run.kills[i.k]||0)+1);shake=Math.max(shake,.35);say(q[5]+' +'+b,i.x,i.y);
     puff(i.x,i.y,12,q[6],9);puff(i.x,i.y,10,'#fff',7);wreck(i);if(CRY[i.k])cry(i.k,2);else smack(i.k,2)}
+   else if(P.safe<=0&&run.shield>0){run.shield--;P.safe=1;run.touch++;puff(P.x,P.y,22,'#8fe8ff',10);say(run.shield?'Shield! '+run.shield+' left':'Shield gone!',P.x,P.y+2,'#8fe8ff');beep(900,260,.28,'sine',.2);beep(1400,500,.18,'triangle',.12)}
    else if(P.safe<=0){i.hit=1;P.safe=1;run.combo=0;run.touch++;inc('hits');const soft=ram(i.k),k=1-soft;shake=Math.max(shake,k);puff(P.x,P.y,4+10*k,'#fff',8);if(CRY[i.k])beep(160+soft*160,50+soft*60,.3-soft*.15,soft?'triangle':'sawtooth',.14);else smack(i.k,soft);
     if(P.vy>0)P.vy*=.3+.7*soft;P.vx=lerp(P.vx,-Math.sign(dx||1)*7,k);P.fuel*=1-.05*k;P.spin=rnd(-14,14)*k;
     if(CRY[i.k]){cry(i.k,soft);wreck(i,.15+soft*.4);say(soft>.5?'Squawk!':'Tweet!',i.x,i.y+1)}else say(soft?'Bump!':'Ouch!',P.x,P.y+1,soft?'#fff':'#ff8a7a')}
@@ -537,7 +555,7 @@ function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');hi('top',m);for(const x of MARKS)if(x.u<=u)count('past_'+x.k,1);flown();save();
  const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=edge?'You left the Solar System!':fmt(u)+(ever?', highest ever!':rec?', new best!':'');
  $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;
- $('parts').innerHTML=[['Height',short(base)],['Collected',short(run.coins)],['Bonus',short(run.bonus)],...(mult>1?[['Printer','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
+ $('parts').innerHTML=[['Height',short(base)],['Collected',short(run.coins)],['Bonus',short(run.bonus)],...(mult>1?[['Coin boost','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
  roar(false);if(rec||edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));
  setTimeout(()=>{if(mode=='done'){mode='shop';ui()}},window.FAST?0:P.boom?1300:650)}
 
@@ -546,28 +564,28 @@ let countFrom=0,countTo=0,countT=9;
 const num=n=>n>=1e6?(n/1e6).toFixed(n<1e7?2:1)+'M':Math.round(n).toLocaleString('en-US');
 const short=n=>n>=1e5&&n<1e6?Math.round(n/1e3)+'K':num(n);
 const metresTxt=m=>m<10?m.toFixed(1)+' m':m<1e4?num(m)+' m':m<1e5?(m/1e3).toFixed(1)+' km':m<1e9?Math.round(m/1e3).toLocaleString('en-US')+' km':m<1e12?(m/1e9).toFixed(m<1e11?1:0)+'M km':(m/1e12).toFixed(2)+'B km',fmt=u=>metresTxt(metres(Math.max(0,u)));
-const price=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>Math.round(u.cost(l));
+const price=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>Math.max(1,Math.round(u.cost(l)*(u.id in S.lv?1-.04*pk('deal'):1)));
 const PANES=['shop','reb','quests','miles','ach'],TABS=['up','rb','qu','ms','ac'],DUST='<i class="dust"></i>',COIN='<i class="coin"></i>';
 let tab='up',sure=0;
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>AWARDS.filter(ready).length;
-function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('money').textContent=num(S.money);
+function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('money').textContent=num(S.money);
  $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr?' <em class="bang">!</em>':'');
  if(!shop)return;
  [['up','Upgrades'],['rb','Rebirth'],['qu','Quests',qr],['ms','Milestones',mr],['ac','Awards',n]].forEach(([t,name,b],i)=>{const e=$('tab-'+t);e.setAttribute('aria-selected',tab==t);e.innerHTML=name+(b?'<em class="bang">!</em>':'');$(PANES[i]).hidden=tab!=t});
  const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y}
 const card=(u,l,cash,icon)=>{const full=l>=u.max,lock=lockTxt(u),p=price(u);
- return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||cash<p?'disabled':''} ${u.id=='ion'?'class="wide"':''}><b>${u.name} <small>${l}/${u.max}</small></b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="bar"><i style="width:${l/u.max*100}%"></i></div><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
+ return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||cash<p?'disabled':''} ><b>${u.name} <small>${l}/${u.max}</small></b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="bar"><i style="width:${l/u.max*100}%"></i></div><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
 // Minus och plus: kör på en lägre nivå än man har köpt, gratis och när som helst
 const perk=u=>{const l=S.pk[u.id],b=card(u,l,S.dust,DUST);if(!l||u.fixed)return b;const n=pk(u.id),q=(d,t,w)=>`<button data-use="${u.id}" data-d="${d}" aria-label="${w} ${u.name}" ${n+d<0||n+d>l?'disabled':''}>${t}</button>`;return `<div class="perk">${b}<div class="use">${q(-1,'−','Lower')}<span>${n?`Using<br>${n} of ${l}`:'Off'}</span>${q(1,'+','Raise')}</div></div>`};
 let popped=false;
 const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src="${ridePic()}"><div><b>${RIDES[S.lv.motor]}</b><p>Every upgrade changes how it looks</p></div></div>`+UPS.map(u=>card(u,S.lv[u.id],S.money,COIN)).join('')+
  `<button id="noads" class="wide" ${S.noAds?'disabled':''}><b>Remove ads</b><span>${S.noAds?'Ads are off. Thank you!':'Test purchase: nothing is charged in this version'}</span></button>`;
-function rebHTML(){const g=dustFor(S.life),ok=g>0;
- return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards.</p>
+function rebHTML(){const g=dustFor(S.life),ok=g>0,secret=PERKS.filter(u=>u.after>S.reb&&!S.pk[u.id]);
+ return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards. Every rebirth also gives +${Math.round(REBCOIN*100)}% coins forever${S.reb?` (now +${Math.round(REBCOIN*S.reb*100)}%)`:''}.</p>
  <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):'Reach 1,000 m in this life first'}</button><p class="tiny">${ok?`Best this life: ${fmt(S.life)}. Fly higher first and you get more.`:'The higher you get in one life, the more stardust you earn.'}</p></div>
- <h3>Yours forever</h3>`+PERKS.map((u,i)=>(u.sky&&!PERKS[i-1].sky?'<h3>In the sky</h3>':'')+(u.kind&&lockTxt(u)?'':perk(u))).join('')+(PERKS.some(u=>u.kind&&lockTxt(u))?'<p class="more">Fly higher to discover more</p>':'')}
+ <h3>Yours forever</h3>`+PERKS.map((u,i)=>(u.sky&&!PERKS[i-1].sky&&secret.length?`<div class="soon"><b>???</b><span>${secret.length} secret ${secret.length>1?'things':'thing'} left. The next one shows up after ${secret[0].after-S.reb} more rebirth${secret[0].after-S.reb>1?'s':''}.</span></div>`:'')+(u.sky&&!PERKS[i-1].sky?'<h3>In the sky</h3>':'')+((u.kind||u.after)&&lockTxt(u)?'':perk(u))).join('')+(PERKS.some(u=>u.kind&&lockTxt(u))?'<p class="more">Fly higher to discover more</p>':'')}
 function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARKS.filter(m=>S.paid[m.k]).reverse(),left=MARKS.filter(m=>!is(m)),next=left.shift(),
   row=(m,cls,end)=>`<div class="${cls}"><img alt="" src="${pic(m)}"><span><b>${m.n}</b><p>${m.f}</p></span>${end||`<em>${metresTxt(m.m)}<br>${DUST}${m.d}</em>`}</div>`,sum=todo.reduce((a,m)=>a+m.d,0);
  return (todo.length?`<h3>Ready to claim</h3>`+(todo.length>2?`<button class="all" data-mile="all">Claim all ${DUST}${num(sum)}</button>`:'')+todo.map(m=>row(m,'new',`<button data-mile="${m.k}">Claim<br>${DUST}${m.d}</button>`)).join(''):'')+
@@ -581,7 +599,7 @@ function achHTML(){const gone=AWARDS.filter(far);const o=a=>ready(a)?0:S.ach[a.i
   return `<div class="${['new','','done'][k]}"><span><b>${hide?'Secret award':a.n}</b><p>${hide?'You will know it when it happens.':a.f}</p>${k==1&&!hide?`<div class="bar"><i style="width:${v(a)/a.goal*100}%"></i></div><small>${q(a,v(a))} / ${q(a,a.goal)}</small>`:''}</span>${k==0?`<button data-claim="${a.id}">Claim<br>${DUST}${a.d}</button>`:`<em>${k==2?'Done':DUST+a.d}</em>`}</div>`}).join('')+(gone.length?`<p class="more">${gone.length} more hidden. Fly to ${fmt(Math.min(...gone.map(awardAt)))} to discover more</p>`:'')}
 function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own?S.lv:S.pk,p=price(u);if((own?S.money:S.dust)<p||lv[id]>=u.max||lockTxt(u))return false;
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
-function rebirth(){const g=dustFor(S.life);if(!g)return false;S.dust+=g;S.reb++;inc('reb');S.life=0;S.lv=zero(UPS);S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
+function rebirth(){const g=dustFor(S.life);if(!g)return false;S.dust+=g;S.reb++;inc('reb');S.life=0;S.lv=zero(UPS);for(const u of UPS)if(u.id!='ram')S.lv[u.id]=Math.min(u.max,3*pk('plan'));S.money=startCoins(S.pk.start);marks=0;freshQuests();save();return true}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.buy)buy(b.dataset.buy);
  else if(b.dataset.use){const id=b.dataset.use,n=clamp(pk(id)+ +b.dataset.d,0,S.pk[id]);if(n==S.pk[id])delete S.use[id];else S.use[id]=n;save();audio();beep(b.dataset.d>0?500:420,b.dataset.d>0?640:330,.08,'triangle',.15);ui();document.querySelector(`[data-use="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
@@ -589,7 +607,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  else if(b.dataset.mile){claimMile(b.dataset.mile);audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}
  else if(b.dataset.claim){const a=AWARDS.find(a=>a.id==b.dataset.claim);if(ready(a)){S.ach[a.id]=1;S.dust+=a.d;save();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(600+i*200,640+i*200,.15,'triangle',.18),i*80));ui()}}
  else if(b.id.startsWith('tab-')){tab=b.id.slice(4);sure=0;ui();$(PANES[TABS.indexOf(tab)]).scrollTop=0}
- else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=dustFor(S.life);if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const m='Reborn with +'+num(g)+' stardust';reset();$('hint').textContent=m}}}
+ else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;const g=dustFor(S.life);if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=PERKS.filter(u=>u.after==S.reb).map(u=>u.name),m='Reborn with +'+num(g)+' stardust'+(ny.length?'. New to buy: '+ny.join(' and '):'');reset();$('hint').textContent=m}}}
  else if(b.id=='noads'){S.noAds=true;save();ui()}
  else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;inc('ads');$('dbl').hidden=true;save();ui()});
  else if(b.id=='go'){audio();b.blur();Ads.due()?Ads.show('',reset):reset()}};
@@ -682,6 +700,7 @@ function sling(front){const p=mode=='ready'?pull:{x:0,y:snap?Math.sin(snap*28)*s
    if(f==5){c.globalAlpha=.35;for(const d of [-1,1])E(d*21,-63,13+Math.sin(time*6)*2,13+Math.sin(time*6)*2,'#8fe8ff');c.globalAlpha=1;for(const d of [-1,1])E(d*21,-63,6,6,'#d9f8ff');L('#8fe8ff',2.4,[0,8],[0,-27],[-20,-60]);L('#8fe8ff',2.4,[0,-27],[20,-60])}
    for(let i=0;i<k;i++)B(['#f4efe2','#e8473d','#57a35a','#ffc933','#c9352c','#ff5fd0'][f],-w/2-2,-20+i*5.6,w+4,3.2,1.5);return}
   L(band(58),t+2,[-20,-60],[bx-7,by+4]);if(f==5)L('#ffffffaa',1.6,[-20,-60],[bx-7,by+4]);L('#5a3322',7,[bx-7,by+6],[bx+7,by+6])})}
+const flameCol=()=>{const g=GLOW[pk('flame')-1];return g?g[1]?g[1][Math.random()*2|0]:`hsl(${(time*260+Math.random()*50)%360|0},95%,65%)`:FLAME[S.lv.motor<12?0:S.lv.motor<22?1:2][Math.random()*2|0]};
 const FLAME=[['#ffc933','#ff7b2e'],['#8fe8ff','#3f9aff'],['#ffb3f0','#a06bff']];
 // Farkosterna, en per nivå på Engine: [namn, huvudfärg, fenfärg, nosens y, halva bredden, fönstrets y, munstycken i x, rita]
 // Fem i varje familj: skräp, hembyggen, riktiga raketer, racers, rymdskepp och rena galenskaper.
@@ -761,14 +780,14 @@ function ride(v){const m=v.motor,[,,fin,top,bw,wy,noz,art]=SHIPS[m];
  const z=1+m*.007;c.scale(z,z);wings(v.wing,fin,bw-3,3);tanks(v.tank,bw);for(const x of noz){Q('#23233f',[x-2.6,14],[x+2.6,14],[x+3.8,20.5],[x-3.8,20.5]);E(x,20.3,3.4,1.2,'#5a6478')}
  art();magnet(v.magnet,9);nose(v.ram,top);face(wy,m>25)}
 function player(){if(P.boom)return;const wait=mode=='ready',r=wait?Math.atan2(-pull.x,Math.max(.1,-pull.y)):P.a;if(P.safe>0&&!P.boost&&(time*14|0)%2)return;
- at(wait?pull.x:P.x,wait?REST+pull.y:P.y,()=>{if(mode=='ready'?boostNow():run.rocket||P.boost&&!devU){c.save();c.translate(0,S.lv.motor?25:16);PART.booster();c.restore()}ride(S.lv);if(P.boost){c.globalAlpha=.5;E(0,-4,30,38,'#ffb3f0');c.globalAlpha=1;ride(S.lv)}},r)}
+ at(wait?pull.x:P.x,wait?REST+pull.y:P.y,()=>{if(mode=='ready'?boostNow():run.rocket||P.boost&&!devU){c.save();c.translate(0,S.lv.motor?25:16);PART.booster();c.restore()}ride(S.lv);if(P.boost){c.globalAlpha=.5;E(0,-4,30,38,'#ffb3f0');c.globalAlpha=1;ride(S.lv)}const sh=wait?pk('shield'):mode=='fly'?run.shield:0;if(sh){c.globalAlpha=.16;E(0,-4,40,44,'#8fe8ff');c.globalAlpha=.9;c.strokeStyle='#c9f4ff';c.lineWidth=1.5+sh*.8;c.beginPath();c.ellipse(0,-4,40,44,0,0,7);c.stroke();E(-20,-28,6,4,'#ffffffcc');c.globalAlpha=1}},r);if(pk('pet')&&(wait||mode=='fly')){const X=wait?pull.x:P.x,Y=wait?REST+pull.y:P.y,g=pet.go,q=g?Math.sin(Math.min(1,pet.a/.5)*Math.PI):0,hx=X+2.7+Math.sin(time*2)*.35,hy=Y+1+Math.sin(time*3.1)*.3;at(g?lerp(hx,g.x,q):hx,g?lerp(hy,g.y,q):hy,()=>{c.scale(-.72,.72);ART.bird({t:time*1.4});B('#e8473d',3,3,6,3.4,1)})}}
 // Bilden i butiken: rita först, mät vad som syns och passa in det i rutan
 let picKey='',picUrl='';
 function ridePic(){const key=Object.values(S.lv).join();if(key==picKey)return picUrl;const o=document.createElement('canvas'),was=c;o.width=o.height=176;c=o.getContext('2d',{willReadFrequently:true});c.save();c.translate(88,96);c.scale(1.5,1.5);ride(S.lv);c.restore();
  const d=c.getImageData(0,0,176,176).data;let x0=176,x1=0,y0=176,y1=0;for(let i=3;i<d.length;i+=4)if(d[i]>40){const x=(i>>2)%176,y=(i>>2)/176|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  const k=Math.min(4,1.5*166/Math.max(x1-x0,y1-y0,1)),q=k/1.5;c.clearRect(0,0,176,176);c.save();c.translate(88-((x0+x1)/2-88)*q,88-((y0+y1)/2-96)*q);c.scale(k,k);ride(S.lv);c.restore();c=was;picKey=key;return picUrl=o.toDataURL()}
 const ART={
- coin(i){const s=Math.abs(Math.cos(i.t*3))*.75+.25;E(0,0,11*s,11,'#d98a12');E(0,-1,9.5*s,9.5,'#ffc933');E(-2*s,-2,3.5*s,5,'#ffe694')},
+ coin(i){const s=Math.abs(Math.cos(i.t*3))*.75+.25;if(i.lucky){E(0,0,17*s,17,'#ffffff66');E(0,0,14*s,14,'#a8286f');E(0,-1,12*s,12,'#ff7cc0');E(-3*s,-3,4*s,6,'#ffe0f1');return}E(0,0,11*s,11,'#d98a12');E(0,-1,9.5*s,9.5,'#ffc933');E(-2*s,-2,3.5*s,5,'#ffe694')},
  balloon(i){L('#ffffffcc',1.5,[0,20],[Math.sin(i.t*2)*4,34],[0,46]);E(0,0,17,21,BAL[i.hue]);Q(BAL[i.hue],[-5,25],[0,18],[5,25]);c.globalAlpha=.45;E(-6,-8,4,7,'#fff');c.globalAlpha=1},
  can(){B('#8d1f19',-13,-12,28,30,4);B('#c9352c',-15,-14,28,30,4);B('#c9352c',4,-21,9,9,2);L('#8d1f19',4,[-10,-19],[0,-19]);Q('#ffc933',[-1,-8],[7,3],[-1,10],[-9,3])},
  bird(i){const f=Math.sin(i.t*11)*11;Q('#23233f',[-10,0],[-28,-3],[-26,4]);E(0,0,13,8,'#23233f');E(3,3,8,5,'#fff');E(12,-4,6.5,6.5,'#23233f');Q('#ffc933',[17,-6],[25,-3],[17,-1]);E(14,-5,1.7,1.7,'#fff');Q('#3f5f9f',[-7,-2],[-3,-7-f],[7,-2])},
