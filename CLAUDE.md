@@ -65,7 +65,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `step()` | Fysik och krockar, ett tidssteg. |
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
-| `meter()`, `METER` | Siktmätaren vid avfyrning. Pilen är med flit så snabb att det är riktigt svårt att träffa mitten (ägarens idé). `hand` (Steady hand) för stjärnstoft saktar ner den. |
+| `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen är med flit så snabb att det är riktigt svårt att träffa mitten (ägarens idé). `hand` (Steady hand) för stjärnstoft saktar ner den. |
 | `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
@@ -122,7 +122,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
 
-**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth låser upp minst en ny sak att köpa för stjärnstoft (`after` i `PERKS`): Old blueprints, Haggler, Flame colours, Shield bubble, Tame magpie, Lucky coins, Second wind, Spare booster och Wrecking crew. Det som är kvar visas bara som "???". Alla nio är framme efter sju Rebirth, så nya saker ska få `after` 8 och uppåt.
+**Nytt för varje Rebirth:** tanken är att man ska göra Rebirth för att hela tiden få något nytt. Varje Rebirth låser upp minst en ny sak att köpa för stjärnstoft (`after` i `PERKS`): Old blueprints, Flame colours, Shield bubble, Tame magpie, Lucky coins, Second wind, Spare booster och Wrecking crew. Det som är kvar visas bara som "???". Alla nio är framme efter sju Rebirth, så nya saker ska få `after` 8 och uppåt.
 
 **Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
 
@@ -130,7 +130,9 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
 
-**Väggen:** ägaren vill att det ska ta stopp ungefär vid Eiffeltornet, så att man nästan måste göra Rebirth. Uppgraderingar över nivå `wall()` blir tre gånger dyrare för varje nivå (`WALL0`, `WALLSTEP`, `WALLP`), och varje Rebirth flyttar gränsen tre nivåer uppåt. Ram nose är undantagen. Efter åtta Rebirth finns ingen vägg kvar. Botarna når utan Rebirth inte ens rymden på 450 minuter, men med Rebirth månen på ungefär tre timmar.
+**Väggen:** ägaren vill att det ska ta stopp ungefär vid Eiffeltornet, så att man nästan måste göra Rebirth. Det ska komma av att priserna är rätt balanserade. En nivå har samma pris i alla liv (`brake()`: 1,38 gånger extra per nivå till nivå 12), och inget i butiken ska be om ursäkt för priset. Ägaren ogillade en tidigare version med texten "Much cheaper after a rebirth" och priser som sjönk av antalet Rebirth. Vägen förbi väggen är det man köper för stjärnstoft, främst Haggler (30 % billigare per nivå, `DEAL`). Den vanliga boten når Eiffeltornet på ungefär 22 minuter, månen på cirka 250 med Rebirth, och inte ens Everest på 450 minuter utan.
+
+**Stjärnstoftsbutiken är stängd till första Rebirth** (`shut()`). Milstolpar, uppdrag och bedrifter ger stoft innan dess, men det går inte att handla för det. Ägarens önskemål.
 
 **Rebirth:** möjlig från 300 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, permanenta köp, milstolpar och bedrifter behålls.
 
@@ -150,7 +152,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gummibandet:** skottet kastar upp farkosten en egen sträcka (`slingU()`, `P.fling`) som varken luften eller motorns toppfart bromsar. Tidigare åts skottet upp direkt, och ett maxat band gav bara några procent mer höjd med en bra motor. Ägaren vill att varje nivå ska kännas rejält. Bränslet sparas under kastet, hinder kan inte träffa, men mynten går att ta. Kortet visar hur högt ett perfekt skott når. Priset stiger lika fort som motorns, annars går resan för fort. Ägaren vill behålla kraften men tyckte att bandet var för bra för tidigt, därför påslaget nedan.
 
-**Starten:** ägaren tyckte att det gick för fort i början (Eiffeltornet på tre minuter). Alla uppgraderingar utom Ram nose har därför ett påslag på priset på nivåerna fram till ungefär 11 (`early()`), mest på Engine, Fuel tank och Rubber band. Påslaget krymper för varje Rebirth, annars blir varje nytt liv en lång seg start. En tumregel är att en vanlig spelare ska behöva 8 till 10 minuter till Eiffeltornet i första livet. 
+**Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
 
 **Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Uppdrag om dem dyker bara upp när de är upplåsta.
 
