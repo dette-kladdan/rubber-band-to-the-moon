@@ -91,6 +91,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Fall:** när man faller utan att gasa ökar farten hela vägen ner. Rundan slutar vid marken, aldrig i luften. Nosen följer rörelsen. Raketer exploderar, pappersbollen dunsar. I fallet hörs ett lätt vindsus, aldrig motorljudet.
 
+**Fallet:** ju fortare man faller, desto mer händer runt farkosten: vindstrimmor, eld, vitglödgat, blå plasma och en stjärntunnel vid ljusets hastighet, med "LIGHT SPEED!" (`blaze()`, `HEAT`, `P.heat` 0 till 1). Tanken är att det ska locka en att flyga högre. Effekten gäller bara fallet, inte vägen upp.
+
 **Nedslag:** ju högre fart, desto djupare borrar man sig ner genom jord, sten, magma och till sist jordens mitt. Det tar högst drygt två sekunder och går att trycka bort. Djupet ger inga mynt, bara ett eget rekord (`S.st.deep`). Explosionen slår upp en krater, större ju djupare man kommit. Pappersbollen exploderar inte och gör bara en liten buckla.
 
 **Hastighetsmätare:** rund med visare och stor siffra, nere till vänster. Byter från km/h till ljusets hastighet. I fallet behålls skalan från toppen så att farten stiger hela vägen ner.
