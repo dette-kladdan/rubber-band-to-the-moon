@@ -531,7 +531,7 @@ if(pk('pet')){pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=nul
  // I sidled följer kameran först när farkosten lämnar mitten av skärmen
  {const d=P.x-camX,o=Math.abs(d)-V*.38;if(o>0)camX=clamp(camX+Math.sign(d)*o*(1-Math.exp(-dt*3.2)),V-R,R-V)}fill();
  if(P.y-REST>=END-1)end(true);
- else if(P.y<.6&&P.vy<0){const f=clamp(-P.vy/60,.15,1);P.y=.6;hi('crash',Math.round(-P.vy));if(Math.abs(P.x)<1.2&&metres(run.peak)>100)inc('home');run.pit=pitFor(-P.vy);P.vy=0;P.burn=false;shake=f>.4?f*1.6:0;puff(P.x,.6,10+f*40,'#d9c48f',5+f*12);beep(150-f*60,35,.15+f*.5,'sine',.3);roar(false);
+ else if(P.y<.6&&P.vy<0){const f=clamp(-P.vy/60,.15,1);P.y=.6;hi('crash',Math.round(-P.vy));if(Math.abs(P.x)<1.2&&metres(run.peak)>100)inc('home');run.hot=P.heat;run.pit=pitFor(-P.vy);P.vy=0;P.burn=false;shake=f>.4?f*1.6:0;puff(P.x,.6,10+f*40,'#d9c48f',5+f*12);beep(150-f*60,35,.15+f*.5,'sine',.3);roar(false);
   if(run.pit){run.dug=pitMetres(run.pit);run.oldDeep=S.st.deep||0;hi('deep',Math.round(run.dug))}
   if(run.pit&&!window.FAST){mode='dig';run.rocket=0;digT=0;digN=0;P.boom=false;P.safe=0;P.a=Math.PI;ui()}else touchdown(f)}}
 
@@ -543,14 +543,14 @@ const pitFor=v=>v<65?0:Math.min(175,(v-60)**.65),pitMetres=d=>{let i=0;while(i<P
 const LAYERS=[[-7,'#7d5538','#69452c'],[-26,'#6a6478','#575166'],[-52,'#8f2f22','#74231a'],[-90,'#f0922e','#d9761f'],[-150,'#ffd76a','#ffc233']];
 const layerAt=y=>LAYERS.findLast(l=>y<l[0]);
 let digT=0,digN=0;
-function dig(dt){const D=run.pit,T=.7+D/115;digT=Math.min(1,digT+dt/T);P.y=.6-D*(1-(1-digT)**2);
+function dig(dt){P.heat*=Math.exp(-dt*2.5);const D=run.pit,T=.7+D/115;digT=Math.min(1,digT+dt/T);P.y=.6-D*(1-(1-digT)**2);
  const hu=H/PX,l=layerAt(P.y);cam=lerp(cam,P.y-hu*.45,1-Math.exp(-dt*9));shake=Math.max(shake,.45*(1-digT)+.1);
  for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.8,.8),y:P.y+.6,vx:rnd(-5,5),vy:rnd(4,13),g:20,fl:-1e4,t:0,l:rnd(.3,.7),r:rnd(.12,.38),col:l?l[1+(Math.random()*2|0)]:'#57a35a'});
  if((digN+=dt)>.11){digN=0;beep(rnd(70,110),38,.09,'triangle',.14)}
  if(digT>=1)touchdown(1+D/250)}
-function touchdown(f){P.vy=0;run.ct=time;run.cr=stage()?run.pit?36+run.pit*.36:26+f*22:run.pit?27:0;
+function touchdown(f){P.vy=0;run.ct=time;run.cr=(stage()?run.pit?36+run.pit*.36:26+f*22:run.pit?27:0)*(stage()?1+(run.hot||0)*2.4:1);
  if(stage()){const l=layerAt(P.y),k=run.cr/36;for(let i=0;i<26*k;i++){const a=rnd(.15,Math.PI-.15),v=rnd(5,17)*Math.sqrt(k);bits.push({x:P.x+rnd(-1,1),y:P.y,fl:P.y-run.cr/PX*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:22,t:0,l:rnd(.8,1.7),r:rnd(.14,.42),col:l?l[1+(i&1)]:i&1?'#57a35a':'#7d5538'})}}
- if(stage())boom(f);else{puff(P.x,P.y,14,'#d9c48f',7);if(f>.4)beep(90,30,.6,'sawtooth',.2)}end()}
+ if(stage()){boom(f*(1+(run.hot||0)*1.1));shake=Math.min(2.2,.6+(run.hot||0)*2);if(run.hot>.1)doomSound(run.hot)}else{puff(P.x,P.y,14,'#d9c48f',7);if(f>.4)beep(90,30,.6,'sawtooth',.2)}end()}
 
 function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true;const u=run.peak,m=metres(u),mult=STAT.mult(),base=heightPay(u);run.sum=Math.round((base+run.coins+run.bonus)*mult);S.money+=run.sum;
  S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);
@@ -560,7 +560,8 @@ function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true
  $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;
  $('parts').innerHTML=[['Height',short(base)],['Collected',short(run.coins)],['Bonus',short(run.bonus)],...(mult>1?[['Coin boost','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
  roar(false);if(rec||edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));
- setTimeout(()=>{if(mode=='done'){mode='shop';ui()}},window.FAST?0:P.boom?1300:650)}
+ clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?sceneOn()?(CUT+sceneLen())*1000:1300+(run.hot||0)*1200:650)}
+let endT=0;const toShop=()=>{clearTimeout(endT);if(mode=='done'){mode='shop';ui()}};
 
 let countFrom=0,countTo=0,countT=9;
 /* ---------- Gränssnitt ---------- */
@@ -638,7 +639,7 @@ $('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('s
 $('rocket').onpointerdown=e=>{e.preventDefault();audio();fire()};$('rocket').onclick=()=>{fire()};
 // Farkosten siktar mot tummens läge i sidled
 const wx=e=>(e.clientX/scale-W/2)/PX;
-cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
+cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;else if(mode=='done'&&sceneOn()&&time-run.ct>CUT+.5)toShop();try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
 cv.onpointermove=e=>{if(!inp.down)return;inp.x=wx(e);if(mode=='ready'){let x=(e.clientX-inp.sx)/scale/PX*.6,y=-Math.max(0,(e.clientY-inp.sy)/scale/PX*.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),mp=maxPull(),k=l>mp?mp/l:1;pull={x:x*k,y:y*k}}};
 // Räkna in tiden sedan senaste bildrutan, så att träffen avgörs när man släpper och inte av bilduppdateringen
 const release=()=>{if(charge&&!window.FAST)charge+=clamp((performance.now()-last)/1000,0,.05)*devSpeed/METER.sweep;launch()};
@@ -869,7 +870,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  for(const p of bits){c.globalAlpha=1-p.t/p.l;if(p.s){c.globalAlpha=Math.min(1,(p.l-p.t)*3);at(p.x,p.y,()=>PART[p.s](p),p.a,p.z);continue}at(p.x,p.y,()=>E(0,0,p.r*PX,p.r*PX,p.col))}c.globalAlpha=1;
  blaze(false);player();blaze(true);if(cam<34)sling(true);
  if(ca&&cam>25)clouds(34,2.1,.2,900,ca*clamp((cam-25)/40,0,1));dust();hudmap();
- meter();
+ doom();meter();
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);c.font='400 24px "Lilita One",sans-serif';const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;toast()}
 // Karta över sidled, och pilar mot bränsle utanför bild
 function hudmap(){if(mode!='fly')return;for(const i of items)if(i.k=='can'&&i.y>P.y-4){const y=H-(i.y-cam)*PX,d=(i.x-camX)*PX;if(Math.abs(d)<W/2||y<130||y>H)continue;const q=Math.sign(d);c.save();c.translate(W/2+q*(W/2-24),y);c.globalAlpha=.9;E(0,0,17,17,'#fff');Q('#fff',[q*13,-10],[q*23,0],[q*13,10]);c.scale(.6,.6);ART.can();c.restore()}
@@ -918,6 +919,57 @@ function crater(){if(!run.cr||mode=='fly'||mode=='ready'||mode=='dig')return;con
   ring(1.22,'#1d142066');ring(1.08,'#1d1420aa');c.globalAlpha=hot;ring(1.05,'#ff7b2e');c.globalAlpha=1;ring(1,'#1d1420');c.globalAlpha=hot*.7;E(0,rad*.45,rad*.55,rad*.3,'#c9352c');E(0,rad*.5,rad*.35,rad*.16,'#ffc933');c.globalAlpha=1;
   for(let i=0;i<8;i++){const a=.35+i/7*2.45,d=rad*.86;E(Math.cos(a)*d,Math.sin(a)*d,rad*(.09+hash(i+4)*.09),rad*(.07+hash(i+6)*.07),'#4a3a48')}})}
 function hole(){if(!run.pit||mode=='fly'||mode=='ready')return;const d=.6-P.y,h=d*PX;at(P.x,.4,()=>{c.fillStyle='#1d1420';c.globalAlpha=.8;c.beginPath();c.moveTo(-34,0);const n=Math.ceil(h/26);for(let i=1;i<=n;i++)c.lineTo(-19-hash(i)*7,Math.min(h,i*26));c.arc(0,h,21,Math.PI,0,true);for(let i=n;i>0;i--)c.lineTo(19+hash(i+40)*7,Math.min(h,i*26));c.lineTo(34,0);c.fill();c.globalAlpha=1;for(const x of [-40,40])E(x,0,15,8,'#7d5538')})}
+/* ---------- Jordens undergång: riktigt hårda nedslag visas från rymden ---------- */
+// run.hot = hettan vid nedslaget (0 till 1,2). Från SCENE visas planeten, från 1 (ljusets hastighet) går den i bitar.
+const SCENE=.34,CUT=.6,sceneOn=()=>run.hot>=SCENE&&P.boom,sceneLen=()=>run.hot>=1?4.4:3.1;
+const PARTS=(()=>{const o=[],n1=5,n2=10,p=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r],j=(i,s)=>(hash(i*3+s)-.5);
+ const inr=Array.from({length:n2},(_,i)=>p((i+j(i,1)*.5)/n2*6.283,.46+j(i,2)*.16)),mid=[.04,-.03];
+ for(let i=0;i<n1;i++)o.push([mid,inr[i*2],inr[i*2+1],inr[(i*2+2)%n2]]);
+ for(let i=0;i<n2;i++){const a=(i+j(i,1)*.5)/n2*6.283,k=(i+1)%n2,b=(k+j(k,1)*.5)/n2*6.283+(k?0:6.283),arc=[];for(let q=0;q<=5;q++)arc.push(p(lerp(a+j(i,4)*.12,b+j(k,4)*.12,q/5),1.03));o.push([inr[i],...arc,inr[k]])}
+ return o.map((v,i)=>{const x=v.reduce((a,b)=>a+b[0],0)/v.length,y=v.reduce((a,b)=>a+b[1],0)/v.length;return{v,x,y,w:j(i,7)*2.4,s:.75+hash(i+80)*.7}})})();
+function world(G){E(0,0,G,G,'#3f7fd9');c.save();c.beginPath();c.arc(0,0,G,0,7);c.clip();
+ for(const [x,y,w,h,r] of [[-.42,-.5,.36,.3,.3],[-.2,-.22,.2,.22,0],[-.3,.35,.2,.42,-.2],[.42,-.42,.44,.3,-.1],[.36,.12,.27,.42,.1],[.75,.45,.2,.14,.2]]){c.fillStyle='#57a35a';c.beginPath();c.ellipse(x*G,y*G,w*G,h*G,r,0,7);c.fill();c.fillStyle='#7cc46a';c.beginPath();c.ellipse((x-.04)*G,(y-.05)*G,w*G*.6,h*G*.55,r,0,7);c.fill()}
+ E(0,-G*1.02,G*.42,G*.16,'#fff');E(0,G*1.02,G*.5,G*.16,'#fff');c.globalAlpha*=.75;for(const [x,y,w] of [[-.55,-.05,.3],[.1,-.62,.28],[.2,.55,.36],[.7,-.12,.26],[-.1,.12,.2]]){E(x*G,y*G,w*G,G*.055,'#fff');E((x+.08)*G,(y-.05)*G,w*G*.6,G*.05,'#fff')}c.globalAlpha/=.75;
+ c.globalAlpha*=.4;c.beginPath();c.arc(0,0,G*1.7,0,7);c.arc(-G*.36,-G*.36,G*1.14,0,7,true);c.fillStyle='#17123d';c.fill();c.restore()}
+// Jorden ritas en gång och återanvänds, så att alla bitar går snabbt att rita
+let earthImg=null,earthKey=0;
+function earthPic(G){const k=scale*dpr*1.3,key=G*k;if(key!=earthKey){const o=document.createElement('canvas'),was=c;o.width=o.height=Math.ceil(G*2.1*k);c=o.getContext('2d');c.scale(k,k);c.translate(G*1.05,G*1.05);world(G);c=was;earthImg=o;earthKey=key}c.drawImage(earthImg,-G*1.05,-G*1.05,G*2.1,G*2.1)}
+const core=G=>{for(const [r,f] of [[1,'#69452c'],[.92,'#8f2f22'],[.74,'#e0562a'],[.52,'#f0922e'],[.32,'#ffd76a'],[.16,'#fff6d0']])E(0,0,G*r,G*r,f)};
+const jag=(x,y,rad,s)=>{for(let i=0;i<=26;i++){const a=i/26*6.283,d=rad*(.88+hash(i%26+s)*.24);c[i?'lineTo':'moveTo'](x+Math.cos(a)*d,y+Math.sin(a)*d)}c.closePath()};
+function doom(){if(mode!='done'&&mode!='shop'||!sceneOn())return;const t=time-run.ct-CUT,q=run.hot;if(t<0){if(t>-.18&&!calm){c.globalAlpha=1+t/.18;c.fillStyle='#fff';c.fillRect(-9,-9,W+18,H+18);c.globalAlpha=1}return}
+ const G=W*.31,X=W/2,Y=H*.47,bust=q>=1,k=clamp((q-SCENE)/(1-SCENE),0,1),BANG=1.15,z=1+.55*Math.exp(-t*3.2),ease=v=>1-(1-clamp(v,0,1))**3;
+ B('#0d0b26',-9,-9,W+18,H+18);for(let i=0;i<110;i++){c.globalAlpha=.3+hash(i+9)*.7;const s=.8+hash(i+5)*1.8;c.fillStyle='#fff';c.fillRect(hash(i)*W,hash(i+31)*H,s,s)}c.globalAlpha=1;
+ // Månen tittar på
+ c.save();c.translate(W*.84,H*.2);const chock=bust?t>.5:t>.15;E(0,0,25,25,'#e9e4d6');E(-10,-11,6,5,'#cfc8b6');E(12,12,5,4,'#cfc8b6');for(const d of [-1,1]){E(d*7-2,-1,chock?5:3,chock?6:3.4,'#fff');E(d*7-3.5,1,2,2.4,INK)}chock?E(-2,13,4,5.5,INK):L(INK,2,[-6,11],[2,11]);c.restore();
+ c.save();c.translate(X,Y);c.scale(z,z);const tr=calm?0:(bust&&t<BANG?t*4:Math.max(0,1-t)*4);c.translate(Math.sin(time*71)*tr,Math.cos(time*83)*tr);
+ const glow=(rad,col,a)=>{c.globalAlpha=a;E(0,0,rad,rad,col);c.globalAlpha=1};
+ if(!bust||t<BANG){
+  const Rc=G*(.13+k*.72)*(bust?.55:1)*ease(t/.55),bite=rad=>{c.beginPath();c.rect(-W*2,-H*2,W*4,H*4);jag(0,-G,rad,61)};
+  c.save();bite(Rc*.74);c.clip('evenodd');glow(G*1.07,'#8fd0ff',.22);core(G*.995);c.restore();c.save();bite(Rc);c.clip('evenodd');earthPic(G);
+  // Glödande sprickor från nedslaget
+  const m=bust?16:Math.round(k*11),gr=ease(t/(bust?BANG:1.1));c.lineCap='round';for(let i=0;i<m;i++){const a=.25+(i+.5)/m*2.64+(hash(i+3)-.5)*.2,l=G*(bust?2.05:.5+k*1.1)*(.7+hash(i+4)*.4)*gr,pts=[];for(let s=0;s<=7;s++){const d=Rc*.9+l*s/7,b=a+(hash(i*9+s)-.5)*.22;pts.push([Math.cos(b)*d,-G+Math.sin(b)*d])}c.save();c.beginPath();c.arc(0,0,G,0,7);c.clip();L('#c9352c',6,...pts);L('#ffb12e',3,...pts);if(bust)L('#fff6d0',1.4,...pts);c.restore()}c.restore();
+  // Chockvågen rullar över klotet
+  const w=t/(.9+k*.5);if(w<1){c.save();c.beginPath();c.arc(0,0,G*1.02,0,7);c.clip();c.globalAlpha=1-w;c.strokeStyle='#fff';c.lineWidth=5+k*9;c.beginPath();c.ellipse(0,-G+G*2*w,G*1.25*Math.sin(Math.min(1,w*1.3)*1.57),G*.6*w+4,0,0,7);c.stroke();c.restore()}
+  // Eldklotet
+  const f=ease(t/.5),d=clamp(1-(t-.45)/1.6,0,1),r=G*(.2+k*.95)*(bust?.6:1)*f;for(const [s,col] of [[1.25,'#e8473d'],[1,'#ff7b2e'],[.72,'#ffc933'],[.42,'#fff6d0']]){c.globalAlpha=d*(s>1?.45:.92);c.fillStyle=col;c.beginPath();jag(0,-G-r*.18,r*s*(1+Math.sin(time*17+s*9)*.03),Math.floor(time*14)+s*50|0);c.fill()}c.globalAlpha=1;
+  // Rökpelare
+  if(!bust){const u=ease((t-.2)/1.4),h=G*(.35+k*.8)*u;c.globalAlpha=clamp(1-(t-1.9)/3,.35,1)*Math.min(1,t*3);for(let i=0;i<9;i++)E((hash(i+2)-.5)*G*.16,-G-h*i/9,G*(.06+k*.06),G*(.06+k*.06),i%2?'#6f6376':'#59506a');for(let i=0;i<11;i++){const a=i/11*6.283;E(Math.cos(a)*G*(.2+k*.2)*u,-G-h+Math.sin(a)*G*.09*u,G*(.1+k*.1)*u,G*(.09+k*.07)*u,i%3?'#8a7d92':'#ff9a4a')}c.globalAlpha=1}
+ }else{const v=t-BANG,o=ease(v/3.2),far=G*(.1+o*1.15)+v*7;
+  glow(G*(.5+ease(v/.6)*1.5),'#ff7b2e',.5*Math.exp(-v*1.1));glow(G*(.4+ease(v/.5)*1),'#ffd76a',.85*Math.exp(-v*1.2));
+  for(const [s,w,col] of [[1,9,'#fff'],[.82,5,'#8fe8ff'],[.62,4,'#ffb3f0']]){const r=ease(v/2)*W*1.5*s;c.globalAlpha=Math.max(0,.9-v*.5);c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(0,0,r,r*.34,-.25,0,7);c.stroke()}c.globalAlpha=1;
+  // Småsten
+  for(let i=0;i<90;i++){const a=hash(i+100)*6.283,d=G*.3+(.25+hash(i+200)*1.6)*(ease(v/2.6)*W*.55+v*9),s=1.5+hash(i+300)*5;c.save();c.translate(Math.cos(a)*d,Math.sin(a)*d);c.rotate(v*(hash(i)-.5)*7);Q(['#7d5538','#e0562a','#57a35a','#3f7fd9','#ffb12e'][i%5],[-s,-s*.5],[s*.3,-s],[s,s*.4],[-s*.4,s]);c.restore()}
+  // De stora bitarna: glödande baksida och jordytan ovanpå
+  for(const p of PARTS){const h=Math.hypot(p.x,p.y)||.1,px=p.x/h*far*p.s,py=p.y/h*far*p.s;c.save();c.translate(px+p.x*G,py+p.y*G);c.rotate(p.w*o*.8);c.translate(-p.x*G,-p.y*G);const sh=(dx,dy)=>{c.beginPath();p.v.forEach((b,i)=>c[i?'lineTo':'moveTo'](b[0]*G+dx,b[1]*G+dy));c.closePath()};
+   c.fillStyle='#8f2f22';sh(5,8);c.fill();c.fillStyle='#ff8a2e';sh(2.5,4);c.fill();sh(0,0);c.save();c.clip();core(G);earthPic(G);c.restore();sh(0,0);c.lineJoin='round';c.strokeStyle='#ffb12e';c.lineWidth=2;c.stroke();c.restore()}
+  // Kärnan ligger kvar och pulserar
+  const u=1+Math.sin(time*5)*.06;glow(G*.3*u,'#ff7b2e',.5);glow(G*.2*u,'#ffd76a',1);glow(G*.11*u,'#fff6d0',1);
+  if(!calm&&v<.5){c.globalAlpha=1-v/.5;c.fillStyle='#fff';c.fillRect(-W*2,-H*2,W*4,H*4);c.globalAlpha=1}}
+ c.restore();
+ if(mode=='done'&&t>(bust?BANG+.35:.7)){const s=bust?'You broke the Earth!':q>.8?'Half a planet left!':q>.6?'They felt that on the Moon!':'That left a mark!';c.save();c.translate(W/2,H*.83);const u=ease((t-(bust?BANG+.35:.7))/.25);c.scale(u,u);c.font='400 32px "Lilita One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=8;c.strokeText(s,0,0);c.fillStyle=bust?'#ffc933':'#fff';c.fillText(s,0,0);c.restore()}}
+function doomSound(q){if(!ac||S.mute)return;const k=clamp(q,0,1);sus('lowpass',900+k*900,45,1+k*1.6,.3+k*.15);to('sine',[95,24],.8+k,.34);if(q>=SCENE){sus('lowpass',500,40,2.2,.3,CUT);to('sine',[60,22],1.6,.3,CUT)}
+ if(q>=1){const b=CUT+1.15;to('sawtooth',[40,130],1.05,.07,CUT+.1,9,14);sus('lowpass',3200,40,3,.5,b);to('sine',[120,20],2.2,.36,b);for(let i=0;i<10;i++)sus('lowpass',rnd(400,1200),120,rnd(.1,.25),.2,b+.3+i*.16);klang(7,700,2600,.03,1.6)}}
+
 // Fast skylt överst när en milstolpe passeras, så att man hinner se den
 function toast(){const m=toasts[0];if(!m||mode=='ready')return;c.save();const q=Math.min(1,toastT*6);c.translate(W/2,150+safeT-(1-q)*30);c.globalAlpha=q;c.font='400 20px "Lilita One",sans-serif';const w=Math.max(c.measureText(m.n).width,run.news.includes(m.k)?160:70),t=w+104;
  B('#23233f',-t/2,-36,t,72,36);c.save();c.translate(-t/2+36,0);medal(m,31);c.restore();c.textAlign='left';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(m.n,-t/2+78,-11);c.fillStyle='#ffc933';c.fillText(run.news.includes(m.k)?'+'+m.d+' stardust to claim':metresTxt(m.m),-t/2+78,14);c.restore()}
