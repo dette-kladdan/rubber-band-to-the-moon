@@ -513,6 +513,10 @@ function fire(){if(mode!='fly'||!run.rocket||P.boost||paused())return false;cons
 let streak=0,devU=0,devSpeed=1;
 
 const turn=(a,b,t)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*t};
+// Kameran i sidled är låst till farkostens läge: mitten av världen = mitten av skärmen, världens kant = skärmens kant.
+// Då hamnar farkosten alltid under tummen och stannar där. Förut stod kameran still och började sedan glida efter,
+// så att punkten under tummen flyttade sig och farkosten drog iväg till väggen. AIMX = hur ivrigt den söker sig till tummen
+const SIDE=1.2,AIMX=1.8,camAt=x=>clamp(x*(R-V)/(R-SIDE),V-R,R-V);
 function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*2.5);
  if(bits.length>500)bits.splice(0,bits.length-500);
  for(const b of bits){b.t+=dt;if(b.s){b.a+=b.w*dt;if(b.s=='feather'){const q=Math.exp(-dt*1.8);b.vx=b.vx*q+Math.sin(b.t*7+b.h*9)*dt*14;b.vy*=q}if(b.smoke&&Math.random()<dt*22)bits.push({x:b.x,y:b.y,vx:rnd(-.6,.6),vy:b.vy*.5,t:0,l:rnd(.4,.8),r:rnd(.2,.45),col:'#6f6376'})}if(b.g){b.vy-=b.g*dt;if(b.y<(b.fl||0)+.2&&b.vy<0)b.vy*=-.35}b.x+=b.vx*dt;b.y+=b.vy*dt}bits=bits.filter(b=>b.t<b.l);
@@ -530,7 +534,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(mode!='fly')return;
  run.t+=dt;
  const alt=clamp(P.y/SPACE,0,1),plunge=P.vy<0&&!P.burn&&run.peak-(P.y-REST)>6,g=plunge?(16+11*(P.fall+=dt))*(1+Math.max(0,run.peak-2000)/2500):14*(1-.72*alt)*(1-airy(S.lv.light)),steer=STAT.steer(S.lv.wing),hold=inp.down||K.up;
- let want=0;if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)/2.2-P.vx*.09,-1,1);
+ let want=0;if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)*AIMX/2.2-P.vx*.09,-1,1);
  P.vx+=want*steer*dt;P.vx*=Math.exp(-dt*1.7);
  if(run.wind&&hold&&S.lv.motor&&P.fuel<=0){P.fuel=STAT.fuel(S.lv.tank)*.08*run.wind;run.wind=0;say('Second wind!',P.x,P.y+3,'#8fe8ff');puff(P.x,P.y,16,'#8fe8ff',7);beep(320,960,.3,'triangle',.2)}
  P.burn=hold&&S.lv.motor>0&&P.fuel>0&&!P.fling;P.ab=P.burn&&S.lv.burner&&P.fuel<STAT.fuel(S.lv.tank)*.25?.06*S.lv.burner:0;
@@ -545,7 +549,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  // Slangbellans kast: fort i början och mjukt över i vanlig flygning. Hinder studsar av, men mynten kan man ta
  if(P.fling){if(P.y<P.fling-.5){P.vy=run.flv+1.4*(P.fling-P.y);P.safe=Math.max(P.safe,.3);const k=clamp(P.vy/300,.2,1);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.5,.5),y:P.y-1-rnd(0,P.vy*dt),vx:rnd(-1.5,1.5),vy:P.vy*.25,t:0,l:.25+k*.35,r:rnd(.15,.3)+k*.25,col:i?'#fff':'#ffc933'})}else{P.fling=0;P.vy=run.flv;if(run.fl0>25)say('Slingshot: '+fmt(P.y-REST)+'!',P.x,P.y+3,'#ffc933')}}
  if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);if(run.rocket)ui();puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
- P.x+=P.vx*dt;P.y+=P.vy*dt;if(Math.abs(P.x)>R){P.x=Math.sign(P.x)*R;P.vx*=-.4}
+ P.x+=P.vx*dt;P.y+=P.vy*dt;if(Math.abs(P.x)>R-SIDE){P.x=Math.sign(P.x)*(R-SIDE);P.vx*=-.4}
  P.safe-=dt;P.a=stage()?turn(P.a,P.vy<-1&&!P.burn?Math.atan2(P.vx,P.vy):clamp(P.vx*.06,-.7,.7),1-Math.exp(-dt*7)):P.a+P.spin*dt;
  run.peak=Math.max(run.peak,P.y-REST);
  // Farten i km/h. I fallet behålls skalan från toppen, så att mätaren stiger hela vägen ner
@@ -585,7 +589,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
  // Uppåt ligger skeppet i den nedre delen av skärmen, så att man hinner se vad som kommer. Tillägget motverkar att kameran släpar efter i hög fart
  const hu=H/PX;cam=lerp(cam,P.y-hu*(P.vy<-12?.6:.31)+clamp(P.vy,0,60)*.1,1-Math.exp(-dt*7));cam=Math.max(-7,clamp(cam,P.y-hu*(P.vy>0?.6:.78),P.y-hu*.2));
  // I sidled följer kameran först när farkosten lämnar mitten av skärmen
- {const d=P.x-camX,o=Math.abs(d)-V*.38;if(o>0)camX=clamp(camX+Math.sign(d)*o*(1-Math.exp(-dt*3.2)),V-R,R-V)}fill();
+ camX=camAt(P.x);fill();
  if(P.y-REST>=END-1)end(true);
  else if(P.y<.6&&P.vy<0){const f=clamp(-P.vy/60,.15,1);P.y=.6;hi('crash',Math.round(-P.vy));if(Math.abs(P.x)<1.2&&metres(run.peak)>100)inc('home');run.hot=P.heat;run.fell=metres(Math.max(0,(run.fs||0)-REST));run.pit=pitFor(-P.vy);P.vy=0;P.burn=false;shake=f>.4?f*1.6:0;puff(P.x,.6,10+f*40,'#d9c48f',5+f*12);beep(150-f*60,35,.15+f*.5,'sine',.3);roar(false);
   if(run.pit){run.dug=pitMetres(run.pit);run.oldDeep=S.st.deep||0;hi('deep',Math.round(run.dug))}
@@ -730,7 +734,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=96,BUILT='22 Dec 2026, 19:37';
+const VERSION=97,BUILT='22 Dec 2026, 19:40';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};

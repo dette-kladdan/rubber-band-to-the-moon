@@ -88,7 +88,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Styrning:** farkosten flyger mot tummens läge i sidled. Utan vingar går det knappt att styra. Hålls fingret nere gasar motorn. En joystick provades och valdes bort, så gå inte tillbaka till den.
 
-**Kamera:** står still i sidled så länge farkosten är nära mitten och följer sedan med. Världen är tre skärmbredder.
+**Kamera:** i sidled är den låst till farkostens läge (`camAt()`): mitten av världen är mitten av skärmen och världens kant är skärmens kant. Då hamnar farkosten alltid under tummen och stannar där. Förut stod kameran still nära mitten och gled sedan efter, och då drog farkosten iväg till väggen fast tummen var stilla. Ägaren tyckte att det kändes konstigt. Världen är tre skärmbredder.
 
 **Fall:** när man faller utan att gasa ökar farten hela vägen ner. Rundan slutar vid marken, aldrig i luften. Nosen följer rörelsen. Raketer exploderar, pappersbollen dunsar. I fallet hörs ett lätt vindsus, aldrig motorljudet.
 
