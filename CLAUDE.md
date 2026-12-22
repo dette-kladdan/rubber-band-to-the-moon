@@ -117,7 +117,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Ingen gratis myntbonus per Rebirth:** ägaren tog bort de 20 % mynt man fick för varje Rebirth, för de saknade tak och gick att samla hur mycket som helst. Mer mynt köper man med Coin printer (max 20 nivåer). Lägg inte tillbaka den.
 
-**Kravet för Rebirth ökar:** första kräver 1 000 m, sedan mer för varje gjord Rebirth (`rebNeed()`, `REBSTEP`), upp till ungefär Jupiter. Knappen visar vad som krävs nu, och texten under vad nästa kräver. Ägarens önskemål, och det stoppar också den som bara gör Rebirth om och om igen.
+**Kravet för Rebirth ökar:** första kräver 300 m, sedan mer för varje gjord Rebirth (`rebNeed()`, `REBSTEP`), upp till ungefär Jupiter. Kravet ska alltid ligga under väggen, så att man kan göra Rebirth när det tar stopp. Knappen visar vad som krävs nu, och texten under vad nästa kräver. Ägarens önskemål, och det stoppar också den som bara gör Rebirth om och om igen.
 
 **Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
 
@@ -129,7 +129,9 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
 
-**Rebirth:** valfri från 1 000 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, permanenta köp, milstolpar och bedrifter behålls.
+**Väggen:** ägaren vill att det ska ta stopp ungefär vid Eiffeltornet, så att man nästan måste göra Rebirth. Uppgraderingar över nivå `wall()` blir tre gånger dyrare för varje nivå (`WALL0`, `WALLSTEP`, `WALLP`), och varje Rebirth flyttar gränsen tre nivåer uppåt. Ram nose är undantagen. Efter åtta Rebirth finns ingen vägg kvar. Botarna når utan Rebirth inte ens rymden på 450 minuter, men med Rebirth månen på ungefär tre timmar.
+
+**Rebirth:** möjlig från 300 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, permanenta köp, milstolpar och bedrifter behålls.
 
 **Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Booster rocket når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
 
@@ -170,7 +172,7 @@ Senaste botmätningen, i speltid:
 | Jupiter | 572 till 763 min | inte nådd |
 | Solsystemets kant | inte nådd på 900 min | inte nådd |
 
-Ägaren tyckte att höjden drog iväg för fort efter 3 till 4 km, så första livet ska ta stopp ungefär där och Rebirth är vägen vidare. Botens rad `FÖRDUBBLING` visar när varje fördubbling av höjden nås och efter hur många Rebirth. Den ska vara någorlunda jämn. Rattarna är `steps()`, `RAMCOST`, `heightPay()` och `dustFor()`.
+Ägaren tyckte att höjden drog iväg för fort efter 3 till 4 km, så första livet ska ta stopp före det (se Väggen) och Rebirth är vägen vidare. Botens rad `FÖRDUBBLING` visar när varje fördubbling av höjden nås och efter hur många Rebirth. Den ska vara någorlunda jämn. Rattarna är `steps()`, `RAMCOST`, `heightPay()` och `dustFor()`.
 
 Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth när den kört fast. Människor lär behöva längre tid.
 

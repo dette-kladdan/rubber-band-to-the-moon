@@ -40,7 +40,7 @@ console.log(JSON.stringify(await p.evaluate(([w,seed,max])=>{
   torr=S.life>före*1.02?0:torr+1;const g=canReb()?dustFor(S.life):0;
   // Upplevelsen av flygningen, före en eventuell Rebirth
   leda+=t/60;for(const x in kul)leda-=FUN[x]*(x=='upp'?Math.min(2,kul[x]):1);
-  const m=sek/60;for(const x of ['burj','everest','space','moon','mars','jupiter','pluto','edge'])if(S.hit[x]&&!(x in först))först[x]={min:m,flyg:n,reb:S.reb,dag};
+  const m=sek/60;for(const x of ['eiffel','burj','everest','space','moon','mars','jupiter','pluto','edge'])if(S.hit[x]&&!(x in först))först[x]={min:m,flyg:n,reb:S.reb,dag};
   if(torr>=w.om&&g>=w.vinst){const h=metres(S.life);rebirth();torr=0;k('omstart');leda-=FUN.omstart;reb.push({min:m,h,g});stoft.omstart+=g}
   leda=Math.max(0,leda);
   if(leda>w.tål){if(!tr)tr={från:m-leda,h:metres(S.life),reb:S.reb,torr,lv:Object.values(S.lv).join('/'),n};tr.till=m;tr.max=Math.max(tr.max||0,leda);tr.flyg=n-tr.n}else if(tr){tråk.push(tr);tr=null}

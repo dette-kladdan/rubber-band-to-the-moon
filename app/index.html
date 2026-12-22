@@ -52,7 +52,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 .grid{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:6px}.grid h3,.grid .wide,.big,.ride{grid-column:1/-1}
 .grid button{background:#dff1f3;border-radius:16px;padding:10px 12px;text-align:left;display:grid;gap:3px;align-content:start;box-shadow:0 3px 0 #b3d6da}
 .grid button:active{transform:translateY(2px)}.grid button[disabled]{background:#ecebe6;box-shadow:0 3px 0 #d8d6cd;color:#5d5c6b;cursor:default}
-.grid span{font:700 14px/1.25 Nunito,sans-serif}.cost{display:flex;align-items:center;gap:6px;font:400 18px "Lilita One",sans-serif}.cost .dust{margin:0}
+.grid span{font:700 14px/1.25 Nunito,sans-serif}.wall{display:block;font:800 12px/1.2 Nunito,sans-serif;color:#b3246b;margin-top:3px}.cost{display:flex;align-items:center;gap:6px;font:400 18px "Lilita One",sans-serif}.cost .dust{margin:0}
 .ride{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;background:#9bd9ec;border-radius:18px;padding:3px 14px;box-shadow:0 0 0 6px var(--paper)}.ride img{width:86px;height:86px}.pop{animation:pop .45s}@keyframes pop{30%{transform:scale(1.28) rotate(-7deg)}65%{transform:scale(.94) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 @media(max-height:700px){.ride img{width:64px;height:64px}.ride p{display:none}}
 .perk{display:grid;grid-template-rows:1fr auto;gap:6px}.use{display:flex;align-items:center;justify-content:space-between;gap:4px}.use span{text-align:center}.grid .use button{width:44px;padding:0;place-content:center;text-align:center;font-size:24px;line-height:1;background:#f6d3e6;box-shadow:0 3px 0 #dba9c5}.grid .use button[disabled]{background:#ecebe6;box-shadow:0 3px 0 #d8d6cd}.soon{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:14px}.soon b{font:400 26px "Lilita One",sans-serif;color:var(--sun)}.more{grid-column:1/-1;text-align:center;margin:4px 0;opacity:.75}#miles .all{width:100%;margin-bottom:8px;font-size:20px}.ride b{font-size:22px}.ride p,.big p{margin:2px 0;font:700 14px/1.3 Nunito,sans-serif}
@@ -157,10 +157,10 @@ const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l
 // Mynt för höjden: varje enhet är värd mer ju högre man når
 // Över PAYU (cirka 1 km) ökar det lugnare, annars drar allt iväg.
 const PAYU=450,PAYE=1.6,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PAYU/200)*(u/PAYU)**PAYE);
-const REBIRTH_M=1000,REBSTEP=260,REBMAX=6400;
+const REBIRTH_M=300,REBSTEP=200,REBMAX=6400;
 // Höjden (i meter) som krävs för nästa Rebirth. Den ökar för varje gjord, upp till ungefär Jupiter
-const rebNeed=(n=S.reb)=>n?tidy(metres(Math.min(REBMAX,units(REBIRTH_M)+REBSTEP*n))):REBIRTH_M,canReb=()=>metres(S.life)>=rebNeed();
-const dustFor=u=>metres(u)<REBIRTH_M?0:Math.floor(32*(u/590)**1.5);
+const rebNeed=(n=S.reb)=>n?tidy(metres(Math.min(REBMAX,units(REBIRTH_M)+REBSTEP*n+10*n*n))):REBIRTH_M,canReb=()=>metres(S.life)>=rebNeed()*.999;
+const dustFor=u=>metres(u)<REBIRTH_M*.999?0:Math.floor(25+40*(u/590)**1.5);
 // Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
 // Skottet: slangbellan kastar upp farkosten en egen sträcka (i u) som varken luften eller motorns toppfart bromsar.
 // Utan den äts skottet upp direkt, och då märks det inte att man uppgraderar.
@@ -595,7 +595,9 @@ let countFrom=0,countTo=0,countT=9;
 const num=n=>n>=1e6?(n/1e6).toFixed(n<1e7?2:1)+'M':Math.round(n).toLocaleString('en-US');
 const short=n=>n>=1e5&&n<1e6?Math.round(n/1e3)+'K':num(n);
 const metresTxt=m=>m<10?m.toFixed(1)+' m':m<1e4?num(m)+' m':m<1e5?(m/1e3).toFixed(1)+' km':m<1e9?Math.round(m/1e3).toLocaleString('en-US')+' km':m<1e12?(m/1e9).toFixed(m<1e11?1:0)+'M km':(m/1e12).toFixed(2)+'B km',fmt=u=>metresTxt(metres(Math.max(0,u)));
-const price=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>Math.max(1,Math.round(u.cost(l)*(u.id in S.lv?1-.04*pk('deal'):1)));
+// Väggen: uppgraderingar över en viss nivå blir snabbt orimligt dyra, och varje Rebirth flyttar väggen uppåt. Ram nose styrs av hindren i stället
+const WALL0=7,WALLSTEP=3,WALLP=3,wall=(n=S.reb)=>WALL0+WALLSTEP*n,over=(u,l)=>u.id in S.lv&&u.id!='ram'?Math.max(0,l+1-wall()):0;
+const price=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>Math.max(1,Math.round(u.cost(l)*(u.id in S.lv?(1-.04*pk('deal'))*WALLP**over(u,l):1)));
 const PANES=['shop','reb','quests','miles','ach'],TABS=['up','rb','qu','ms','ac'],DUST='<i class="dust"></i>',COIN='<i class="coin"></i>';
 let tab='up',sure=0;
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
@@ -607,14 +609,14 @@ function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=mi
  [['up','Upgrades'],['rb','Rebirth'],['qu','Quests',qr],['ms','Milestones',mr],['ac','Awards',n]].forEach(([t,name,b],i)=>{const e=$('tab-'+t);e.setAttribute('aria-selected',tab==t);e.innerHTML=name+(b?'<em class="bang">!</em>':'');$(PANES[i]).hidden=tab!=t});
  const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y}
 const card=(u,l,cash,icon)=>{const full=l>=u.max,lock=lockTxt(u),p=price(u);
- return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||cash<p?'disabled':''} ><b>${u.name} <small>${l}/${u.max}</small></b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="bar"><i style="width:${l/u.max*100}%"></i></div><div class="cost">${full?'Max':icon+num(p)}</div></button>`};
+ return `<button id="up-${u.id}" data-buy="${u.id}" ${full||lock||cash<p?'disabled':''} ><b>${u.name} <small>${l}/${u.max}</small></b><span>${lock?lock:full&&!u.txt.call?'Fully upgraded':u.txt.call?u.txt(l):u.txt}</span><div class="bar"><i style="width:${l/u.max*100}%"></i></div><div class="cost">${full?'Max':icon+num(p)}</div>${!full&&!lock&&over(u,l)?'<em class="wall">Much cheaper after a rebirth</em>':''}</button>`};
 // Minus och plus: kör på en lägre nivå än man har köpt, gratis och när som helst
 const perk=u=>{const l=S.pk[u.id],b=card(u,l,S.dust,DUST);if(!l||u.fixed)return b;const n=pk(u.id),q=(d,t,w)=>`<button data-use="${u.id}" data-d="${d}" aria-label="${w} ${u.name}" ${n+d<0||n+d>l?'disabled':''}>${t}</button>`;return `<div class="perk">${b}<div class="use">${q(-1,'−','Lower')}<span>${n?`Using<br>${n} of ${l}`:'Off'}</span>${q(1,'+','Raise')}</div></div>`};
 let popped=false;
 const shopHTML=()=>`<div class="ride"><img alt="" class="${popped?'pop':''}" src="${ridePic()}"><div><b>${RIDES[S.lv.motor]}</b><p>Every upgrade changes how it looks</p></div></div>`+UPS.map(u=>card(u,S.lv[u.id],S.money,COIN)).join('')+
  `<button id="noads" class="wide" ${S.noAds?'disabled':''}><b>Remove ads</b><span>${S.noAds?'Ads are off. Thank you!':'Test purchase: nothing is charged in this version'}</span></button>`;
 function rebHTML(){const g=dustFor(S.life),ok=canReb(),secret=PERKS.filter(u=>u.after>S.reb&&!S.pk[u.id]);
- return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards.</p>
+ return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> stardust</div><p>Start over from the paper ball. You lose coins and upgrades, but keep stardust, everything bought here, milestones and awards.${wall()<30?` Upgrades past level ${wall()} cost a fortune now. After a rebirth that limit moves to ${Math.min(30,wall(S.reb+1))}.`:''}</p>
  <button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for ${DUST}${num(g)}`):`Reach ${metresTxt(rebNeed())} in this life first`}</button><p class="tiny">${ok?`Best this life: ${fmt(S.life)}. Fly higher first and you get more.`:`Best this life: ${fmt(S.life)}. The higher you get, the more stardust you earn.`}${rebNeed(S.reb+1)>rebNeed()?` The rebirth after this one takes ${metresTxt(rebNeed(S.reb+1))}.`:''}</p></div>
  <h3>Yours forever</h3>`+PERKS.map((u,i)=>(u.sky&&!PERKS[i-1].sky&&secret.length?`<div class="soon"><b>???</b><span>${secret.length} secret ${secret.length>1?'things':'thing'} left. The next one shows up after ${secret[0].after-S.reb} more rebirth${secret[0].after-S.reb>1?'s':''}.</span></div>`:'')+(u.sky&&!PERKS[i-1].sky?'<h3>In the sky</h3>':'')+((u.kind||u.after)&&lockTxt(u)?'':perk(u))).join('')+(PERKS.some(u=>u.kind&&lockTxt(u))?'<p class="more">Fly higher to discover more</p>':'')}
 function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARKS.filter(m=>S.paid[m.k]).reverse(),left=MARKS.filter(m=>!is(m)),next=left.shift(),
