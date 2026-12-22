@@ -892,7 +892,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=123,BUILT='23 Dec 2026, 00:33';
+const VERSION=124,BUILT='23 Dec 2026, 00:36';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1235,9 +1235,9 @@ function fuelGauge(){if(!S.lv.motor)return;const f=STAT.fuel(S.lv.tank),q=clamp(
  c.save();c.translate(x+1,y-13);c.scale(.52,.52);c.globalAlpha=ute?.4:1;ART.can();c.restore();
  c.textAlign='center';c.textBaseline='middle';c.fillStyle=ute?'#ff8a7a':'#fff';const t=ute?'Empty':P.fuel<9.95?P.fuel.toFixed(1):Math.round(P.fuel)+'';c.font=`400 ${ute?17:21}px "Lilita One",sans-serif`;c.fillText(t,x,y+13);if(!ute){c.font='800 11px Nunito,sans-serif';c.fillText('sec',x,y+27)}
  c.font='800 11px Nunito,sans-serif';c.fillStyle='#ff8a7a';c.fillText('E',x-24,y+33);c.fillStyle='#7ed862';c.fillText('F',x+24,y+33)}
-// Turbomätaren ovanför hastighetsmätaren: nålen är trycket, siffran är kraften man får just nu. Syns bara när man har köpt turbon
+// Turbomätaren ovanför hastighetsmätaren: nålen är trycket, siffran är kraften som trycket ger, även när man släppt gasen, så att de alltid följs åt. Syns bara när man har köpt turbon
 let tbShow=0;
-function turboGauge(){if(!S.lv.turbo)return;tbShow=run.t<.1?0:lerp(tbShow,P.tb,.3);const full=P.tb>=1&&P.burn,b=full&&!calm?.5+.5*Math.sin(time*16):full?1:0,n=Math.round(100*turbo()),a0=Math.PI*.75,sw=Math.PI*1.5,x=46+(full&&!calm?Math.sin(time*61)*.8:0),y=H-160-safeB+(full&&!calm?Math.cos(time*53)*.8:0),q=34,arc=(w,f,k)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(x,y,28,a0,a0+sw*k);c.stroke()};
+function turboGauge(){if(!S.lv.turbo)return;tbShow=run.t<.1?0:lerp(tbShow,P.tb,.3);const full=P.tb>=1&&P.burn,b=full&&!calm?.5+.5*Math.sin(time*16):full?1:0,n=Math.round(100*TURBO*S.lv.turbo*tbShow),a0=Math.PI*.75,sw=Math.PI*1.5,x=46+(full&&!calm?Math.sin(time*61)*.8:0),y=H-160-safeB+(full&&!calm?Math.cos(time*53)*.8:0),q=34,arc=(w,f,k)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(x,y,28,a0,a0+sw*k);c.stroke()};
  if(full){c.globalAlpha=.3+.3*b;E(x,y,q+5,q+5,'#8fe8ff')}c.globalAlpha=.82;E(x,y,q,q,'#23233f');c.globalAlpha=1;arc(5,'#ffffff30',1);arc(5,full?mix([143,232,255],[255,255,255],b):'#8fe8ff',Math.max(.004,tbShow));
  const a=a0+sw*tbShow,X=Math.cos(a),Y=Math.sin(a);Q('#e8473d',[x+X*32,y+Y*32],[x+X*20-Y*3.5,y+Y*20+X*3.5],[x+X*20+Y*3.5,y+Y*20-X*3.5]);
  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.font='400 17px "Lilita One",sans-serif';c.fillText('+'+n+'%',x,y);c.fillStyle=full?'#8fe8ff':'#ffffffc0';c.font='800 10px Nunito,sans-serif';c.fillText('turbo',x,y+23)}
