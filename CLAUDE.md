@@ -50,7 +50,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | Del | Innehåll |
 |---|---|
 | `metres()`, `units()` | Världen är komprimerad. Spelets enheter (u) blir fler meter ju högre man kommer: månen ligger på u=4000, slutet på `END`=10400. `FAR` är fasta punkter från rymdgränsen och utåt, valda så att milstolparna kommer jämnt. `metresV3` är den gamla skalan och behövs för gamla sparfiler. |
-| `FOE`, `RAMCOST` | Åtta hinder i den ordning man möter dem, och priserna för Ram nose. |
+| `FOE`, `RAMCOST` | Åtta hinder i den ordning man möter dem, och priserna för Ram nose. Ordningen i `FOE` styr även Ram nose och `m_*` i `PERKS`. Väderballonger kommer före flygplan (ägarens önskemål). |
 | `UPS`, `steps()` | Uppgraderingar för mynt. Nollas vid Rebirth. `steps()` ger priset: start, ökning per nivå och en extra broms för mellannivåerna. |
 | `PERKS` | Permanenta köp för stjärnstoft. |
 | `pk()`, `S.use` | Vald nivå på ett permanent köp. Spelets formler läser `pk()`, butiken läser `S.pk`. |
@@ -212,7 +212,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Byt plats på flygplan och väderballonger.** Ägaren tycker att flygplanen kommer för tidigt och vill ha ordningen fåglar, drönare, väderballonger, flygplan. Tänk på: höjderna i `FOE`, ordningen i `KINDS` styr också Ram nose (sex nivåer per hinder, priser i `RAMCOST`), och gamla sparfiler ska behålla sina nivåer. Allt som hör till hindren ska följa med till den nya ordningen, enligt ägaren: Ram nose och dess priser, More planes och More weather balloons (`m_*` i `PERKS`), uppdrag, bedrifter och upplåsningshöjder.
+(tom just nu)
 
 ## Idéer och öppna frågor
 
