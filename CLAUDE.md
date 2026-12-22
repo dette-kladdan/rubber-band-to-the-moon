@@ -170,6 +170,19 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Undo all purchases** (`undoPerks()`, ägarens idé) längst ner i Rebirth-menyn ger tillbaka allt stjärnstoft man har handlat för. Det kostar en reklamfilm, är gratis med Remove ads och har ingen gräns. Den frågar en gång till först. Piggy bank och Old blueprints betalar vid Rebirth, så vid nästa Rebirth räknas högst den nivå man hade vid återställningen (`S.held`, `atReb()`), annars kunde man byta till dem precis innan. Fuskmenyns knapp har ingen sådan spärr.
 
+**Zonerna till månen** (`ZONES`, `zoneSpawn()`, `zoneBg()`): sträckan från rymden till månen är uppdelad i sex zoner, med en skylt, egen bakgrund och egna saker i varje. Den här världen ska vara realistisk, det påhittade sparas till månvärlden.
+
+| Zon | Vad som händer |
+|---|---|
+| Low orbit | Norrsken, satelliter, raketsteg och astronauter. Rymdstationen (`station()`) kommer en gång per flygning, lite vid sidan av så att man hinner runt |
+| Junk belt | Svärmar av skrot. En krock med en skrotbit bromsar bara hälften så mycket |
+| Solar storm | Få hinder, men vindbyar (`gust()`) trycker i sidled. Strimmorna (`storm()`) visar åt vilket håll |
+| Satellite ring | Rader av stora tv-satelliter över hela världen, med mynt i luckorna |
+| Meteor shower | Meteorer på snedden, alla åt samma håll en bit i taget, och gamla Apollosteg |
+| Almost at the Moon | Måndamm, månstenar och månlandare |
+
+Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram nose, uppdrag och bedrifter fungerar som vanligt. Skrot räknas inte som satelliter och ger mindre mynt. Asteroider finns först från Meteor shower. **Astronauter** (`astro`) är inga hinder: man räddar dem och får mynt.
+
 **What unlocks when** i fuskmenyn (`whenHTML()`) visar allt som låses upp, i ordning efter höjd. Listan läses ur `UPS`, `PERKS` och `FOE`, men raderna om Rebirth är skrivna för hand.
 
 **Atmosfären** (`airAt()`, `airX()`, `haze()`, ägarens idé): mellan 60 och 100 km ligger ett tjockt band av glödande dis som är olika tätt, med mjuka övergångar. En slingrande gång med tunn luft går igenom det, ny vid varje skott och alltid med början rakt ovanför farkosten. Mynten följer gången och hindren hålls utanför den. Utanför bromsas man mycket, men man kryper fram i stället för att fastna. Bromsen (`airPow()`) sjunker fort med motorn: motor 17 måste hålla sig i gången, 19 till 21 klarar misstag men tappar mycket, och från 24 plöjer man rakt igenom nästan gratis. Slangbellans kast och extraraketen påverkas inte. Bottarna följer gången, och resan till månen blev ungefär en halvtimme längre för dem. Ägaren sa nej till lager med öppningar som man studsar mot.
@@ -248,16 +261,9 @@ Så här vill ägaren ha det:
 - **Mer händelserikt på vägen, särskilt i rymden**: flera miljöombyten och fler sorters hinder. Ägaren tycker att det går väldigt fort från rymden till månen och att det mest är satelliter.
 
 Så ser det ut i dag:
-- Från rymdens kant till månen är det 1 620 u, alltså 40 % av hela vägen till månen, men där finns bara två hinder: satelliter (från 51 km) och asteroider (från 171 km). Kometer och isblock kommer först efter månen.
 - Efter månen ligger 41 milstolpar, hindren komet och isblock, tio saker att låsa upp ("More ..."), några bedrifter och alla stora smällar (`TIERS`: jorden går i bitar först vid Mars avstånd).
 
-Förslag på realistiska zoner från rymden till månen, inget är bestämt:
-- **Låg bana** (100 till 850 km): norrsken, rymdstationen med solpaneler och astronauter.
-- **Skrotbältet** (cirka 850 till 3 000 km): moln av rymdskrot, skruvar, raketsteg och gamla satelliter.
-- **Strålningsbältet** (3 000 till 20 000 km): solstorm som skakar och stör sikten.
-- **Satellitringen** (20 000 till 36 000 km): stora tv-satelliter på rad.
-- **Tomma rymden** (till 330 000 km): meteorskurar och Apollodelar.
-- **Månens närhet**: damm, stenar från kratrar och månlandare. Landningen på månen blir finalen.
+Zonerna från rymden till månen är byggda (version 118, se **Zonerna till månen** ovan). Kvar: landningen på månen som final, när månen blir målet.
 
 Månvärlden, ägarens idéer. Den ska kännas som en ny bana med nya mekaniker, och vara mer lekfull än den första:
 - **Flygande kossor** som svävar förbi i stället för fåglar, och **ufon**.
@@ -279,7 +285,7 @@ Att bestämma innan bygget:
 - Undertiteln "and Beyond" passar bra: det är månvärlden.
 - Spara den nuvarande versionen som en git-tagg innan solsystemet tas bort, och bestäm vad som händer med sparningar som redan är förbi månen.
 
-Bygg i steg: först zonerna mellan rymden och månen (nytta direkt, inget tas bort), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
+Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
 
