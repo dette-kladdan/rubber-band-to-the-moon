@@ -294,6 +294,8 @@ Månen:
 - **Hålen man har grävt ska vara kvar** när man faller ner igen efter smällen.
 - **Egen musik på månen**, inte samma som på jorden: lugn och svävande med eko och djupa syntar, mörkare och märkligare ju djupare man kommer.
 - **Grottorna (hålen man faller igenom) låses upp med Moon Crystals** i stället för att finnas från början. De är nästan för bra, för man får en väldig fart. Första nivån lägger ut några, sedan blir de fler eller större, som Fuel cans och Balloons på jorden. Att lösa då: Cave chargers bygger på grottor och ska kräva det nya köpet, och raden Caves i What unlocks when ska bort eller flyttas.
+- **En bortgrävd sten lämnar ett hålrum** lika stort som stenen, så att man kommer igenom på riktigt. I dag är marken kvar runt den smala gången. Hålrummet ska bara synas, inte ge fart som grottorna.
+- **Bugg: bollen hoppar åt konstiga håll vid stenar** (mätt i version 161). När man har ätit sig in i en sten och svänger tar raden "man skrapar förbi" i `mineDig` över och knuffar ut en till stenens kant på en enda bildruta, upp till 2 m och oftast bakåt uppåt. Knuffen ska ske mjukt, aldrig uppåt. Lägg till ett test som mäter största hoppet per bildruta.
 
 ## Idélistan: kanske senare
 
