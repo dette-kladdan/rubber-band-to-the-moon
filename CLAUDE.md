@@ -396,6 +396,7 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
+- **Egen valuta för quests** (ägarens idé, spånas fortfarande, bygg inte än): dagens och veckans quests betalar i en valuta som är gemensam för alla planeter, i stället för stardust och crystals. Då är summan per planet nästan fast (jorden 2 228 och månen 3 035 från Rebirths och milestones, plus achievements) och går att balansera, i dag ger quests upp till 150 i veckan utan tak. Vad den ska köpa är inte bestämt. Namnförslag: Tickets. Kom ihåg att väga upp stoftet som försvinner, och varna för att jorden påverkas.
 
 ## Öppna frågor inför släpp
 
