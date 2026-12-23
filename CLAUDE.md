@@ -195,7 +195,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram nose, uppdrag och bedrifter fungerar som vanligt. Skrot räknas inte som satelliter och ger mindre mynt. Skrotet finns i sex sorter som ska gå att känna igen (solpanel, parabol, raketmotor, skiftnyckel, tank, satellitkropp), för ägaren frågade vad de gamla fyrkanterna var. Asteroider finns först från Meteor shower. **Astronauter** (`astro`) är inga hinder: man räddar dem och får mynt.
 
-**Side walls ON/OFF** i fuskmenyn är ett prov på ägarens begäran (version 142): utan väggar (`fri`) är världen som en trumma, 2R bred, där det som hamnar långt bort kommer in från andra sidan (`near()`). Kameran följer mjukt (`CAMFRI`) så att farkosten ligger kvar vid tummen medan världen rullar förbi. Man landar ändå alltid vid huset (ägarens önskemål): på väg ner, innan marken syns, flyttas världen under farkosten (`hemat()`), och bakgrunden räknas med `farX()` så att det inte märks. Av från början, sparas i `snodden-fri` utanför sparfilen. Ägaren ska känna på det och bestämma: antingen blir det så för alla, eller så tas det bort.
+**Side walls ON/OFF** i fuskmenyn är ett prov på ägarens begäran (version 142): utan väggar (`fri`) är världen som en trumma, 2R bred, där det som hamnar långt bort kommer in från andra sidan (`near()`). Kameran följer mjukt (`CAMFRI`) så att farkosten ligger kvar vid tummen medan världen rullar förbi. Man landar ändå alltid vid huset (ägarens önskemål): på väg ner, innan marken syns, flyttas världen under farkosten (`hemat()`), och bakgrunden räknas med `farX()` så att det inte märks. Av från början, sparas i `snodden-fri` utanför sparfilen. **Beslut: väggarna blir kvar.** Provet ska tas bort, se bygglistan. Uppmätt: utan väggar tog den vanliga boten cirka 19 % längre tid till månen (fyra spel av varje).
 
 **What unlocks when** i fuskmenyn (`whenHTML()`) visar allt som låses upp, i ordning efter höjd. Listan läses ur `UPS`, `PERKS` och `FOE`, men raderna om Rebirth är skrivna för hand.
 
@@ -333,6 +333,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
 - **Jorden: ta bort texten "Fuel +2.0 s" när man plockar en bränsledunk.** Ljudet, mätaren och mängden bränsle ska vara som förut. Bara `say(...)` på raden för `can`.
+- **Ta bort provet utan sidoväggar** (`fri`, knappen Side walls i fuskmenyn, `snodden-fri`, `hemat()` med mera, och testet 'utan sidoväggar'). Väggarna ska vara på för alla, precis som från början. Rör kod för jordens flygning: kör `node tools/earth-check.js` efteråt.
 
 ## Idélistan: kanske senare
 
