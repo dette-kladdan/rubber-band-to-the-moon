@@ -332,7 +332,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Jorden: ta bort texten "Fuel +2.0 s" när man plockar en bränsledunk.** Ljudet, mätaren och mängden bränsle ska vara som förut. Bara `say(...)` på raden för `can`.
 
 ## Idélistan: kanske senare
 
