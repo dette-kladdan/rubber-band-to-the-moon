@@ -1083,7 +1083,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=179,BUILT='23 Dec 2026, 20:17';
+const VERSION=180,BUILT='23 Dec 2026, 20:23';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1875,7 +1875,8 @@ function moleStep(M,dt){const l=pk('mole');if(!l)return;let m=M.mo;if(!m){if(P.y
 function moleArt(M){const m=M.mo;if(!m)return;at(m.x,m.y,()=>{c.globalAlpha=.16;E(0,0,46,46,'#fff1b8');c.globalAlpha=.14;E(0,0,28,28,'#fff1b8');c.globalAlpha=1});
  const f=Math.cos(m.a)<0?-1:1,k=calm?0:Math.sin(time*(m.åt?26:15))*(m.åt?.16:.08);at(m.x,m.y,()=>{c.scale(1.12,1.12);c.translate(0,-2);ART.mole()},f>0?-m.a+k:Math.PI-m.a+k,f)}
 function mineStep(dt){const M=run.mine,K=inp.keys,H1=H/PX;
- if(M.f=='lift'){const v=Math.max(40,M.top*1.1);P.y=Math.max(-M.top,P.y-v*dt);if(P.y<=-M.top){M.f='dig';M.deep=M.top;M.row=Math.ceil(M.top/3)*3+6;M.trail.push([P.x,P.y]);ui();say('Mine lift: '+digTxt(M.top),P.x,P.y+3,'#ffc933');beep(700,350,.25,'triangle',.16)}}
+ if(M.f=='lift'){const v=Math.max(40,M.top*1.1);P.y=Math.max(-M.top,P.y-v*dt);for(let y=M.trail.at(-1)[1]-.6;y>P.y;y-=.6)M.trail.push([P.x,y]); // schaktet står kvar när han börjar gräva själv
+  if(P.y<=-M.top){M.trail.push([P.x,P.y]);M.f='dig';M.deep=M.top;M.row=Math.ceil(M.top/3)*3+6;ui();say('Mine lift: '+digTxt(M.top),P.x,P.y+3,'#ffc933');beep(700,350,.25,'triangle',.16)}}
  else if(M.f=='dig'){mineDig(M,dt,K);släpa(M,dt)}
  else if(M.f=='blink'){ // slut på batteri och fart: maskinen ryker, blinkar och sprängs
   M.w-=dt;if(!calm)shake=Math.max(shake,.12);if(Math.random()<dt*34)bits.push({x:P.x+rnd(-.5,.5),y:P.y+.4,vx:rnd(-1.5,1.5),vy:rnd(3,7),g:-3,t:0,l:rnd(.5,1.1),r:rnd(.2,.5),col:Math.random()<.5?'#4a4658':'#8c879c'});if((M.snd-=dt)<=0){M.snd=.06+M.w*.2;beep(880,860,.05,'square',.05)}
