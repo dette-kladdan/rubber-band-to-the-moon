@@ -879,9 +879,9 @@ function workshop(){$('title').textContent='Workshop';$('earn').hidden=true;$('s
 $('open').onclick=()=>{inc('window');workshop()};
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden||!$('rate').hidden||!$('dev').hidden;
-// Tomten samlar mynt hela tiden, även när spelet är stängt: S.sack = timmar i säcken, högst SACKMAX. Varje timme ger en flygning till livets bästa höjd, och var nivå till ger 20 % mer.
+// Tomten samlar mynt hela tiden, även när spelet är stängt: S.sack = timmar i säcken, högst SACKMAX. Varje timme ger en halv flygning till livets bästa höjd per nivå, alltså tre på högsta.
 // S.gnomeAt = när spelet senast var igång. Man kan hämta efter fem minuter (SACKMIN)
-const SACKMAX=24,SACKMIN=5/60,gnomeHour=l=>Math.round((l?.8+.2*l:0)*heightPay(Math.max(S.life,units(100)))*STAT.mult()),gnomePay=()=>Math.round(gnomeHour(Math.min(S.pk.gnome,S.sackL||S.pk.gnome))*S.sack);
+const SACKMAX=24,SACKMIN=5/60,gnomeHour=l=>Math.round(.5*l*heightPay(Math.max(S.life,units(100)))*STAT.mult()),gnomePay=()=>Math.round(gnomeHour(Math.min(S.pk.gnome,S.sackL||S.pk.gnome))*S.sack);
 // S.sackL = tomtens nivå när han samlade, i snitt över säcken, så att man inte kan höja honom precis innan man hämtar
 function away(){const n=+today(),h=(n-(S.gnomeAt||n))/36e5;S.gnomeAt=n;if(h>0&&S.pk.gnome&&S.sack<SACKMAX){const a=Math.min(h,SACKMAX-S.sack);S.sackL=((S.sackL||S.pk.gnome)*S.sack+S.pk.gnome*a)/(S.sack+a);S.sack+=a;if(SACKMAX-S.sack<1e-9)S.sack=SACKMAX;if(h>.01)save()}}
 // Har han något hoppar han med ett utropstecken tills man trycker på honom. Knappen (#gnome) är osynlig och ligger över honom, så att man inte drar i slangbellan
@@ -902,7 +902,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=130,BUILT='23 Dec 2026, 01:07';
+const VERSION=131,BUILT='23 Dec 2026, 01:08';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
