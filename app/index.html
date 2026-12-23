@@ -153,8 +153,8 @@ const units=m=>{let a=0,b=END;for(let i=0;i<48;i++){const k=(a+b)/2;metres(k)<m?
 // Hindren i den ordning man möter dem: [namn i plural, från u, till u, vikt, krossbonus, smäll-ljud i text, färg]
 const FOE={bird:['birds',12,380,1,1,'SCREECH!','#23233f'],drone:['drones',70,700,1,1.5,'Crunch!','#f2752e'],probe:['weather balloons',450,1900,1,2.5,'Pop!','#f4efe2'],plane:['planes',1000,1700,1,2.5,'Kaboom!','#fff'],
  sat:['satellites',1900,4300,1,3,'Clang!','#e9b949'],rock:['asteroids',3590,8000,2,3,'Boom!','#8c7f8f'],comet:['comets',5000,END,1,4,'Fwoosh!','#a9ecff'],ice:['ice blocks',6500,END,2,4,'Crack!','#c9ecff']},KINDS=Object.keys(FOE);
-// Ram nose: sex steg per hinder, från lite mindre broms till att krossa det. Priset hoppar rejält inför varje ny sort.
-const RAMSTEP=6,RAMSOFT=[0,.2,.4,.58,.75,.88,1],RAMCOST=[12,120,3500,14000,40000,90000,300000,800000];
+// Ram nose: tre steg per hinder, från lite mindre broms till att krossa det. Priset hoppar rejält inför varje ny sort.
+const RAMSTEP=3,RAMSOFT=[0,.4,.75,1],RAMCOST=[12,120,3500,14000,40000,90000,300000,800000];
 // Pris: start * ökning^nivå, och från nivå k ökar det snabbare (broms). Bromsen är till för höjder över cirka 3 km.
 const steps=(start,grow,k,brake,n=99)=>l=>start*grow**l*brake**clamp(l-k,0,n);
 // Broms på allt utom Ram nose: varje nivå kostar lite mer än den ger tillbaka, så att ett liv blir trögare och trögare. Samma pris i alla liv
@@ -166,7 +166,7 @@ const UPS=[
  {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:brake(steps(35,1.55,5,1.12,11))},
  {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:brake(steps(19,1.61,5,1.12,11)),need:['motor',1,'an engine']},
  {id:'magnet',name:'Magnet',txt:'Pulls in coins',max:16,cost:brake(steps(12,1.52,10,1.12))},
- {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?'Next: ???':k?(q<3?'Hitting '+FOE[k][0]+' slows you less':q<5?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:48,cost:l=>RAMCOST[l/RAMSTEP|0]*[1,1.4,1.8,2.3,2.8,3.5][l%RAMSTEP]},
+ {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?'Next: ???':k?(q<1?'Hitting '+FOE[k][0]+' slows you less':q<2?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:24,cost:l=>RAMCOST[l/RAMSTEP|0]*[2.4,4.1,6.3][l%RAMSTEP]},
  // at = höjden i meter (högsta någonsin) som låser upp uppgraderingen. Kräver också en första Rebirth
  {id:'light',at:300,name:'Feather weight',txt:l=>'Lighter and faster. Gravity: '+upTo(l,12,l=>'-'+Math.round(100*airy(l))+'%'),max:12,cost:brake(steps(24,1.62,5,1.12,11))},
  {id:'turbo',at:2500,name:'Turbocharger',txt:l=>'Hold the gas and pressure builds. Full power: '+upTo(l,8,l=>'+'+Math.round(100*TURBO*l)+'%')+'. A crash resets it',max:8,cost:brake(steps(30,1.7,5,1.12,11)),need:['motor',1,'an engine']},
@@ -363,7 +363,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{}};
+ fresh={v:7,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -434,7 +434,7 @@ function questHTML(){ const sp=spent();return (sp?`<p class="more">+${questPct()
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:6,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
+ S={...structuredClone(fresh),...d,v:7,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
  // Säcken var timmar till och med version 135, nu är den mynt
  if(d.sackH==null){S.sackH=Math.min(SACKMAX,S.sack);S.sack=S.sackH*gnomeHour(Math.min(S.pk.gnome,d.sackL||S.pk.gnome))}delete S.sackL;
  if(d.openU==null&&S.reb)S.openU=(d.v||1)<4?units(metresV3(S.best)):S.best; // före version 114 öppnades allt direkt på höjden: inget försvinner
@@ -450,10 +450,12 @@ function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old
  // Höjdskalan ändrades i version 4: samma rekord i meter, nytt u
  if((d.v||1)<4)for(const k of ['best','life'])S[k]=units(metresV3(S[k]));
  // Version 5: dubbelt så många nivåer, samma styrka
- if((d.v||1)<5)for(const k in lv)lv[k]=Math.min(lv[k]*2,UPS.find(u=>u.id==k).max);
+ if((d.v||1)<5)for(const k in lv)if(k!='ram')lv[k]=Math.min(lv[k]*2,UPS.find(u=>u.id==k).max);
+ // Version 7: Ram nose har tre steg per hinder i stället för sex (samma pris för hela hindret). Halva steg avrundas uppåt
+ if(d.v==5||d.v==6)lv.ram=Math.ceil(lv.ram/2);
  // hit = nådd, paid = stjärnstoftet är hämtat. Varje milstolpe ger stjärnstoft en enda gång
  for(const m of MARKS)if(m.u<=S.best+.01||S.paid[m.k])S.hit[m.k]=1}
-try{const raw=localStorage.getItem(KEY),d=JSON.parse(raw);if(d){if((d.v||1)<6)localStorage.setItem(KEY+(['','-backup','-backup','-backup3','-backup4','-backup5'][d.v||1]),raw);load(d)}}catch{}
+try{const raw=localStorage.getItem(KEY),d=JSON.parse(raw);if(d){if((d.v||1)<7)localStorage.setItem(KEY+(['','-backup','-backup','-backup3','-backup4','-backup5','-backup6'][d.v||1]),raw);load(d)}}catch{}
 const passed=()=>MARKS.filter(m=>m.u<=S.life).length;
 let marks=passed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -935,7 +937,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=140,BUILT='23 Dec 2026, 02:10';
+const VERSION=141,BUILT='23 Dec 2026, 02:17';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1078,8 +1080,8 @@ const horseshoe=(x,y,z,col='#e8473d')=>{c.lineCap='butt';c.lineWidth=2.6*z;c.str
 function magnet(M,y){if(!M)return;const f=(M-1)/4|0,k=(M-1)%4+1;if(f<3){const z=[.72,1,1.12][f]+k*.055;horseshoe(0,y,z,f==2?'#6f7d94':'#e8473d');if(f==2)for(let i=0;i<=k;i++){const a=Math.PI+(i+.5)/(k+1)*Math.PI;L('#f2a04d',1.8,[Math.cos(a)*2.4*z,y+Math.sin(a)*2.4*z],[Math.cos(a)*5.7*z,y+Math.sin(a)*5.7*z])}
   if(f)for(let i=0;i<k;i++){const x=(i-(k-1)/2)*4.4,q=Math.sin(time*13+i*2)*1.2;L('#ffe08a',1.3,[x-1,y+5.6*z],[x+1,y+7.4*z+q],[x-.5,y+9*z+q])}return}
  const a=c.globalAlpha;for(const [q,wd,col] of [[.35,6,'#d96bff'],[1,2,'#ffd0f5']]){c.globalAlpha=a*q;c.lineWidth=wd;c.strokeStyle=col;c.beginPath();c.ellipse(0,y+3,17,5.5,0,0,7);c.stroke()}for(let i=0;i<k;i++){const e=time*3+i*6.28/k;E(Math.cos(e)*17,y+3+Math.sin(e)*5.5,2.5,2.5,'#fff')}c.globalAlpha=a}
-// Ram nose: en egen nos för varje sorts hinder, sex steg i varje
-function nose(n,top){if(!n)return;const f=(n-1)/RAMSTEP|0,k=(n-1)%RAMSTEP+1,h=10+f*1.1+k*1.35,w=4+f*.3+k*.25;c.save();c.translate(0,top+4.5);
+// Ram nose: en egen nos för varje sorts hinder, tre steg i varje (k räknar 2, 4, 6)
+function nose(n,top){if(!n)return;const f=(n-1)/RAMSTEP|0,s=(n-1)%RAMSTEP+1,k=s*6/RAMSTEP,h=10+f*1.1+k*1.35,w=4+f*.3+k*.25;c.save();c.translate(0,top+4.5);
  if(f==0){Q('#b77a48',[-w*.7,2],[-w*.5,-h*.6],[0,-h],[w*.5,-h*.6],[w*.7,2]);Q('#8f5a34',[0,-h],[w*.5,-h*.6],[w*.7,2],[1,2]);for(let i=0;i<Math.min(5,k-1);i++)L('#f4efe2',1.4,[-w*.68,-i*2],[w*.68,-i*2-1])}
  if(f==1){Q('#d98a4d',[-w,2],[0,-h],[w,2]);Q('#a85f2c',[0,-h],[w,2],[1,2]);for(let i=0;i<k;i++)E(-w*.6+i*w*1.2/Math.max(1,k-1),0,1,1,'#ffe0bd')}
  if(f==2){for(let i=0;i<k;i++){const d=i&1?1:-1,y=-h*.12-(i>>1)*h*.2;Q('#6f7d94',[d*w*.4,y+2],[d*(w+3.5),y-3],[d*w*.4,y-2.5])}Q('#8794a8',[-w*.8,2],[0,-h],[w*.8,2]);Q('#5a6478',[0,-h],[w*.8,2],[.6,2])}
@@ -1088,7 +1090,7 @@ function nose(n,top){if(!n)return;const f=(n-1)/RAMSTEP|0,k=(n-1)%RAMSTEP+1,h=10
  if(f==5){const e=5.5+k*.6;B('#8d1f19',-e*.7,-h*.35,e*1.4,h*.35+3,1);B('#e8473d',-e,-h,e*2,h*.72,5);B('#a8261f',e*.3,-h,e*.7,h*.72,[0,5,5,0]);for(let i=0;i<k;i++)E((i%3-1)*e*.55,-h*.78+(i/3|0)*h*.28,1.4,1.4,'#ffe08a')}
  if(f==6){for(let i=k;i>=0;i--){const e=i?(i&1?-1:1)*(.18+i*.13):0,l=h*(1-i*.07);c.save();c.rotate(e);Q('#c9f4ff',[-2.8,2],[-1.8,-l*.7],[0,-l],[1.8,-l*.7],[2.8,2]);Q('#5fbfe8',[0,-l],[1.8,-l*.7],[2.8,2],[.4,2]);c.restore()}}
  if(f==7){const a=c.globalAlpha,q=1+Math.sin(time*11)*.07;c.globalAlpha=a*.4;E(0,-h*.35,w*1.7*q,h*.8*q,'#ff5fd0');c.globalAlpha=a;Q('#a06bff',[-w,2],[0,-h*1.05],[w,2]);Q('#ffd0f5',[-w*.45,1],[0,-h*.85],[w*.45,1]);for(let i=0;i<k;i++){const e=time*4+i*6.28/k;E(Math.cos(e)*w*1.5,-h*.3+Math.sin(e)*3.4,1.5,1.5,'#fff')}}
- if(k==RAMSTEP){const y=-h*.8;Q('#fff',[-4-1,y],[-3.8,y-1.2],[-3,y-4],[-2.2,y-1.2],[1,y],[-2.2,y+1.2],[-3,y+4],[-3.8,y+1.2])}c.restore()}
+ if(s==RAMSTEP){const y=-h*.8;Q('#fff',[-4-1,y],[-3.8,y-1.2],[-3,y-4],[-2.2,y-1.2],[1,y],[-2.2,y+1.2],[-3,y+4],[-3.8,y+1.2])}c.restore()}
 const face=(y,gold)=>{if(y!=null){E(0,y,5.8,5.8,gold?'#ffc933':INK);E(0,y,4.4,4.4,'#8fe0ee');E(-1.6,y,1.1,1.6,INK);E(1.7,y,1.1,1.6,INK)}};
 // Hela farkosten: varje uppgradering syns
 // Aerodynamics: strömlinjeformade nosfenor och fartstrimmor, som blir längre och byter färg
