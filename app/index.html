@@ -757,9 +757,11 @@ let endT=0;const toShop=()=>{clearTimeout(endT);if(mode=='done'){mode='shop';ui(
 let countFrom=0,countTo=0,countT=9,moneyGap=0,payT=9;
 // Mynten uppe till höger, samma uträkning överallt: i luften och i marken räknas det man har plockat med. Efter landningen räknas resten (moneyGap) upp,
 // så att siffran aldrig sjunker på vägen
-const moneyNow=()=>mode=='fly'||mode=='dig'?S.money+(run.coins+run.bonus)*STAT.mult():S.money-((mode=='done'||mode=='shop')&&!window.FAST?moneyGap*(1-clamp((payT-FLY)/PAYS,0,1)):0);
+const moneyNow=()=>mode=='fly'||mode=='dig'?S.money+(run.coins+run.bonus)*STAT.mult():S.money-((mode=='done'||mode=='shop')&&!window.FAST?moneyGap*(1-clamp((payT-FLY)/PAYS,0,1)):mode=='ready'?sackGap*(1-clamp((sackT-LOOTFLY)/(LOOTN*LOOTGAP),0,1)):0);
 // När summan har räknats upp flyger mynten från den till plånboken uppe till höger, och siffran där stiger medan de landar
 const FLY=.5,PAYS=.6;
+// Samma sak när man tömmer tomtens säck: LOOTN mynt, ett var LOOTGAP sekund, som flyger i LOOTFLY sekunder. sackGap = det som inte har räknats upp än
+const LOOTN=18,LOOTGAP=.035,LOOTFLY=.85;let sackGap=0,sackT=0;
 function dropPay(){document.querySelectorAll('.pay').forEach(e=>e.remove())}
 function pay(){payT=0;if(calm||window.FAST||moneyGap<1||paged){payT=9;return}const m=$('money').parentNode,q=m.querySelector('.coin').getBoundingClientRect(),a=$('total').querySelector('.coin').getBoundingClientRect(),n=clamp(Math.round(4+2.5*Math.log10(moneyGap+1)),5,18);
  for(let i=0;i<n;i++){const e=document.createElement('i'),x=q.left-a.left,y=q.top-a.top,ut=rnd(-70,90),upp=rnd(-20,46);e.className='coin pay';e.style.cssText=`left:${a.left+(a.width-18)/2}px;top:${a.top+(a.height-18)/2}px`;document.body.append(e);
@@ -922,9 +924,9 @@ function gnomeSpot(){const b=$('gnome'),on=mode=='ready'&&sackReady()&&!introOn(
 function drawGnome(){gnomeWalk(clamp(time-gn.at,0,.05));gn.at=time;const on=sackReady(),går=gn.w>0,hop=on&&!går,h=hop&&!calm?Math.abs(Math.sin(time*5.5)):0;at(gn.x,GNOMEY,()=>{E(-6*gn.dir,2,22-h*6,4-h,'#23233f33');c.translate(0,-h*17-(går?Math.abs(Math.sin(gn.w))*2:0));const q=hop&&!calm?1+.09*(h-.5):1+(går||calm?0:.012*Math.sin(time*3));c.scale(1/q,q);c.save();c.scale(gn.dir,1);if(går)c.rotate(.04+Math.sin(gn.w)*.07);gnome(Math.max(.15,(S.sackH/SACKMAX)**.4),gn.w,gn.look);c.restore();
  if(on){const p=calm?1:1+.08*Math.sin(time*11);c.translate(0,-70);c.scale(p,p);Q('#ffc933',[-6,12],[6,12],[0,22]);E(0,0,15,15,'#ffc933');E(0,0,12.5,12.5,'#fffdf6');B('#e8473d',-2.6,-9,5.2,11,2.4);E(0,6,2.9,2.9,'#e8473d')}},0,1.15)}
 function collect(){if(!sackReady())return;const n=gnomePay(),full=S.sackH>=SACKMAX;S.money+=n;S.sack=S.sackH=0;save();audio();say('+'+num(n),gn.x,3.4,'#ffc933');if(full)say('The sack was full!',gn.x,1.6);
- if(!calm)for(let i=0;i<18;i++)loot.push({t:-i*.035,x:rnd(-46,46),y:rnd(50,120)});puff(gn.x-1,.6,10,'#ffc933',5);for(let i=0;i<5;i++)setTimeout(()=>beep(700+i*130,740+i*130,.12,'triangle',.18),i*70);ui()}
+ if(!calm){sackGap=n;sackT=0;loot=[]}if(!calm)for(let i=0;i<LOOTN;i++)loot.push({i,t:-i*LOOTGAP,x:rnd(-46,46),y:rnd(50,120)});puff(gn.x-1,.6,10,'#ffc933',5);for(let i=0;i<5;i++)setTimeout(()=>beep(700+i*130,740+i*130,.12,'triangle',.18),i*70);ui()}
 // Mynten ur säcken hoppar först upp och flyger sedan till myntmätaren
-function drawLoot(dt){if(!loot.length)return;const x0=W/2+(gn.x-1-camX)*PX,y0=H-(.2-cam)*PX,x1=W-120,y1=28+safeT;for(const l of loot){l.t+=dt;if(l.t<0)continue;const k=Math.min(1,l.t/.85),q=k*k*(3-2*k),ax=x0+l.x,ay=y0-l.y;const u=1-q;c.save();c.translate(u*u*x0+2*u*q*ax+q*q*x1,u*u*y0+2*u*q*(ay-90)+q*q*y1);c.scale(Math.cos(l.t*9),1);E(0,0,10,10,'#d18a10');E(0,0,8,8,'#ffc933');c.restore()}loot=loot.filter(l=>l.t<.85)}
+function drawLoot(dt){if(!loot.length)return;sackT+=dt;const m=$('money').parentNode,ik=m.querySelector('.coin').getBoundingClientRect();const x0=W/2+(gn.x-1-camX)*PX,y0=H-(.2-cam)*PX,x1=(ik.left+ik.width/2)/scale,y1=(ik.top+ik.height/2)/scale;for(const l of loot){l.t+=dt;if(l.t<0)continue;const k=Math.min(1,l.t/LOOTFLY),q=k*k*(3-2*k),ax=x0+l.x,ay=y0-l.y;const u=1-q;c.save();c.translate(u*u*x0+2*u*q*ax+q*q*x1,u*u*y0+2*u*q*(ay-90)+q*q*y1);c.scale(Math.cos(l.t*9),1);E(0,0,10,10,'#d18a10');E(0,0,8,8,'#ffc933');c.restore()}loot=loot.filter(l=>{if(l.t<LOOTFLY)return true;if(mode=='ready'){beep(900+l.i*45,1300+l.i*45,.07,'sine',.07);m.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:140})}});if(!loot.length)sackGap=0;if(mode=='ready')$('money').textContent=num(moneyNow())}
 $('gnome').onclick=collect;
 // Skylten som ber om ett betyg, en enda gång, efter första Rebirth. PLAY = spelets sida på Google Play, fylls i när spelet finns där.
 // Googles regler: fråga inte först om spelaren gillar spelet, och ge ingen belöning för ett betyg
@@ -933,7 +935,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=139,BUILT='23 Dec 2026, 01:49';
+const VERSION=140,BUILT='23 Dec 2026, 02:10';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
