@@ -398,7 +398,8 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
-- **Butiken för Galaxy Jewels**: quests betalar i Galaxy Jewels sedan version 183 (`S.jewels`), men de köper ingenting än. Tanken är kosmetiska och skojiga saker som följer med mellan planeterna och aldrig rör balansen, till exempel gummiband, kläder till mullvaden, ljud. Inget är bestämt. Ägarens idé: saker till huset, som står på både jorden och månen (på månen i en kupol).
+- **Butiken för Galaxy Jewels**: quests betalar i Galaxy Jewels sedan version 183 (`S.jewels`), men de köper ingenting än. Tanken är kosmetiska och skojiga saker som följer med mellan planeterna och aldrig rör balansen, till exempel gummiband, kläder till mullvaden, ljud. Inget är bestämt.
+- **Huset som egen bas** (ägarens idé, det juvelerna kan gå till): huset följer med till varje planet och ska se likadant ut överallt (i dag är det mindre på månen, och står i en glaskupol). Med Galaxy Jewels bygger man det större och köper saker till det. Man ska kunna gå in i huset och inreda och pilla med saker, lite som i Toca Boca. Ett lugnt ställe mellan rundorna som inte rör balansen.
 
 ## Öppna frågor inför släpp
 
