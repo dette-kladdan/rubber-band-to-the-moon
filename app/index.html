@@ -35,7 +35,7 @@ body.ost .coin,body.ost #total .coin{border-radius:0;box-shadow:none;background:
 #start button{pointer-events:auto;background:var(--sun);color:var(--ink);padding:0 26px;border-radius:24px;box-shadow:0 4px 0 #d18a10;height:48px}
 #sheet{position:fixed;inset:auto 0 0;margin:auto;max-width:560px;max-height:calc(100% - 78px - var(--st));display:flex;flex-direction:column;background:var(--paper);border-radius:26px 26px 0 0;padding:16px 16px calc(18px + var(--sb))}
 #sheet h2{margin:0;font-size:26px;line-height:1.05;text-align:center}
-#sub{margin:4px 0 12px;text-align:center;font-size:16px}
+#sub{white-space:pre-line;margin:4px 0 12px;text-align:center;font-size:16px}
 #earn{margin:8px 0 12px;background:var(--sun);border-radius:18px;padding:10px 12px 12px;text-align:center;flex:none}
 #total{display:flex;justify-content:center;align-items:center;gap:10px;font:400 50px/1 "Lilita One",sans-serif}
 .pay{position:fixed;z-index:3;pointer-events:none}
@@ -1078,7 +1078,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=164,BUILT='23 Dec 2026, 16:11';
+const VERSION=165,BUILT='23 Dec 2026, 16:17';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1681,7 +1681,8 @@ let dpr=1,safeT=0,safeB=0;function size(){dpr=Math.min(2,devicePixelRatio||1);co
 function clock(t){if(t>1||paused()||introOn()||mode=='ready'&&idle>60)return;S.played+=t;S.lifeT+=t}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();
-  $('height').textContent=run.mine&&!run.blast&&P.y<REST?(mineDepth()>=.05?'-':'')+digTxt(mineDepth()):mode=='dig'&&!run.blast?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):mode=='moon'&&!run.moon.land?metresTxt(Math.max(0,P.y-FOOT)*50)+' up':fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
+  // På månen står siffran kvar på grävdjupet när man slungas upp och har landat (ägarens önskemål). Bara Mars har höjdmätare
+  $('height').textContent=run.mine?.deep&&run.mine.f!='dig'&&(mode!='moon'||run.moon.land)?'-'+digTxt(run.mine.deep):run.mine&&!run.blast&&P.y<REST?(mineDepth()>=.05?'-':'')+digTxt(mineDepth()):mode=='dig'&&!run.blast?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):mode=='moon'&&!run.moon.land?metresTxt(Math.max(0,P.y-FOOT)*50)+' up':fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
   wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:0);if(stop&&mode=='mine')roar(false);if(mode=='fly'||mode=='moon'){roar(!stop&&(P.burn||P.boost>0))}music();
   if(mode=='shop'&&countT>=1&&payT<FLY+PAYS)payT+=dt;if(mode!='ready')$('money').textContent=num(moneyNow());
   if(mode=='shop'&&countT<1){countT=calm?1:Math.min(1,countT+dt/.7);$('sum').textContent='+'+num(lerp(countFrom,countTo,1-(1-countT)**3));if(countT>=1)pay()}}requestAnimationFrame(frame)}
@@ -1930,7 +1931,7 @@ function payRows(M,sum,d){const j=M.tj,n=(k,o)=>j.n[k]+' '+o+(j.n[k]==1?'':'s'),
  l.push(['Landing','',run.coins+run.bonus-l.reduce((a,x)=>a+x[2],0)]);for(const x of l)x[2]=Math.max(0,Math.round(x[2]));const st=l.reduce((a,x)=>x[2]>a[2]?x:a);st[2]+=sum-l.reduce((a,x)=>a+x[2],0);return l.filter(x=>x[2]>0)}
 // Uppe igen: samma resultatsida som efter en flygning
 function mineEnd(edge){const M=run.mine,was=S.ml||0,ever=S.st.mdeep||0,d=Math.floor(M.deep*100)/100,u=run.peak,mars=run.moon;mode='done';P.burn=false;run.sum=Math.round(run.coins+run.bonus);S.money+=run.sum;S.ml=Math.max(was,d);S.mbest=Math.max(S.mbest||0,mars?0:run.sum);S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);hi('mup',metres(u));hi('top',metres(u));if(edge)inc('mars');const had=news([],waits);hi('mdeep',d);hi('mdm',digM(d));if(d<2)inc('mflop');if(!M.kinds.ost&&!M.top)hi('nocheese',Math.floor(digM(d)));const ny=news(had,waits);inc('ore',run.sum);flown();save();
- $('title').textContent=mars?edge?mars.first?'You made it to Mars!':'Back on Mars!':'So close!':`${digTxt(d)} down`+(ever&&d>ever?', deepest ever!':was&&d>was?', new best!':'');$('sub').hidden=false;const nästa=MTOP.find(t=>t>d);$('sub').textContent=mars?edge?(mars.land?landTxt(mars.land)+' ':'')+(mars.first?moonStats():'Rebirth for more crystals, or do it all again.'):'You crashed on Mars. Brake down to a gentle speed to make it count.':`Blasted ${fmt(u)} up! `+(ny.length?'Unlocks at your next rebirth: '+ny.join(', ')+'!':d<25?'Dig deeper to fly higher.':nästa?`Something else waits at ${digTxt(nästa)}.`:'The core is close. It could blast you all the way to Mars.');
+ $('title').textContent=mars?edge?mars.first?'You made it to Mars!':'Back on Mars!':'So close!':`${digTxt(d)} down`+(ever&&d>ever?', deepest ever!':was&&d>was?', new best!':'');$('sub').hidden=false;const nästa=MTOP.find(t=>t>d);$('sub').textContent=mars?edge?(mars.land?landTxt(mars.land)+' ':'')+(mars.first?moonStats():'Rebirth for more crystals, or do it all again.'):'You crashed on Mars. Brake down to a gentle speed to make it count.':(ny.length?'Unlocks at your next rebirth: '+ny.join(', ')+'!':d<25?'Dig deeper to fly higher.':nästa?`Something else waits at ${digTxt(nästa)}.`:'The core is close. It could blast you all the way to Mars.')+`\nBlasted ${fmt(u)} up!`;
  $('earn').hidden=false;$('dbl').hidden=!run.sum;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=0;
  $('parts').innerHTML=payRows(M,run.sum,d).map(([n,q,v])=>`<div><span>${n}${q?` <small>${q}</small>`:''}</span><b>+${v<1e5?num(v):short(v)}</b></div>`).join('')+(run.dust?`<div><span>To claim</span><b>${tag(run.dust,1)}</b></div>`:'');
  roar(false);if(edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?1300:650)}
