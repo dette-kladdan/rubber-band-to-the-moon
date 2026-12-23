@@ -180,7 +180,7 @@ const DEAL=.944,HAND=1.09,SWEET=.08;
 // at = höjden i meter (högsta någonsin) som låser upp saken, en i taget och ungefär dubbelt så högt för varje sak. Inget syns i förväg
 const PERKS=[
  // Dunkar och ballonger finns inte från början. Första nivån låser upp dem, resten ger fler
- {id:'mCan',at:300,name:'Fuel cans',txt:perkTxt('mCan',6,'Cans in the sky refill your tank.',l=>l<2?'a few':10*(l-1)+'% more'),max:6,cost:l=>20*1.55**l},
+ {id:'mCan',at:300,name:'Fuel cans',txt:perkTxt('mCan',6,'Cans in the sky refill your tank, a little less each time.',l=>l<2?'a few':10*(l-1)+'% more'),max:6,cost:l=>20*1.55**l},
  {id:'mBalloon',at:300,name:'Balloons',txt:perkTxt('mBalloon',6,'Bouncy balloons throw you up.',l=>l<2?'a few':8*(l-1)+'% more'),max:6,cost:l=>20*1.45**l},
  {id:'sweet',at:300,name:'Wider sweet spot',txt:perkTxt('sweet',6,'Easier to hit a perfect launch.',l=>'+'+Math.round(100*SWEET*l)+'%'),max:6,cost:l=>20*1.45**l},
  {id:'hand',at:3500,name:'Steady hand',txt:perkTxt('hand',8,'Slows down the aiming arrow.',l=>'-'+Math.round(100-100/HAND**l)+'%'),max:8,cost:l=>10*1.5**l},
@@ -527,7 +527,7 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,sx:0,sy:0,keys:{}};
 function reset(){
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,tb:0,kmh:0,spd:0,heat:0,warp:false,thick:0};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{x:null,p:rnd(0,6.3),q:rnd(0,6.3)}};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';pet.go=null;fill();ui()}
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,cans:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{x:null,p:rnd(0,6.3),q:rnd(0,6.3)}};pull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;mode='ready';pet.go=null;fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
@@ -557,13 +557,14 @@ function station(){run.iss=1;const x=clamp(P.x+(P.x>0?-1:1)*7.6,-R+9,R-9);bit('i
 // Dunken läggs så långt i sidled som man hinner från förra dunken (eller från farkosten) med sin fart och sina vingar, men sällan rakt fram.
 // Så avgör skicklighet och inte tur. I atmosfären ligger den i gången
 const reach=t=>{t=Math.max(0,t);return STAT.steer(S.lv.wing)/1.7*(t-(1-Math.exp(-1.7*t))/1.7)};
-function canX(y){if(y>AIR0&&y<AIR1)return clamp(airX(y)+rnd(-1.5,1.5),-R+1.5,R-1.5);const p=run.can&&run.can[1]>P.y?run.can:[P.x,P.y],v=Math.max(P.vy,26),t=Math.min((y-p[1])/v,TIPS+Math.max(8,cam+H/PX-P.y)/v)-.3,d=Math.min(14,reach(t)*rnd(.35,.8)),e=Math.random()<.5?-1:1,L=R-1.5;return Math.abs(p[0]+e*d)<=L?p[0]+e*d:clamp(p[0]-e*d,-L,L)}
+function canX(y){if(y>AIR0&&y<AIR1)return clamp(airX(y)+rnd(-1.5,1.5),-R+1.5,R-1.5);const p=run.can&&run.can[1]>P.y?run.can:[P.x,P.y],v=Math.max(P.vy,26),t=Math.min((y-p[1])/v,TIPS+Math.max(8,cam+H/PX-P.y)/v)-.3,d=Math.min(14,reach(t)*rnd(.4,.85)),e=Math.random()<.5?-1:1,L=R-1.5;return Math.abs(p[0]+e*d)<=L?p[0]+e*d:clamp(p[0]-e*d,-L,L)}
 function fill(){const lim=Math.min(cam+H/PX+8,END-25),m=Object.fromEntries(PERKS.map(u=>[u.id,pk(u.id)]));
  if(!run.iss&&nextY>ISS-20&&nextY<ISS+30)station();
  while(nextY<lim){for(const lane of [-2,0,2])spawn(nextY+(lane?rnd(-2,2):0),lane*V,m);const y=nextY;
   nextY+=(y<30?rnd(4,6):rnd(8,12)+Math.min(8,y/160))*(belt(y)?.6:1)}
+ // Med tom tank kommer inga nya dunkar (ägarens idé), så man får aldrig låta den gå tom
  // Dunkarna läggs ut längre fram i hög fart, så att pilarna hinner varna för dem
- const far=Math.min(lim+(mode=='fly'?Math.max(0,P.vy)*TIPS:0),END-25);while(nextCan<far){if(S.lv.motor&&m.mCan){const y=nextCan+rnd(-4,4),x=canX(y),d=x>0?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',clamp(x+d*rnd(9,22),-R+1.5,R-1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*Math.max(0,m.mCan-1))}}
+ const far=Math.min(lim+(mode=='fly'?Math.max(0,P.vy)*TIPS:0),END-25);while(nextCan<far){if(S.lv.motor&&m.mCan&&(mode!='fly'||P.fuel>0)){const y=nextCan+rnd(-4,4),x=canX(y),d=x>0?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',clamp(x+d*rnd(9,22),-R+1.5,R-1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*Math.max(0,m.mCan-1))}}
 function spawn(y,cx,m){const zon=zoneAt(y);if(zon>=0){zoneSpawn(zon,y,cx);if(Math.random()<m.mCoin*.08)coins(y+rnd(1,8),cx);return}
  const q=Math.random(),danger=y<14?0:belt(y)?.85:clamp(.3+y/900,.3,.62),bal=y=>add('balloon',cx+rnd(-V,V)*.85,y,{rx:.9,ry:1.1,hue:Math.random()*4|0});
  if(q<danger)foe(y,0,cx);else if(y<450&&q<danger+.34){if(m.mBalloon)bal(y)}else coins(y,cx);
@@ -580,7 +581,7 @@ function canTips(){if(mode!='fly'||P.vy<TIPV||P.fling||P.boost)return [];const t
 // Dunkar åt sidan i samma höjd som skärmen visas av hudmap() med samma märke
 function tipIcon(i,X,Y,a){i.tip??=time;const z=calm?1:clamp((time-i.tip)*9,.3,1);c.save();c.translate(X,Y);c.scale(z,z);c.save();c.rotate(a);Q('#e8473d',[31,0],[17,-10],[17,10]);c.restore();E(0,0,20,20,'#e8473d');E(0,0,17,17,'#fffdf6');c.scale(.62,.62);ART.can(i);c.restore()}
 function drawTips(){for(const i of canTips()){const x=W/2+(i.x-camX)*PX,y=H-(i.y-cam)*PX,X=clamp(x,32,W-32),Y=90+safeT;tipIcon(i,X,Y,Math.atan2(y-Y,x-X))}}
-const CANGAP=9,CANFUEL=2,CANPART=.3,canFuel=(f=STAT.fuel(S.lv.tank))=>Math.min(CANFUEL,CANPART*f); // en dunk räcker i två sekunder, men ger högst 30 % av tanken
+const CANGAP=9,CANFUEL=2,CANPART=.3,CANLESS=.95,canFuel=(f=STAT.fuel(S.lv.tank))=>Math.min(CANFUEL,CANPART*f); // en dunk räcker i två sekunder, men ger högst 30 % av tanken. Varje dunk i samma flygning ger 5 % mindre än den förra (CANLESS), så att man inte kan flyga för evigt
 function coins(y,cx){const gap=!cx&&y>AIR0&&y<AIR1,n=y<20?3:5,x=cx+rnd(-V,V)*.7,s=rnd(-1,1);for(let i=0;i<n;i++)add('coin',gap?airX(y+i*1.5):clamp(x+Math.sin(i*.8)*2*s,-R,R),y+i*1.5,{rx:.6,ry:.6,val:1+(y/250|0)})}
 function foe(y,only,cx){const d=Math.random()<.5?-1:1;let k=only,x=cx+rnd(-V,V);
  // Gången genom atmosfären hålls fri: hindret flyttas ut i den tjocka luften och rör sig bort från gången
@@ -698,7 +699,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
   if((dx/(i.rx+.6))**2+(sy/(i.ry+.6))**2<1){
    if(i.k=='coin'){i.dead=1;run.coins+=i.val*(1+.1*S.lv.polish);run.combo++;inc('coins',i.val);hi('combo',run.combo);beep(700+Math.min(run.combo,14)*50,1100+Math.min(run.combo,14)*60,.08,'sine',.1);puff(i.x,i.y,4,'#ffc933')}
    else if(i.k=='balloon'){i.dead=1;inc('balloons');P.vy=Math.max(P.vy,0)+7;puff(i.x,i.y,12,BAL[i.hue],7);say('Boing!',i.x,i.y);beep(300,900,.12,'square',.07)}
-   else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank);P.fuel=Math.min(f,P.fuel+canFuel(f));run.fuelAt=time;say('Fuel!',i.x,i.y);beep(300,600,.2,'triangle',.2)}
+   else if(i.k=='can'){i.dead=1;inc('cans');const f=STAT.fuel(S.lv.tank),g=canFuel(f)*CANLESS**run.cans++;P.fuel=Math.min(f,P.fuel+g);run.fuelAt=time;say('Fuel +'+g.toFixed(1)+' s',i.x,i.y);beep(300,600,.2,'triangle',.2)}
    else if(i.k=='astro'){i.dead=1;const b=Math.round((4+P.y/120)*5);run.bonus+=b;inc('astro');puff(i.x,i.y,10,'#8fe8ff',6);say('Rescued! +'+b,i.x,i.y+1,'#8fe8ff');beep(620,930,.12,'sine',.18);setTimeout(()=>beep(930,1240,.16,'sine',.16),110)}
    else if(ram(i.k)==1){i.dead=1;const q=FOE[i.k],b=Math.round((4+P.y/120)*q[4]*(i.v=='junk'?.3:1)*(1+.25*pk('wreck')));run.bonus+=b;run.touch++;if(i.v!='junk'){inc('k_'+i.k);hi('r_'+i.k,run.kills[i.k]=(run.kills[i.k]||0)+1)}shake=Math.max(shake,.35);say(q[5]+' +'+b,i.x,i.y);
     puff(i.x,i.y,12,q[6],9);puff(i.x,i.y,10,'#fff',7);wreck(i);if(CRY[i.k])cry(i.k,2);else smack(i.k,2)}
@@ -917,7 +918,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=134,BUILT='23 Dec 2026, 01:20';
+const VERSION=135,BUILT='23 Dec 2026, 01:26';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
