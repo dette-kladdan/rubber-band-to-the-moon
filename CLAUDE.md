@@ -180,7 +180,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 - Upp till `SOFT` nedåt är mjukt, till `BUMPY` studsar man, över det blir det krasch. Mjukt ger mest mynt och plattan ger extra (`MOONPAY`, `PADPAY`). **Alla landningar räknas**, en krasch ger bara ingen bonus. Månens milstolpe ger 500 stjärnstoft en gång.
 - Månen har ingen atmosfär, så ingen glöd eller luftbroms där.
 - Med `window.FAST` hoppar bottarna över landningen. Tester som vill landa sätter `window.MOONTEST=1`.
-- **Solsystemet bortom månen är avstängt, inte borttaget.** Skalan (`FAR`), kometer, isblock och de stora smällarna (`TIERS`) ligger kvar i koden, och git-taggen `solsystemet` är sista versionen med allt. Milstolpar och köp längre bort filtreras bort (`OFF`), och `load()` betalade tillbaka stoftet (sparfil version 8). More coins flyttades till månen.
+- **Solsystemet bortom månen är avstängt, inte borttaget.** Skalan (`FAR`), kometer, isblock och de stora smällarna (`TIERS`) ligger kvar i koden, och sista versionen med allt är version 146, commit `4936d16f7241c7f44724790cf092063de1490b47` på `main` (hämta med `git show 4936d16:app/index.html`). Taggen `solsystemet` som nämns i koden gick inte att skicka till GitHub från molnmiljön. Milstolpar och köp längre bort filtreras bort (`OFF`), och `load()` betalade tillbaka stoftet (sparfil version 8). More coins flyttades till månen.
 
 **Zonerna till månen** (`ZONES`, `zoneSpawn()`, `zoneBg()`): sträckan från rymden till månen är uppdelad i sex zoner, med en skylt, egen bakgrund och egna saker i varje. Den här världen ska vara realistisk, det påhittade sparas till månvärlden.
 
