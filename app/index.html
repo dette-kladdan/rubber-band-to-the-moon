@@ -198,7 +198,7 @@ const PERKS=[
  {id:'lucky',at:1e7,name:'Lucky coins',txt:perkTxt('lucky',5,'Pink coins are worth 10 times more.',l=>3*l+'%'),max:5,cost:l=>50*1.7**l},
  {id:'wind',at:1e8,name:'Second wind',txt:perkTxt('wind',5,'Refills an empty tank once.',l=>8*l+'% of the tank'),max:5,cost:l=>60*1.7**l},
  {id:'spare',at:2e8,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets.',l=>'+'+l),max:2,cost:l=>180*3**l},
- {id:'wreck',at:3.844e8,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
+ {id:'wreck',at:7e4,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
  {id:'mCoin',at:8e8,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
  ...KINDS.map((k,i)=>({id:'m_'+k,at:[1.5e9,8e9,54.6e9,1.5e11,628e9,1.3e12,2.9e12,4.5e12][i],kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones to smash.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.at-b.at);
 // Lågornas färger, och hur ofta den tama skatan hämtar något
@@ -949,7 +949,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=144,BUILT='23 Dec 2026, 02:46';
+const VERSION=145,BUILT='23 Dec 2026, 02:52';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
