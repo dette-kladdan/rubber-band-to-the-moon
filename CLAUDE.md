@@ -185,7 +185,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | Meteor shower | Meteorer på snedden, alla åt samma håll en bit i taget, och gamla Apollosteg |
 | Almost at the Moon | Måndamm, månstenar och månlandare |
 
-Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram nose, uppdrag och bedrifter fungerar som vanligt. Skrot räknas inte som satelliter och ger mindre mynt. Asteroider finns först från Meteor shower. **Astronauter** (`astro`) är inga hinder: man räddar dem och får mynt.
+Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram nose, uppdrag och bedrifter fungerar som vanligt. Skrot räknas inte som satelliter och ger mindre mynt. Skrotet finns i sex sorter som ska gå att känna igen (solpanel, parabol, raketmotor, skiftnyckel, tank, satellitkropp), för ägaren frågade vad de gamla fyrkanterna var. Asteroider finns först från Meteor shower. **Astronauter** (`astro`) är inga hinder: man räddar dem och får mynt.
 
 **Side walls ON/OFF** i fuskmenyn är ett prov på ägarens begäran (version 142): utan väggar (`fri`) är världen som en trumma, 2R bred, där det som hamnar långt bort kommer in från andra sidan (`near()`). Kameran följer mjukt (`CAMFRI`) så att farkosten ligger kvar vid tummen medan världen rullar förbi. Man landar ändå alltid vid huset (ägarens önskemål): på väg ner, innan marken syns, flyttas världen under farkosten (`hemat()`), och bakgrunden räknas med `farX()` så att det inte märks. Av från början, sparas i `snodden-fri` utanför sparfilen. Ägaren ska känna på det och bestämma: antingen blir det så för alla, eller så tas det bort.
 
