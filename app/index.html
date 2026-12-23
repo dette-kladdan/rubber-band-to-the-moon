@@ -1079,7 +1079,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=173,BUILT='23 Dec 2026, 17:26';
+const VERSION=174,BUILT='23 Dec 2026, 17:32';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2037,9 +2037,10 @@ function toolPic(){const key=[S.lv.bit,S.lv.lamp].join();if(key==picKeyT)return 
 // Ställningen på gården: en slangbella åt andra hållet. Verktyget hänger i bandet mellan stolparna och dras uppåt
 function rigBand(front,x,y){const t=2.4+S.lv.spring*.1,k=`hsl(${4+S.lv.spring*11.4},82%,${front?58:42}%)`;L(k,t,[(front?-22:22),-RIGH*PX],[x,y])}
 function rig(){const t=-RIGH*PX,hem=!run.mine;at(RIG,0,()=>{E(0,3,25,7,'#1d1420');for(const d of [-1,1]){L('#6f7d94',8,[d*34,5],[d*24,t]);L('#8794a8',4,[d*40,4],[d*29,-46]);E(d*24,t,6.5,6.5,'#ffc933');E(d*24,t,2.8,2.8,'#23233f')}const upp=!hem&&mode=='mine'&&run.mine.f=='dig'&&!run.mine.top&&P.y>RIGR;if(hem||upp){const x=(hem?dpull.x:P.x-RIG)*PX,y=-(hem?RIGR+dpull.y:P.y)*PX;rigBand(0,x+8,y);if(hem){c.save();c.translate(x,y);c.rotate(dpull.y?Math.atan2(dpull.x,RIGR+dpull.y):calm?0:Math.sin(time*1.6)*.05);drillArt();c.restore()}rigBand(1,x-8,y)}else{const v=calm?0:Math.sin((1-snap)*22)*snap*24;rigBand(0,0,t+v);rigBand(1,0,t+v)}})}
-// Så långt man ser i mörkret (u). Utan lampa bara sig själv och det närmaste, på högsta nivån nästan hela skärmen
+// Hur långt skenet når i mörkret (u): där är det nere på en dryg tredjedel, och svansen läcker fyra gånger så långt. Första nivån dubblar det nästan.
+// Skenet krymper ju djupare man är, så att man vill ha bättre och bättre lampa (ägarens önskemål)
 // Räknas i u, alltså hur långt man gräver på skärmen. Räknat i meter kom mörkret alldeles för tvärt
-const MÖRK=[digU(50),digU(250)],lampR=()=>3.9+1.6*S.lv.lamp;
+const MÖRK=[digU(50),digU(250)],lampR=(d=0)=>(S.lv.lamp?4+.95*S.lv.lamp:2.5)*lerp(1,.33,clamp((d-MÖRK[1])/600,0,1));
 function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet ritas då av draw()
  const M=run.mine,p=[],sx=x=>W/2+(x-camX)*PX,sy=y=>H-(y-cam)*PX,topp=cam+H/PX;under();
  // g = kantens bredd i lagrets mörka färg. Först alla kanter, sedan allt mörkt, så att hål, gångar och grottor flyter ihop
@@ -2066,11 +2067,11 @@ function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet 
  for(const i of items){if(i.k=='cave'||i.y-i.r>topp||i.y+i.r<cam)continue;if(i.k=='bit')at(i.x,i.y,()=>{c.scale(.55,.55);ART.cheese({})},i.q*6);else at(i.x,i.y,()=>bergArt(i))}
  if(cam<-MINEND+6){const p=calm?0:Math.sin(time*3)*.25;at(0,-MINEND-15,()=>{for(const [q,f] of [[18.5,'#ff7b2e55'],[17.3,'#ff7b2e88'],[16,'#ff7b2e'],[14.6,'#ffc933'],[12.6,'#fff1b8']])E(0,0,(q+p*(q>16?2:1))*PX,(q+p*(q>16?2:1))*PX,f)});at(clamp(P.x,-6,6)+2.4,-MINEND+1.9,()=>{c.scale(1.5,1.5);ART.cow({t:time})})}
  // Mörkret (ägarens beslut): fullt ljust ner till 50 m, smyger på jämnt till 250 m och är sedan kolsvart utanför lampans ljus. Där öppnas Headlamp vid första Rebirth. Kärnan lyser själv
- const dark=clamp((mineDepth()-MÖRK[0])/(MÖRK[1]-MÖRK[0]),0,1)*(1-smooth((mineDepth()-MINEND+45)/30)),ljus=lerp(Math.max(16,lampR()),lampR(),dark);
+ const dark=clamp((mineDepth()-MÖRK[0])/(MÖRK[1]-MÖRK[0]),0,1)*(1-smooth((mineDepth()-MINEND+45)/30)),ljus=lerp(Math.max(13,lampR()),lampR(mineDepth()),dark);
  if(!bara)for(const q of bits){c.globalAlpha=1-q.t/q.l;if(q.s){c.globalAlpha=Math.min(1,(q.l-q.t)*3);at(q.x,q.y,()=>PART[q.s](q),q.a,q.z);continue}at(q.x,q.y,()=>E(0,0,q.r*PX,q.r*PX,q.col))}c.globalAlpha=1;
  if(!bara){const sk=M.tug&&!calm&&M.f=='dig',b=M.f=='blink',q=mineBody(M);at(q[0]+(sk||b&&!calm?Math.sin(time*97)*.07:0),q[1]+(sk?Math.cos(time*79)*.07:0),()=>{if(M.ball)return ballArt();drillArt(P.burn?time*(M.tug?7:4):0);if(b&&Math.sin((BLINK-M.w)**1.6*80)>0){c.globalAlpha=.6;E(0,2,21,30,'#ff3b2e');c.globalAlpha=1}},M.ball?-P.a:-q[2])}
  // Mörkret: lampan avgör hur långt man ser. Det som glittrar syns ändå som små blänk
- if(dark>0){const X=sx(P.x),Y=sy(P.y)-6,g=c.createRadialGradient(X,Y,0,X,Y,ljus*PX);for(const [k,a] of [[0,0],[.22,.04],[.42,.24],[.6,.54],[.78,.83],[.9,.96],[1,1]])g.addColorStop(k,`rgba(5,4,11,${a*dark})`);c.fillStyle=g;c.fillRect(-9,-9,W+18,H+18);
+ if(dark>0){const X=sx(P.x),Y=sy(P.y)-6,g=c.createRadialGradient(X,Y,0,X,Y,ljus*4*PX);for(let k=0;k<=20;k++){const q=(k/20)**1.6;g.addColorStop(q,`rgba(5,4,11,${(k<20?1-Math.exp(-((q*4)**1.15)):1)*dark})`)}c.fillStyle=g;c.fillRect(-9,-9,W+18,H+18);
   for(const i of items)if(i.k=='berg'&&i.b!='stone'&&i.y<topp&&i.y>cam&&hash(i.q*50+Math.floor(time*1.6+i.q*5))<.3)at(i.x,i.y,()=>Q('#fff1b8',[0,-5],[1.4,-1.4],[5,0],[1.4,1.4],[0,5],[-1.4,1.4],[-5,0],[-1.4,-1.4]))}
  moleArt(M);if(!bara){rushArt(M);koArt(M)}for(const i of items)if(i.k=='berg'&&i.y<topp&&i.y>cam)hpBar(i);
  if(M.f=='dig'){batteryGauge(M);P.spd=lerp(P.spd||0,P.v*3.6*(digM(mineDepth()+.5)-digM(Math.max(0,mineDepth()-.5)))/(mineDepth()<.5?mineDepth()+.5:1),.3);gauge()}
