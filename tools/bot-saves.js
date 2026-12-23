@@ -5,7 +5,10 @@ const fs=require('fs'),path=require('path'),{execFile}=require('child_process'),
 const KOR=[{},{OM:'0',VINST:'1'}],kor=(env,i)=>arg[i]?Promise.resolve(JSON.parse(fs.readFileSync(arg[i]))):new Promise((ok,fel)=>execFile('node',[path.join(__dirname,'bot-panel.js'),'1','3','700'],{env:{...process.env,...env,SPARA:'1'},maxBuffer:1e8},(e,ut)=>e?fel(e):ok(JSON.parse(ut))));
 // Bara det som inte är noll, så att raden blir kort
 const kort=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>v!==0&&v!==false&&k!='seen').map(([k,v])=>[k,v&&typeof v=='object'?kort(v):typeof v=='number'?+v.toPrecision(7):v]));
-(async()=>{const alla=await Promise.all(KOR.map(kor));if(alla.some(d=>d.spar?.at(-1)?.n!='moon')){console.error('En bot nådde inte månen');process.exit(1)}
+// node tools/bot-saves.js månen gör om bara månens bottar, raden "const MBOTS=" (en minut)
+const månen=()=>{const os=require('os'),en=(b,env,min)=>new Promise((ok,fel)=>{const ut=path.join(os.tmpdir(),`mbot${process.pid}-${b}.json`);execFile('node',[path.join(__dirname,'moon-bot.js'),'1',min],{env:{...process.env,...env,SPARA:ut}},e=>{if(e)return fel(e);const l=JSON.parse(fs.readFileSync(ut));fs.unlinkSync(ut);ok(l.map(x=>({b,n:x.n,t:x.t,s:{...kort(x.s),adAt:x.s.time}})))})});
+ return Promise.all([en(2,{},'500'),en(3,{SNABB:'1'},'700')]).then(l=>{const rad='const MBOTS='+JSON.stringify(l.flat())+';',s=fs.readFileSync(fil,'utf8');if(!/^const MBOTS=.*$/m.test(s))throw Error('Hittar inte raden const MBOTS=');fs.writeFileSync(fil,s.replace(/^const MBOTS=.*$/m,()=>rad));for(const d of l)console.log(d.map(x=>x.n+' efter '+Math.round(x.t/60)+' min').join(', '));console.log(rad.length,'tecken')})};
+if(arg[0]=='månen')månen();else (async()=>{const alla=await Promise.all(KOR.map(kor));if(alla.some(d=>d.spar?.at(-1)?.n!='moon')){console.error('En bot nådde inte månen');process.exit(1)}
  const rad='const BOTS='+JSON.stringify(alla.flatMap((d,b)=>d.spar.map(x=>({b,n:x.n,t:x.t,s:{...kort(x.s),adAt:x.s.time}}))))+';',s=fs.readFileSync(fil,'utf8');
  if(!/^const BOTS=.*$/m.test(s)){console.error('Hittar inte raden const BOTS=');process.exit(1)}
  fs.writeFileSync(fil,s.replace(/^const BOTS=.*$/m,()=>rad));for(const d of alla)console.log(d.spar.map(x=>x.n+' efter '+Math.round(x.t/60)+' min').join(', '));console.log(rad.length,'tecken')})();
