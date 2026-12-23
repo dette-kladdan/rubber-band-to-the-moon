@@ -299,6 +299,7 @@ Månen:
 - **Mjukare vändning på toppen efter smällen.** Själva flygningen är helt okej, men i dag blir det en gummieffekt: upp och sedan rakt ner. Man ska bromsa in mot toppen, hänga där en liten stund och sedan accelerera neråt. Att lösa då: `mineUp` planar ut men `blast` tar över med hård dragning (`run.bg`) direkt, så fallet måste börja mjukt. Det får fortfarande inte ta lång tid.
 - **Bedrifterna ska passa månen.** På månen visas i dag hela jordens lista (fåglar, drönare, bränsledunkar) och bara sju egna (`y1` till `y6`, `x7`). På månen ska man bara se månens, och de behöver bli fler: ost, stenar, dynamit, mullvaden, kosparken, djup, Rebirths på månen och några hemliga. Jordens ligger kvar på jorden. Att lösa då: räknaren "0 of 46 claimed", märket med antal att hämta, och sådana som räknar i båda världarna (`re`, `r2`, `q1` till `q3`).
 - **Rich veins är för stark.** En enda nivå ger +50 % (20 nivåer, `oreK`). Sänk till ungefär Coin printers nivå på jorden, +5 % per nivå, eller strax över, och kör månboten efteråt, för då går allt efter första Rebirth långsammare.
+- **Ojämna explosionshål i månen.** Dynamiten är "jävligt frän", men hålen ska inte vara perfekta cirklar utan osymmetriska och lite taggiga, olika varje gång. Gäller alla explosioner: Dynamite, smällen när man dör och den stora vid kärnan (`smäll`, ritas som ellips i `mineDraw`). Hålrummen efter stenar ska följa stenens form av samma skäl. Kanten får inte ändra sig mellan bildrutorna, så slumpa formen en gång per hål.
 
 ## Idélistan: kanske senare
 
