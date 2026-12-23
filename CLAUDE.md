@@ -166,7 +166,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Pilen i menyerna** (`below()`, `#down`): syns så länge det finns mer nedanför, och säger vad man missar: nya saker, sådant man har råd med eller belöningar att hämta. Nyss upplåsta saker har märket NEW tills de har synts på skärmen (`S.seen`).
 
-**Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt medan man är borta. Det ska vara marginellt: en full säck efter 24 timmar är värd en halv flygning till livets bästa höjd per nivå (`gnomeFull()`), och sedan är det stopp. Bara uppehåll på minst en halvtimme räknas. Han står vid stugan. Har han samlat något hoppar han med ett utropstecken tills man trycker på honom (`#gnome`, en osynlig knapp över honom, och `collect()`), och då flyger mynten till myntmätaren. Ingen ruta, det ville ägaren inte ha. Värdet räknas på tomtens nivå när han samlade (`S.sackL`).
+**Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt hela tiden, både medan man spelar och när spelet är stängt. Varje timme ger ungefär **en flygning** till livets bästa höjd, och var nivå till ger 20 % mer (`gnomeHour()`). Det fortsätter samlas i upp till 24 timmar (`SACKMAX`), så 20 timmar borta ger 20 flygningar. Man kan hämta redan efter **fem minuter** (`SACKMIN`). Allt detta är ägarens val, eftersom man hinner flera Rebirth på en dag. Han står vid stugan. Har han samlat något hoppar han med ett utropstecken tills man trycker på honom (`#gnome`, en osynlig knapp över honom, och `collect()`), och då flyger mynten till myntmätaren. Ingen ruta, det ville ägaren inte ha. Värdet räknas på tomtens nivå när han samlade (`S.sackL`).
 
 **Antalet Rebirths** (`S.reb`) syns under rekordet vid slangbellan, överst i Rebirth-menyn och i inställningarna. Det visas först efter den första, utom i inställningarna.
 
@@ -247,12 +247,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Tomten fyller säcken på en timme** i stället för 24 (ägaren: man hinner flera Rebirth på en dag, så i dag gör han i princip ingen nytta). Ersätter det gamla kravet på 24 timmar. Att tänka på:
-  - Han ska samla även medan man spelar, inte bara när spelet är stängt. I dag räknas bara uppehåll på minst en halvtimme (`SACKMIN`, `away()`), och då skulle den som spelar hela kvällen ändå inte få något.
-  - Full säck är värd lika mycket som i dag: en halv flygning per nivå, alltså högst tre flygningar i timmen på nivå 6. Han är stopp när säcken är full, tills man hämtar.
-  - Han börjar hoppa med utropstecken först när det är värt att hämta, till exempel vid en fjärdedels säck. Annars hoppar han efter varje flygning.
-  - Säckens värde räknas på livets bästa höjd, så en full säck blir nästan värdelös efter en Rebirth. Påminn i Rebirth-menyn om det finns något att hämta, eller hämta det automatiskt innan.
-  - Texterna som säger "a day" ska bli "an hour".
+(tom just nu)
 
 ## Idélistan: kanske senare
 
