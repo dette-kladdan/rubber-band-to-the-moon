@@ -37,6 +37,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #sub{margin:4px 0 12px;text-align:center;font-size:16px}
 #earn{margin:8px 0 12px;background:var(--sun);border-radius:18px;padding:10px 12px 12px;text-align:center;flex:none}
 #total{display:flex;justify-content:center;align-items:center;gap:10px;font:400 50px/1 "Lilita One",sans-serif}
+.pay{position:fixed;z-index:3;pointer-events:none}
 #total .coin{width:38px;height:38px;box-shadow:inset 0 0 0 5px #e79a16;background:#ffe694}
 #parts{display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-around;gap:6px;margin-top:8px;font-size:14px;line-height:1.2}
 #parts b{display:block;font-size:19px}
@@ -741,13 +742,23 @@ function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true
  if(!run.boosted){if(m<.2)inc('flop');if(!S.lv.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');hi('top',m);for(const x of MARKS)if(x.u<=u)count('past_'+x.k,1);flown();save();
  const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=edge?'You left the Solar System!':fmt(u)+(ever?', highest ever!':rec?', new best!':'');
- $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');if(ny.length){$('sub').textContent='Unlocks at your next rebirth: '+ny.join(', ')+'!';$('sub').hidden=false}$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;
+ $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');if(ny.length){$('sub').textContent='Unlocks at your next rebirth: '+ny.join(', ')+'!';$('sub').hidden=false}$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=run.sum-Math.round((run.coins+run.bonus)*mult);
  $('parts').innerHTML=[['Height',short(base)],['Collected',short(Math.round(run.coins))],['Bonus',short(run.bonus)],...(mult>1?[['Coin boost','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
  roar(false);if(rec||edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));
  clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?sceneOn()?(CUT+sceneLen())*1000:1300+(run.hot||0)*1200:650)}
 let endT=0;const toShop=()=>{clearTimeout(endT);if(mode=='done'){mode='shop';ui()}};
 
-let countFrom=0,countTo=0,countT=9;
+let countFrom=0,countTo=0,countT=9,moneyGap=0,payT=9;
+// Mynten uppe till höger, samma uträkning överallt: i luften och i marken räknas det man har plockat med. Efter landningen räknas resten (moneyGap) upp,
+// så att siffran aldrig sjunker på vägen
+const moneyNow=()=>mode=='fly'||mode=='dig'?S.money+(run.coins+run.bonus)*STAT.mult():S.money-((mode=='done'||mode=='shop')&&!window.FAST?moneyGap*(1-clamp((payT-FLY)/PAYS,0,1)):0);
+// När summan har räknats upp flyger mynten från den till plånboken uppe till höger, och siffran där stiger medan de landar
+const FLY=.5,PAYS=.6;
+function dropPay(){document.querySelectorAll('.pay').forEach(e=>e.remove())}
+function pay(){payT=0;if(calm||window.FAST||moneyGap<1||paged){payT=9;return}const m=$('money').parentNode,q=m.querySelector('.coin').getBoundingClientRect(),a=$('total').querySelector('.coin').getBoundingClientRect(),n=clamp(Math.round(4+2.5*Math.log10(moneyGap+1)),5,18);
+ for(let i=0;i<n;i++){const e=document.createElement('i'),x=q.left-a.left,y=q.top-a.top,ut=rnd(-70,90),upp=rnd(-20,46);e.className='coin pay';e.style.cssText=`left:${a.left+(a.width-18)/2}px;top:${a.top+(a.height-18)/2}px`;document.body.append(e);
+  const ax=x-(a.width-18)/2,ay=y-(a.height-18)/2,f=e.animate([{transform:'translate(0,0) scale(1.5)',opacity:0,offset:0},{transform:`translate(${ut}px,${upp}px) scale(1.5)`,opacity:1,offset:.3,easing:'cubic-bezier(.5,0,.8,.6)'},{transform:`translate(${ax}px,${ay}px) scale(1)`,opacity:1,offset:1}],{duration:FLY*1000,delay:i/n*PAYS*1000,fill:'both',easing:'ease-out'});
+  f.onfinish=()=>{if(!e.isConnected)return;e.remove();if(mode!='shop')return;beep(900+i*45,1300+i*45,.07,'sine',.07);m.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:140})}}}
 /* ---------- Gränssnitt ---------- */
 const num=n=>n>=1e6?(n/1e6).toFixed(n<1e7?2:1)+'M':Math.round(n).toLocaleString('en-US');
 const short=n=>n>=1e5&&n<1e6?Math.round(n/1e3)+'K':num(n);
@@ -777,10 +788,10 @@ function closePage(){if(paged)save();paged=false;sure=0;reborn='';if(mode=='shop
 addEventListener('popstate',()=>{if(paged)closePage()});
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>S.reb?AWARDS.filter(ready).length:0;
-function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('rebs').textContent=S.reb&&mode=='ready'?'Rebirths: '+S.reb:'';$('money').textContent=num(S.money);
+function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('rebs').textContent=S.reb&&mode=='ready'?'Rebirths: '+S.reb:'';$('money').textContent=num(moneyNow());
  $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr||canReb()?' <em class="bang">!</em>':'');
- if(!shop)return;
+ if(!shop||paged)dropPay();if(!shop)return;
  $('sheet').classList.toggle('full',paged);PANES.forEach((k,i)=>$(k).hidden=!paged||tab!=TABS[i]);
  $('tab-ac').hidden=!S.reb;$('tab-qu').hidden=S.reb<2;$('tab-soon').hidden=S.reb>1;$('tab-soon').classList.toggle('half',S.reb==1);$('tab-soon').lastChild.textContent=S.reb?'Opens after your second rebirth':'More menus open after your first rebirth.';
  if(!paged){below();const fräsch=UPS.filter(isNew).length,can=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&S.money>=price(u)).length,put=(t,name,txt,b)=>$('tab-'+t).innerHTML=(t=='up'?`<img alt="" src="${ridePic()}">`:'')+`<span>${name}<small>${txt}</small></span>`+(b?'<em class="bang">!</em>':'');
@@ -833,7 +844,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  else if(b.id=='restart'){if(!sureR){sureR=1;ui();$('restart').focus({preventScroll:true})}else{sureR=0;const go=()=>{if(restart()){audio();beep(900,300,.35,'triangle',.2);reset();workshop();openPage('rb');reborn='This life starts over. '+(S.last?'All your stardust is back, spend it any way you like.':'Good luck!');ui();below()}};if(S.noAds)go();else Ads.show('Watch to restart this life',()=>{inc('ads');go()})}}
  else if(b.id=='same'){same();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(500+i*150,540+i*150,.12,'triangle',.18),i*70));ui()}
  else if(b.id=='noads'){S.noAds=true;save();ui()}
- else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;inc('ads');$('dbl').hidden=true;save();ui()});
+ else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;payT=0;moneyGap=run.sum;dropPay();inc('ads');$('dbl').hidden=true;save();ui()});
  else if(b.id=='go'){audio();b.blur();Ads.due()?Ads.show('',reset):reset()}};
 /* Reklam: platshållare. Byt ut show() mot en riktig annonstjänst i appen. Glest i början, tätare efter några timmar. */
 const Ads={gap:()=>clamp(420-S.time/60*3,150,420),due:()=>!S.noAds&&S.runs>=12&&S.time-S.adAt>Ads.gap(),
@@ -902,7 +913,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=131,BUILT='23 Dec 2026, 01:08';
+const VERSION=133,BUILT='23 Dec 2026, 01:14';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1488,8 +1499,9 @@ function clock(t){if(t>1||paused()||introOn()||mode=='ready'&&idle>60)return;S.p
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();
   $('height').textContent=mode=='dig'?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
-  wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:0);if(mode=='fly'){$('money').textContent=num(S.money+(run.coins+run.bonus)*STAT.mult());roar(!stop&&(P.burn||P.boost>0))}music();
-  if(mode=='shop'&&countT<1){countT=calm?1:Math.min(1,countT+dt/.7);$('sum').textContent='+'+num(lerp(countFrom,countTo,1-(1-countT)**3))}}requestAnimationFrame(frame)}
+  wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:0);if(mode=='fly'){roar(!stop&&(P.burn||P.boost>0))}music();
+  if(mode=='shop'&&countT>=1&&payT<FLY+PAYS)payT+=dt;if(mode!='ready')$('money').textContent=num(moneyNow());
+  if(mode=='shop'&&countT<1){countT=calm?1:Math.min(1,countT+dt/.7);$('sum').textContent='+'+num(lerp(countFrom,countTo,1-(1-countT)**3));if(countT>=1)pay()}}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 /* ---------- Startskärmen ---------- */
 // Studions logga i knappt två sekunder, sedan titeln tills man trycker. Ett tryck hoppar vidare. Trycket gör också att musiken får starta.
