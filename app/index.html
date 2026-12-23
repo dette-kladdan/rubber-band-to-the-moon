@@ -217,11 +217,11 @@ const OFF=PERKS.filter(u=>u.at>metres(GOAL)),onlyPerks=PERKS.filter(u=>!OFF.incl
 const TOOLS=[[0,'Spoon'],[3,'Shovel'],[7,'Pickaxe'],[11,'Jackhammer'],[15,'Drill'],[20,'Laser drill'],[26,'Space drill']],toolAt=l=>{let i=TOOLS.length-1;while(l<TOOLS[i][0])i--;return i},
  tiltMax=l=>.1+1.32*(l/12)**.85,shotV=l=>6+3.1*l,kickV=l=>14+4*l;
 const mcost=(a,g)=>l=>a*g**l,MUPS=[
- {id:'spring',dig:1,name:'Slingshot',txt:l=>'Perfect start: '+upTo(l,30,l=>Math.round(shotV(l)*3.6)+' km/h'),max:30,cost:mcost(10,1.58)},
- {id:'bit',dig:1,name:'Digging tool',txt:l=>'Chews faster through rocks and cheese'+(TOOLS[toolAt(l)+1]?.[0]==l+1?'. Next level is a new tool!':''),max:30,cost:mcost(15,1.57)},
- {id:'cell',dig:1,name:'Battery',txt:l=>'Dig for longer: '+upTo(l,30,l=>mineTime(l).toFixed(1)+' s'),max:30,cost:mcost(12,1.55)},
- {id:'steer',dig:1,name:'Steering',txt:l=>l?'Turn more, and faster':'You can hardly turn at all. This helps',max:12,cost:mcost(30,1.95)},
- {id:'lamp',dig:1,name:'Headlamp',txt:'See more in the dark',max:10,cost:mcost(40,2.05)},
+ {id:'spring',dig:1,name:'Slingshot',txt:l=>'Perfect start: '+upTo(l,30,l=>Math.round(shotV(l)*3.6)+' km/h'),max:30,cost:mcost(11,1.58)},
+ {id:'bit',dig:1,name:'Digging tool',txt:l=>'Chews faster through rocks and cheese'+(TOOLS[toolAt(l)+1]?.[0]==l+1?'. Next level is a new tool!':''),max:30,cost:mcost(17,1.57)},
+ {id:'cell',dig:1,name:'Battery',txt:l=>'Dig for longer: '+upTo(l,30,l=>mineTime(l).toFixed(1)+' s'),max:30,cost:mcost(14,1.545)},
+ {id:'steer',dig:1,name:'Steering',txt:l=>l?'Turn more, and faster':'You can hardly turn at all. This helps',max:12,cost:mcost(34,1.95)},
+ {id:'lamp',dig:1,dep:250,name:'Headlamp',txt:'See more in the dark',max:10,cost:mcost(40,2.05)},
  {id:'hull',dig:1,dep:250,name:'Shock absorber',txt:'Keep more speed when you smash through something',max:8,cost:mcost(60,2.6)},
  {id:'grate',dig:1,dep:8000,name:'Cheese grater',txt:l=>'More cheese from every block of cheese: '+upTo(l,10,l=>'+'+10*l+'%'),max:10,cost:mcost(200,1.9)},
  {id:'over',dig:1,dep:75000,name:'Overdrive',txt:l=>'Chews faster the longer you chew: '+upTo(l,10,l=>'up to +'+10*l+'%'),max:10,cost:mcost(900,1.9)}];
@@ -1046,7 +1046,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=157,BUILT='23 Dec 2026, 13:54';
+const VERSION=159,BUILT='23 Dec 2026, 14:00';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1949,7 +1949,7 @@ function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet 
  for(const i of items){if(i.k=='cave'||i.y-i.r>topp||i.y+i.r<cam)continue;if(i.k=='bit')at(i.x,i.y,()=>{c.scale(.55,.55);ART.cheese({})},i.q*6);else at(i.x,i.y,()=>bergArt(i))}
  if(cam<-MINEND+6){const p=calm?0:Math.sin(time*3)*.25;at(0,-MINEND-15,()=>{for(const [q,f] of [[18.5,'#ff7b2e55'],[17.3,'#ff7b2e88'],[16,'#ff7b2e'],[14.6,'#ffc933'],[12.6,'#fff1b8']])E(0,0,(q+p*(q>16?2:1))*PX,(q+p*(q>16?2:1))*PX,f)});at(clamp(P.x,-6,6)+2.4,-MINEND+1.9,()=>{c.scale(1.5,1.5);ART.cow({t:time})})}
  if(time-M.sp<.6)at(P.x+.6,P.y+2+KROPP+(time-M.sp)*4,()=>{c.scale(1.3,1.3);ART.cow({t:time})});
- const dark=smooth((mineDepth()-3)/20)*.9;
+ const dark=smooth((mineDepth()-12)/75)*.9; // kommer smygande: i första livet finns ingen lampa
  if(!bara)for(const q of bits){c.globalAlpha=1-q.t/q.l;if(q.s){c.globalAlpha=Math.min(1,(q.l-q.t)*3);at(q.x,q.y,()=>PART[q.s](q),q.a,q.z);continue}at(q.x,q.y,()=>E(0,0,q.r*PX,q.r*PX,q.col))}c.globalAlpha=1;
  if(!bara){const sk=M.tug&&!calm&&M.f=='dig',b=M.f=='blink',q=mineBody(M);at(q[0]+(sk||b&&!calm?Math.sin(time*97)*.07:0),q[1]+(sk?Math.cos(time*79)*.07:0),()=>{if(M.ball)return ballArt();drillArt(P.burn?time*(M.tug?7:4):0);if(b&&Math.sin((BLINK-M.w)**1.6*80)>0){c.globalAlpha=.6;E(0,2,21,30,'#ff3b2e');c.globalAlpha=1}},M.ball?-P.a:-q[2])}
  if(M.gnag&&time-M.gnag[2]<.5)at(M.gnag[0]-1,M.gnag[1]+.8,()=>ART.mole());else if(pk('mole')&&M.f=='dig'&&P.y<-3)at(P.x-Math.sin(P.a)*1.9-1.1,P.y+1.6+(calm?0:Math.sin(time*9)*.1),()=>{c.scale(.85,.85);ART.mole()});
