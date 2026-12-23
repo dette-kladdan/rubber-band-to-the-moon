@@ -11,14 +11,14 @@ const hoppa=()=>{pull={x:0,y:-MAXPULL};charge=clamp(.5+(Math.random()-.5)*.1/MET
  for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)||dy<0||dy>16||Math.abs(i.x-camX)>V+1)continue;const s=dy+Math.abs(i.x-P.x)*1.5-(i.k=='can'?12:0);if(s<best){best=s;tx=i.x}}
  if(Math.random()<sk)for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&dy>-1&&dy<12){const fx=i.x+i.vx*dy/Math.max(8,P.vy);if(Math.abs(fx-P.x)<i.rx+1.6)tx=P.x+(P.x>fx?1:-1)*5*(Math.abs(P.x)>R-1?-1:1)}}
  inp.x=clamp(tx-camX,-V,V);bits.length=0;step(D)}inp.down=false;return run.t+8};
-const gräv=()=>{{const q=1-Math.abs(Math.random()-Math.random())*(1-.6*sk);mineGo(.35+.65*q**1.5)}let t=2;let bt=0;while(mode=='mine'&&t<200){t+=D;inp.down=true;const li=S.lv.lamp*1.1+5;let tx=P.x,best=1e9;for(const i of items){if(!MLOOT[i.k]&&i.k!='cell')continue;const dy=P.y-i.y,dx=Math.abs(i.x-P.x);if(dy<.5||dy>12||dx>dy*2+1)continue;const v=i.k=='chest'?16:i.k=='cell'?12:MLOOT[i.k];const s=(dy+dx*1.4)/v**.45;if(s<best){best=s;tx=i.x}}
- if(Math.random()<sk)for(const i of items)if((i.k=='boulder'&&S.lv.bit<CRACK||i.k=='lava')&&P.y-i.y>-.5&&P.y-i.y<6&&Math.abs(i.x-P.x)<i.r+1.2)tx=P.x+(P.x>i.x?1:-1)*4;
- if(run.mine.tnt&&items.filter(i=>MLOOT[i.k]&&Math.hypot(i.x-P.x,i.y-P.y)<6.5).length>5)mineBoom();
+const gräv=()=>{{const q=1-Math.abs(Math.random()-Math.random())*(1-.6*sk);mineGo(.25+.75*q**1.5)}let t=2;while(mode=='mine'&&t<200){t+=D;inp.down=true;let tx=P.x,best=0;for(const i of items){if(i.k!='berg')continue;const dy=P.y-i.y,dx=Math.abs(i.x-P.x);if(dy<.5||dy>12||dx>dy*Math.tan(tiltMax(S.lv.steer))+1)continue;const v=(i.b=='dust'?14:BERG[i.b][2])/BERG[i.b][1]/(3+dy);if(v>best&&i.b!='stone'){best=v;tx=i.x}}
+ if(!best&&Math.random()<sk)for(const i of items)if(i.b=='stone'&&P.y-i.y>0&&P.y-i.y<7&&Math.abs(i.x-P.x)<i.r+1)tx=P.x+(P.x>i.x?1:-1)*5;
+ if(run.mine.tnt&&items.filter(i=>i.k=='berg'&&Math.hypot(i.x-P.x,i.y-P.y)<6.5).length>4)mineBoom();
  inp.x=clamp(tx-camX,-V,V);inp.y=P.y-cam-5;bits.length=0;texts.length=0;step(D)}inp.down=false;return t+6};
 while(sek/60<max&&!S.st.mars&&performance.now()-t0<50000){reset();const vill=köptF>=(S.lv.motor?3:2)||sist>=5;let t;if(vill&&S.st.digs>0){const f=S.life;t=hoppa();fl++;köptF=0;sist=0;torr=S.life>f*1.03?0:torr+1}else{t=gräv();digs++;sist++}sek+=t;dagS+=t;
  claimMile('all');for(const a of AWARDS)if(ready(a)){S.ach[a.id]=1;S.dust+=a.d}quests();for(const q of ['d','w'])for(let i=0;i<3;i++)claimQuest(q,i);
- for(;;){const o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break;if(!o.dig)köptF++}
- perks();const g=rebGain();if(sek/60-(log.at(-1)?.[0]??-9)>=max/40)log.push([Math.round(sek/60),S.reb,S.ml,metresTxt(metres(S.life)),short(S.mbest),Object.values(S.lv).slice(0,4).join('/')+' '+['bit','cell','steer','spring','claw','lamp','hull'].map(k=>S.lv[k]).join('/')]);
+ for(const g of [1,0])for(;;){const o=UPS.filter(u=>!!u.dig==!!g&&S.lv[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break;if(!o.dig)köptF++}
+ perks();const g=rebGain();if(sek/60-(log.at(-1)?.[0]??-9)>=max/40)log.push([Math.round(sek/60),S.reb,S.ml,metresTxt(metres(S.life)),short(S.mbest),'md'+short(S.st.mdtot||0),Object.values(S.lv).slice(0,4).join('/')+' '+['bit','cell','steer','spring','lamp','hull'].map(k=>S.lv[k]).join('/')]);
  if((torr>=3&&g>=30||process_om&&g>=process_om*spent())&&!S.st.mars){rows.push([Math.round(sek/60),S.reb,S.ml,metresTxt(metres(S.life)),short(S.mbest),'+'+g]);rebirth();perks();torr=0;köptF=0}
  if(dagS/60>=30)nyDag()}
 return {rows,log,sek,digs,fl,mars:S.st.mars,ml:S.st.mdeep,dust:S.dust,pk:Object.fromEntries(MPERKS.map(u=>[u.id,S.pk[u.id]])),best:metresTxt(metres(S.best))}},[+seed,+max,+(process.env.DUST||0),+(process.env.SKILL||.5),+(process.env.OM||0)]);
