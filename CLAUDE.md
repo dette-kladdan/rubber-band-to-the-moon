@@ -150,7 +150,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Bränsle:** en dunk ger två sekunder (`CANFUEL`), hur stor tanken än är, men högst 30 % av tanken (`CANPART`). Utan det taket var en dunk mer än en full tank i början, och man kom nästan dubbelt så långt på en enda. Ägaren valde det, för med procent av tanken kunde man flyga nästan hur länge som helst. Räckvidden ska komma från Fuel tank, så de högsta nivåerna rymmer extra mycket. Bensinmätaren (`fuelGauge()`) är rund i samma stil som hastighetsmätaren, nere till höger, och siffran är sekunder kvar. Extraraketens knapp ligger i mitten längst ner, mellan mätarna.
 
-**Pilar mot dunkar** (`canTips()`, ägarens idé): i full fart hann man inte styra mot dunkarna. En liten dunk med pil i skärmkanten visar var nästa är, ungefär en halv sekund (`TIPS`) innan den syns. Bara dunkar man hinner nå, högst två, och bara i hög fart uppåt. Dunkar utanför skärmen åt sidan, i samma höjd, visas av `hudmap()` med samma märke.
+**Pilar mot dunkar** (`canTips()`, ägarens idé): i full fart hann man inte styra mot dunkarna. En liten dunk med pil i skärmkanten visar var nästa är, drygt en sekund (`TIPS`) innan den syns. Bara dunkar man hinner nå, högst två, och bara i hög fart uppåt. Dunkar utanför skärmen åt sidan, i samma höjd, visas av `hudmap()` med samma märke.
 
 **Gasen:** motorn varvar upp medan man håller in gasen (`P.thr`, `spool()`, `thrustAt()`) och tappar varv när man släpper. Med bränsle kvar tappar man dessutom fart utan gas (`COAST`), men med tom tank glider man som vanligt. Det finns för att duttande annars gav över 500 gånger längre flygningar än att hålla in gasen. Kontrollera det om thrust, tyngdkraft eller bränsle ändras: att hålla in ska alltid vara bäst.
 
@@ -205,6 +205,8 @@ Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram no
 
 **Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
 
+**Dunkarna ska handla om skicklighet, inte tur** (ägarens krav): varje dunk läggs så långt i sidled som man hinner från förra dunken med sin fart och sina vingar, men sällan rakt fram (`canX()`, `reach()`). Ibland ligger en till på andra sidan (`CANTWO`). Den som styr rätt tar runt 80 till 90 %, den som flyger rakt fram nästan inga. Ändra inte avståndet mellan dunkarna utan att köra bottarna: glesare gjorde vägen till månen 100 minuter längre.
+
 **Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Tillsammans med Wider sweet spot är det de tre första sakerna. Rebirth vid 300 m och milstolparna dit ger 57, och bedriften för första Rebirth ger 5 till. Därför kostar de 20 var, så att nästan alla har råd med en av varje. Uppdrag om dem dyker bara upp när de är upplåsta.
 
 **Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd. Skjutsen är 5 % av motorstyrkan per nivå (`BOOST`, `engineU()`, ägarens idé), så den växer när man köper Engine. Motorstyrkan är ungefär hur långt motorn orkar med en lika bra tank, minst 200 u så att raketen aldrig är helt död i början av ett liv. Kortet visar procenten och vad skjutsen blir uppe vid livets bästa höjd.
@@ -249,11 +251,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-- **Bränsledunkarna ska handla om skicklighet, inte tur** (ägaren: man hinner inte reagera om de inte kommer precis ovanför). Mätt: på motornivå 8 till 15 syns en dunk bara 0,6 till 0,8 sekunder innan man är förbi den, och en bot som alltid styr rätt efter 0,25 sekunder tar ändå bara 54 till 61 %. Förslag, inte godkänt än:
-  - **Pilen kommer tidigare**, ungefär 1,2 sekunder innan dunken syns i stället för 0,55 (`TIPS`).
-  - **Dunkarna läggs där man hinner nå dem.** När en dunk läggs ut räknas det ut hur långt i sidled man hinner med sin fart och sina vingar, och minst en i varje grupp hamnar inom räckhåll men sällan rakt fram.
-  - **Färre dunkar**, så att bränslet i snitt blir ungefär som i dag. Ägaren har tidigare sagt att man får för mycket bränsle av dem.
-  - Mål: en bra spelare tar 85 till 90 %, och den som flyger rakt fram tar få. Mät med samma bot, och kör balansbottarna före och efter.
+(tom just nu)
 
 ## Idélistan: kanske senare
 

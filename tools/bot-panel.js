@@ -26,7 +26,7 @@ console.log(JSON.stringify(await p.evaluate(([w,seed,max])=>{
   reset();pull={x:0,y:-MAXPULL*(w.sk?1:.6+.4*Math.random())};charge=clamp(.5+gauss()*w.sikt*.3/METER.sweep,.02,.98);launch();const före=S.life,bäst=S.best,hit=Object.keys(S.hit).length,skjut=w.boost=='slump'?Math.random()*12+1:0;let drift=0,kant=0;
   while(mode=='fly'&&run.t<900){inp.down=true;let tx=P.x;
    if(w.sk>0){let best=1e9;for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1||dy<0||dy>16||Math.abs(i.x-camX)>V+1)continue;const s=dy+Math.abs(i.x-P.x)*1.5-(i.k=='can'?12:0);if(s<best){best=s;tx=i.x}}
-    {const q=canTips()[0];if(q&&Math.random()<w.sk*.8)tx=q.x} // pilarna som varnar för dunkar
+    {const s=items.filter(i=>i.k=='can'&&i.y>P.y&&i.y<cam+H/PX&&Math.abs(i.x-P.x)<1.5+reach((i.y-P.y)/Math.max(20,P.vy))),q=s.sort((a,b)=>a.y-b.y)[0]||canTips()[0];if(q&&Math.random()<w.sk*.8)tx=q.x} // dunkar man ser och hinner nå, annars pilarna som varnar för dem
     if(P.y>AIR0-5&&P.y<AIR1&&P.vy>0&&Math.random()<.4+w.sk*.6)tx=airX(P.y+P.vy*.2); // följ gången genom atmosfären
     if(Math.random()<w.sk)for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1&&dy>-1&&dy<12){const fx=i.x+i.vx*dy/Math.max(8,P.vy);if(Math.abs(fx-P.x)<i.rx+1.6)tx=P.x+(P.x>fx?1:-1)*5*(Math.abs(P.x)>R-1?-1:1)}}}
    else{if((kant-=D)<0){kant=.4+Math.random();drift=rnd(-R,R)}tx=drift;inp.down=Math.random()<.9}
