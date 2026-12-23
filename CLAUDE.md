@@ -291,7 +291,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 Månen:
 - **Ta bort milstolparna uppe i luften.** Man hinner inte se dem när man slungas upp. Milstolparna nere i gruvan är kvar. Att lösa då: Mars ligger bland dem i `MMARKS` och ger 500 kristaller, uppdraget och bedriften om höjd ("Get blasted ... up"), och den första milstolpen är sedan Solid rock på 25 m.
 - **Ta bort ostarna som svävar i luften** vid starten. De hör till det gamla flyget och går inte att fånga längre.
-- **Hålen man har grävt ska vara kvar** när man faller ner igen efter smällen.
+- **Hålen man har grävt ska vara kvar** när man faller ner igen efter smällen. **Och man ska ramla ner i dem:** har man till exempel sprängt ett stort hål med Dynamite nära ytan ska man falla ner i det och landa på botten, i stället för på en mark som inte finns. Det behövs bara när man flyger så lågt att man hinner se landningen. Från högre höjd duger det som i dag.
 - **Egen musik på månen**, inte samma som på jorden: lugn och svävande med eko och djupa syntar, mörkare och märkligare ju djupare man kommer.
 - **Grottorna (hålen man faller igenom) låses upp med Moon Crystals** i stället för att finnas från början. De är nästan för bra, för man får en väldig fart. Första nivån lägger ut några, sedan blir de fler eller större, som Fuel cans och Balloons på jorden. Att lösa då: Cave chargers bygger på grottor och ska kräva det nya köpet, och raden Caves i What unlocks when ska bort eller flyttas.
 - **En bortgrävd sten lämnar ett hålrum** lika stort som stenen, så att man kommer igenom på riktigt. I dag är marken kvar runt den smala gången. Hålrummet ska bara synas, inte ge fart som grottorna.
