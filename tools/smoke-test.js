@@ -216,6 +216,8 @@ kolla('gruvan',await p.evaluate(()=>{const was=S,F=window.FAST,fel=[],ej=(n,x)=>
    ej('mullvaden äter klart '+[slut,långt,g?.dead,n,run.mine.f,S.st.molech],långt&&g.dead&&S.st.molech==1&&run.mine.kinds.gouda==1&&run.mine.tj.mole>0&&(slut?run.mine.f!='dig':n>0))}
   // kon sparkar en rakt igenom allt, lika många procent djupare var man än är, och man får betalt för det
   for(const [d,l] of [[110,1],[250,1],[250,8],[450,4]]){S.pk=zero(ALLP);S.pk.kick=l;S.lv=zero(ALLU);reset();devU=d;mineGo(.3);devU=0;let i=0;while(run.mine.f=='lift'&&i++<900)step(1/60);run.mine.batt=0;while(!run.mine.ko&&i++<3000){run.mine.batt=0;step(1/60)}const y=P.y,n=run.mine.n;items=[];berg('stone',P.x,P.y-4,2.4);berg('gold',P.x,P.y-9,2.4);while(run.mine.f=='dig'&&i++<6000){draw();step(1/60)}const q=digM(-P.y)/digM(-y)-1;ej('kospark '+[d,l,q.toFixed(2),run.mine.n-n],q>kickP(l)*.85&&q<kickP(l)*1.25+.1&&run.mine.n>n&&!run.mine.rush)}
+  // grottorna ska dyka upp ofta och nära den som gräver
+  {S.pk=zero(ALLP);S.pk.cave=1;P.x=5;const kvar=items;items=[];for(let i=0;i<400;i++)mineRow(100);const g=items.filter(i=>i.k=='cave');ej('grottorna '+g.length,g.length>10&&g.length<45&&g.every(i=>Math.abs(i.x-5)<=7));items=kvar;S.pk=zero(ALLP)}
   // han väljer den minst värdefulla osten
   S.pk=zero(ALLP);S.pk.mole=1;S.lv=zero(ALLU);reset();mineGo(.5);{let i=0,a=null;while(i++<900&&!a){run.mine.batt=9;run.mine.row=1e4;step(1/60);if(P.y<-6&&run.mine.mo){items=[];run.mine.mo.go=null;berg('gold',P.x-5,P.y-4,1);a=berg('cheddar',P.x+5,P.y-4,1)}}step(1/60);ej('mullvaden tar den billigaste',run.mine.mo.go==a)}
   // mullvaden hämtar själv ost som man inte är i närheten av
