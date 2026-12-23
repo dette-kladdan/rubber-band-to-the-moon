@@ -195,7 +195,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram nose, uppdrag och bedrifter fungerar som vanligt. Skrot räknas inte som satelliter och ger mindre mynt. Skrotet finns i sex sorter som ska gå att känna igen (solpanel, parabol, raketmotor, skiftnyckel, tank, satellitkropp), för ägaren frågade vad de gamla fyrkanterna var. Asteroider finns först från Meteor shower. **Astronauter** (`astro`) är inga hinder: man räddar dem och får mynt.
 
-**Side walls ON/OFF** i fuskmenyn är ett prov på ägarens begäran (version 142): utan väggar (`fri`) är världen som en trumma, 2R bred, där det som hamnar långt bort kommer in från andra sidan (`near()`). Kameran följer mjukt (`CAMFRI`) så att farkosten ligger kvar vid tummen medan världen rullar förbi. Man landar ändå alltid vid huset (ägarens önskemål): på väg ner, innan marken syns, flyttas världen under farkosten (`hemat()`), och bakgrunden räknas med `farX()` så att det inte märks. Av från början, sparas i `snodden-fri` utanför sparfilen. **Beslut: väggarna blir kvar.** Provet ska tas bort, se bygglistan. Uppmätt: utan väggar tog den vanliga boten cirka 19 % längre tid till månen (fyra spel av varje).
+Sidoväggarna är beslutade: de finns alltid. Ett prov utan väggar (version 142–185) gav cirka 19 % längre tid till månen och togs bort i version 186.
 
 **What unlocks when** i fuskmenyn (`whenHTML()`) visar allt som låses upp, i ordning efter höjd. Listan läses ur `UPS`, `PERKS` och `FOE`, men raderna om Rebirth är skrivna för hand.
 
@@ -282,6 +282,15 @@ Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram no
 - **Version 180, Mine lift**: hissen lämnar en riktig gång (`M.trail`), förut täcktes schaktet igen när han började gräva.
 - **Version 181, avstånd mellan grottorna** (ägarens beslut): alltid minst en hel skärm berg (`GROTTMELLAN`) mellan två grottor, annars fick man för mycket fart av två i rad. I gengäld kommer nästa snabbare när avståndet är nått. Bottarna når kärnan på 11 till 12 timmar.
 - **Version 182, dyrare från nivå 15** (`mdyr`, ägarens önskemål på Rebirth 7, som hade råd med en av varje varje runda): Slingshot, Digging tool och Battery blir 15 % dyrare per nivå utöver det vanliga. Bottarna når kärnan på drygt 15 timmar (förut 11 till 12). Ägaren tjänar klart mer per runda än bottarna, så lita på den känslan före deras tider långt fram.
+- **Version 186, tomtens hem** (ägarens idé): det Galaxy Jewels går till. Gemensamt för alla planeter, rörs aldrig av Rebirth och påverkar inte balansen. Koden ligger samlad under "Tomtens hem" i `app/index.html`.
+  - Tomten finns på gården från första starten och sitter i ett pinntält. Pengar samlar han först när Rebirth-uppgraderingen Garden gnome är köpt, då går han runt som förut. Den gamla röda stugan och staketet framför är borta.
+  - `HEM` = sex steg: pinntält (gratis), tält 50, koja 100, stuga 200, stort hus 350, tomteslott 600 (`S.hus`). På månen står samma hem i en kupol till höger, som växer med huset. Flaggan där är flyttad till vänster.
+  - `UTE` och `INNE` = alla saker, 10–45 juveler styck. `S.dek` = det man äger, `S.val` = det som används. En sak provas på huset innan man köper den, och det man äger byter man gratis. Vissa saker kräver ett visst steg (`min`). Priserna är första försöket, ägaren vill justera.
+  - Menyn "The gnome's home" (`tab` = `ho`) öppnas från verkstaden, från andra Rebirth som quests, eller genom att trycka på huset på startplatsen. `hemVy()` ritar bilden på en egen duk (`#hv`).
+  - Inne (från kojan) kan man trycka på allt (`TRYCK`): sova, äta, släcka lampan, spela musik, elda, klappa djuret.
+  - Ett kort tryck på tomten på startplatsen ger en replik (`REPLIK`, `knacka()`). Har han pengar hämtas de först. Nya repliker är bara att lägga till, på engelska.
+  - Fuskmenyn har +500 Galaxy Jewels.
+- **Version 186, även:** texten "Fuel +2.0 s" vid bränsledunkar är borta, och provet utan sidoväggar är borttaget. Väggarna finns alltid.
 - **Version 185, papperskorg på sparplatserna** i fuskmenyn (`dropSlot()`, två tryck). Bottarnas sparfiler går inte att ta bort.
 - **Version 184, världen lever medan man är i verkstaden** (ägarens önskemål, jorden och månen): `step()` och `draw()` körs som på startplatsen när man kom därifrån (`run.verk`), och himlen är likadan när man kommer ut (`utVerk()`). Den byggs bara om när man har köpt något som ändrar den (`himmel()`), efter en flygning och efter Rebirth.
 - **Version 183, Galaxy Jewels** (ägarens beslut): quests betalar i Galaxy Jewels (`S.jewels`, 5 om dagen och 15 i veckan styck) i stället för stardust och crystals. De är gemensamma för alla planeter och Rebirth rör dem aldrig. Så är stoftet nästan en fast summa per planet (jorden 2 228 och månen 3 035 från Rebirths och milestones, plus achievements) och går att balansera. Rebirth höjdes inte (ägarens beslut, prova först): jorden tar bottarna 15 till 24 % längre, månen 31 %. Känns det segt: höj Rebirth lite, mindre än vad alla quests gav.
@@ -332,8 +341,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Jorden: ta bort texten "Fuel +2.0 s" när man plockar en bränsledunk.** Ljudet, mätaren och mängden bränsle ska vara som förut. Bara `say(...)` på raden för `can`.
-- **Ta bort provet utan sidoväggar** (`fri`, knappen Side walls i fuskmenyn, `snodden-fri`, `hemat()` med mera, och testet 'utan sidoväggar'). Väggarna ska vara på för alla, precis som från början. Rör kod för jordens flygning: kör `node tools/earth-check.js` efteråt.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
@@ -401,14 +409,6 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
-- **Butiken för Galaxy Jewels**: quests betalar i Galaxy Jewels sedan version 183 (`S.jewels`), men de köper ingenting än. Tanken är kosmetiska och skojiga saker som följer med mellan planeterna och aldrig rör balansen, till exempel gummiband, kläder till mullvaden, ljud. Inget är bestämt.
-- **Huset som egen bas** (ägarens idé, det juvelerna kan gå till): huset följer med till varje planet och ska se likadant ut överallt (i dag är det mindre på månen, och står i en glaskupol). Med Galaxy Jewels bygger man det större och köper saker till det. Man ska kunna gå in i huset och inreda och pilla med saker, lite som i Toca Boca. Ett lugnt ställe mellan rundorna som inte rör balansen.
-- **Tomten med från början** (ägarens idé, hör ihop med huset ovan): tomten finns på gården från första starten men samlar inga pengar förrän man köper hans Rebirth-uppgradering, som i dag. Han bor först i ett litet tält av träpinnar. Med Galaxy Jewels uppgraderar man hans boende steg för steg, så att han blir gladare. Rör inte balansen. **Beslut: den röda stugan som står där i dag ska bort.** Från början finns bara pinntältet, med tomten sittande i. Det är tomtens boende som är huset i punkten ovan, det finns inget eget hus bredvid. **Två sorters köp för juvelerna:** boendet byggs ut i flera steg, och dessutom köper man dekorationer till huset, till exempel ny färg på väggarna och nya fönsterbrädor. Det ska finnas väldigt många olika saker att köpa. **Godkända skisser** på grenen `claude/tomtens-hus` (`skisser/steg.png`, `skisser/dekor.png`, ritkoden i `skisser/rita.js`): 1 pinntält med lägereld, 2 riktigt tält, 3 koja med mossa på taket, 4 liten röd stuga, 5 stort hus med veranda, 6 tomteslott med en jätteluva som tak. Dekorationer: färg på väggar, tak och dörr, fönsterbrädor, gardiner, blomlådor, brevlåda, ljusslinga, prickigt tak. Staketet framför huset är borttaget. **Priser att börja med** (ägaren vill justera sen): stegen 50, 100, 200, 350 och 600 juveler, pinntältet är gratis, dekorationer 10–40 styck. Quests ger högst 150 i veckan. **Ordning:** 1 tomten och huset på gården med de sex stegen, 2 butiken för dekorationer där huset ändras direkt, 3 gå in i huset och inreda. **Bygg inte än, vänta på ägarens klartecken.** Att stämma av: hur det ser ut på månen, där stugan i dag står i kupolen. Syns på jorden för alla från start, men rör inte flygning, pengar eller balans (ägaren är varnad).
-- **Prata med tomten** (ägarens idé): trycker man på tomten på startskärmen säger han något kort och roligt i en pratbubbla, till exempel att hans största önskan är att få flyga ut i rymden. Lite vad som helst. Har han pengar hämtar trycket dem först, som i dag. Trycket får inte starta slangbellan. Förslag på repliker, på engelska som resten av spelet:
-  - Alltid: "My biggest dream? Flying to space." / "Do you think they have porridge up there?" / "I'm not short. I'm aerodynamic." / "Is that a rubber band? Is that... legal?" / "The hat stays on. Don't ask."
-  - I pinntältet: "It's not a pile of sticks. It's a villa." / "Three stars. You can see them through the roof."
-  - Efter husköp: "A door! With a handle and everything!" / "I have stairs now. I hate stairs."
-  - På månen: "I'm in space! I'm actually in space!" / "It's quiet here. I like it." / "The cheese is fine. I checked. Twice."
 
 ## Öppna frågor inför släpp
 
