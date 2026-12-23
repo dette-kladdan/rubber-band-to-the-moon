@@ -1078,7 +1078,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=169,BUILT='23 Dec 2026, 16:41';
+const VERSION=170,BUILT='23 Dec 2026, 16:46';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1836,7 +1836,7 @@ const botten=h=>{const p=h.p.map(([v,k])=>[Math.cos(v)*h.r*k,Math.sin(v)*h.ry*k]
 // Blocket går sönder: det sprutar, och osten flyger till en
 function mineBreak(i,mild){const M=run.mine,g=BERG[i.b],ost=OST.includes(i.b),v=g[2]*i.r*i.r*mineVal(-i.y)*oreK()*(ost?1+.1*S.lv.grate:1);{const k=mild?'mole':ost?'ost':'sten';M.tj[k]+=v;M.tj.n[k]++}i.dead=1;hål(M,i);M.n++;M.kinds[i.b]=(M.kinds[i.b]||0)+1;inc('o_rock');inc('o_'+i.b);if(ost){inc('o_cheese');if(M.batt>0)M.batt=Math.min(M.max,M.batt+.06*pk('chee'));M.kinds.ost=(M.kinds.ost||0)+1}run.coins+=v;
  flis(i,Math.round(12+i.r*16),7+i.r*5);puff(i.x,i.y,Math.round(6+i.r*5),g[4],6+i.r*2);if(!calm&&!mild)shake=Math.max(shake,.25+i.r*.38);smack('rock',clamp(i.r/2.4,.2,1)*(mild?.5:1));if(!mild)buzz(20+i.r*22|0);
- say((ost&&!S.seen['o_'+i.b]?ONAME[i.b]+'! ':'')+'+'+num(Math.max(1,v)),i.x,i.y+1,ost?'#ffc933':'#fff');if(ost)S.seen['o_'+i.b]=1;
+ say((ost&&!S.seen['o_'+i.b]?ONAME[i.b]+'! ':'')+'+'+num(Math.max(1,v)),...(mild?[clamp(i.x,camX-W/PX/2+2.5,camX+W/PX/2-2.5),Math.min(i.y+1,cam+H/PX-9)]:[i.x,i.y+1]),ost?'#ffc933':'#fff');if(ost)S.seen['o_'+i.b]=1;
  if(i.b!='stone')for(let j=0;j<3+i.r*3;j++)items.push({k:'bit',b:i.b,x:i.x+rnd(-1,1)*i.r,y:i.y+rnd(-1,1)*i.r,r:.3,q:Math.random(),t:-rnd(.05,.3)})}
 // Dynamiten: allt inom räckhåll sprängs, man får det som var i, och det blir en grotta
 function mineBoom(){const M=run.mine;if(mode!='mine'||M.f!='dig'||!M.tnt||M.bang>time||paused())return false;M.tnt--;M.bang=time+.4;const r=6.5,n0=M.n;inc('tnt');for(const i of [...items])if(!i.dead&&i.k=='berg'&&Math.hypot(i.x-P.x,i.y-P.y)<r+i.r)mineBreak(i);hi('tntbig',M.n-n0);smäll(r);say('Boom!',P.x,P.y+3,'#ffc933');ui();return true}
@@ -1851,12 +1851,14 @@ function släpa(M,dt){let mål=P.a;if(P.y<-1)for(let i=M.trail.length-1;i>=0;i--
 const spets=(n,v,col)=>{for(let j=0;j<n;j++)bits.push({x:P.x+Math.sin(P.a)*.7+rnd(-.35,.35),y:P.y-Math.cos(P.a)*.7+rnd(-.1,.3),vx:rnd(-1,1)*v,vy:rnd(.4,1.1)*v,g:20,t:0,l:rnd(.25,.6),r:rnd(.1,.28),col:col[j%col.length]})};
 /* Mullvaden är en osthämtare (ägarens beslut): han gräver egna gångar runt en, letar upp den finaste osten i närheten och äter upp den åt en. Hittar han ingen snurrar han runt.
    Fler nivåer: fortare, längre räckvidd och kortare tid per ost. Halkar man ifrån honom springer han ikapp */
+// Tar grävningen slut medan han äter får man osten ändå
+function molnad(M){const g=M.mo?.go;if(g&&g.mun&&!g.dead){mineBreak(g,1);inc('molech');M.mo.go=null}}
 function moleStep(M,dt){const l=pk('mole');if(!l)return;let m=M.mo;if(!m){if(P.y>-2.5)return;const s=Math.random()<.5?-1:1;m=M.mo={x:clamp(P.x+s*4,-R+1,R-1),y:Math.min(-1,P.y+1),a:-Math.PI/2,s,tr:[],go:null,w:rnd(0,6),n:0,åt:0};m.tr.push([m.x,m.y])}
  const D=Math.hypot(P.x-m.x,P.y-m.y),räck=9+2*l,v=(8+2*l)*(1+Math.max(0,D-7)/5);m.w+=dt;m.åt=0;
- if(m.go&&(m.go.dead||Math.hypot(m.go.x-P.x,m.go.y-P.y)>räck+7))m.go=null;
+ if(m.go&&(m.go.dead||!m.go.mun&&Math.hypot(m.go.x-P.x,m.go.y-P.y)>räck+7))m.go=null; // har han börjat äta (mun) äter han klart, hur långt bort man än är
  if(!m.go){let b=0;for(const i of items)if(i.k=='berg'&&!i.dead&&i!=M.tug&&OST.includes(i.b)&&i.y<P.y+3&&Math.hypot(i.x-P.x,i.y-P.y)<räck){const q=BERG[i.b][2]*i.r*i.r/(1+Math.hypot(i.x-m.x,i.y-m.y)/8);if(q>b){b=q;m.go=i}}}
  const g=m.go,tx=g?g.x:P.x+Math.cos(m.w*1.8)*5*m.s,ty=g?g.y:P.y-2.5+Math.sin(m.w*1.8)*3.5;
- if(g&&Math.hypot(g.x-m.x,g.y-m.y)<g.r*.55+.5){m.åt=1;g.hp-=g.hp0*dt/moleEat(l);g.at=time;if((m.n-=dt)<=0){m.n=.09;flis(g,2,6);beep(rnd(300,420),160,.04,'triangle',.035)}if(g.hp<=0){m.go=null;mineBreak(g,1);inc('molech')}return}
+ if(g&&Math.hypot(g.x-m.x,g.y-m.y)<g.r*.55+.5){m.åt=g.mun=1;g.hp-=g.hp0*dt/moleEat(l);g.at=time;if((m.n-=dt)<=0){m.n=.09;flis(g,2,6);beep(rnd(300,420),160,.04,'triangle',.035)}if(g.hp<=0){m.go=null;mineBreak(g,1);inc('molech')}return}
  const da=Math.atan2(Math.sin(Math.atan2(ty-m.y,tx-m.x)-m.a),Math.cos(Math.atan2(ty-m.y,tx-m.x)-m.a)),w=Math.max(5,v/1.5)*dt;m.a+=clamp(da,-w,w);
  m.x=clamp(m.x+Math.cos(m.a)*v*dt,-R+1,R-1);m.y=clamp(m.y+Math.sin(m.a)*v*dt,-MINEND+3,-.9);
  const q=m.tr.at(-1);if(Math.hypot(m.x-q[0],m.y-q[1])>.35)m.tr.push([m.x,m.y]);
@@ -1906,11 +1908,11 @@ function mineDig(M,dt,K){while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M
  {const q=M.trail.at(-1);const l=Math.hypot(P.x-q[0],P.y-q[1]);if(P.y<.4&&l>.45){const n=Math.min(9,Math.ceil(l/.6));for(let i=1;i<=n;i++)M.trail.push([lerp(q[0],P.x,i/n),lerp(q[1],P.y,i/n)])}}
  if(!tug&&P.y<0&&!cave&&Math.random()<dt*(16+P.v*2.2))spets(1,5+P.v*.3,LAYERS[li].slice(1,3).sort(()=>Math.random()-.5));if(P.v>25&&!calm)shake=Math.max(shake,.12);
  moleStep(M,dt);
- items=items.filter(i=>{if(i.dead)return false;if(i.y<P.y+45)return true;if(i.k!='bit')M.gamla.push(i);return false}); // det som är långt ovanför sparas till färden upp
+ items=items.filter(i=>{if(i.dead)return false;if(i.y<P.y+45||i.mun)return true;if(i.k!='bit')M.gamla.push(i);return false}); // det som är långt ovanför sparas till färden upp
  if(d>=MINEND-3.1&&!M.cow){M.cow=1;const v=mineVal(MINEND)*60;run.bonus+=v;M.tj.ko=v;say('Who put a cow here? +'+num(v),P.x,P.y+4,'#ffc933');cry('bird',0);M.batt=M.x=M.kick=0;M.core=1;inc('core');P.v=0}
  roar(P.burn&&toolAt(S.lv.bit)>3);if(P.burn&&(M.snd-=dt)<=0)M.snd=toolSound()*(tug?.7:1);
  if(M.batt<=0&&M.x){M.batt=M.max*.1*M.x;M.x=0;run.fuelAt=time;say('Backup battery!',P.x,P.y+3,'#8fe8ff');puff(P.x,P.y,16,'#8fe8ff',7);beep(320,960,.3,'triangle',.2)}
- if(M.batt<=0){M.batt=0;if(P.v<.9&&!cave||tug){if(M.kick){P.v=kickV(M.kick);M.kick=0;inc('kicks');M.sp=time;shake=.6;say('Kicked by a cow!',P.x,P.y+4,'#ffc933');cry('bird',.6);beep(140,700,.35,'sawtooth',.1);return}M.f='blink';M.w=BLINK;M.snd=0;P.v=0;P.burn=false;P.thr=0;roar(false);ui()}}}
+ if(M.batt<=0){M.batt=0;if(P.v<.9&&!cave||tug){if(M.kick){P.v=kickV(M.kick);M.kick=0;inc('kicks');M.sp=time;shake=.6;say('Kicked by a cow!',P.x,P.y+4,'#ffc933');cry('bird',.6);beep(140,700,.35,'sawtooth',.1);return}molnad(M);M.f='blink';M.w=BLINK;M.snd=0;P.v=0;P.burn=false;P.thr=0;roar(false);ui()}}}
 /* Smällen slungar pappersbollen rakt upp genom berget och ut i himlen, i en enda rörelse (ägarens beslut: ingen gång att följa, inget hopp vid ytan). Ju djupare smäll, desto högre, och från kärnan ända till Mars.
    Genom marken går det med jämn fart på tg sekunder, och i himlen tar kurvan vid med samma fart och planar ut på toppen efter ts sekunder. Kameran släpar mjukt efter hela vägen.
    Farten dör ut mjukt mot toppen (både fart och broms är noll där), man hänger en liten stund, och fallet börjar lika mjukt: dragningen växer från noll (run.bg * tiden).

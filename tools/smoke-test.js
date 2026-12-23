@@ -210,6 +210,10 @@ kolla('gruvan',await p.evaluate(()=>{const was=S,F=window.FAST,fel=[],ej=(n,x)=>
   ej('inga hopp vid stenar '+[hopp,upp1],hopp<1&&upp1<.16);ej('inga grottor utan köpet',!grottor);ej('hålrum efter varje sten '+[hål1,brutna],hål1==brutna&&brutna>20);
   S.pk.cave=5;S.lv.bit=20;reset();devU=300;mineGo(.95);devU=0;let g=0;for(let i=0;i<900&&run.mine.f!='blink';i++){step(1/60);if(items.some(i=>i.k=='cave'))g++}ej('grottor med köpet',g>0);
   const glow=MPERKS.find(u=>u.id=='glow');S.reb=3;S.openD=1000;S.pk.cave=0;ej('Cave chargers kräver Caves',lockTxt(glow)=='Needs Caves');S.pk.cave=1;ej('och öppnas',!lockTxt(glow));
+  // har mullvaden börjat äta äter han klart fast man åker ifrån honom, springer sedan ikapp, och slutar grävningen under tiden får man osten ändå
+  for(const slut of [0,1]){S.pk=zero(ALLP);S.pk.mole=1;S.lv=zero(ALLU);S.st.molech=0;reset();mineGo(.5);let g=null,långt=0,n=0;for(let i=0;i<2400&&run.mine.f=='dig';i++){run.mine.batt=9;run.mine.row=1e4;const m=run.mine.mo;if(P.y<-6){items=items.filter(i=>i==g);if(m&&!g){m.go=null;g=berg('gouda',P.x+7,P.y-4,1)}}
+   if(g?.mun&&!långt){P.y-=70;P.x=0;långt=1;if(slut){run.mine.batt=0;run.mine.row=1e4;P.v=0;items=items.filter(i=>i==g);for(let j=0;j<9&&run.mine.f=='dig';j++)step(1/60);break}}step(1/60);if(långt&&g.dead&&Math.hypot(m.x-P.x,m.y-P.y)<9){n=i;break}}
+   ej('mullvaden äter klart '+[slut,långt,g?.dead,n,run.mine.f,S.st.molech],långt&&g.dead&&S.st.molech==1&&run.mine.kinds.gouda==1&&run.mine.tj.mole>0&&(slut?run.mine.f!='dig':n>0))}
   // mullvaden hämtar själv ost som man inte är i närheten av
   S.pk=zero(ALLP);S.pk.mole=1;S.lv=zero(ALLU);S.st.molech=0;reset();mineGo(.5);let mål=null,t0=0;for(let i=0;i<1200&&!mål?.dead;i++){run.mine.batt=9;if(P.y<-6){run.mine.row=1e4;items=items.filter(i=>i==mål);if(run.mine.mo&&!mål)run.mine.mo.go=null;if(!mål&&run.mine.mo)mål=berg('gouda',P.x+7,P.y-4,1)}step(1/60);t0=i}ej('osthämtaren '+t0,mål?.dead&&S.st.molech==1&&run.mine.kinds.gouda==1&&Math.abs(P.x)<3);
   // explosionshålen är ojämna, olika och ändrar sig inte
