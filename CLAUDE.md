@@ -247,7 +247,12 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Tomten fyller säcken på en timme** i stället för 24 (ägaren: man hinner flera Rebirth på en dag, så i dag gör han i princip ingen nytta). Ersätter det gamla kravet på 24 timmar. Att tänka på:
+  - Han ska samla även medan man spelar, inte bara när spelet är stängt. I dag räknas bara uppehåll på minst en halvtimme (`SACKMIN`, `away()`), och då skulle den som spelar hela kvällen ändå inte få något.
+  - Full säck är värd lika mycket som i dag: en halv flygning per nivå, alltså högst tre flygningar i timmen på nivå 6. Han är stopp när säcken är full, tills man hämtar.
+  - Han börjar hoppa med utropstecken först när det är värt att hämta, till exempel vid en fjärdedels säck. Annars hoppar han efter varje flygning.
+  - Säckens värde räknas på livets bästa höjd, så en full säck blir nästan värdelös efter en Rebirth. Påminn i Rebirth-menyn om det finns något att hämta, eller hämta det automatiskt innan.
+  - Texterna som säger "a day" ska bli "an hour".
 
 ## Idélistan: kanske senare
 
