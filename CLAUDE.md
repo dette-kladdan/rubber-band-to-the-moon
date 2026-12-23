@@ -260,9 +260,13 @@ Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram no
   - **Ruffiga gångar** (`ruff`, `smul` i `mineDraw`), knöligast med Spoon och Shovel och jämnast med borrarna. Formen kommer från punktens nummer. Mine lift är med flit rak.
   - **Slangbellan man gräver med** har rakt band i vila och dras uppåt, längre ju mer Slingshot är uppgraderad (`digPull`). Skottets fart vid ytan är densamma som förut (`RIG0`, `M.g0`).
   - **Deepest ever** visar djuprekordet, och det heter "dynamite" i stället för "sticks" i texterna.
-  - **Månens bottar i fuskmenyn:** Moon player och Fast Moon rebirther (`MBOTS`), ett spel efter varje Rebirth. Månens bottar syns på månen och jordens på jorden. Gör om dem med `node tools/bot-saves.js månen` när månens balans har ändrats. Den snabba gjorde 10 Rebirths på 11,2 timmar, den vanliga 6 på 7,3.
+  - **Månens bottar i fuskmenyn:** Moon player och Fast Moon rebirther (`MBOTS`), ett spel efter varje Rebirth. Månens bottar syns på månen och jordens på jorden. Gör om dem med `node tools/bot-saves.js månen` när månens balans har ändrats. Den snabba gjorde 10 Rebirths på 10,8 timmar, den vanliga 7 på 8,2 (version 166).
 - **Version 164, fler milstolpar på månen** (ägarens önskemål): 13 nya i `DEEP` (`e1` till `e13`, från 10 m till 40 km), utplacerade efter när bottarna når varje djup för första gången. Ungefär var sjätte minut i första livet, sedan oftast var halvtimme till timme. 62 extra kristaller, 11 av dem före första Rebirth. Den som redan har varit djupare får hämta dem direkt (`load()`). Ändras månens fart mycket behöver avstånden mätas om.
 - **Version 165** (ägarens önskemål): siffran uppe till vänster står kvar på grävdjupet när man slungas upp och när man har landat, för höjden gick att förväxla med djupet. Bara Mars-landningen har höjdmätare. På resultatsidan kommer djupet först, sedan vad som väntar längre ner, och sist på egen rad "Blasted … up!".
+- **Version 166** (ägarens önskemål):
+  - **Slangbellan:** skottets fart ska aldrig vara bortkastad. Håller ett block sparas halva farten (`M.spar`) och kommer tillbaka när det spricker. Farten över marschfarten slår 10 % hårdare per nivå på Slingshot (`smash()`), och ett krossat block tar högst 40 % av farten (förut 70). Med Slingshot 12 och verktyg 3 når man 66 m i stället för 57, med 20 och 10 når man 269 i stället för 195. Första Rebirth tar 33 till 36 minuter för boten.
+  - **Varje ostsort har egen form** (`OSTP` formen, `OSTART` bilden), och hårdare ost ser tåligare ut: Cheddar är en kil, Gouda rund med vaxkant, Blue cheese vit med blå ådror, Edam ett rött klot och Golden cheese en tacka. Hålet får samma form.
+  - "Something else waits at" pekar på nästa milstolpe man inte har nått, samma som Next stop.
 - **Balans: grov, och ska vara det tills vidare** (ägaren: lägg inte mycket tid på den nu, mycket kommer att ändras). `tools/moon-bot.js` börjar helt från noll på månen, gör sin första Rebirth efter 35 till 41 minuter vid cirka 300 m (version 161, ägaren tyckte att uppgraderingarna kom för fort i början). Hur lång tid kärnan tar är inte mätt sedan version 154. Rattarna är `MINEX` (hur fort osten blir värd mer på djupet) och `MHARD`.
 - **Skillnader mot jorden:** ingen atmosfär (`inAir`), egna zoner (`moonZone`), månbas med tomtens stuga under en kupol, jorden på himlen, färre hinder. Mars har samma landning som månen men röd palett och lite starkare dragning.
 - **Fuskmenyn:** "Move to the Moon / Earth" byter värld direkt. På månen följer menyn månen: ost och kristaller i knapparna, hopplistan väljer vilket djup man börjar gräva på, What unlocks when visar djupen (`whenMoon`), och det som bara gäller jorden är dolt. **Reset and start on the Moon** rensar allt, även jorden, och börjar det allra första livet på månen.
@@ -309,8 +313,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-Månen:
-- **Ostsorterna ska se tydligt olika ut** (ägarens önskemål: det är svårt att se vilka som tar längre tid att gräva igenom). Hårdare ost ser tåligare ut, med egen form för varje sort: Cheddar ljusgul kil med stora hål, Gouda rund och orange med tjock mörk vaxkant och en utskuren bit utan hål, Blue cheese vit och knölig med blå ådror, Edam klotrund i blankt rött vax med lite gult som tittar fram, Golden cheese som en guldtacka i ostform med glitter. Sten förblir grå och kantig. Hålen som blir kvar får ostens form. Bara utseendet: tid och värde ändras inte.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
