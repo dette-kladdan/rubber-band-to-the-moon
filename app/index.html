@@ -1078,7 +1078,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=166,BUILT='23 Dec 2026, 16:23';
+const VERSION=167,BUILT='23 Dec 2026, 16:32';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1368,7 +1368,7 @@ let hazeC=null;function haze(){if(WO||cam+H/PX<AIR0||cam>AIR1+3)return;const q=.
  o.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(hazeC,W/2+(x0*q-camX)*PX,H-((y0+h)*q-cam)*PX,w*q*PX,h*q*PX)}
 function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.translate(rnd(-6,6)*shake,rnd(-6,6)*shake);
  if(run.moon&&mode!='ready')return moonDraw();
- if(run.mine&&!run.blast&&mode!='ready'&&cam+H/PX<-1){mineDraw();return efter()}
+ if(run.mine&&!run.blast&&mode!='ready'&&cam+H/PX<-6){mineDraw();return efter()}
  const sky0=WO?SKYM:SKY,u=Math.max(0,cam);let k=0;while(k<sky0.length-2&&u>sky0[k+1][0])k++;const a=sky0[k],b=sky0[k+1],t=clamp((u-a[0])/(b[0]-a[0]),0,1),gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix(a[1],b[1],t));gr.addColorStop(1,mix(a[2],b[2],t));c.fillStyle=gr;c.fillRect(-9,-9,W+18,H+18);
  const st=WO?1:clamp((u-1500)/800,0,1);if(st){c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=st*(.35+hash(i+9)*.65);const s=1+hash(i+5)*1.8;c.fillRect(wrap(hash(i)*W-farX()*s*2,W),wrap(hash(i+31)*H+cam*(s*s),H),s,s)}c.globalAlpha=1}
  limb();zoneBg();moonAhead();if(cam<160){if(WO){c.save();c.translate(W*.8-parX()*.6,H*.24+(cam+7)*2.6);earthPic(34);c.restore()}else E(W*.8-parX()*.6,H*.2+(cam+7)*2.6,44,44,'#fff3cf')}if(WO)moonScape();
@@ -1815,7 +1815,7 @@ function mineGo(k=.6,a=0,y0=RIGR,x0=0){if(!WO||mode!='ready')return;audio();cons
  shake=Math.max(shake,.25+k*.5);beep(180,620,.18,'triangle',.25);beep(500,90,.35,'sawtooth',.06);ui()}
 /* Bergen: allt i marken är block med liv (hp) som man tuggar sig igenom. BERG = från djup (m), liv, värde i ost, vikt i lotten, ljus och mörk färg, hål.
    Osten är av olika kvalitet: finare ost har mer liv och är värd mycket mer. */
-const BERG={stone:[0,1,.5,9,'#a29caa','#6f6376'],cheddar:[0,1.4,2.5,6,'#ffd95a','#e0a52e','#c48a1e'],gouda:[digU(30),2.2,6,4,'#ff9d2e','#8a3f12','#ffc069'],blue:[digU(500),3.4,14,3,'#f4f5ea','#bccadb','#2f62b5'],edam:[digU(2e4),5.5,30,2.6,'#dc3524','#9c1c18','#ffd95a'],gold:[digU(25e4),9,75,1.6,'#fff1a8','#e79a16','#d18a10']};
+const BERG={stone:[0,1,.5,9,'#a29caa','#6f6376'],cheddar:[0,1.4,2.5,6,'#ffd95a','#e0a52e','#c48a1e'],gouda:[digU(30),2.2,6,4,'#f5872a','#c25f16','#7a3410'],blue:[digU(500),3.4,14,3,'#f4f5ea','#bccadb','#2f62b5'],edam:[digU(2e4),5.5,30,2.6,'#dc3524','#9c1c18','#ffd95a'],gold:[digU(25e4),9,75,1.6,'#ffcf3a','#e0921a','#d18a10']};
 const OST=['cheddar','gouda','blue','edam','gold'],ONAME={cheddar:'Cheddar',gouda:'Gouda',blue:'Blue cheese',edam:'Edam',gold:'Golden cheese'};
 // Hur hårt det är på djupet d. Lagrens värden binds ihop, så att det går trögare och trögare hela vägen
 const hard=d=>{const i=mineLayer(d);if(i>6)return MHARD[7];const k=clamp((d-MTOP[i])/(MTOP[i+1]-MTOP[i]),0,1);return MHARD[i]*(MHARD[i+1]/MHARD[i])**k},chew=()=>1.15*minePow(S.lv.bit),oreK=()=>1+.06*pk('rich');
@@ -1974,20 +1974,18 @@ Object.assign(ICON,(()=>{const mark=(f,g)=>()=>{B(f,-40,-40,80,80);for(let i=0;i
  e13:()=>{B('#8fcfe8',-40,-40,80,80);B('#7cc46a',-40,-19,80,7);B('#7d5538',-40,-13,80,18);B('#6a6478',-40,4,80,17);B('#ff7b2e',-40,20,80,25);B('#ffc933',-40,30,80,15);B('#1d1420',-6,-19,12,41,[0,0,6,6]);Q('#e8473d',[-8,-32],[8,-32],[0,-22]);Q('#5fb287',[-28,-19],[-22,-33],[-16,-19]);Q('#5fb287',[17,-19],[23,-31],[29,-19])}}})());
 // Ett block: kantigt som stenarna i rymden, med ost- eller dammfärg. Sprickorna växer medan livet sjunker, och det skakar när man tuggar
 const KANT=[[-20,-6],[-9,-21],[8,-20],[21,-7],[19,10],[5,22],[-13,17]];
-// Varje ostsort har sin egen form, och hårdare ost ser tåligare ut (ägarens önskemål). Hålet efter blocket får samma form
-const rund=(n,r,f)=>Array.from({length:n},(_,j)=>{const v=j/n*Math.PI*2,k=r*(f?f(j):1);return [Math.cos(v)*k,Math.sin(v)*k]});
-const OSTP={cheddar:()=>[[-24,5],[13,-20],[22,-7],[21,13],[-20,18]],gouda:()=>rund(16,21.5),blue:q=>rund(11,21,j=>(j%2?.88:1.05)*(.93+q(j)*.14)),edam:()=>rund(18,21.5),gold:()=>[[-13,-19],[13,-19],[24,11],[19,18],[-19,18],[-24,11]]};
-const bergP=i=>{const z=i.r/1.05,q=j=>hash(i.q*97+j),f=OSTP[i.b];if(f)return f(q).map(([x,y])=>[x*z,y*z]);return KANT.map(([x,y],j)=>[(x*(.86+q(j)*.26))*z,(y*(.86+q(j+9)*.26))*z])};
-// z = skala, k(x,y) = punkt i blockets egna mått
+const bergP=i=>{const z=i.r/1.05,q=j=>hash(i.q*97+j);return KANT.map(([x,y],j)=>[(x*(.86+q(j)*.26))*z,(y*(.86+q(j+9)*.26))*z])};
+// Alla ostar är kantiga block som stenen, och skiljs åt med färg och mönster (ägarens beslut: riktiga ostformer var fula). Hårdare ost ser tåligare ut
+// z = skala, k(x,y) = punkt i blockets egna mått, q = blockets egen slump
 const OSTART={
- cheddar(z,k,p){Q('#e8ad2f',...p);Q('#ffe574',k(-24,5),k(13,-20),k(22,-7));for(const [x,y,s] of [[-9,10,4.6],[4,5,3.4],[13,9,4.4],[1,14,2.4],[-16,11,2.2]])E(x*z,y*z,s*z,s*.86*z,'#b9791a');for(const [x,y,s] of [[9,-11,3.4],[0,-5,2.2]])E(x*z,y*z,s*1.3*z,s*.6*z,'#e0a52e')},
- gouda(z,k,p){Q('#8a3f12',...p);E(0,0,17*z,17*z,'#ff9d2e');E(-2.5*z,-2.5*z,13*z,13*z,'#ffb04e');Q('#5e270a',k(0,0),k(21.4,-9),k(22.5,2),k(19.5,10));Q('#ffd48a',k(0,0),k(19,-8),k(20,-3),k(2,3));Q('#e8842a',k(0,0),k(2,3),k(18.5,10.5),k(20,7));L('#b5591d',2*z**.5,k(-13,-11),k(-17,-3),k(-16,6))},
- blue(z,k,p){Q('#f4f5ea',...p);Q('#c9d5e2',p[1],p[2],p[3],p[4],k(3,9),k(10,1));const w=2.6*z**.6;L('#2f62b5',w,k(-17,-4),k(-9,-7),k(-3,-1),k(5,-4),k(9,-13));L('#2f62b5',w,k(-3,-1),k(-6,8),k(-1,15));L('#2f62b5',w,k(5,-4),k(12,3),k(11,10));L('#5b8bd0',w*.7,k(-6,8),k(-13,10));for(const [x,y,s] of [[-10,-13,3],[14,-5,2.6],[4,7,3.2],[-13,3,2.2]]){E(x*z,y*z,s*z,s*.8*z,'#5b8bd0');E(x*z,y*z,s*.5*z,s*.4*z,'#24498c')}},
- edam(z,k,p){Q('#9c1c18',...p);E(-1.6*z,-1.8*z,18.6*z,18.4*z,'#dc3524');Q('#8f1512',k(3,3),k(17,-1),k(18,8),k(9,17));Q('#ffd95a',k(5,4),k(15.5,1),k(16,7.5),k(9,14.5));Q('#e0a52e',k(9,14.5),k(16,7.5),k(10,9));E(-8*z,-10*z,6*z,3.6*z,'#ff8a78');E(-9*z,-11*z,2.6*z,1.6*z,'#fff')},
- gold(z,k,p){Q('#b86a0c',...p);Q('#ffc933',k(-11,-16.5),k(11,-16.5),k(16,-3),k(-16,-3));Q('#fff1a8',k(-11,-16.5),k(-1,-16.5),k(-6,-3),k(-16,-3));Q('#f0a21e',k(-17,0),k(17,0),k(21,11),k(17.5,15),k(-17.5,15),k(-21,11));for(const [x,y,s] of [[-9,8,3.6],[3,6,2.6],[11,10,3.2]])E(x*z,y*z,s*z,s*.8*z,'#b86a0c')}};
+ cheddar(z,k,p,q){[[-10,-9],[3,-13],[-3,0],[11,-3],[-10,8],[5,11]].forEach(([x,y],j)=>{const s=1.8+q(j+60)*3;E((x+(q(j+20)-.5)*4)*z,(y+(q(j+40)-.5)*4)*z,s*z,s*.86*z,'#c48a1e')})},
+ gouda(z,k,p){c.lineJoin='round';L('#7a3410',4.5*z**.6,...p,p[0]);L('#ffc27a',2.4*z**.6,k(-13,-5),k(-7,-13),k(3,-13));L('#ffc27a',2.4*z**.6,k(-12,1),k(-12.5,3))},
+ blue(z,k){const w=2.6*z**.6;L('#2f62b5',w,k(-14,-4),k(-8,-7),k(-2,-1),k(5,-4),k(8,-13));L('#2f62b5',w,k(-2,-1),k(-5,7),k(1,14));L('#2f62b5',w,k(5,-4),k(11,3),k(10,9));for(const [x,y,s] of [[-8,-13,2.8],[14,-5,2.4],[4,6,3],[-11,3,2]]){E(x*z,y*z,s*z,s*.8*z,'#5b8bd0');E(x*z,y*z,s*.5*z,s*.4*z,'#24498c')}},
+ edam(z,k,p){c.lineJoin='round';L('#7a1210',4*z**.6,...p,p[0]);Q('#ffd95a',k(-3,1),k(7,-3),k(10,6),k(0,10));Q('#e0a52e',k(0,10),k(10,6),k(3.5,5));Q('#ff8a78',k(-13,-6),k(-7,-14),k(1,-14),k(-8,-6))},
+ gold(z,k,p){c.lineJoin='round';L('#a85f08',4*z**.6,...p,p[0]);Q('#ffe88a',k(-14,-5),k(-7,-15),k(4,-14),k(-2,-3));Q('#fffbe0',k(-11,-6),k(-6,-13),k(-1,-13),k(-6,-5));Q('#f0a21e',k(-2,-3),k(4,-14),k(15,-5),k(10,2))}};
 function bergArt(i){const [,,,,a,b]=BERG[i.b],z=i.r/1.05,q=j=>hash(i.q*97+j),sk=time-i.at<.12&&!calm,p=bergP(i);if(sk)c.translate(Math.sin(time*83)*2.4*z**.5,Math.cos(time*71)*1.8*z**.5);c.rotate((i.q-.5)*1.4);
- const ost=OSTART[i.b];if(ost)ost(z,(x,y)=>[x*z,y*z],p);else{Q(a,...p);Q(b,p[3],p[4],p[5],p[6],[2*z,9*z],[12*z,-3*z])}
- if(ost);else if(i.b=='dust')for(let j=0;j<5;j++){const X=(q(j+20)-.5)*26*z,Y=(q(j+40)-.5)*26*z,s=(calm?1:.7+.5*Math.sin(time*5+j*2))*4.5;Q('#fff',[X,Y-s],[X+s*.28,Y-s*.28],[X+s,Y],[X+s*.28,Y+s*.28],[X,Y+s],[X-s*.28,Y+s*.28],[X-s,Y],[X-s*.28,Y-s*.28])}else{E(-7*z,-6*z,5*z,4*z,'#847d90');E(3*z,3*z,3*z,2.5*z,'#5f566a')}
+ const ost=OSTART[i.b];Q(a,...p);Q(b,p[3],p[4],p[5],p[6],[2*z,9*z],[12*z,-3*z]);
+ if(ost)ost(z,(x,y)=>[x*z,y*z],p,q);else if(i.b=='dust')for(let j=0;j<5;j++){const X=(q(j+20)-.5)*26*z,Y=(q(j+40)-.5)*26*z,s=(calm?1:.7+.5*Math.sin(time*5+j*2))*4.5;Q('#fff',[X,Y-s],[X+s*.28,Y-s*.28],[X+s,Y],[X+s*.28,Y+s*.28],[X,Y+s],[X-s*.28,Y+s*.28],[X-s,Y],[X-s*.28,Y-s*.28])}else{E(-7*z,-6*z,5*z,4*z,'#847d90');E(3*z,3*z,3*z,2.5*z,'#5f566a')}
  if(i.b=='gold')for(let j=0;j<3;j++){const X=(q(j+20)-.5)*28*z,Y=(q(j+40)-.5)*26*z,s=(calm?.7:Math.max(0,Math.sin(time*3+j*2.1+i.q*9)))*7*z**.5;Q('#fff',[X,Y-s],[X+s*.24,Y-s*.24],[X+s,Y],[X+s*.24,Y+s*.24],[X,Y+s],[X-s*.24,Y+s*.24],[X-s,Y],[X-s*.24,Y-s*.24])}
  const s=1-clamp(i.hp/i.hp0,0,1),n=Math.ceil(s*6);for(let j=0;j<n;j++){const v=j*2.4+i.q*6,l=(8+12*s)*z,m=[Math.cos(v+.35)*l*.5,Math.sin(v+.35)*l*.5];L('#23233f',1.5+z*.8,[0,0],m,[Math.cos(v)*l,Math.sin(v)*l])}}
 // Livet syns som en stapel över blocket medan man tuggar
@@ -2016,6 +2014,8 @@ function toolPic(){const key=[S.lv.bit,S.lv.lamp].join();if(key==picKeyT)return 
 // Ställningen på gården: en slangbella åt andra hållet. Verktyget hänger i bandet mellan stolparna och dras uppåt
 function rigBand(front,x,y){const t=2.4+S.lv.spring*.1,k=`hsl(${4+S.lv.spring*11.4},82%,${front?58:42}%)`;L(k,t,[(front?-22:22),-RIGH*PX],[x,y])}
 function rig(){const t=-RIGH*PX,hem=!run.mine;at(RIG,0,()=>{E(0,3,25,7,'#1d1420');for(const d of [-1,1]){L('#6f7d94',8,[d*34,5],[d*24,t]);L('#8794a8',4,[d*40,4],[d*29,-46]);E(d*24,t,6.5,6.5,'#ffc933');E(d*24,t,2.8,2.8,'#23233f')}const upp=!hem&&mode=='mine'&&run.mine.f=='dig'&&!run.mine.top&&P.y>RIGR;if(hem||upp){const x=(hem?dpull.x:P.x-RIG)*PX,y=-(hem?RIGR+dpull.y:P.y)*PX;rigBand(0,x+8,y);if(hem){c.save();c.translate(x,y);c.rotate(dpull.y?Math.atan2(dpull.x,RIGR+dpull.y):calm?0:Math.sin(time*1.6)*.05);drillArt();c.restore()}rigBand(1,x-8,y)}else{const v=calm?0:Math.sin((1-snap)*22)*snap*24;rigBand(0,0,t+v);rigBand(1,0,t+v)}})}
+// Så långt man ser i mörkret (u). Utan lampa bara sig själv och det närmaste, på högsta nivån nästan hela skärmen
+const lampR=()=>3.9+1.6*S.lv.lamp;
 function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet ritas då av draw()
  const M=run.mine,p=[],sx=x=>W/2+(x-camX)*PX,sy=y=>H-(y-cam)*PX,topp=cam+H/PX;under();
  // g = kantens bredd i lagrets mörka färg. Först alla kanter, sedan allt mörkt, så att hål, gångar och grottor flyter ihop
@@ -2042,11 +2042,12 @@ function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet 
  for(const i of items){if(i.k=='cave'||i.y-i.r>topp||i.y+i.r<cam)continue;if(i.k=='bit')at(i.x,i.y,()=>{c.scale(.55,.55);ART.cheese({})},i.q*6);else at(i.x,i.y,()=>bergArt(i))}
  if(cam<-MINEND+6){const p=calm?0:Math.sin(time*3)*.25;at(0,-MINEND-15,()=>{for(const [q,f] of [[18.5,'#ff7b2e55'],[17.3,'#ff7b2e88'],[16,'#ff7b2e'],[14.6,'#ffc933'],[12.6,'#fff1b8']])E(0,0,(q+p*(q>16?2:1))*PX,(q+p*(q>16?2:1))*PX,f)});at(clamp(P.x,-6,6)+2.4,-MINEND+1.9,()=>{c.scale(1.5,1.5);ART.cow({t:time})})}
  if(time-M.sp<.6)at(P.x+.6,P.y+2+KROPP+(time-M.sp)*4,()=>{c.scale(1.3,1.3);ART.cow({t:time})});
- const dark=smooth((mineDepth()-12)/75)*.9; // kommer smygande: i första livet finns ingen lampa
+ // Mörkret (ägarens beslut): fullt ljust ner till 100 m, smyger på till 250 m och är sedan kolsvart utanför lampans ljus. Där öppnas Headlamp vid första Rebirth. Kärnan lyser själv
+ const dark=smooth((digM(mineDepth())-100)/150)*(1-smooth((mineDepth()-MINEND+45)/30)),ljus=lerp(Math.max(16,lampR()),lampR(),dark);
  if(!bara)for(const q of bits){c.globalAlpha=1-q.t/q.l;if(q.s){c.globalAlpha=Math.min(1,(q.l-q.t)*3);at(q.x,q.y,()=>PART[q.s](q),q.a,q.z);continue}at(q.x,q.y,()=>E(0,0,q.r*PX,q.r*PX,q.col))}c.globalAlpha=1;
  if(!bara){const sk=M.tug&&!calm&&M.f=='dig',b=M.f=='blink',q=mineBody(M);at(q[0]+(sk||b&&!calm?Math.sin(time*97)*.07:0),q[1]+(sk?Math.cos(time*79)*.07:0),()=>{if(M.ball)return ballArt();drillArt(P.burn?time*(M.tug?7:4):0);if(b&&Math.sin((BLINK-M.w)**1.6*80)>0){c.globalAlpha=.6;E(0,2,21,30,'#ff3b2e');c.globalAlpha=1}},M.ball?-P.a:-q[2])}
  // Mörkret: lampan avgör hur långt man ser. Det som glittrar syns ändå som små blänk
- if(dark>0){const r=(4.8+1.1*S.lv.lamp)*PX,X=sx(P.x),Y=sy(P.y)+6,g=c.createRadialGradient(X,Y,r*.5,X,Y,r*1.4);g.addColorStop(0,'rgba(16,12,38,0)');g.addColorStop(1,`rgba(16,12,38,${dark})`);c.fillStyle=g;c.fillRect(-9,-9,W+18,H+18);
+ if(dark>0){const X=sx(P.x),Y=sy(P.y)-6,g=c.createRadialGradient(X,Y,0,X,Y,ljus*PX);for(const [k,a] of [[0,0],[.22,.04],[.42,.24],[.6,.54],[.78,.83],[.9,.96],[1,1]])g.addColorStop(k,`rgba(5,4,11,${a*dark})`);c.fillStyle=g;c.fillRect(-9,-9,W+18,H+18);
   for(const i of items)if(i.k=='berg'&&i.b!='stone'&&i.y<topp&&i.y>cam&&hash(i.q*50+Math.floor(time*1.6+i.q*5))<.3)at(i.x,i.y,()=>Q('#fff1b8',[0,-5],[1.4,-1.4],[5,0],[1.4,1.4],[0,5],[-1.4,1.4],[-5,0],[-1.4,-1.4]))}
  moleArt(M);for(const i of items)if(i.k=='berg'&&i.y<topp&&i.y>cam)hpBar(i);
  if(M.f=='dig'){batteryGauge(M);P.spd=lerp(P.spd||0,P.v*3.6*(digM(mineDepth()+.5)-digM(Math.max(0,mineDepth()-.5)))/(mineDepth()<.5?mineDepth()+.5:1),.3);gauge()}
