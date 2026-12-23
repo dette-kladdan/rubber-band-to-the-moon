@@ -14,7 +14,7 @@ const gräv=()=>{{const q=1-Math.abs(Math.random()-Math.random())*(1-.6*sk);mine
 while(sek/60<max&&!S.st.mars&&performance.now()-t0<50000){reset();const f=S.ml,t=gräv();digs++;torr=S.ml>f*1.02?0:torr+1;sek+=t;dagS+=t;
  claimMile('all');for(const a of AWARDS)if(ready(a)){S.ach[a.id]=1;S.dust+=a.d}quests();for(const q of ['d','w'])for(let i=0;i<3;i++)claimQuest(q,i);
  for(;;){const o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}
- perks();const g=rebGain();if(sek/60-(log.at(-1)?.[0]??-9)>=max/40)log.push([Math.round(sek/60),S.reb,S.ml,metresTxt(metres(S.life)),short(S.mbest),['bit','cell','steer','spring','lamp','hull','grate','over'].map(k=>S.lv[k]).join('/')]);
+ perks();const g=rebGain();if(sek/60-(log.at(-1)?.[0]??-9)>=max/40)log.push([Math.round(sek/60),digs,S.reb,S.ml,metresTxt(metres(S.life)),short(S.mbest),['bit','cell','steer','spring','lamp','hull','grate','over'].map(k=>S.lv[k]).join('/')]);
  if((torr>=8&&g>=30||process_om&&g>0&&g>=process_om*spent())&&!S.st.mars){rows.push([Math.round(sek/60),S.reb,S.ml,metresTxt(metres(S.life)),short(S.mbest),'+'+g]);rebirth();perks();torr=0}
  if(dagS/60>=30)nyDag()}
 return {rows,log,sek,digs,mars:S.st.mars,ml:S.st.mdeep,dust:S.dust,pk:Object.fromEntries(MPERKS.map(u=>[u.id,S.pk[u.id]])),best:metresTxt(metres(S.best))}},[+seed,+max,+(process.env.DUST||0),+(process.env.SKILL||.5),+(process.env.OM||0)]);
