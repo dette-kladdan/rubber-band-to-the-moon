@@ -880,7 +880,9 @@ let endT=0;const toShop=()=>{clearTimeout(endT);if(mode=='done'){mode='shop';ui(
 let countFrom=0,countTo=0,countT=9,moneyGap=0,payT=9;
 // Mynten uppe till höger, samma uträkning överallt: i luften och i marken räknas det man har plockat med. Efter landningen räknas resten (moneyGap) upp,
 // så att siffran aldrig sjunker på vägen
-const moneyNow=()=>mode=='mine'||mode=='fly'||mode=='dig'||mode=='moon'?S.money+(run.coins+run.bonus)*STAT.mult():S.money-((mode=='done'||mode=='shop')&&!window.FAST?moneyGap*(1-clamp((payT-FLY)/PAYS,0,1)):mode=='ready'?sackGap*(1-clamp((sackT-LOOTFLY)/(LOOTN*LOOTGAP),0,1)):0);
+// På månen räknas osten man gräver fram direkt, men djupets pengar flyger upp efter rundan, som höjdens på jorden (ägarens önskemål)
+const djupPay=()=>run?.mine?.tj.djup||0;
+const moneyNow=()=>mode=='mine'||mode=='fly'||mode=='dig'||mode=='moon'?S.money+(run.coins+run.bonus-djupPay())*STAT.mult():S.money-((mode=='done'||mode=='shop')&&!window.FAST?moneyGap*(1-clamp((payT-FLY)/PAYS,0,1)):mode=='ready'?sackGap*(1-clamp((sackT-LOOTFLY)/(LOOTN*LOOTGAP),0,1)):0);
 // När summan har räknats upp flyger mynten från den till plånboken uppe till höger, och siffran där stiger medan de landar
 const FLY=.5,PAYS=.6;
 // Samma sak när man tömmer tomtens säck: LOOTN mynt, ett var LOOTGAP sekund, som flyger i LOOTFLY sekunder. sackGap = det som inte har räknats upp än
@@ -1079,7 +1081,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=174,BUILT='23 Dec 2026, 17:32';
+const VERSION=175,BUILT='23 Dec 2026, 18:15';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1960,7 +1962,7 @@ function payRows(M,sum,d){const j=M.tj,n=(k,o)=>j.n[k]+' '+o+(j.n[k]==1?'':'s'),
 function mineEnd(edge){const M=run.mine,was=S.ml||0,ever=S.st.mdeep||0,d=Math.floor(M.deep*100)/100,u=run.peak,mars=run.moon;mode='done';P.burn=false;run.sum=Math.round(run.coins+run.bonus);S.money+=run.sum;S.ml=Math.max(was,d);S.mbest=Math.max(S.mbest||0,mars?0:run.sum);S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);hi('mup',metres(u));hi('top',metres(u));if(edge)inc('mars');const had=news([],waits);hi('mdeep',d);hi('mdm',digM(d));if(d<2)inc('mflop');if(!M.kinds.ost&&!M.top)hi('nocheese',Math.floor(digM(d)));const ny=news(had,waits);inc('ore',run.sum);flown();save();
  $('title').textContent=mars?edge?mars.first?'You made it to Mars!':'Back on Mars!':'So close!':`${digTxt(d)} down`+(ever&&d>ever?', deepest ever!':was&&d>was?', new best!':'');$('sub').hidden=false;const nästa=DEEP.find(m=>!S.hit[m.k]); // nästa milstolpe man inte har nått, samma som "Next stop" vid basen
  $('sub').textContent=mars?edge?(mars.land?landTxt(mars.land)+' ':'')+(mars.first?moonStats():'Rebirth for more crystals, or do it all again.'):'You crashed on Mars. Brake down to a gentle speed to make it count.':(ny.length?'Unlocks at your next rebirth: '+ny.join(', ')+'!':d<25?'Dig deeper to fly higher.':nästa&&nästa!=DEEP.at(-1)?`Something else waits at ${digTxt(nästa.v)}.`:'The core is close. It could blast you all the way to Mars.')+`\nBlasted ${fmt(u)} up!`;
- $('earn').hidden=false;$('dbl').hidden=!run.sum;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=0;
+ $('earn').hidden=false;$('dbl').hidden=!run.sum;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=run.sum-(run.coins+run.bonus-djupPay());
  $('parts').innerHTML=payRows(M,run.sum,d).map(([n,q,v])=>`<div><span>${n}${q?` <small>${q}</small>`:''}</span><b>+${v<1e5?num(v):short(v)}</b></div>`).join('')+(run.dust?`<div><span>To claim</span><b>${tag(run.dust,1)}</b></div>`:'');
  roar(false);if(edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?1300:650)}
 /* Uppdragen på månen: mest gruvan */
