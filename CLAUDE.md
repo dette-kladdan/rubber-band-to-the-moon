@@ -249,7 +249,11 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+- **Bränsledunkarna ska handla om skicklighet, inte tur** (ägaren: man hinner inte reagera om de inte kommer precis ovanför). Mätt: på motornivå 8 till 15 syns en dunk bara 0,6 till 0,8 sekunder innan man är förbi den, och en bot som alltid styr rätt efter 0,25 sekunder tar ändå bara 54 till 61 %. Förslag, inte godkänt än:
+  - **Pilen kommer tidigare**, ungefär 1,2 sekunder innan dunken syns i stället för 0,55 (`TIPS`).
+  - **Dunkarna läggs där man hinner nå dem.** När en dunk läggs ut räknas det ut hur långt i sidled man hinner med sin fart och sina vingar, och minst en i varje grupp hamnar inom räckhåll men sällan rakt fram.
+  - **Färre dunkar**, så att bränslet i snitt blir ungefär som i dag. Ägaren har tidigare sagt att man får för mycket bränsle av dem.
+  - Mål: en bra spelare tar 85 till 90 %, och den som flyger rakt fram tar få. Mät med samma bot, och kör balansbottarna före och efter.
 
 ## Idélistan: kanske senare
 
