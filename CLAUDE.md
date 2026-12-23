@@ -302,6 +302,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Månen:
 - **Helt tomt de första 20 metrarna** på månen, varken stenar eller ost (ägarens beslut, "kanske 20 meter, eller någonting"). I dag börjar blocken vid 5 m (`mineRow`). Att lösa då: de första grävningarna når bara några meter och tjänar då bara på djupet, så kolla att första Rebirth fortfarande tar runt 40 minuter och justera djupets betalning eller de första priserna om det drar iväg.
+- **Visa var pengarna kom ifrån efter en runda** (månens resultatsida). I dag står bara summan och antal Rocks. Raderna, med antal och belopp: Depth (meter), Cheese (antal block), Rocks (antal), Pet mole (antal block han hämtade), bonusen vid kärnan, och sist Total. Rader som gav noll visas inte. Dynamite räknas in i ost och stenar. Beloppen ska gå ihop med summan även efter avrundning. Att lösa då: allt läggs i dag i `run.coins`, så det måste räknas var för sig i `mineDig` (djupet) och `mineBreak` (ost, sten, mullvad), och `mineEnd` skriver `#parts`. Ändra inte jordens resultatsida.
 
 ## Idélistan: kanske senare
 
