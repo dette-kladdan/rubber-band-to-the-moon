@@ -403,6 +403,7 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 - **Butiken för Galaxy Jewels**: quests betalar i Galaxy Jewels sedan version 183 (`S.jewels`), men de köper ingenting än. Tanken är kosmetiska och skojiga saker som följer med mellan planeterna och aldrig rör balansen, till exempel gummiband, kläder till mullvaden, ljud. Inget är bestämt.
 - **Huset som egen bas** (ägarens idé, det juvelerna kan gå till): huset följer med till varje planet och ska se likadant ut överallt (i dag är det mindre på månen, och står i en glaskupol). Med Galaxy Jewels bygger man det större och köper saker till det. Man ska kunna gå in i huset och inreda och pilla med saker, lite som i Toca Boca. Ett lugnt ställe mellan rundorna som inte rör balansen.
+- **Tomten med från början** (ägarens idé, hör ihop med huset ovan): tomten finns på gården från första starten men samlar inga pengar förrän man köper hans Rebirth-uppgradering, som i dag. Han bor först i ett litet tält av träpinnar. Med Galaxy Jewels uppgraderar man hans boende steg för steg, så att han blir gladare. Rör inte balansen. Att stämma av: är det röda huset sista steget för tomten, och är det samma hus som man kan gå in i? På månen bor han redan i stugan i kupolen. Syns på jorden, så varna innan det byggs.
 
 ## Öppna frågor inför släpp
 
