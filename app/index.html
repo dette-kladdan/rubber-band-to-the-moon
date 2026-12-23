@@ -75,7 +75,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 #ad,#dev{position:fixed;inset:0;z-index:5;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(20px + var(--st)) 20px calc(20px + var(--sb));text-align:center}#ad h2,#dev h2{margin:0;font-size:32px}#ad p{margin:0}
 #adx{min-width:120px;margin-top:20px;border-radius:18px;background:var(--sun);color:var(--ink)}#adx[disabled]{opacity:.6}
 #dev{justify-content:flex-start;overflow-y:auto;align-items:stretch}#dev>*{flex:none;width:100%;max-width:420px;margin-inline:auto}#dev button,#dev select{background:#fff;color:var(--ink);border:0;border-radius:12px;min-height:44px;font:800 16px Nunito,sans-serif;padding:0 12px}#devp{margin:0;padding:12px;border-radius:12px;background:#ffffff1c;font:700 16px/1.35 Nunito,sans-serif}#dev hr{border:0;border-top:2px solid #ffffff2e;margin:4px auto}#dev [data-dev=keep]{background:#2f8f5b;color:#fff}#dev h3{margin:8px auto 0}#dev h3+p{margin:0 auto;font:700 15px/1.35 Nunito,sans-serif}#slots,#bots{display:grid;gap:8px}#slots button,#bots button{width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:8px 14px}#slots b,#bots b{font:400 18px/1.2 "Lilita One",sans-serif}#slots span,#bots span{font-size:14px}#bots .grp{background:#bfe3f2}#slots .ask,#bots .ask{background:var(--gold,#ffc933)}#dev [data-dev=wipe]{background:var(--red);color:#fff}
-#rocket{position:fixed;left:calc(50% - 39px);bottom:calc(38px + var(--sb));width:78px;height:78px;border-radius:50%;background:var(--red);box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6;display:grid;place-items:center;padding:0;touch-action:none;animation:rk 1s infinite}#rocket:active{transform:translateY(3px)}@keyframes rk{50%{box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6,0 0 0 12px #ffc93377}}@media(prefers-reduced-motion:reduce){#rocket{animation:none}}
+#rocket{position:fixed;left:calc(50% - 39px);bottom:calc(38px + var(--sb));width:78px;height:78px;border-radius:50%;background:var(--red);box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6;display:grid;place-items:center;padding:0;touch-action:none;animation:rk 1s infinite}#rocket:active{transform:translateY(3px)}#rockn{position:absolute;right:-6px;top:-6px;min-width:28px;height:28px;line-height:28px;border-radius:14px;background:#23233f;color:#fff;font:400 17px/28px 'Lilita One',sans-serif;text-align:center}#rockn:empty{display:none}@keyframes rk{50%{box-shadow:0 5px 0 #8d1f19,0 0 0 4px #fffdf6,0 0 0 12px #ffc93377}}@media(prefers-reduced-motion:reduce){#rocket{animation:none}}
 #set{position:fixed;inset:0;z-index:4;background:#23233f99;display:grid;place-items:center;padding:20px}#set>div{width:100%;max-width:340px;background:var(--paper);border-radius:26px;padding:20px 18px;display:grid;gap:10px}#set h2{margin:0 0 4px;font-size:28px;line-height:1.05;text-align:center}
 #set [role=switch]{display:flex;justify-content:space-between;align-items:center;background:#dff1f3;border-radius:16px;padding:0 14px;height:56px;font-size:19px}#set i{width:56px;height:32px;border-radius:16px;background:#b9b6aa;position:relative}#set i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}#set [aria-checked=true] i{background:#57a35a}#set [aria-checked=true] i::after{left:28px}
 #set-t{margin:2px 0 0;padding:12px 14px;background:#dff1f3;border-radius:16px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font:800 16px/1.25 Nunito,sans-serif}#set-t dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
@@ -116,7 +116,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <div id="acts"><button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M14 3L6 11L14 19" fill="none" stroke="#23233f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="go">Launch again!</button><button id="dbl">Double it<small>Watch an ad</small></button><div id="down" hidden><button></button></div></div>
 <div id="tabs"><button id="tab-up"></button><button id="tab-rb"></button><button id="tab-qu"></button><button id="tab-ms"></button><button id="tab-ac"></button><div class="soon" id="tab-soon"><b>???</b><span>More menus open after your first rebirth.</span></div></div>
 <div id="shop" class="pane grid"></div><div id="reb" class="pane grid" hidden></div><div id="quests" class="pane list" hidden></div><div id="miles" class="pane list" hidden></div><div id="ach" class="pane list" hidden></div></div>
-<button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg></button>
+<button id="rocket" hidden aria-label="Fire booster rocket"><svg width="40" height="44" viewBox="-20 -22 40 44"><path d="M-6 9L-14 17L-6 15ZM6 9L14 17L6 15Z" fill="#23233f"/><path d="M0 -21C9 -12 9 2 6 13H-6C-9 2 -9 -12 0 -21Z" fill="#fffdf6"/><circle cy="-4" r="3.6" fill="#3f7fd9"/><path d="M-4 14H4L0 22Z" fill="#ffc933"/></svg><i id="rockn"></i></button>
 <div id="set" hidden role="dialog" aria-modal="true" aria-label="Settings"><div><h2>Settings</h2><button id="set-fx" role="switch">Sound effects<i></i></button><button id="set-mu" role="switch">Music<i></i></button><dl id="set-t"></dl><button id="set-up" hidden></button><button id="set-ok">Done</button><p id="ver"></p></div></div>
 <button id="gnome" hidden aria-label="Collect coins from the gnome"></button>
 <div id="rate" hidden role="dialog" aria-modal="true" aria-labelledby="rate-h"><div><button id="rate-no" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14" stroke="#6b6978" stroke-width="3.4" stroke-linecap="round"/></svg></button><svg id="stars" width="200" height="40" viewBox="-23 -23 230 46" aria-hidden="true"><defs><path id="star" d="M0 -20L5.9 -8.1L19 -6.2L9.5 3.1L11.8 16.2L0 10L-11.8 16.2L-9.5 3.1L-19 -6.2L-5.9 -8.1Z"/></defs><g fill="#ffc933" stroke="#e79a16" stroke-width="3" stroke-linejoin="round"><use href="#star" x="0"/><use href="#star" x="46"/><use href="#star" x="92"/><use href="#star" x="138"/><use href="#star" x="184"/></g></svg><h2 id="rate-h">Your first rebirth!</h2><p id="rate-p"></p><button id="rate-yes">Rate on Google Play</button></div></div>
@@ -639,7 +639,7 @@ function launch(){const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp
  beep(180,620,.18,'triangle',.25);snap=1;mode='fly';S.runs++;inc('runs');if(new Date().getHours()==3)inc('night');
  run.rocket=boostNow();run.spare=pk('spare');run.shield=pk('shield');run.wind=pk('wind');pet.t=petGap(pk('pet'));if(devU){P.boost=devU;run.bv=Math.max(60,devU*.45);run.boosted=true;say('Dev jump!',0,8,'#ffc933')}ui()}
 // Extraraketen: en gång per flygning, när som helst i luften, även i fallet
-function fire(){if(mode!='fly'||!run.rocket||P.boost||paused())return false;const h=run.rocket;run.rocket=run.spare-->0?boostNow()*.35:0;inc('rocket');run.boosted=true;P.boost=Math.max(P.y,P.fling)+h;P.fling=0;run.bv=Math.max(60,h*.45);P.fall=0;P.vy=run.bv;P.spin=0;shake=Math.max(shake,.6);puff(P.x,P.y-1.4,26,'#fff',9);puff(P.x,P.y-1.4,18,'#ffc933',11);say('Second launch!',P.x,P.y+3,'#ffc933');beep(140,900,.45,'sawtooth',.14);beep(180,620,.18,'triangle',.25);ui();return true}
+function fire(){if(mode!='fly'||!run.rocket||P.boost||run.again||paused())return false;const h=run.rocket;run.rocket=run.spare-->0?boostNow()*.35:0;inc('rocket');run.boosted=true;P.boost=Math.max(P.y,P.fling)+h;P.fling=0;run.bv=Math.max(60,h*.45);P.fall=0;P.vy=run.bv;P.spin=0;shake=Math.max(shake,.6);puff(P.x,P.y-1.4,26,'#fff',9);puff(P.x,P.y-1.4,18,'#ffc933',11);say('Second launch!',P.x,P.y+3,'#ffc933');beep(140,900,.45,'sawtooth',.14);beep(180,620,.18,'triangle',.25);ui();return true}
 let streak=0,devU=0,devSpeed=1;
 
 const turn=(a,b,t)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*t};
@@ -663,7 +663,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(toasts.length&&(toastT+=dt)>(toasts.length>1?.8:2.2)){toasts.shift();toastT=0}
  if(mode=='moon')return moonStep(dt);
  if(mode!='fly')return;
- run.t+=dt;
+ run.t+=dt;if(run.again&&run.t>=run.again){run.again=0;ui()} // nästa raket går att skjuta först en stund efter den förra
  const alt=clamp(P.y/SPACE,0,1),plunge=P.vy<0&&!P.burn&&run.peak-(P.y-REST)>6,g=plunge?(16+11*(P.fall+=dt))*(1+Math.max(0,run.peak-2000)/2500):14*(1-.72*alt)*(1-airy(S.lv.light)),steer=STAT.steer(S.lv.wing),hold=inp.down||K.up;
  let want=0;if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)*AIMX/2.2-P.vx*.09,-1,1);
  P.vx+=want*steer*dt;P.vx*=Math.exp(-dt*1.7);
@@ -689,7 +689,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
   const g=P.vy>0&&!P.fling&&!P.boost?gust(P.y):0;if(g){P.vx+=g*15*dt;if(!calm)shake=Math.max(shake,Math.abs(g)*.22);if(Math.random()<Math.abs(g)*dt*40)bits.push({x:P.x-Math.sign(g)*1,y:P.y+rnd(-1,1),vx:g*rnd(8,16),vy:P.vy*.6,t:0,l:rnd(.2,.45),r:rnd(.08,.2),col:Math.random()<.5?'#ff9fd6':'#ffe08a'})}}
  // Slangbellans kast: fort i början och mjukt över i vanlig flygning. Hinder studsar av, men mynten kan man ta
  if(P.fling){if(P.y<P.fling-.5){P.vy=run.flv+1.4*(P.fling-P.y);P.safe=Math.max(P.safe,.3);const k=clamp(P.vy/300,.2,1);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.5,.5),y:P.y-1-rnd(0,P.vy*dt),vx:rnd(-1.5,1.5),vy:P.vy*.25,t:0,l:.25+k*.35,r:rnd(.15,.3)+k*.25,col:i?'#fff':'#ffc933'})}else{P.fling=0;P.vy=run.flv;if(run.fl0>25)say('Slingshot: '+fmt(P.y-REST)+'!',P.x,P.y+3,'#ffc933')}}
- if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);if(run.rocket)ui();puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
+ if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);if(run.rocket)run.again=run.t+.4;puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
  P.x+=P.vx*dt;P.y+=P.vy*dt;if(fri&&cam<MARKY&&Math.abs(P.x)>R-3)P.vx-=(P.x-Math.sign(P.x)*(R-3))*dt*9; // nära marken: en mjuk knuff tillbaka mot gården
  if(!fri&&Math.abs(P.x)>R-SIDE){P.x=Math.sign(P.x)*(R-SIDE);P.vx*=-.4}
  P.safe-=dt;P.a=stage()?turn(P.a,P.vy<-1&&!P.burn?Math.atan2(P.vx,P.vy):clamp(P.vx*.06,-.7,.7),1-Math.exp(-dt*7)):P.a+P.spin*dt;
@@ -734,7 +734,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
  // I sidled följer kameran först när farkosten lämnar mitten av skärmen
  // Utan väggar hinner kameran ikapp mjukt: håller man tummen åt sidan ligger farkosten kvar vid tummen medan världen rullar förbi
  camX=fri?clamp(lerp(camX,P.x,1-Math.exp(-dt*CAMFRI)),P.x-V+SIDE,P.x+V-SIDE):camAt(P.x);hemat();fill();
- if(P.vy>0&&P.y-REST>=GOAL)moonStart();
+ if(P.vy>0&&P.y-REST>=NEAR)moonStart();
  else if(P.y<.6&&P.vy<0){const f=clamp(-P.vy/60,.15,1);P.y=.6;hi('crash',Math.round(-P.vy));if(Math.abs(P.x)<1.2&&metres(run.peak)>100)inc('home');run.hot=P.heat;run.fell=metres(Math.max(0,(run.fs||0)-REST));run.pit=pitFor(-P.vy);run.slam=run.pit?clamp((-P.vy-60)/500,.1,1):0;run.it=time;P.vy=0;P.burn=false;shake=f>.4?f*1.6:0;puff(P.x,.6,10+f*40,'#d9c48f',5+f*12);beep(150-f*60,35,.15+f*.5,'sine',.3);roar(false);
   if(run.pit){run.dug=pitMetres(run.pit);run.oldDeep=S.st.deep||0;hi('deep',Math.round(run.dug))}
   if(run.pit&&!window.FAST){mode='dig';run.rocket=0;digT=0;digN=0;digS=0;slam();P.boom=false;P.safe=0;P.a=Math.PI;ui()}else touchdown(f)}}
@@ -767,8 +767,8 @@ function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true
  const had=news([],waits);S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);const ny=news(had,waits);
  if(!run.boosted){if(m<.2)inc('flop');if(!S.lv.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');hi('top',m);for(const x of MARKS)if(x.u<=u)count('past_'+x.k,1);flown();save();
- const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=edge?(run.moon?.first?'You made it to the Moon!':'Back on the Moon!'):fmt(u)+(ever?', highest ever!':rec?', new best!':'');
- $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');if(edge){$('sub').textContent=(run.moon?.land?landTxt(run.moon.land)+' ':'')+(run.moon?.first?moonStats():'Rebirth for more stardust, or fly here again.');$('sub').hidden=false}if(ny.length&&!run.moon?.first){$('sub').textContent='Unlocks at your next rebirth: '+ny.join(', ')+'!';$('sub').hidden=false}$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=run.sum-Math.round((run.coins+run.bonus)*mult);
+ const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=run.moon&&!edge?'So close!':edge?(run.moon?.first?'You made it to the Moon!':'Back on the Moon!'):fmt(u)+(ever?', highest ever!':rec?', new best!':'');
+ $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');if(run.moon&&!edge){$('sub').textContent='You crashed on the Moon. Brake down to a gentle speed to make it count.';$('sub').hidden=false}else if(edge){$('sub').textContent=(run.moon?.land?landTxt(run.moon.land)+' ':'')+(run.moon?.first?moonStats():'Rebirth for more stardust, or fly here again.');$('sub').hidden=false}if(ny.length&&!run.moon){$('sub').textContent='Unlocks at your next rebirth: '+ny.join(', ')+'!';$('sub').hidden=false}$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=run.sum-Math.round((run.coins+run.bonus)*mult);
  $('parts').innerHTML=[['Height',short(base)],['Collected',short(Math.round(run.coins))],['Bonus',short(run.bonus)],...(mult>1?[['Coin boost','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
  roar(false);if(rec||edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));
  clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?sceneOn()?(CUT+sceneLen())*1000:1300+(run.hot||0)*1200:650)}
@@ -816,7 +816,7 @@ function closePage(){if(paged)save();paged=false;sure=0;reborn='';if(mode=='shop
 addEventListener('popstate',()=>{if(paged)closePage()});
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>S.reb?AWARDS.filter(ready).length:0;
-function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('rebs').textContent=S.reb&&mode=='ready'?'Rebirths: '+S.reb:'';$('money').textContent=num(moneyNow());
+function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost&&!run.again);$('rockn').textContent=run?.spare>0?1+run.spare:'';$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('rebs').textContent=S.reb&&mode=='ready'?'Rebirths: '+S.reb:'';$('money').textContent=num(moneyNow());
  $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Land on the Moon again');
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr||canReb()?' <em class="bang">!</em>':'');
  if(!shop||paged)dropPay();if(!shop)return;
@@ -956,7 +956,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=147,BUILT='23 Dec 2026, 03:24';
+const VERSION=148,BUILT='23 Dec 2026, 03:39';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -964,7 +964,8 @@ function settings(open,again){if(open&&!again)checkVersion();$('set').hidden=!op
 $('gear').onclick=()=>{audio();settings(true)};
 $('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('set')&&!devSpot(e))settings(false);return}if(b.id=='set-ok')return settings(false);if(b.id=='set-up'){save();location.reload();return}
  if(b.id=='set-fx')S.mute=!S.mute;else S.nomus=!S.nomus;save();audio();settings(true,1);b.focus();if(b.id=='set-fx')beep(500,900,.15,'triangle',.2)};
-$('rocket').onpointerdown=e=>{e.preventDefault();audio();fire()};$('rocket').onclick=()=>{fire()};
+$('rocket').onpointerdown=e=>{e.preventDefault();audio();fire()};// Klicket kommer när man släpper. Med finger eller mus har trycket redan skjutit, så bara tangentbordet (detail 0) får skjuta här
+$('rocket').onclick=e=>{if(!e.detail)fire()};
 // Farkosten siktar mot tummens läge i sidled
 const wx=e=>(e.clientX/scale-W/2)/PX;
 cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;else if(mode=='moon'&&run.moon.land?.t>2.2)moonDone();else if(mode=='done'&&sceneOn()&&time-run.ct>CUT+.5)toShop();try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
@@ -1557,8 +1558,8 @@ requestAnimationFrame(frame);
 /* ---------- Månen: målet för hela resan, ett eget litet landningsspel (ägarens idé) ----------
    moonStart() tar över när man når GOAL: hela vyn vrids ett halvt varv, så att månen som låg rakt fram hamnar under skeppet.
    Sedan flyger man själv ner med samma kontroller som vanligt (håll = bromsa med motorn, tummen styr) och ska sätta sig mjukt, helst på plattan.
-   P.y och cam räknas här från månens yta. Hur det än går har man nått månen: en krasch ger bara ingen bonus */
-const MOONH=230,MOONG=4,MOONT=13,SOFT=6,BUMPY=12,FLIP=1.9,FOOT=1.75,PADR=3.4,MOONFUEL=14,MOONPAY=[0,.15,.4],PADPAY=.25;
+   P.y och cam räknas här från månens yta. Bara en riktig landning räknas (ägarens beslut): efter en krasch står rekordet strax under månen, och man får försöka igen */
+const MOONH=230,MOONG=4,MOONT=13,SOFT=6,BUMPY=12,FLIP=1.9,FOOT=1.75,PADR=3.4,MOONFUEL=14,MOONPAY=[0,.15,.4],PADPAY=.25,NEAR=GOAL-4;
 // Månklotet på himlen: växer hela vägen dit. e = hur långt ner på skärmen kanten når, r = radien
 const ballAt=u=>{const q=clamp((u-2900)/1092,0,1);return {e:H*(.13+.17*q*q),r:13+607*q**5,x:(1-q)*W*.2}};
 function ball(x,y,r,up){c.save();c.translate(x,y);if(up)c.rotate(Math.PI);if(r<300){c.globalAlpha=.14;E(0,0,r*1.25,r*1.25,'#fffbe8');c.globalAlpha=1}E(0,0,r,r,'#c0bdcc');c.beginPath();c.arc(0,0,r,0,7);c.clip();
@@ -1566,15 +1567,17 @@ function ball(x,y,r,up){c.save();c.translate(x,y);if(up)c.rotate(Math.PI);if(r<3
  const s=Math.min(1.6,r/100),w=Math.min(1,520/r);for(let i=0;i<26;i++){const a=-Math.PI/2+(hash(i+3)-.5)*Math.PI*1.5*w,d=r-(.08+hash(i+17)*.8)*Math.min(r*1.1,420),q=(5+hash(i+8)*15)*s;c.save();c.translate(Math.cos(a)*d,Math.sin(a)*d);E(0,0,q*1.25,q*.8,i%4?'#aaa7b8':'#b3b0c0');E(q*.1,q*.12,q*.95,q*.55,'#9794a7');c.restore()}
  c.restore()}
 function moonAhead(){if(cam<2900||cam>4100||run.moon)return;const b=ballAt(cam);c.globalAlpha=clamp((cam-2900)/80,0,1);ball(W/2+b.x-parX()*b.x/W*4,b.e-b.r,b.r,true);c.globalAlpha=1}
-function moonStart(){const s=P.y-cam,hu=H/PX,rel=P.x-camX;run.peak=GOAL;run.rocket=0;P.boost=P.fling=P.heat=P.tb=P.fall=P.thick=P.spin=0;P.burn=false;P.thr=0;
+// Landningen är godkänd: nu är man framme, och milstolpen räknas
+function madeIt(){run.peak=GOAL;while(marks<MARKS.length){const m=MARKS[marks++];if(!S.hit[m.k]){S.hit[m.k]=1;run.dust+=m.d;run.news.push(m.k);toasts=[m];toastT=0}}}
+function moonStart(){const s=P.y-cam,hu=H/PX,rel=P.x-camX;run.peak=NEAR;run.rocket=0;P.boost=P.fling=P.heat=P.tb=P.fall=P.thick=P.spin=0;P.burn=false;P.thr=0;
  run.moon={t:0,v:clamp(P.vy*.4,9,18),cam0:cam,fx:farX(),b:ballAt(cam),pad:rnd(.25,1)*(R-7)*(Math.random()<.5?-1:1),land:null,hop:0,first:!S.st.end};
- if(window.FAST&&!window.MOONTEST){run.bonus+=Math.round(heightPay(GOAL)*MOONPAY[1]);return end(true)}
+ if(window.FAST&&!window.MOONTEST){run.bonus+=Math.round(heightPay(GOAL)*MOONPAY[1]);madeIt();return end(true)}
  mode='moon';P.x=clamp(-rel/(1-(R-V)/(R-SIDE)),SIDE-R,R-SIDE);camX=camAt(P.x);skift=0;P.vx*=-.5;P.a=-Math.PI;P.y=MOONH;cam=P.y-(hu-s);P.fuel=STAT.fuel(S.lv.tank);run.fuelAt=-9;items=[];bits=[];texts=[];
  for(let y=36;y<MOONH-55;y+=12){const x=rnd(-R+4,R-4);if(y%24)coins(y,0);else for(let i=0;i<2;i++)bit('mrock',kant(x+i*rnd(12,20)-10),y+rnd(-3,3),{vx:rnd(.4,2)*(i?1:-1),w:rnd(-1,1)});if(Math.random()<.35)coins(y+5,0)}
  for(const i of items)if(i.k=='coin')i.val*=1+(GOAL/250|0);
  beep(420,70,1.5,'sine',.2);beep(90,160,1.6,'triangle',.12);ui()}
 function moonStep(dt){const M=run.moon,hu=H/PX;M.t+=dt;
- if(M.land){const l=M.land;l.t+=dt;P.burn=false;if(l.t>.9&&!l.flag){l.flag=1;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.28,'triangle',.18),i*130));if(!calm)for(let i=0;i<70;i++)bits.push({x:camX+rnd(-V,V),y:cam+hu+rnd(0,9),vx:rnd(-1,1),vy:-rnd(4,9),t:0,l:rnd(2.5,4),r:rnd(.12,.24),col:['#ffc933','#e8473d','#8fe8ff','#7ed862','#ff9fd6'][i%5]})}if(l.t>6)moonDone();return}
+ if(M.land){const l=M.land;l.t+=dt;P.burn=false;if(l.t>.9&&!l.flag&&l.g){l.flag=1;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.28,'triangle',.18),i*130));if(!calm)for(let i=0;i<70;i++)bits.push({x:camX+rnd(-V,V),y:cam+hu+rnd(0,9),vx:rnd(-1,1),vy:-rnd(4,9),t:0,l:rnd(2.5,4),r:rnd(.12,.24),col:['#ffc933','#e8473d','#8fe8ff','#7ed862','#ff9fd6'][i%5]})}if(l.t>6)moonDone();return}
  const f=calm?1:smooth(M.t/FLIP),fly=f>=1,K=inp.keys,hold=fly&&(inp.down||K.up),full=STAT.fuel(S.lv.tank);
  if(fly&&!M.told){M.told=1;say('Land gently! Hold to brake',P.x,P.y-7,'#ffc933',-7)}
  let want=0;if(fly){if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)*AIMX/2.2-P.vx*.09,-1,1)}
@@ -1590,11 +1593,11 @@ function moonStep(dt){const M=run.moon,hu=H/PX;M.t+=dt;
  if(P.y<=FOOT&&P.vy<0){const v=-P.vy,h=Math.max(v,M.hop);P.y=FOOT;for(let i=0;i<14+v*2;i++){const d=Math.random()<.5?-1:1;bits.push({x:P.x+d*rnd(0,1.4),y:.3,vx:d*rnd(2,6+v),vy:rnd(.5,2+v*.35),g:4,t:0,l:rnd(.8,1.8),r:rnd(.18,.5),col:i%3?'#d5d3dc':'#a9a6b6'})}
   // Halvhårt: en studs i den svaga dragningskraften, sedan står man
   if(v>SOFT&&v<=BUMPY&&!M.hop){M.hop=v;P.vy=v*.35;shake=.6;beep(120,50,.25,'sine',.25);return}
-  const g=h<=SOFT?2:h<=BUMPY?1:0,on=Math.abs(P.x-M.pad)<PADR,pay=Math.round(heightPay(GOAL)*(MOONPAY[g]+(on&&g?PADPAY:0)));run.bonus+=pay;P.vy=P.vx=0;P.a=0;P.burn=false;roar(false);if(g==2)inc('softland');
+  const g=h<=SOFT?2:h<=BUMPY?1:0,on=Math.abs(P.x-M.pad)<PADR,pay=Math.round(heightPay(GOAL)*(MOONPAY[g]+(on&&g?PADPAY:0)));run.bonus+=pay;P.vy=P.vx=0;P.a=0;P.burn=false;roar(false);if(g)madeIt();if(g==2)inc('softland');
   if(!g){boom(.55);shake=1.5;beep(90,30,.7,'sawtooth',.2)}else beep(90,45,.3,'sine',.25);
   M.land={t:0,g,on,pay,x:clamp(P.x+(P.x>0?-3.4:3.4),SIDE-R,R-SIDE)};items=[];texts=[];ui()}}
-function moonDone(){if(mode=='moon'&&run.moon.land)end(true)}
-const landTxt=l=>(l.g==2?'Soft landing':l.g?'Bumpy landing':'Crash landing')+(l.on&&l.g?', right on the pad!':l.g?'!':'. It still counts!');
+function moonDone(){if(mode=='moon'&&run.moon.land)end(run.moon.land.g>0)}
+const landTxt=l=>(l.g==2?'Soft landing':l.g?'Bumpy landing':'Crash landing')+(l.on&&l.g?', right on the pad!':l.g?'!':'!');
 // Marken: grus, kratrar och stenar, plattan med blinkande lampor och ett sken som syns långt uppifrån
 function moonGround(){const M=run.moon,top=H+cam*PX;
  peaks('#8f8ca0','#7f7c92','#a5a2b4',7,120,170,.12,23);peaks('#a5a2b4','#918ea3','#bdbac8',6,70,120,.4,57);
@@ -1604,7 +1607,7 @@ function moonGround(){const M=run.moon,top=H+cam*PX;
   for(let i=0;i<16;i++){const x=(hash(i+320)-.5)*w*1.8,q=4+hash(i+350)*9;if(Math.abs(x/PX-M.pad)<5)continue;Q('#a9a6b6',[x-q,2],[x-q*.6,-q*.9],[x+q*.4,-q],[x+q,2]);Q('#8f8ca0',[x+q*.1,2],[x+q*.4,-q],[x+q,2])}});
  at(M.pad>0?-11:11,1.35,()=>ART.lander({t:time,hue:0}));
  at(M.pad,0,()=>{const w=PADR*PX;B('#4a4658',-w-6,-3,w*2+12,12,4);B('#ffc933',-w,-3,w*2,5,2);for(let i=-3;i<3;i++)Q('#23233f',[i*w/3+4,-3],[i*w/3+13,-3],[i*w/3+8,2],[i*w/3-1,2]);for(const d of [-1,1]){L('#4a4658',3,[d*(w+2),0],[d*(w+2),-15]);const on=calm||(time*2.2|0)%2;if(on){c.globalAlpha=.35;E(d*(w+2),-18,11,11,'#e8473d');c.globalAlpha=1}E(d*(w+2),-18,4.5,4.5,on?'#ff8a7a':'#a83a34')}})}
-function moonFlag(l){if(l.t<.9)return;const q=out((l.t-.9)/.8);at(l.x,0,()=>{L('#fff',3.5,[0,2],[0,-74]);const y=-26-46*q,s=calm?0:Math.sin(time*3)*2;Q('#e8473d',[1,y],[44,y+s],[44,y+28+s],[1,y+28]);c.save();c.translate(22,y+14+s*.5);L('#ffc933',3.4,[0,9],[0,1]);L('#ffc933',3.4,[0,1],[-7,-8]);L('#ffc933',3.4,[0,1],[7,-8]);L('#fff',1.8,[-7,-8],[0,-3],[7,-8]);c.restore()});
+function moonFlag(l){if(l.t<.9)return;if(!l.g){at(P.x,1.4,()=>ART.astro({t:time*.4}));return}const q=out((l.t-.9)/.8);at(l.x,0,()=>{L('#fff',3.5,[0,2],[0,-74]);const y=-26-46*q,s=calm?0:Math.sin(time*3)*2;Q('#e8473d',[1,y],[44,y+s],[44,y+28+s],[1,y+28]);c.save();c.translate(22,y+14+s*.5);L('#ffc933',3.4,[0,9],[0,1]);L('#ffc933',3.4,[0,1],[-7,-8]);L('#ffc933',3.4,[0,1],[7,-8]);L('#fff',1.8,[-7,-8],[0,-3],[7,-8]);c.restore()});
  at(l.x-1.3,1.4+(calm?0:Math.abs(Math.sin(l.t*2.6))*1.1),()=>ART.astro({t:time}))}
 function moonDraw(){const M=run.moon,f=calm?1:smooth(M.t/FLIP),gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgb(9,7,28)');gr.addColorStop(1,'rgb(34,26,74)');c.fillStyle=gr;c.fillRect(-9,-9,W+18,H+18);
  c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=.35+hash(i+9)*.65;const s=1+hash(i+5)*1.8;c.fillRect(wrap(hash(i)*W-M.fx*s*2,W),wrap(hash(i+31)*H+(M.cam0-(MOONH-P.y)*.25*f)*(s*s),H),s,s)}c.globalAlpha=1;
@@ -1621,9 +1624,9 @@ function moonDraw(){const M=run.moon,f=calm?1:smooth(M.t/FLIP),gr=c.createLinear
   B('#3f8f3a',x0,y+8,172*SOFT/20,8,[4,0,0,4]);B('#b98a1a',x0+172*SOFT/20,y+8,172*(BUMPY-SOFT)/20,8);B('#a83a34',x0+172*BUMPY/20,y+8,172*(20-BUMPY)/20,8,[0,4,4,0]);const X=x0+172*clamp(v/20,0,1);B('#fff',X-3,y+4,6,16,3);
   c.textAlign='center';c.font='400 17px "Lilita One",sans-serif';c.fillStyle=col;c.fillText(v<=SOFT?'Good landing speed':v<=BUMPY?'A bit fast':'Too fast, brake!',W/2,y-7)}fuelGauge();
   const px=W/2+(M.pad-camX)*PX;if(px<30||px>W-30){const d=px<30?-1:1,X=d<0?30:W-30,Y=H*.55;E(X,Y,20,20,'#ffc933');Q('#23233f',[X+d*11,Y],[X-d*6,Y-10],[X-d*6,Y+10]);c.textAlign='center';skriv('PAD',X,Y+32,15,'#ffc933')}}
- if(M.land&&mode=='moon'){const l=M.land;if(l.t>.9){const z=calm?1:Math.min(1,.5+(l.t-.9)*2.4);skriv(M.first?'You made it to':'Back on',W/2,H*.27,30*z,'#fff');skriv('the Moon!',W/2,H*.27+46,52*z,'#ffc933')}
-  if(l.t>1.7){skriv(landTxt(l),W/2,H*.27+92,20,l.g==2?'#7ed862':l.g?'#ffe08a':'#ff8a7a');if(l.pay)skriv('Landing bonus +'+num(l.pay),W/2,H*.27+119,18,'#fff')}
-  if(l.t>2.5&&M.first)skriv(moonStats(),W/2,H*.27+146,16,'#8fe8ff')}
+ if(M.land&&mode=='moon'){const l=M.land;if(l.t>.9){const z=calm?1:Math.min(1,.5+(l.t-.9)*2.4);skriv(!l.g?'You crashed on':M.first?'You made it to':'Back on',W/2,H*.27,30*z,'#fff');skriv('the Moon!',W/2,H*.27+46,52*z,l.g?'#ffc933':'#ff8a7a')}
+  if(l.t>1.7){skriv(l.g?landTxt(l):'Land gently to make it count',W/2,H*.27+92,20,l.g==2?'#7ed862':'#ffe08a');if(l.pay)skriv('Landing bonus +'+num(l.pay),W/2,H*.27+119,18,'#fff')}
+  if(l.t>2.5&&M.first&&l.g)skriv(moonStats(),W/2,H*.27+146,16,'#8fe8ff')}
  for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);skriv(x.s,clamp(W/2+(x.x-camX)*PX,60+x.s.length*4,W-60-x.s.length*4),H-(x.y-cam)*PX,24,x.col)}c.globalAlpha=1;if(!M.land)toast()}
 const moonStats=()=>`${num(S.runs)} flights, ${num(S.reb)} rebirth${S.reb==1?'':'s'}, ${span(S.played||S.time)}`;
 /* ---------- Startskärmen ---------- */
