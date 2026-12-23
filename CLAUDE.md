@@ -301,7 +301,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
 Månen:
-- **Inga stenar alls förrän ungefär 20 meter ner** (ägaren: "kanske 20 meter, eller någonting"). I dag börjar blocken vid 5 m (`mineRow`). Att lösa då: de första grävningarna når bara några meter, så gäller det även osten ger de mindre att köpa för och första Rebirth kan ta längre tid. Fråga ägaren om osten ska vara kvar där uppe eller om det ska vara helt tomt.
+- **Helt tomt de första 20 metrarna** på månen, varken stenar eller ost (ägarens beslut, "kanske 20 meter, eller någonting"). I dag börjar blocken vid 5 m (`mineRow`). Att lösa då: de första grävningarna når bara några meter och tjänar då bara på djupet, så kolla att första Rebirth fortfarande tar runt 40 minuter och justera djupets betalning eller de första priserna om det drar iväg.
 
 ## Idélistan: kanske senare
 
