@@ -1,5 +1,6 @@
 // En panel med påhittade spelare. node tools/bot-panel.js <index> <frö> <minuter> skriver JSON.
 // Med SPARA=1 följer sparfiler med: efter varje Rebirth (stoftet inte utplacerat) och före flygningen som når månen. tools/bot-saves.js lägger dem i fuskmenyn.
+// OM och VINST byter ut om och vinst: OM=0 VINST=1 gör Rebirth så fort det går.
 // Leda är en modell, inte en känsla: mätaren stiger en minut per spelad minut och sjunker när något nytt händer (FUN).
 const {chromium}=require('playwright');
 // sikt = spridning i mätaren, sk = hur ofta hinder ses i tid, dag = minuter per dag, tål = minuter utan något nytt innan det blir tråkigt,
@@ -14,7 +15,7 @@ const WHO=[
  {id:'otålig',namn:'Den otåliga',sikt:.12,sk:.4,dag:15,tål:3.5,köp:'motor',om:6,vinst:25,paus:6,boost:'direkt'},
  {id:'barn',namn:'Sexåringen',sikt:.4,sk:0,dag:20,tål:5,köp:'slump',om:60,vinst:20,paus:14,boost:'direkt'}];
 module.exports=WHO;
-if(require.main===module)(async()=>{const [,,i,seed=1,max=600]=process.argv,w={...WHO[i],...(process.env.OM?{om:+process.env.OM}:{})},b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:760}});p.on('pageerror',e=>console.error('ERR',e.stack));
+if(require.main===module)(async()=>{const [,,i,seed=1,max=600]=process.argv,w={...WHO[i],...(process.env.OM?{om:+process.env.OM}:{}),...(process.env.VINST?{vinst:+process.env.VINST}:{})},b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:760}});p.on('pageerror',e=>console.error('ERR',e.stack));
 await p.goto(require('url').pathToFileURL(process.env.GAME||require('path').join(__dirname,'..','app','index.html')).href);await p.waitForTimeout(300);
 console.log(JSON.stringify(await p.evaluate(([w,seed,max,spara])=>{
  let r=seed*7919+w.id.length*104729;Math.random=()=>{r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};

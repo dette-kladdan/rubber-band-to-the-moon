@@ -1,10 +1,11 @@
-// Bottarnas sparfiler i fuskmenyn: en vanlig spelare spelar till månen, och varje Rebirth sparas på raden "const BOTS=" i app/index.html.
-// Kör om när balansen har ändrats: node tools/bot-saves.js [frö]   (tar ungefär en minut). Eller node tools/bot-saves.js <fil.json> från SPARA=1 bot-panel.js
-const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'),a=process.argv[2]||'3',fil=path.join(__dirname,'..','app','index.html');
-const d=JSON.parse(a.endsWith('.json')?fs.readFileSync(a):execFileSync('node',[path.join(__dirname,'bot-panel.js'),'1',a,'500'],{env:{...process.env,SPARA:'1'},maxBuffer:1e8}));
-if(!d.spar?.length||d.spar.at(-1).n!='moon'){console.error('Boten nådde inte månen');process.exit(1)}
+// Bottarnas sparfiler i fuskmenyn: två bottar spelar till månen, och varje Rebirth sparas på raden "const BOTS=" i app/index.html.
+// Kör om när balansen har ändrats: node tools/bot-saves.js   (ett par minuter). Eller med två färdiga filer från SPARA=1 bot-panel.js: node tools/bot-saves.js <vanlig.json> <snabb.json>
+const fs=require('fs'),path=require('path'),{execFile}=require('child_process'),fil=path.join(__dirname,'..','app','index.html'),arg=process.argv.slice(2);
+// b = vilken lista i menyn (BOTTAR i spelet): 0 den vanliga spelaren, 1 samma spelare som gör Rebirth så fort det går
+const KOR=[{},{OM:'0',VINST:'1'}],kor=(env,i)=>arg[i]?Promise.resolve(JSON.parse(fs.readFileSync(arg[i]))):new Promise((ok,fel)=>execFile('node',[path.join(__dirname,'bot-panel.js'),'1','3','700'],{env:{...process.env,...env,SPARA:'1'},maxBuffer:1e8},(e,ut)=>e?fel(e):ok(JSON.parse(ut))));
 // Bara det som inte är noll, så att raden blir kort
 const kort=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>v!==0&&v!==false&&k!='seen').map(([k,v])=>[k,v&&typeof v=='object'?kort(v):typeof v=='number'?+v.toPrecision(7):v]));
-const rad='const BOTS='+JSON.stringify(d.spar.map(x=>({n:x.n,t:x.t,s:{...kort(x.s),adAt:x.s.time}})))+';',s=fs.readFileSync(fil,'utf8');
-if(!/^const BOTS=.*$/m.test(s)){console.error('Hittar inte raden const BOTS=');process.exit(1)}
-fs.writeFileSync(fil,s.replace(/^const BOTS=.*$/m,()=>rad));console.log(d.spar.map(x=>x.n+' efter '+Math.round(x.t/60)+' min').join(', '),'|',rad.length,'tecken');
+(async()=>{const alla=await Promise.all(KOR.map(kor));if(alla.some(d=>d.spar?.at(-1)?.n!='moon')){console.error('En bot nådde inte månen');process.exit(1)}
+ const rad='const BOTS='+JSON.stringify(alla.flatMap((d,b)=>d.spar.map(x=>({b,n:x.n,t:x.t,s:{...kort(x.s),adAt:x.s.time}}))))+';',s=fs.readFileSync(fil,'utf8');
+ if(!/^const BOTS=.*$/m.test(s)){console.error('Hittar inte raden const BOTS=');process.exit(1)}
+ fs.writeFileSync(fil,s.replace(/^const BOTS=.*$/m,()=>rad));for(const d of alla)console.log(d.spar.map(x=>x.n+' efter '+Math.round(x.t/60)+' min').join(', '));console.log(rad.length,'tecken')})();
