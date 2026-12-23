@@ -56,6 +56,7 @@ body.ost .coin,body.ost #total .coin{border-radius:0;box-shadow:none;background:
 #head{display:none;align-items:center;gap:10px;margin-bottom:10px;flex:none}#head h2{flex:1;text-align:left}#back{display:none;width:72px;height:56px;padding:0;border-radius:18px;background:#e6e3d8;box-shadow:0 4px 0 #c4c0b1;place-items:center;flex:none}.full #back{display:grid}#purse .dust{margin:0}
 #sheet.full{top:0;max-height:none;border-radius:0;padding-top:calc(12px + var(--st));padding-bottom:calc(14px + var(--sb))}.full #head{display:flex;min-height:44px}.full>#title,.full>#sub,.full>#earn,.full>#tabs,.full #dbl{display:none}.full #acts{order:9;margin:10px 0 0}
 .bang{font:400 14px/20px "Lilita One",sans-serif;display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;text-align:center}#tabs .bang{position:absolute;top:-6px;right:-4px}
+.tix{display:inline-block;width:22px;height:14px;flex:none;vertical-align:-1px;margin-right:5px;background:linear-gradient(90deg,#0000 64%,#fff9 64% 70%,#0000 70%),#f08a24;border-radius:2px;-webkit-mask:radial-gradient(circle at 0 50%,#0000 3px,#000 3.5px) 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 3px,#000 3.5px) 100%/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 3px,#000 3.5px) 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 3px,#000 3.5px) 100%/51% 100% no-repeat}#quests button .tix{background:linear-gradient(90deg,#0000 64%,#9c246799 64% 70%,#0000 70%),#fff}
 .dust{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:4px;background:#e0459b;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}.dust.mc{background:linear-gradient(102deg,#a78bff 50%,#6a48e0 50%);clip-path:polygon(50% 0,86% 27%,86% 73%,50% 100%,14% 73%,14% 27%)}
 .pane{overflow-y:auto;min-height:0;flex:1 1 440px}.pane h3{margin:6px 0 0;font:400 20px "Lilita One",sans-serif}.pane h3:first-child{margin-top:0}
 .pane small{font:700 13px Nunito,sans-serif;opacity:.75}.pane .bar{height:7px;border-radius:4px;background:#23233f26;overflow:hidden}.pane .bar i{display:block;height:100%;background:var(--red)}
@@ -434,7 +435,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:15,rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0};
+ fresh={v:15,tix:0,rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -495,14 +496,16 @@ function quests(){if(S.reb<2||mode=='fly'||mode=='dig'||mode=='moon'||mode=='min
  // Version 3 gjorde belöningen till en fast summa: uppdragen och framstegen är kvar, och det som redan är klart betalar som utlovat
  if(S.q.v==2){S.q.v=3;for(const t of ['d','w'])for(const q of S.q[t]?.l||[])if(!questDone(q))q.d=questPay(t=='w');ny=true}
  if(S.q.v!=QV){S.q.v=QV;for(const t of ['d','w'])if(S.q[t])S.q[t].l=pickQuests(t=='w',S.q[t].l.filter(questDone));ny=true}
- for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;if(late)give(late,WO);S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}
+ for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;S.tix+=late;S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}
  if(ny)save()}
 // Efter en Rebirth kan man vara för svag för de gamla uppdragen: byt ut dem man inte har börjat på
 function freshQuests(){const first=!S.q.d,a=S.avg;S.avg={};for(const k of QKEEP)S.avg[k]=first?(a[k]??(S.st[k]||0)/Math.max(1,S.runs))/2:0;for(const t of ['d','w'])if(S.q[t]){const w=t=='w';S.q[t].l=pickQuests(w,S.q[t].l.filter(q=>questDone(q)||q.c||q.p>0&&/^(runs|perfect|coins|balloons|cans|hits|buys|rocket)$/.test(q.s)))}}
-function claimQuest(t,i){const q=S.q[t]?.l[i];if(!q||q.c||!questDone(q))return false;q.c=1;give(q.d,WO);save();return true}
+function claimQuest(t,i){const q=S.q[t]?.l[i];if(!q||q.c||!questDone(q))return false;q.c=1;S.tix+=q.d;save();return true}
+// Quests betalar i Tickets (S.tix, ägarens beslut): gemensamma för alla planeter och rörs aldrig av Rebirth. Så är stoftet per planet en fast summa som går att balansera
+const TIX='<i class="tix"></i>';
 function questHTML(){return [['d','Today'],['w','This week']].map(([t,name],j)=>{const o=S.q[t],f=(q,v)=>q.m?metresTxt(v):num(Math.floor(v)),r=q=>q.c?2:questDone(q)?0:1;
-  return `<h3>${name} <small>New in ${nextIn(t=='w')}</small>${j?'':`<span class="purse">${DUST+num(S.dust)}</span>`}</h3>`+(o.late?`<p class="more">+${tag(o.late,WO)} from finished quests you had not claimed</p>`:'')+
-  o.l.map((q,i)=>[q,i]).sort((a,b)=>r(a[0])-r(b[0])).map(([q,i])=>`<div class="${['new','','done'][r(q)]}"><span><b>${q.n}</b>${r(q)==1?`<div class="bar"><i style="width:${q.p/q.g*100}%"></i></div><small>${f(q,Math.min(q.p,q.g))} / ${f(q,q.g)}</small>`:''}</span>${r(q)==0?`<button data-quest="${t}${i}">Claim<br>${tag(q.d,WO)}</button>`:`<em>${q.c?'Done':tag(q.d,WO)}</em>`}</div>`).join('')}).join('')}
+  return `<h3>${name} <small>New in ${nextIn(t=='w')}</small>${j?'':`<span class="purse">${TIX+num(S.tix)}</span>`}</h3>`+(j?'':'<p class="more">Tickets work on every planet. The prize shop opens later, so start saving!</p>')+(o.late?`<p class="more">+${TIX+o.late} from finished quests you had not claimed</p>`:'')+
+  o.l.map((q,i)=>[q,i]).sort((a,b)=>r(a[0])-r(b[0])).map(([q,i])=>`<div class="${['new','','done'][r(q)]}"><span><b>${q.n}</b>${r(q)==1?`<div class="bar"><i style="width:${q.p/q.g*100}%"></i></div><small>${f(q,Math.min(q.p,q.g))} / ${f(q,q.g)}</small>`:''}</span>${r(q)==0?`<button data-quest="${t}${i}">Claim<br>${TIX+q.d}</button>`:`<em>${q.c?'Done':TIX+q.d}</em>`}</div>`).join('')}).join('')}
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
@@ -941,7 +944,7 @@ function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=mi
  $('tab-ac').hidden=!S.reb;$('tab-qu').hidden=S.reb<2;$('tab-soon').hidden=S.reb>1;$('tab-soon').classList.toggle('half',S.reb==1);$('tab-soon').lastChild.textContent=S.reb?'Opens after your second rebirth':'More menus open after your first rebirth.';
  if(!paged){below();const fräsch=UPS.filter(isNew).length,can=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&S.money>=price(u)).length,put=(t,name,txt,b)=>$('tab-'+t).innerHTML=(t=='up'?`<img alt="" src="${WO?toolPic():ridePic()}">`:'')+`<span>${name}<small>${txt}</small></span>`+(b?'<em class="bang">!</em>':'');
   put('up','Upgrades',fräsch?`${fräsch} new to try!`:can?`You can afford ${can}`:WO?'Dig for more cheese':'Fly for more coins');put('rb','Rebirth',canReb()?`${DUST}${num(rebGain())} ready`:`${DUST}${num(S.dust)} ${SD()}`,canReb());put('qu','Quests',qr?'Ready to claim':'Daily and weekly',qr);put('ms','Milestones',mr?`${mr} to claim`:`${Object.keys(S.paid).length} found`,mr);put('ac','Achievements',n?`${n} to claim`:`${Object.keys(S.ach).length} claimed`,n);return}
- $('where').textContent={up:'Upgrades',rb:'Rebirth',qu:'Quests',ms:'Milestones',ac:'Achievements'}[tab];$('purse').innerHTML=tab=='up'?COIN+num(S.money):DUST+num(S.dust);
+ $('where').textContent={up:'Upgrades',rb:'Rebirth',qu:'Quests',ms:'Milestones',ac:'Achievements'}[tab];$('purse').innerHTML=tab=='up'?COIN+num(S.money):tab=='qu'?TIX+num(S.tix):DUST+num(S.dust);
  const p=$(PANES[TABS.indexOf(tab)]),y=p.scrollTop;p.innerHTML={up:shopHTML,rb:rebHTML,qu:questHTML,ms:milesHTML,ac:achHTML}[tab]();p.scrollTop=y;below()}
 // Kortet avslöjar aldrig hur många nivåer som finns, varken med siffra eller stapel. Först när allt är köpt står det Max
 const card=(u,l,cash,icon)=>{const full=l>=u.max,shop=shut(u),lock=!shop&&lockTxt(u),p=price(u);
