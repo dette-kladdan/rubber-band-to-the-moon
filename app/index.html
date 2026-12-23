@@ -405,7 +405,7 @@ function questPool(w){const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.
  ].filter(q=>q[2]>0)}
 // Belöningen följer vad en Rebirth är värd, och ökar ju mer stjärnstoft man har handlat för.
 // Roten ur det spenderade, i procent: 100 ger 10 %, 1 000 ger 32 % och precis allt i butiken ger 221 %
-const spent=()=>PERKS.reduce((n,u)=>{for(let l=0;l<(S.pk[u.id]||0);l++)n+=price(u,l);return n},0),questPct=()=>Math.round(Math.sqrt(spent()));
+const spent=()=>PERKS.reduce((n,u)=>{for(let l=0;l<(S.pk[u.id]||0);l++)n+=price(u,l);return n},0);
 // Vid varje Rebirth kommer allt stoft tillbaka och får placeras ut på nytt. Mitt i ett liv ligger köpen fast, annars kan man byta
 // till Haggler, handla billigt och byta tillbaka. S.last = köpen i förra livet, för knappen som köper samma igen
 function undoPerks(){const g=spent();S.dust+=g;S.pk=zero(PERKS);S.use={};save();return g}
@@ -417,8 +417,8 @@ function restart(){if(!canRestart())return false;if(spent()){S.last={...S.pk};un
 function perkNow(id){const l=S.pk[id];if(id=='start')S.money+=startCoins(l)-startCoins(l-1);if(id=='plan')for(const u of UPS)if(u.id!='ram'&&opened(u))S.lv[u.id]=Math.max(S.lv[u.id],Math.min(u.max,3*l))}
 const canSame=()=>S.last&&!spent()&&PERKS.some(u=>S.last[u.id]);
 function same(){for(const u of PERKS)while(S.pk[u.id]<(S.last[u.id]||0)&&!lockTxt(u)&&S.dust>=price(u)){S.dust-=price(u);S.pk[u.id]++;perkNow(u.id)}save()}
-const questPay=w=>{const r=metres(S.best)<REBIRTH_M*.999?0:35+52*(S.best/590)**1.5;return Math.ceil(Math.max(w?8:2,Math.round(r*(w?.15:.04)))*(1+questPct()/100)-1e-9)};
-const QV=2,QUESTS=3,today=()=>new Date(window.NOW||Date.now());
+const questPay=w=>w?15:5; // en fast summa, oavsett hur långt man har kommit (ägarens beslut)
+const QV=3,QUESTS=3,today=()=>new Date(window.NOW||Date.now());
 const dayKey=(w,d=today())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(w?(d.getDay()+6)%7:0));return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 const nextIn=w=>{const d=today(),e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(w?7-(d.getDay()+6)%7:1)),h=Math.ceil((e-d)/36e5);return h>48?Math.round(h/24)+' days':h>1?h+' hours':'1 hour'};
 function pickQuests(w,keep=[]){const l=[...keep],busy=new Set([...l,...S.q[w?'d':'w']?.l||[]].map(q=>q.s)),pool=questPool(w);
@@ -429,14 +429,15 @@ const questDone=q=>q.p>=q.g,questsReady=()=>['d','w'].flatMap(t=>S.q[t]?.l||[]).
 // Achievements öppnas vid första Rebirth (S.st nollas då) och Quests vid andra. Inget räknas innan dess
 function quests(){if(S.reb<2||mode=='fly'||mode=='dig')return;let ny=false;
  // QV höjs när svårigheten ändras: då byts uppdrag som inte är klara
+ // Version 3 gjorde belöningen till en fast summa: uppdragen och framstegen är kvar, och det som redan är klart betalar som utlovat
+ if(S.q.v==2){S.q.v=3;for(const t of ['d','w'])for(const q of S.q[t]?.l||[])if(!questDone(q))q.d=questPay(t=='w');ny=true}
  if(S.q.v!=QV){S.q.v=QV;for(const t of ['d','w'])if(S.q[t])S.q[t].l=pickQuests(t=='w',S.q[t].l.filter(questDone));ny=true}
  for(const t of ['d','w']){const w=t=='w',k=dayKey(w),o=S.q[t];if(o?.k==k)continue;let late=0;for(const q of o?.l||[])if(questDone(q)&&!q.c)late+=q.d;S.dust+=late;S.q[t]={k,l:[],late};S.q[t].l=pickQuests(w);ny=true}
- // Uppdrag som inte är klara följer med när belöningen stiger
- for(const t of ['d','w'])for(const q of S.q[t].l)if(!questDone(q))q.d=Math.max(q.d,questPay(t=='w'));if(ny)save()}
+ if(ny)save()}
 // Efter en Rebirth kan man vara för svag för de gamla uppdragen: byt ut dem man inte har börjat på
 function freshQuests(){const first=!S.q.d,a=S.avg;S.avg={};for(const k of QKEEP)S.avg[k]=first?(a[k]??(S.st[k]||0)/Math.max(1,S.runs))/2:0;for(const t of ['d','w'])if(S.q[t]){const w=t=='w';S.q[t].l=pickQuests(w,S.q[t].l.filter(q=>questDone(q)||q.c||q.p>0&&/^(runs|perfect|coins|balloons|cans|hits|buys|rocket)$/.test(q.s)))}}
 function claimQuest(t,i){const q=S.q[t]?.l[i];if(!q||q.c||!questDone(q))return false;q.c=1;S.dust+=q.d;save();return true}
-function questHTML(){ const sp=spent();return (sp?`<p class="more">+${questPct()}% stardust, because you have spent ${num(sp)}</p>`:'<p class="more">The more stardust you spend, the more quests pay</p>')+[['d','Today'],['w','This week']].map(([t,name],j)=>{const o=S.q[t],f=(q,v)=>q.m?metresTxt(v):num(Math.floor(v)),r=q=>q.c?2:questDone(q)?0:1;
+function questHTML(){return [['d','Today'],['w','This week']].map(([t,name],j)=>{const o=S.q[t],f=(q,v)=>q.m?metresTxt(v):num(Math.floor(v)),r=q=>q.c?2:questDone(q)?0:1;
   return `<h3>${name} <small>New in ${nextIn(t=='w')}</small>${j?'':`<span class="purse">${DUST}${num(S.dust)}</span>`}</h3>`+(o.late?`<p class="more">+${num(o.late)} stardust from finished quests you had not claimed</p>`:'')+
   o.l.map((q,i)=>[q,i]).sort((a,b)=>r(a[0])-r(b[0])).map(([q,i])=>`<div class="${['new','','done'][r(q)]}"><span><b>${q.n}</b>${r(q)==1?`<div class="bar"><i style="width:${q.p/q.g*100}%"></i></div><small>${f(q,Math.min(q.p,q.g))} / ${f(q,q.g)}</small>`:''}</span>${r(q)==0?`<button data-quest="${t}${i}">Claim<br>${DUST}${q.d}</button>`:`<em>${q.c?'Done':DUST+q.d}</em>`}</div>`).join('')}).join('')}
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
@@ -948,7 +949,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=143,BUILT='23 Dec 2026, 02:33';
+const VERSION=144,BUILT='23 Dec 2026, 02:46';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
