@@ -131,7 +131,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 <span id="studio"><svg viewBox="0 0 300 250" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M112 14V106" stroke="#23233f" stroke-width="17"/><g id="band-d"><path d="M112 22C200 14 200 106 112 98" stroke="#23233f" stroke-width="19"/><path d="M112 22C200 14 200 106 112 98" stroke="#e8473d" stroke-width="10"/></g></g><g fill="#ffc933" stroke="#23233f" stroke-width="5"><circle cx="112" cy="22" r="11"/><circle cx="112" cy="98" r="11"/></g>
 <g font-family="Lilita One,Arial Black,sans-serif" text-anchor="middle"><text id="s-name" x="150" y="182" font-size="70" fill="#fffdf6" stroke="#23233f" stroke-width="13" stroke-linejoin="round" paint-order="stroke">Dettzon</text><text id="s-games" x="154" y="222" font-size="30" letter-spacing="9" fill="#23233f">GAMES</text></g></svg></span></button>
 <div id="ad" hidden><p id="adwhy"></p><h2>Ad placeholder</h2><p>A real ad would play here in the finished app.</p><button id="adx">5</button></div>
-<div id="dev" hidden><h2>Developer mode</h2><p id="devp"></p><button data-dev="keep">Save here</button><div id="slots"></div><h3>Bot saves</h3><p>Two bots played to the Moon. Your own game is saved before you load one.</p><div id="bots"></div><hr><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="when">What unlocks when</button><div id="when" hidden></div><button data-dev="sack">Fill the gnome's sack</button><button data-dev="perks">Undo rebirth purchases</button><button data-dev="max">Max all upgrades</button><button data-dev="ach">Complete all achievements</button><button data-dev="ad">Show an ad</button><button data-dev="rate">Show the rating sign</button><button data-dev="ads">Turn ads back on</button>
+<div id="dev" hidden><h2>Developer mode</h2><p id="devp"></p><button data-dev="keep">Save here</button><div id="slots"></div><h3>Bot saves</h3><p>Two bots played to the Moon. Your own game is saved before you load one.</p><div id="bots"></div><hr><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="fri">Side walls</button><button data-dev="when">What unlocks when</button><div id="when" hidden></div><button data-dev="sack">Fill the gnome's sack</button><button data-dev="perks">Undo rebirth purchases</button><button data-dev="max">Max all upgrades</button><button data-dev="ach">Complete all achievements</button><button data-dev="ad">Show an ad</button><button data-dev="rate">Show the rating sign</button><button data-dev="ads">Turn ads back on</button>
 <label for="devu">Every launch jumps to</label><select id="devu"></select><label for="devs">Game speed</label><select id="devs"><option value="1">Normal</option><option value="2">2x</option><option value="4">4x</option></select>
 <button data-dev="wipe">Reset all progress</button><button data-dev="close">Close</button></div>
 <script>
@@ -236,9 +236,13 @@ const canReb=()=>atEdge(S.life)||metres(S.life)>=metres(rebNeed())*.999,rebGain=
 // Atmosfären: ett tjockt band mellan 60 och 100 km med en slingrande gång av tunn luft. Luften håller emot med en kraft gånger tätheten.
 // Kraften är AIRK vid motor 17 och sjunker fort med starkare motor (airPow), så att en svag måste följa gången medan en stark plöjer rakt igenom. Gången är ny vid varje skott och börjar rakt ovanför farkosten
 const AIR0=units(6e4),AIR1=units(1e5),AIRK=85,airPow=()=>AIRK*Math.min(1.3,(36/Math.max(1,STAT.thrust(S.lv.motor)))**4),smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
-const airX=y=>{const a=run.air,k=smooth((y-AIR0)/70);return clamp((a.x??P.x)+k*(7.5*Math.sin((y-AIR0)*.027+a.p)+2*Math.sin((y-AIR0)*.055+a.q)),-R+4,R-4)};
+// Provet utan sidoväggar (fri, knapp i fuskmenyn): världen är som en trumma, 2R bred. Allt som hamnar längre bort än R från kameran kommer in från andra sidan (near()),
+// så att det alltid finns saker hur långt man än flyger. kant() håller saker innanför väggarna när de finns, parX() håller månen, solen och annat i bakgrunden på plats
+let fri=false;try{fri=localStorage.getItem('snodden-fri')=='1'}catch{}
+const near=(x,m=camX)=>fri?m+wrap(x-m+R,2*R)-R:x,kant=(x,m=0)=>fri?x:clamp(x,-R+m,R-m),parX=()=>fri?(R-V)*Math.sin(camX/(R-V)):camX;
+const airX=y=>{const a=run.air,k=smooth((y-AIR0)/70);return kant((a.x??P.x)+k*(7.5*Math.sin((y-AIR0)*.027+a.p)+2*Math.sin((y-AIR0)*.055+a.q)),4)};
 const airAt=(x,y)=>{if(y<AIR0||y>AIR1)return 0;const a=run.air,n=.5+.5*Math.sin(x*.33+a.q+1.6*Math.sin(y*.07+a.p))*Math.sin(y*.11+x*.12+a.q);
- return smooth((y-AIR0)/60)*smooth((AIR1-y)/30)*(.02+.98*smooth((Math.abs(x-airX(y))-2)/4.5)*(.62+.38*n))};
+ return smooth((y-AIR0)/60)*smooth((AIR1-y)/30)*(.02+.98*smooth((Math.abs(x-near(airX(y),x))-2)/4.5)*(.62+.38*n))};
 // Gummibandet styr hur långt man kan dra. På nivå 0 går det knappt att töja och man kommer nästan ingenstans.
 // Skottet: slangbellan kastar upp farkosten en egen sträcka (i u) som varken luften eller motorns toppfart bromsar.
 // Utan den äts skottet upp direkt, och då märks det inte att man uppgraderar.
@@ -534,7 +538,7 @@ function reset(){
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
-function add(k,x,y,o={}){if(k=='coin'&&Math.random()<.03*pk('lucky'))o={...o,val:o.val*10,lucky:1};items.push({k,x,y,vx:0,vy:0,t:rnd(0,9),rx:.7,ry:.7,...o,x0:x})}
+function add(k,x,y,o={}){x=near(x);if(k=='coin'&&Math.random()<.03*pk('lucky'))o={...o,val:o.val*10,lucky:1};items.push({k,x,y,vx:0,vy:0,t:rnd(0,9),rx:.7,ry:.7,...o,x0:x})}
 const belt=y=>y>5400&&y<5720;
 /* ---------- Zonerna mellan rymden och månen: [från u, till u, skylt] ----------
    Varje zon har egna saker att möta och en egen bakgrund (zoneBg). Det mesta är varianter (v) av satelliter och asteroider,
@@ -546,28 +550,28 @@ const gust=y=>{const [a,b]=ZONES[2];if(y<a||y>b)return 0;const s=Math.sin((y-a)*
 // Bitar som flyger i zonerna: [sort som Ram nose räknar den som, halv bredd, halv höjd]
 const BITS={junk:['sat',.7,.6],stage:['sat',1.1,2.1],tv:['sat',2.9,1.1],iss:['sat',2.5,1.4],wingp:['sat',1.2,2.6],lander:['sat',1.6,1.5],meteor:['rock',.9,.9],mrock:['rock',1.2,1.1]};
 const bit=(v,x,y,o={})=>add(BITS[v][0],x,y,{v,rx:BITS[v][1],ry:BITS[v][2],...o});
-function zoneSpawn(z,y,cx){const q=Math.random(),d=Math.random()<.5?-1:1,x=clamp(cx+rnd(-V,V),-R,R);
+function zoneSpawn(z,y,cx){const q=Math.random(),d=Math.random()<.5?-1:1,x=kant(cx+rnd(-V,V));
  if(Math.abs(y-ISS)<14)return coins(y,cx);
  if(z==0)return q<.34?foe(y,'sat',cx):q<.48?bit('stage',x,y,{vx:d*rnd(.5,1.5),w:d*rnd(.4,1)}):q<.62?add('astro',x,y,{vx:d*rnd(.3,1),rx:.9,ry:1.1,w:d*rnd(.2,.5)}):coins(y,cx);
- if(z==1){if(q>.72)return coins(y,cx);if(q<.14)return bit('stage',x,y,{vx:d*rnd(.5,2),w:d*rnd(.6,1.4)});const n=3+Math.random()*3|0;for(let i=0;i<n;i++)bit('junk',clamp(x+rnd(-4,4),-R,R),y+rnd(-4,4),{vx:d*rnd(.5,3),w:rnd(-3,3),h:Math.random()});return}
+ if(z==1){if(q>.72)return coins(y,cx);if(q<.14)return bit('stage',x,y,{vx:d*rnd(.5,2),w:d*rnd(.6,1.4)});const n=3+Math.random()*3|0;for(let i=0;i<n;i++)bit('junk',kant(x+rnd(-4,4)),y+rnd(-4,4),{vx:d*rnd(.5,3),w:rnd(-3,3),h:Math.random()});return}
  if(z==2)return q<.4?foe(y,'sat',cx):coins(y,cx);
  // Raden med tv-satelliter går tvärs över hela världen och rör sig åt ett håll. Mynten ligger i luckorna
- if(z==3){if(cx)return;if((run.ring=(run.ring||0)+1)%2)return coins(y,rnd(-V,V));const v=d*rnd(1.5,3),o=rnd(0,11);for(let i=-3;i<3;i++)bit('tv',i*11+o,y,{vx:v});for(const e of [-1,0])coins(y+2,e*11+o+5.5);return}
- if(z==4){const e=hash(Math.floor(y/70))<.5?-1:1;if(q<.09)return bit('stage',x,y,{vx:d*rnd(.5,1.5),w:d*rnd(.4,1),z:1.15});if(q>.68)return coins(y,cx);for(let i=0;i<(q<.35?2:1);i++)bit('meteor',clamp(x-e*rnd(2,8),-R,R),y+rnd(0,8),{vx:e*rnd(6,10),vy:-rnd(4,9)});return}
+ if(z==3){if(cx)return;if((run.ring=(run.ring||0)+1)%2)return coins(y,rnd(-V,V));const v=d*rnd(1.5,3),g=fri?2*R/5:11,o=rnd(0,g);for(let i=fri?-2:-3;i<3;i++)bit('tv',i*g+o,y,{vx:v});for(const e of [-1,0])coins(y+2,e*g+o+g/2);return}
+ if(z==4){const e=hash(Math.floor(y/70))<.5?-1:1;if(q<.09)return bit('stage',x,y,{vx:d*rnd(.5,1.5),w:d*rnd(.4,1),z:1.15});if(q>.68)return coins(y,cx);for(let i=0;i<(q<.35?2:1);i++)bit('meteor',kant(x-e*rnd(2,8)),y+rnd(0,8),{vx:e*rnd(6,10),vy:-rnd(4,9)});return}
  return q<.42?bit('mrock',x,y,{vx:d*rnd(.3,2),vy:-rnd(0,2),w:d*rnd(.3,1.2)}):q<.54?bit('lander',x,y,{vx:d*rnd(.3,1)}):coins(y,cx)}
 // Rymdstationen: en gång per flygning, lite vid sidan av farkosten så att man hinner runt
-function station(){run.iss=1;const x=clamp(P.x+(P.x>0?-1:1)*7.6,-R+9,R-9);bit('iss',x,ISS);for(const e of [-1,1])for(const n of [4.6,7.6])bit('wingp',x+e*n,ISS,{e});add('astro',x+rnd(-3,3),ISS+4.5,{vx:.3,rx:.9,ry:1.1,w:.3})}
+function station(){run.iss=1;const x=kant(P.x+(P.x>0?-1:1)*7.6,9);bit('iss',x,ISS);for(const e of [-1,1])for(const n of [4.6,7.6])bit('wingp',x+e*n,ISS,{e});add('astro',x+rnd(-3,3),ISS+4.5,{vx:.3,rx:.9,ry:1.1,w:.3})}
 // Dunken läggs så långt i sidled som man hinner från förra dunken (eller från farkosten) med sin fart och sina vingar, men sällan rakt fram.
 // Så avgör skicklighet och inte tur. I atmosfären ligger den i gången
 const reach=t=>{t=Math.max(0,t);return STAT.steer(S.lv.wing)/1.7*(t-(1-Math.exp(-1.7*t))/1.7)};
-function canX(y){if(y>AIR0&&y<AIR1)return clamp(airX(y)+rnd(-1.5,1.5),-R+1.5,R-1.5);const p=run.can&&run.can[1]>P.y?run.can:[P.x,P.y],v=Math.max(P.vy,26),t=Math.min((y-p[1])/v,TIPS+Math.max(8,cam+H/PX-P.y)/v)-.3,d=Math.min(14,reach(t)*rnd(.4,.85)),e=Math.random()<.5?-1:1,L=R-1.5;return Math.abs(p[0]+e*d)<=L?p[0]+e*d:clamp(p[0]-e*d,-L,L)}
+function canX(y){if(y>AIR0&&y<AIR1)return kant(airX(y)+rnd(-1.5,1.5),1.5);const p=run.can&&run.can[1]>P.y?run.can:[P.x,P.y],v=Math.max(P.vy,26),t=Math.min((y-p[1])/v,TIPS+Math.max(8,cam+H/PX-P.y)/v)-.3,d=Math.min(14,reach(t)*rnd(.4,.85)),e=Math.random()<.5?-1:1,L=fri?1/0:R-1.5;return Math.abs(p[0]+e*d)<=L?p[0]+e*d:clamp(p[0]-e*d,-L,L)}
 function fill(){const lim=Math.min(cam+H/PX+8,END-25),m=Object.fromEntries(PERKS.map(u=>[u.id,pk(u.id)]));
  if(!run.iss&&nextY>ISS-20&&nextY<ISS+30)station();
  while(nextY<lim){for(const lane of [-2,0,2])spawn(nextY+(lane?rnd(-2,2):0),lane*V,m);const y=nextY;
   nextY+=(y<30?rnd(4,6):rnd(8,12)+Math.min(8,y/160))*(belt(y)?.6:1)}
  // Med tom tank kommer inga nya dunkar (ägarens idé), så man får aldrig låta den gå tom
  // Dunkarna läggs ut längre fram i hög fart, så att pilarna hinner varna för dem
- const far=Math.min(lim+(mode=='fly'?Math.max(0,P.vy)*TIPS:0),END-25);while(nextCan<far){if(S.lv.motor&&m.mCan&&(mode!='fly'||P.fuel>0)){const y=nextCan+rnd(-4,4),x=canX(y),d=x>0?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',clamp(x+d*rnd(9,22),-R+1.5,R-1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*Math.max(0,m.mCan-1))}}
+ const far=Math.min(lim+(mode=='fly'?Math.max(0,P.vy)*TIPS:0),END-25);while(nextCan<far){if(S.lv.motor&&m.mCan&&(mode!='fly'||P.fuel>0)){const y=nextCan+rnd(-4,4),x=canX(y),d=(fri?Math.random()<.5:x>0)?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',kant(x+d*rnd(9,22),1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*Math.max(0,m.mCan-1))}}
 function spawn(y,cx,m){const zon=zoneAt(y);if(zon>=0){zoneSpawn(zon,y,cx);if(Math.random()<m.mCoin*.08)coins(y+rnd(1,8),cx);return}
  const q=Math.random(),danger=y<14?0:belt(y)?.85:clamp(.3+y/900,.3,.62),bal=y=>add('balloon',cx+rnd(-V,V)*.85,y,{rx:.9,ry:1.1,hue:Math.random()*4|0});
  if(q<danger)foe(y,0,cx);else if(y<450&&q<danger+.34){if(m.mBalloon)bal(y)}else coins(y,cx);
@@ -585,10 +589,10 @@ function canTips(){if(mode!='fly'||P.vy<TIPV||P.fling||P.boost)return [];const t
 function tipIcon(i,X,Y,a){i.tip??=time;const z=calm?1:clamp((time-i.tip)*9,.3,1);c.save();c.translate(X,Y);c.scale(z,z);c.save();c.rotate(a);Q('#e8473d',[31,0],[17,-10],[17,10]);c.restore();E(0,0,20,20,'#e8473d');E(0,0,17,17,'#fffdf6');c.scale(.62,.62);ART.can(i);c.restore()}
 function drawTips(){for(const i of canTips()){const x=W/2+(i.x-camX)*PX,y=H-(i.y-cam)*PX,X=clamp(x,32,W-32),Y=90+safeT;tipIcon(i,X,Y,Math.atan2(y-Y,x-X))}}
 const CANGAP=9,CANFUEL=2,CANPART=.3,CANLESS=.95,canFuel=(f=STAT.fuel(S.lv.tank))=>Math.min(CANFUEL,CANPART*f); // en dunk räcker i två sekunder, men ger högst 30 % av tanken. Varje dunk i samma flygning ger 5 % mindre än den förra (CANLESS), så att man inte kan flyga för evigt
-function coins(y,cx){const gap=!cx&&y>AIR0&&y<AIR1,n=y<20?3:5,x=cx+rnd(-V,V)*.7,s=rnd(-1,1);for(let i=0;i<n;i++)add('coin',gap?airX(y+i*1.5):clamp(x+Math.sin(i*.8)*2*s,-R,R),y+i*1.5,{rx:.6,ry:.6,val:1+(y/250|0)})}
+function coins(y,cx){const gap=!cx&&y>AIR0&&y<AIR1,n=y<20?3:5,x=cx+rnd(-V,V)*.7,s=rnd(-1,1);for(let i=0;i<n;i++)add('coin',gap?airX(y+i*1.5):kant(x+Math.sin(i*.8)*2*s),y+i*1.5,{rx:.6,ry:.6,val:1+(y/250|0)})}
 function foe(y,only,cx){const d=Math.random()<.5?-1:1;let k=only,x=cx+rnd(-V,V);
  // Gången genom atmosfären hålls fri: hindret flyttas ut i den tjocka luften och rör sig bort från gången
- if(y>AIR0&&y<AIR1&&Math.abs(x-airX(y))<4.5)x=clamp(airX(y)+d*rnd(4.5,8),-R,R);
+ if(y>AIR0&&y<AIR1&&Math.abs(near(x,airX(y))-airX(y))<4.5)x=kant(airX(y)+d*rnd(4.5,8));
  if(!k){const o=KINDS.filter(k=>y>=FOE[k][1]&&y<FOE[k][2]);let q=Math.random()*o.reduce((a,k)=>a+FOE[k][3],0);k=o.find(k=>(q-=FOE[k][3])<0)||o[0]||'bird'}
  add(k,x,y,{bird:{vx:d*rnd(2,4),rx:.8,ry:.5},drone:{vx:d*rnd(1,3),rx:1.1,ry:.5},plane:{vx:d*rnd(4,6),rx:2.5,ry:.7},probe:{vx:d*.6,rx:1.2,ry:1.8},sat:{vx:d*rnd(1,2.5),rx:2,ry:.7},rock:{vx:d*rnd(.5,3),vy:-rnd(1,5),rx:1.1,ry:1.1},comet:{vx:d*rnd(4,7),vy:-rnd(3,8),rx:1,ry:1},ice:{vx:d*rnd(.5,2),vy:-rnd(0,2),rx:1.3,ry:1.1}}[k])}
 const ram=k=>RAMSOFT[clamp(S.lv.ram-KINDS.indexOf(k)*RAMSTEP,0,RAMSTEP)],FOES=new Set(KINDS);
@@ -631,7 +635,7 @@ const turn=(a,b,t)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*
 // Kameran i sidled är låst till farkostens läge: mitten av världen = mitten av skärmen, världens kant = skärmens kant.
 // Då hamnar farkosten alltid under tummen och stannar där. Förut stod kameran still och började sedan glida efter,
 // så att punkten under tummen flyttade sig och farkosten drog iväg till väggen. AIMX = hur ivrigt den söker sig till tummen
-const SIDE=1.2,AIMX=1.8,camAt=x=>clamp(x*(R-V)/(R-SIDE),V-R,R-V);
+const CAMFRI=2,SIDE=1.2,AIMX=1.8,camAt=x=>clamp(x*(R-V)/(R-SIDE),V-R,R-V);
 function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*2.5);
  if(bits.length>500)bits.splice(0,bits.length-500);
  for(const b of bits){b.t+=dt;if(b.s){b.a+=b.w*dt;if(b.s=='feather'){const q=Math.exp(-dt*1.8);b.vx=b.vx*q+Math.sin(b.t*7+b.h*9)*dt*14;b.vy*=q}if(b.smoke&&Math.random()<dt*22)bits.push({x:b.x,y:b.y,vx:rnd(-.6,.6),vy:b.vy*.5,t:0,l:rnd(.4,.8),r:rnd(.2,.45),col:'#6f6376'})}if(b.g){b.vy-=b.g*dt;if(b.y<(b.fl||0)+.2&&b.vy<0)b.vy*=-.35}b.x+=b.vx*dt;b.y+=b.vy*dt}bits=bits.filter(b=>b.t<b.l);
@@ -663,7 +667,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(run.gas&&!P.burn&&!P.fling&&!P.boost&&P.fuel>0&&P.vy>0)P.vy*=Math.exp(-dt*COAST*(1+STAT.glide())/2);
  if(!plunge)P.vy-=P.vy*Math.abs(P.vy)*STAT.drag(S.lv.wing)*(P.burn?1:STAT.glide())*(1-.5*alt)*dt;{const t=STAT.top(S.lv.motor)*(1+((P.ab||0)+turbo())/2+airy(S.lv.light)*.5);if(P.vy>t)P.vy-=(P.vy-t)*Math.min(1,dt*2.5)}
  // Atmosfären bromsar bara på väg upp, och mindre ju långsammare man går, så att man kryper fram i stället för att fastna
- if(run.air.x==null&&P.y>AIR0-45)run.air.x=clamp(P.x,-14,14);
+ if(run.air.x==null&&P.y>AIR0-45)run.air.x=fri?P.x:clamp(P.x,-14,14);
  {const d=P.vy>0?airAt(P.x,P.y):0;P.thick+=(d-P.thick)*(1-Math.exp(-dt*6));if(d&&!P.fling&&!P.boost){P.vy-=d*airPow()*Math.min(1,P.vy/14)*dt;if(!calm)shake=Math.max(shake,Math.min(.4,d*.4));
   if(Math.random()<d*dt*70)bits.push({x:P.x+rnd(-.9,.9),y:P.y+rnd(.4,1.3),vx:rnd(-5,5),vy:P.vy*.3-rnd(4,12),t:0,l:rnd(.25,.6),r:rnd(.12,.34),col:Math.random()<.5?'#ffd9a0':'#ff8a5c'})}
   if(P.vy>0&&!run.airIn&&P.y>AIR0+15){run.airIn=1;if(!P.fling&&!P.boost)say(S.st.air?'Thick air!':'Thick air! Find the gap',P.x,P.y+7,'#ffd9a0',7)}
@@ -674,7 +678,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  // Slangbellans kast: fort i början och mjukt över i vanlig flygning. Hinder studsar av, men mynten kan man ta
  if(P.fling){if(P.y<P.fling-.5){P.vy=run.flv+1.4*(P.fling-P.y);P.safe=Math.max(P.safe,.3);const k=clamp(P.vy/300,.2,1);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.5,.5),y:P.y-1-rnd(0,P.vy*dt),vx:rnd(-1.5,1.5),vy:P.vy*.25,t:0,l:.25+k*.35,r:rnd(.15,.3)+k*.25,col:i?'#fff':'#ffc933'})}else{P.fling=0;P.vy=run.flv;if(run.fl0>25)say('Slingshot: '+fmt(P.y-REST)+'!',P.x,P.y+3,'#ffc933')}}
  if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=STAT.top(S.lv.motor);if(run.rocket)ui();puff(P.x,P.y,20,'#fff',9);if(!devU)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
- P.x+=P.vx*dt;P.y+=P.vy*dt;if(Math.abs(P.x)>R-SIDE){P.x=Math.sign(P.x)*(R-SIDE);P.vx*=-.4}
+ P.x+=P.vx*dt;P.y+=P.vy*dt;if(!fri&&Math.abs(P.x)>R-SIDE){P.x=Math.sign(P.x)*(R-SIDE);P.vx*=-.4}
  P.safe-=dt;P.a=stage()?turn(P.a,P.vy<-1&&!P.burn?Math.atan2(P.vx,P.vy):clamp(P.vx*.06,-.7,.7),1-Math.exp(-dt*7)):P.a+P.spin*dt;
  run.peak=Math.max(run.peak,P.y-REST);
  // Farten i km/h. I fallet behålls skalan från toppen, så att mätaren stiger hela vägen ner
@@ -691,7 +695,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
 if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=null}
   if(pet.t<=0&&!P.boost){const i=items.filter(i=>(i.k=='coin'||i.k=='can')&&!i.got&&!i.dead&&Math.abs(i.y-P.y)<13&&Math.abs(i.x-P.x)<13).sort((a,b)=>(b.k=='can')-(a.k=='can')||Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];if(i){i.got=1;pet.go=i;pet.a=0;pet.t=petGap(pk('pet'))}}}
  const mag=STAT.magnet(S.lv.magnet),y0=P.y-P.vy*dt;
- for(const i of items){i.t+=dt;i.x+=i.vx*dt;i.y+=i.vy*dt;if(i.vx&&Math.abs(i.x)>R+1&&i.x*i.vx>0)i.vx*=-1;
+ for(const i of items){i.t+=dt;i.x+=i.vx*dt;i.y+=i.vy*dt;if(fri){if(!i.got)i.x=near(i.x)}else if(i.vx&&Math.abs(i.x)>R+1&&i.x*i.vx>0)i.vx*=-1;
   // Ett mynt som magneten har fått tag i följer med i farkostens fart, så att det alltid hinner fram
   if(i.got){i.x+=P.vx*dt;i.y+=P.vy*dt;const s=1-Math.exp(-dt*13);i.x+=(P.x-i.x)*s;i.y+=(P.y-i.y)*s;i.g=(i.g||0)+dt;if(i.g>.45){i.x=P.x;i.y=P.y}}
   if((P.vy<-30||P.boost||P.fling&&i.k!='coin'&&i.k!='can')&&!i.got)continue;
@@ -715,7 +719,8 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
  // Uppåt ligger skeppet i den nedre delen av skärmen, så att man hinner se vad som kommer. Tillägget motverkar att kameran släpar efter i hög fart
  const hu=H/PX;cam=lerp(cam,P.y-hu*(P.vy<-12?.6:.31)+clamp(P.vy,0,60)*.1,1-Math.exp(-dt*7));cam=Math.max(-7,clamp(cam,P.y-hu*(P.vy>0?.6:.78),P.y-hu*.2));
  // I sidled följer kameran först när farkosten lämnar mitten av skärmen
- camX=camAt(P.x);fill();
+ // Utan väggar hinner kameran ikapp mjukt: håller man tummen åt sidan ligger farkosten kvar vid tummen medan världen rullar förbi
+ camX=fri?clamp(lerp(camX,P.x,1-Math.exp(-dt*CAMFRI)),P.x-V+SIDE,P.x+V-SIDE):camAt(P.x);fill();
  if(P.y-REST>=END-1)end(true);
  else if(P.y<.6&&P.vy<0){const f=clamp(-P.vy/60,.15,1);P.y=.6;hi('crash',Math.round(-P.vy));if(Math.abs(P.x)<1.2&&metres(run.peak)>100)inc('home');run.hot=P.heat;run.fell=metres(Math.max(0,(run.fs||0)-REST));run.pit=pitFor(-P.vy);run.slam=run.pit?clamp((-P.vy-60)/500,.1,1):0;run.it=time;P.vy=0;P.burn=false;shake=f>.4?f*1.6:0;puff(P.x,.6,10+f*40,'#d9c48f',5+f*12);beep(150-f*60,35,.15+f*.5,'sine',.3);roar(false);
   if(run.pit){run.dug=pitMetres(run.pit);run.oldDeep=S.st.deep||0;hi('deep',Math.round(run.dug))}
@@ -895,13 +900,14 @@ function dev(held){const e=$('dev');$('when').hidden=true;e.hidden=false;e.scrol
    return `<button data-dev="s${n}" class="${on?'ask':''}"><b>${on?`Tap again to load ${slotName(n)}`:slotName(n)}</b><span>${on?'You lose what you have now, unless you saved it':`Best ${fmt(q.life)}, ${num(q.dust)} stardust. Saved ${new Date(at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`}</span></button>`}).join('');
   $('bots').innerHTML=BOTTAR.map(([namn,hur],g)=>{const l=BOTS.filter(b=>b.b==g);return `<button data-dev="g${g}" class="grp" aria-expanded="${vald==g}"><b>${vald==g?'▾':'▸'} ${namn}</b><span>${hur}. The Moon after ${l.length-1} rebirths and ${span(l.at(-1).t)}</span></button>`+(vald!=g?'':BOTS.map((b,i)=>{if(b.b!=g)return '';const on=ask=='b'+i;return `<button data-dev="b${i}" class="${on?'ask':''}"><b>${on?'Tap again to load':botName(b)}</b><span>${on?(S.bot?'You lose this bot game, unless you saved it':'Your own game is saved first'):`After ${span(b.t)}. Best ${fmt(b.s.best)}${b.n=='moon'?'':`, ${num(b.s.dust)} stardust to spend`}`}</span></button>`}).join(''))}).join('')};point();
  $('devu').innerHTML='<option value="0">No jump</option>'+MARKS.filter(m=>m.m>500).map(m=>`<option value="${Math.round(m.u-15)}">${m.n}</option>`).join('');$('devu').value=devU;$('devu').onchange=()=>devU=+$('devu').value;
- $('devs').value=devSpeed;$('devs').onchange=()=>devSpeed=+$('devs').value;
+ const vägg=()=>e.querySelector('[data-dev=fri]').textContent=fri?'Side walls: OFF (test)':'Side walls: ON';vägg();$('devs').value=devSpeed;$('devs').onchange=()=>devSpeed=+$('devs').value;
  e.onclick=x=>{const k=x.target.closest('[data-dev]')?.dataset.dev;if(!k)return;
   if(k=='keep'){if(getSlots()[slotKey()]&&ask!=k){ask=k;return point()}ask='';return point(keepSlot()?`Saved as ${slotName(slotKey())}!`:'Could not save')}
   if(/^s\d+$/.test(k)){if(ask!=k){ask=k;return point()}ask='';if(loadSlot(k.slice(1)))e.hidden=true;return}
   if(/^g\d$/.test(k)){vald=vald==k[1]?-1:+k[1];ask='';return point()}
   if(/^b\d+$/.test(k)){if(ask!=k){ask=k;return point()}ask='';if(loadBot(k.slice(1)))e.hidden=true;else point('Could not save your own game, so nothing was loaded.');return}
   if(ask){ask='';point()}
+  if(k=='fri'){fri=!fri;try{localStorage.setItem('snodden-fri',+fri)}catch{}vägg();reset();return}
   if(k=='when'){const w=$('when');w.hidden=!w.hidden;if(!w.hidden)w.innerHTML=whenHTML();return}
   if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='perks'){const g=undoPerks();point(g?`Rebirth purchases undone. You got ${num(g)} stardust back.`:'No rebirth purchases to undo.');e.scrollTop=0}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sackH=SACKMAX;S.sack=SACKMAX*gnomeHour(S.pk.gnome);e.hidden=true}if(k=='max')for(const u of UPS)S.lv[u.id]=u.max;if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
   if(k=='wipe'){if(!wipe){wipe=1;x.target.textContent='Tap again to wipe everything';return}S=structuredClone(fresh);devU=0;x.target.textContent='Reset all progress';e.hidden=true;save();reset();return}
@@ -937,7 +943,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=141,BUILT='23 Dec 2026, 02:17';
+const VERSION=142,BUILT='23 Dec 2026, 02:28';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -980,7 +986,7 @@ function peaks(col,shade,snow,base,hgt,gap,par,seed){const y0=layerY(base,par);i
  c.fillStyle=col;c.fillRect(-9,y0,W+18,Math.max(0,H-y0+9))}
 function forest(col,base,h,gap,par,seed){const y0=layerY(base,par);if(y0-h*1.5>H)return;const sx=camX*PX*par-W/2,i0=Math.floor((sx-gap)/gap),n=Math.ceil(W/gap)+3;for(let i=i0;i<i0+n;i++){const q=h*(.65+hash(i+seed)*.7),x=(i+hash(i*5+seed)*.6)*gap-sx,y=y0+hash(i*9+seed)*8;for(let k=0;k<3;k++)Q(col,[x-q*(.3-k*.06),y-q*k*.26],[x,y-q*(.5+k*.25)],[x+q*(.3-k*.06),y-q*k*.26])}c.fillStyle=col;c.fillRect(-9,y0,W+18,Math.max(0,H-y0+9))}
 // Jordens rundning som sjunker undan när man lämnar atmosfären
-function limb(){const u=cam;if(u<900||u>5200)return;const f=clamp((u-900)/700,0,1),out=clamp((u-3000)/2200,0,1),rad=lerp(2600,420,clamp((u-1200)/3400,0,1)),x=W/2-camX*PX*.06,y=H-120*f*(1-out)+out*160+rad;
+function limb(){const u=cam;if(u<900||u>5200)return;const f=clamp((u-900)/700,0,1),out=clamp((u-3000)/2200,0,1),rad=lerp(2600,420,clamp((u-1200)/3400,0,1)),x=W/2-parX()*PX*.06,y=H-120*f*(1-out)+out*160+rad;
  c.globalAlpha=f;for(const [q,col] of [[34,'#8fd3ff22'],[20,'#8fd3ff44'],[8,'#bfe8ff88']])E(x,y,rad+q,rad+q,col);E(x,y,rad,rad,'#3f7fd9');c.save();c.beginPath();c.arc(x,y,rad,0,7);c.clip();
  for(let i=0;i<9;i++){const a=-Math.PI/2+(hash(i+3)-.5)*Math.min(3,1500/rad)*1.1;E(x+Math.cos(a)*rad*.985,y+Math.sin(a)*rad*.985+22,30+hash(i)*70,10+hash(i+8)*14,i%3?'#57a35a':'#ffffffbb')}c.restore();c.globalAlpha=1}
 // Fartprickar i rymden, närmare än farkosten
@@ -1184,9 +1190,9 @@ function zoneBg(){if(cam<2380||cam>4120)return;const y=cam+H/PX/2;ZONES.forEach(
   for(let k=0;k<3;k++){const l=170+k*50,y0=H*(.2+k*.17)+(cam-2600)*.35,g=auroraStrip(k%2);o.globalAlpha=.55-.1*k;for(let i=0;i<w;i++){const x=(i-1)*q;o.drawImage(g,i,(y0+Math.sin(x*.013+k*2+time*.35-camX*.02)*42+Math.sin(x*.041+k+time*.6)*11-l)/q,1,(l+30)/q)}}
   c.globalAlpha=f;c.imageSmoothingEnabled=true;c.drawImage(sken,-q,0,w*q,h*q)}
  if(z==1){veil('#5a4030','#8a6a4a',.42);for(let i=0;i<46;i++){const p=3+hash(i+4)*7,x=wrap(hash(i)*W-camX*p+time*(4+hash(i+2)*9),W+20)-10,v=wrap(hash(i+77)*H+cam*p,H+20)-10,e=1.5+hash(i+8)*4;c.globalAlpha=f*(.15+hash(i+6)*.3);c.save();c.translate(x,v);c.rotate(time*(hash(i+1)-.5)*3+i);c.fillStyle=['#c3ccd8','#8794a8','#e9b949','#8fc0f5'][i%4];c.fillRect(-e,-e*.6,e*2,e*1.2);c.restore()}}
- if(z==2){veil('#7a1f5a','#c2502e',.5);c.lineCap='round';for(let i=0;i<7;i++){c.globalAlpha=f*(.1+.05*(i%3));c.strokeStyle=i%2?'#ff9fd6':'#ffe08a';c.lineWidth=10+i*3;c.beginPath();c.ellipse(W/2-camX*2,H*1.15,W*(.35+i*.17),H*(.35+i*.14),0,Math.PI,0);c.stroke()}}
- if(z==3){veil('#0c2350','#2a62a8',.5);for(let i=0;i<26;i++){const t=wrap(i/26+time*.008,1),x=t*(W+80)-40-camX*3,v=H*.3+(cam-3495)*2.2-Math.sin(t*Math.PI)*70;c.globalAlpha=f*.75;c.fillStyle='#8fc0f5';c.fillRect(x-7,v-1.5,14,3);c.fillStyle='#e9b949';c.fillRect(x-2,v-3,4,6)}}
- if(z==4){c.translate(W/2-camX*2,H/2+(cam-3745)*.5);c.rotate(-.7);for(const [w,q,k] of [[150,'#5a4a9a',.2],[95,'#8a6ac0',.2],[45,'#e8c8f0',.16]]){c.globalAlpha=f*k;E(0,0,H*.95,w,q)}for(let i=0;i<90;i++){c.globalAlpha=f*(.3+hash(i+2)*.6);const e=.8+hash(i+3)*1.6;c.fillStyle=i%5?'#fff':'#ffe08a';c.fillRect((hash(i)-.5)*H*1.7,(hash(i+40)+hash(i+41)-1)*140,e,e)}}
+ if(z==2){veil('#7a1f5a','#c2502e',.5);c.lineCap='round';for(let i=0;i<7;i++){c.globalAlpha=f*(.1+.05*(i%3));c.strokeStyle=i%2?'#ff9fd6':'#ffe08a';c.lineWidth=10+i*3;c.beginPath();c.ellipse(W/2-parX()*2,H*1.15,W*(.35+i*.17),H*(.35+i*.14),0,Math.PI,0);c.stroke()}}
+ if(z==3){veil('#0c2350','#2a62a8',.5);for(let i=0;i<26;i++){const t=wrap(i/26+time*.008,1),x=t*(W+80)-40-parX()*3,v=H*.3+(cam-3495)*2.2-Math.sin(t*Math.PI)*70;c.globalAlpha=f*.75;c.fillStyle='#8fc0f5';c.fillRect(x-7,v-1.5,14,3);c.fillStyle='#e9b949';c.fillRect(x-2,v-3,4,6)}}
+ if(z==4){c.translate(W/2-parX()*2,H/2+(cam-3745)*.5);c.rotate(-.7);for(const [w,q,k] of [[150,'#5a4a9a',.2],[95,'#8a6ac0',.2],[45,'#e8c8f0',.16]]){c.globalAlpha=f*k;E(0,0,H*.95,w,q)}for(let i=0;i<90;i++){c.globalAlpha=f*(.3+hash(i+2)*.6);const e=.8+hash(i+3)*1.6;c.fillStyle=i%5?'#fff':'#ffe08a';c.fillRect((hash(i)-.5)*H*1.7,(hash(i+40)+hash(i+41)-1)*140,e,e)}}
  if(z==5){veil('#8c8a98','#4a4858',.4);for(let i=0;i<14;i++){const p=5+hash(i)*9;c.globalAlpha=f*.13;E(wrap(hash(i+3)*W-camX*p+time*6,W+300)-150,wrap(hash(i+13)*H+cam*p,H+200)-100,90+hash(i+5)*90,26+hash(i+6)*30,'#e8e6f0')}}
  c.restore()})}
 // Solstormens byar: glödande strimmor som drar åt det håll man trycks, framför allt men så tunna att man ser hindren
@@ -1218,21 +1224,21 @@ let hazeC=null;function haze(){if(cam+H/PX<AIR0||cam>AIR1+3)return;const q=.75,w
 function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.translate(rnd(-6,6)*shake,rnd(-6,6)*shake);
  const u=Math.max(0,cam);let k=0;while(k<SKY.length-2&&u>SKY[k+1][0])k++;const a=SKY[k],b=SKY[k+1],t=clamp((u-a[0])/(b[0]-a[0]),0,1),gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix(a[1],b[1],t));gr.addColorStop(1,mix(a[2],b[2],t));c.fillStyle=gr;c.fillRect(-9,-9,W+18,H+18);
  const st=clamp((u-1500)/800,0,1);if(st){c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=st*(.35+hash(i+9)*.65);const s=1+hash(i+5)*1.8;c.fillRect(wrap(hash(i)*W-camX*s*2,W),wrap(hash(i+31)*H+cam*(s*s),H),s,s)}c.globalAlpha=1}
- limb();zoneBg();if(cam<160)E(W*.8-camX*.6,H*.2+(cam+7)*2.6,44,44,'#fff3cf');
+ limb();zoneBg();if(cam<160)E(W*.8-parX()*.6,H*.2+(cam+7)*2.6,44,44,'#fff3cf');
  const ca=clamp(1-(u-1100)/500,0,1);if(ca)clouds(3.5,.45,.4,170,ca);
  if(cam<260){peaks('#b5dbe3','#a3ccd8','#e9f6f7',9,150,150,.055,11);peaks('#93c3d1','#7fb1c2','#eef9fa',7,125,118,.11,37)}
  if(ca)clouds(8,.75,.6,250,ca);
  if(cam<90){hills('#8fcfc0',6.2,26,.009,1,.22);forest('#6fb8a0',4.6,46,26,.36,5);hills('#5fb287',3.6,20,.014,3,.52);forest('#43916f',1.7,62,40,.74,71)}
  if(ca)clouds(14,1.1,.8,360,ca);
  if(cam<34){yard();
-  at(0,0,()=>{const w=R*PX+W;B('#57a35a',-w,0,w*2,H);B('#7cc46a',-w,0,w*2,16);B('#c79f63',-46,6,92,12,6)});under();if(S.pk.gnome)drawGnome();hole();crater();sling(false)}
+  at(0,0,()=>{const w=R*PX+W;const m=fri?camX*PX:0;B('#57a35a',m-w,0,w*2,H);B('#7cc46a',m-w,0,w*2,16);B('#c79f63',-46,6,92,12,6)});under();if(S.pk.gnome)drawGnome();hole();crater();sling(false)}
  haze();
  if(!document.body.classList.contains('intro'))for(const m of MARKS)if(m.u>cam-7&&m.u<cam+H/PX+4){const y=H-(m.u+REST-cam)*PX,big=m.m>=12;c.setLineDash([3,11]);L('#ffffffaa',2.5,[0,y],[W,y]);c.setLineDash([]);c.font='400 15px "Lilita One",sans-serif';const w=c.measureText(m.n).width,x=big?W-44:W-8;
   if(big){c.save();c.translate(W-46,y);medal(m,36);c.restore()}
   const X=big?W-90-w:W-w-17;B(MARKS.indexOf(m)<marks?'#57a35a':'#23233f',X-9,y-13,w+18,26,13);c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.fillText(m.n,X,y+1)}
  // Rekordlinjer: guld för det här livet, rosa för det högsta någonsin
  for(const [u,t,f,w] of [[S.reb&&S.best>S.life?S.best:0,'Highest ever','#ff9fd6',116],[S.life,'Best','#ffc933',54]])if(u>1&&!document.body.classList.contains('intro')){const y=H-(u+REST-cam)*PX;if(y>-20&&y<H){L(f,3,[0,y],[W,y]);B(f,8,y-13,w,26,13);c.fillStyle='#23233f';c.font='400 15px "Lilita One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,8+w/2,y+1)}}
- for(const b of BIG){const p=.45,y=H/2-(b.m.u+REST+2-cam-H/PX/2)*PX*p,q=26*b.z;if(y<-q||y>H+q)continue;c.save();c.translate(W/2+b.x*W*(b.z>6?.5:.34)-camX*PX*p*.6,y);c.scale(b.z,b.z);ICON[b.m.k]();c.restore()}
+ for(const b of BIG){const p=.45,y=H/2-(b.m.u+REST+2-cam-H/PX/2)*PX*p,q=26*b.z;if(y<-q||y>H+q)continue;c.save();c.translate(W/2+b.x*W*(b.z>6?.5:.34)-parX()*PX*p*.6,y);c.scale(b.z,b.z);ICON[b.m.k]();c.restore()}
  for(const i of items)at(i.x,i.y+(i.k=='balloon'&&!calm?Math.sin(i.t*1.7)*.18:0),()=>ART[i.v||i.k](i),i.w?i.t*i.w:i.v?0:i.k=='rock'?i.t:i.k=='ice'?i.t*.4:0,i.vx<0&&(i.k=='bird'||i.k=='plane')?-1:1);
  for(const p of bits){c.globalAlpha=1-p.t/p.l;if(p.s){c.globalAlpha=Math.min(1,(p.l-p.t)*3);at(p.x,p.y,()=>PART[p.s](p),p.a,p.z);continue}at(p.x,p.y,()=>E(0,0,p.r*PX,p.r*PX,p.col))}c.globalAlpha=1;
  meter();blaze(false);petDraw(false);player();petDraw(true);blaze(true);if(cam<34)sling(true);
@@ -1241,7 +1247,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);c.font='400 24px "Lilita One",sans-serif';const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;toast();gnomeSpot();drawLoot(clamp(time-lootAt,0,.05));lootAt=time}
 // Karta över sidled, och pilar mot bränsle utanför bild
 function hudmap(){if(mode!='fly')return;for(const i of items)if(i.k=='can'&&i.y>P.y-4){const y=H-(i.y-cam)*PX,d=(i.x-camX)*PX;if(Math.abs(d)<W/2||y<130||y>H)continue;tipIcon(i,W/2+Math.sign(d)*(W/2-32),y,d>0?0:Math.PI)}
- fuelGauge();const w=120,x=W/2-w/2,y=H-20-safeB;c.globalAlpha=.55;B('#23233f',x-4,y-7,w+8,14,7);c.globalAlpha=.5;B('#fff',x+(camX-V+R)/(2*R)*w,y-3,V/R*w,6,3);c.globalAlpha=1;E(x+(P.x+R)/(2*R)*w,y,5,5,'#ffc933');gauge()}
+ fuelGauge();if(fri)return gauge();const w=120,x=W/2-w/2,y=H-20-safeB;c.globalAlpha=.55;B('#23233f',x-4,y-7,w+8,14,7);c.globalAlpha=.5;B('#fff',x+(camX-V+R)/(2*R)*w,y-3,V/R*w,6,3);c.globalAlpha=1;E(x+(P.x+R)/(2*R)*w,y,5,5,'#ffc933');gauge()}
 // Siktmätaren: en halvmåne av trä över slangbellan, med steglös färgskala. Stannar kvar en stund efter skottet och visar träffen
 const AIMCOL=[[0,[190,45,38]],[.4,[240,112,44]],[.68,[255,201,51]],[.88,[126,216,98]],[1,[196,255,170]]];
 function meterCol(q){let i=0;while(i<AIMCOL.length-2&&q>AIMCOL[i+1][0])i++;const [a,x]=AIMCOL[i],[b,y]=AIMCOL[i+1];return mix(x,y,clamp((q-a)/(b-a),0,1))}
