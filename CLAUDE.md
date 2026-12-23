@@ -297,6 +297,7 @@ Månen:
 - **En bortgrävd sten lämnar ett hålrum** lika stort som stenen, så att man kommer igenom på riktigt. I dag är marken kvar runt den smala gången. Hålrummet ska bara synas, inte ge fart som grottorna.
 - **Bugg: bollen hoppar åt konstiga håll vid stenar** (mätt i version 161). När man har ätit sig in i en sten och svänger tar raden "man skrapar förbi" i `mineDig` över och knuffar ut en till stenens kant på en enda bildruta, upp till 2 m och oftast bakåt uppåt. Knuffen ska ske mjukt, aldrig uppåt. Lägg till ett test som mäter största hoppet per bildruta.
 - **Mjukare vändning på toppen efter smällen.** Själva flygningen är helt okej, men i dag blir det en gummieffekt: upp och sedan rakt ner. Man ska bromsa in mot toppen, hänga där en liten stund och sedan accelerera neråt. Att lösa då: `mineUp` planar ut men `blast` tar över med hård dragning (`run.bg`) direkt, så fallet måste börja mjukt. Det får fortfarande inte ta lång tid.
+- **Bedrifterna ska passa månen.** På månen visas i dag hela jordens lista (fåglar, drönare, bränsledunkar) och bara sju egna (`y1` till `y6`, `x7`). På månen ska man bara se månens, och de behöver bli fler: ost, stenar, dynamit, mullvaden, kosparken, djup, Rebirths på månen och några hemliga. Jordens ligger kvar på jorden. Att lösa då: räknaren "0 of 46 claimed", märket med antal att hämta, och sådana som räknar i båda världarna (`re`, `r2`, `q1` till `q3`).
 
 ## Idélistan: kanske senare
 
