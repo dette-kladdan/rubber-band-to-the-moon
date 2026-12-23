@@ -188,7 +188,7 @@ const PERKS=[
  {id:'coinx',at:7000,name:'Coin printer',txt:perkTxt('coinx',20,'More coins from everything.',l=>'+'+5*l+'%'),max:20,cost:l=>15*1.25**l},
  {id:'start',at:5000,name:'Piggy bank',txt:l=>'Coins right away.'+nowNext(l,8,l=>num(startCoins(l)),l=>num(startCoins(l))),max:8,cost:l=>20*1.7**l,fixed:1},
  {id:'boost',at:4e4,name:'Booster rocket',txt:l=>{const n=pk('boost'),h=boostNow(),b=Math.max(S.life,units(100));return 'A push in mid-air, by engine power. '+(l?`Now ${n?BOOST*n+'%':'off'}${l<10?`, next ${BOOST*(l+1)}%`:''}`:`First level: ${BOOST}%`)+(n?`<br>+${metresTxt(metres(b+h)-metres(b))} at ${fmt(b)}`:'')},max:10,cost:l=>40*1.6**l},
- {id:'gnome',at:1e4,name:'Garden gnome',txt:perkTxt('gnome',6,'Gathers coins all the time.',l=>num(gnomeHour(l))+' an hour'),max:6,cost:l=>30*1.6**l,fixed:1},
+ {id:'gnome',at:1e4,name:'Garden gnome',txt:perkTxt('gnome',6,'Gathers coins all the time.',l=>num(Math.round(gnomeHour(l)))+' an hour'),max:6,cost:l=>30*1.6**l,fixed:1},
  {id:'lean',at:2e4,name:'Fuel saver',txt:perkTxt('lean',8,'Burns less fuel.',l=>'-'+3*l+'%'),max:8,cost:l=>25*1.6**l},
  {id:'ion',at:3e6,name:'Ion drive',txt:perkTxt('ion',8,'Higher top speed.',l=>'+'+Math.round(150*l/(24+.65*S.lv.motor))+'%'),max:8,cost:l=>35*1.6**l},
  {id:'plan',at:2e5,name:'Old blueprints',txt:perkTxt('plan',8,'Jump-starts your upgrades right away.',l=>'level '+3*l),max:5,cost:l=>25*1.9**l,fixed:1},
@@ -363,7 +363,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackL:0,gnomeAt:0,last:null,had:{}};
+ fresh={v:6,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -404,7 +404,7 @@ function undoPerks(){const g=spent();S.dust+=g;S.pk=zero(PERKS);S.use={};save();
 // Har man kört fast kan man börja om samma liv mot en reklamfilm: mynt, uppgraderingar och livets höjd nollas och allt stoft kommer tillbaka.
 // Det räknas inte som en Rebirth. Kan man göra en Rebirth är den alltid bättre, så då syns inte knappen
 const canRestart=()=>S.reb>0&&!canReb()&&(spent()>0||S.life>0||UPS.some(u=>S.lv[u.id]));
-function restart(){if(!canRestart())return false;if(spent()){S.last={...S.pk};undoPerks()}S.life=0;S.lifeT=0;S.lv=zero(UPS);S.money=0;save();return true}
+function restart(){if(!canRestart())return false;if(spent()){S.last={...S.pk};undoPerks()}S.life=0;S.lifeT=0;S.lv=zero(UPS);S.money=S.sack=S.sackH=0;save();return true}
 // Piggy bank och Old blueprints ger allt direkt när man köper dem
 function perkNow(id){const l=S.pk[id];if(id=='start')S.money+=startCoins(l)-startCoins(l-1);if(id=='plan')for(const u of UPS)if(u.id!='ram'&&opened(u))S.lv[u.id]=Math.max(S.lv[u.id],Math.min(u.max,3*l))}
 const canSame=()=>S.last&&!spent()&&PERKS.some(u=>S.last[u.id]);
@@ -435,7 +435,8 @@ function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
  S={...structuredClone(fresh),...d,v:6,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
- S.sack=Math.min(SACKMAX,S.sack);
+ // Säcken var timmar till och med version 135, nu är den mynt
+ if(d.sackH==null){S.sackH=Math.min(SACKMAX,S.sack);S.sack=S.sackH*gnomeHour(Math.min(S.pk.gnome,d.sackL||S.pk.gnome))}delete S.sackL;
  if(d.openU==null&&S.reb)S.openU=(d.v||1)<4?units(metresV3(S.best)):S.best; // före version 114 öppnades allt direkt på höjden: inget försvinner
  if(!d.had)for(const u of PERKS)if(S.pk[u.id]||S.last?.[u.id]||S.reb>0&&metres(S.openU)>=(OLDAT[u.id]??u.at)*.999)S.had[u.id]=1;
  if(!d.seen)for(const u of [...UPS,...PERKS])if(u.at&&opened(u))S.seen[u.id]=1;
@@ -837,7 +838,7 @@ function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;if(!own)perkNow(id);save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
 // Namnen på det som är upplåst, minus det som var det förut
 const news=(had=[],ok=opened)=>[...PERKS,...UPS].filter(u=>u.at&&ok(u)&&!(u.kind&&!seen(u.kind))&&!(ok==waits&&(S.lv[u.id]||S.pk[u.id]))).map(u=>u.name).filter(n=>!had.includes(n));
-function rebirth(){const g=rebGain();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.pk};undoPerks()}S.rebU=Math.max(S.rebU,S.life);S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=S.st.deep?{deep:S.st.deep}:{};inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);S.money=0;marks=0;if(S.reb>1)freshQuests();save();return true}
+function rebirth(){const g=rebGain();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.pk};undoPerks()}S.rebU=Math.max(S.rebU,S.life);S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=S.st.deep?{deep:S.st.deep}:{};inc('reb');S.life=0;S.lifeT=0;S.lv=zero(UPS);S.money=S.sack=S.sackH=0;marks=0;if(S.reb>1)freshQuests();save();return true}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id!='restart')sureR=0;
  if(b.dataset.buy)buy(b.dataset.buy);
  else if(b.dataset.use){const id=b.dataset.use,n=clamp(pk(id)+ +b.dataset.d,0,S.pk[id]);if(n==S.pk[id])delete S.use[id];else S.use[id]=n;save();audio();beep(b.dataset.d>0?500:420,b.dataset.d>0?640:330,.08,'triangle',.15);ui();document.querySelector(`[data-use="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
@@ -888,25 +889,24 @@ function dev(held){const e=$('dev');$('when').hidden=true;e.hidden=false;e.scrol
   if(/^s\d+$/.test(k)){if(ask!=k){ask=k;return point()}ask='';if(loadSlot(k.slice(1)))e.hidden=true;return}
   if(ask){ask='';point()}
   if(k=='when'){const w=$('when');w.hidden=!w.hidden;if(!w.hidden)w.innerHTML=whenHTML();return}
-  if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='perks'){const g=undoPerks();point(g?`Rebirth purchases undone. You got ${num(g)} stardust back.`:'No rebirth purchases to undo.');e.scrollTop=0}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sack=SACKMAX;S.sackL=S.pk.gnome;e.hidden=true}if(k=='max')for(const u of UPS)S.lv[u.id]=u.max;if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
+  if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='perks'){const g=undoPerks();point(g?`Rebirth purchases undone. You got ${num(g)} stardust back.`:'No rebirth purchases to undo.');e.scrollTop=0}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sackH=SACKMAX;S.sack=SACKMAX*gnomeHour(S.pk.gnome);e.hidden=true}if(k=='max')for(const u of UPS)S.lv[u.id]=u.max;if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
   if(k=='wipe'){if(!wipe){wipe=1;x.target.textContent='Tap again to wipe everything';return}S=structuredClone(fresh);devU=0;x.target.textContent='Reset all progress';e.hidden=true;save();reset();return}
   if(k=='close')e.hidden=true;save();ui()}}
 function workshop(){$('title').textContent='Workshop';$('earn').hidden=true;$('sub').hidden=false;$('dbl').hidden=true;$('sub').textContent='Your ride: '+RIDES[S.lv.motor];mode='shop';ui()}
 $('open').onclick=()=>{inc('window');workshop()};
 // Inställningar: spelet står still så länge rutan är öppen
 const paused=()=>!$('set').hidden||!$('rate').hidden||!$('dev').hidden;
-// Tomten samlar mynt hela tiden, även när spelet är stängt: S.sack = timmar i säcken, högst SACKMAX. Varje timme ger en halv flygning till livets bästa höjd per nivå, alltså tre på högsta.
-// S.gnomeAt = när spelet senast var igång. Man kan hämta efter fem minuter (SACKMIN)
-const SACKMAX=24,SACKMIN=5/60,gnomeHour=l=>Math.round(.5*l*heightPay(Math.max(S.life,units(100)))*STAT.mult()),gnomePay=()=>Math.round(gnomeHour(Math.min(S.pk.gnome,S.sackL||S.pk.gnome))*S.sack);
-// S.sackL = tomtens nivå när han samlade, i snitt över säcken, så att man inte kan höja honom precis innan man hämtar
-function away(){const n=+today(),h=(n-(S.gnomeAt||n))/36e5;S.gnomeAt=n;if(h>0&&S.pk.gnome&&S.sack<SACKMAX){const a=Math.min(h,SACKMAX-S.sack);S.sackL=((S.sackL||S.pk.gnome)*S.sack+S.pk.gnome*a)/(S.sack+a);S.sack+=a;if(SACKMAX-S.sack<1e-9)S.sack=SACKMAX;if(h>.01)save()}}
+// Tomten samlar mynt hela tiden, även när spelet är stängt. Varje stund räknas på livets bästa höjd och tomtens nivå just då, så det lönar sig inte att vänta med att hämta.
+// S.sack = mynt i säcken, S.sackH = timmar den har fyllts på (full vid SACKMAX), S.gnomeAt = när han senast räknade. Man kan hämta efter fem minuter (SACKMIN)
+const SACKMAX=24,SACKMIN=5/60,gnomeHour=l=>.5*l*heightPay(Math.max(S.life,units(100)))*STAT.mult(),gnomePay=()=>Math.round(S.sack);
+function away(){const n=+today(),h=(n-(S.gnomeAt||n))/36e5;if(S.gnomeAt&&h>=0&&h<1/3600)return;S.gnomeAt=n;const a=Math.min(h,SACKMAX-S.sackH);if(a<=0||!S.pk.gnome)return;S.sack+=a*gnomeHour(S.pk.gnome);S.sackH+=a;if(SACKMAX-S.sackH<1e-9)S.sackH=SACKMAX;if(h>.01)save()}
 // Har han något hoppar han med ett utropstecken tills man trycker på honom. Knappen (#gnome) är osynlig och ligger över honom, så att man inte drar i slangbellan
-const GNOMEX=-4.6,GNOMEY=-.75,sackReady=()=>S.sack>=SACKMIN&&S.pk.gnome>0&&gnomePay()>0;
+const GNOMEX=-4.6,GNOMEY=-.75,sackReady=()=>S.sackH>=SACKMIN&&S.pk.gnome>0&&gnomePay()>0;
 let loot=[],lootAt=0;
 function gnomeSpot(){const b=$('gnome'),on=mode=='ready'&&sackReady()&&!introOn();if(b.hidden==on)b.hidden=!on;if(on){b.style.left=(W/2+(GNOMEX-camX)*PX)*scale+'px';b.style.top=(H-(GNOMEY-cam)*PX)*scale+'px'}}
-function drawGnome(){const on=sackReady(),h=on&&!calm?Math.abs(Math.sin(time*5.5)):0;at(GNOMEX,GNOMEY,()=>{E(-6,2,22-h*6,4-h,'#23233f33');c.translate(0,-h*17);const q=on&&!calm?1+.09*(h-.5):1;c.scale(1/q,q);gnome(Math.max(.15,(S.sack/SACKMAX)**.4));
+function drawGnome(){const on=sackReady(),h=on&&!calm?Math.abs(Math.sin(time*5.5)):0;at(GNOMEX,GNOMEY,()=>{E(-6,2,22-h*6,4-h,'#23233f33');c.translate(0,-h*17);const q=on&&!calm?1+.09*(h-.5):1;c.scale(1/q,q);gnome(Math.max(.15,(S.sackH/SACKMAX)**.4));
  if(on){const p=calm?1:1+.08*Math.sin(time*11);c.translate(0,-70);c.scale(p,p);Q('#ffc933',[-6,12],[6,12],[0,22]);E(0,0,15,15,'#ffc933');E(0,0,12.5,12.5,'#fffdf6');B('#e8473d',-2.6,-9,5.2,11,2.4);E(0,6,2.9,2.9,'#e8473d')}},0,1.15)}
-function collect(){if(!sackReady())return;const n=gnomePay(),full=S.sack>=SACKMAX;S.money+=n;S.sack=0;save();audio();say('+'+num(n),GNOMEX,3.4,'#ffc933');if(full)say('The sack was full!',GNOMEX,1.6);
+function collect(){if(!sackReady())return;const n=gnomePay(),full=S.sackH>=SACKMAX;S.money+=n;S.sack=S.sackH=0;save();audio();say('+'+num(n),GNOMEX,3.4,'#ffc933');if(full)say('The sack was full!',GNOMEX,1.6);
  if(!calm)for(let i=0;i<18;i++)loot.push({t:-i*.035,x:rnd(-46,46),y:rnd(50,120)});puff(GNOMEX-1,.6,10,'#ffc933',5);for(let i=0;i<5;i++)setTimeout(()=>beep(700+i*130,740+i*130,.12,'triangle',.18),i*70);ui()}
 // Mynten ur säcken hoppar först upp och flyger sedan till myntmätaren
 function drawLoot(dt){if(!loot.length)return;const x0=W/2+(GNOMEX-1-camX)*PX,y0=H-(.2-cam)*PX,x1=W-120,y1=28+safeT;for(const l of loot){l.t+=dt;if(l.t<0)continue;const k=Math.min(1,l.t/.85),q=k*k*(3-2*k),ax=x0+l.x,ay=y0-l.y;const u=1-q;c.save();c.translate(u*u*x0+2*u*q*ax+q*q*x1,u*u*y0+2*u*q*(ay-90)+q*q*y1);c.scale(Math.cos(l.t*9),1);E(0,0,10,10,'#d18a10');E(0,0,8,8,'#ffc933');c.restore()}loot=loot.filter(l=>l.t<.85)}
@@ -918,7 +918,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=135,BUILT='23 Dec 2026, 01:26';
+const VERSION=136,BUILT='23 Dec 2026, 01:32';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
