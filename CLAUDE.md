@@ -293,6 +293,7 @@ Månen:
 - **Ta bort ostarna som svävar i luften** vid starten. De hör till det gamla flyget och går inte att fånga längre.
 - **Hålen man har grävt ska vara kvar** när man faller ner igen efter smällen.
 - **Egen musik på månen**, inte samma som på jorden: lugn och svävande med eko och djupa syntar, mörkare och märkligare ju djupare man kommer.
+- **Grottorna (hålen man faller igenom) låses upp med Moon Crystals** i stället för att finnas från början. De är nästan för bra, för man får en väldig fart. Första nivån lägger ut några, sedan blir de fler eller större, som Fuel cans och Balloons på jorden. Att lösa då: Cave chargers bygger på grottor och ska kräva det nya köpet, och raden Caves i What unlocks when ska bort eller flyttas.
 
 ## Idélistan: kanske senare
 
