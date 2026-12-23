@@ -995,7 +995,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  else if(b.id=='same'){same();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(500+i*150,540+i*150,.12,'triangle',.18),i*70));ui()}
  else if(b.id=='noads'){S.noAds=true;save();ui()}
  else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;payT=0;moneyGap=run.sum;dropPay();inc('ads');$('dbl').hidden=true;save();ui()});
- else if(b.id=='go'){audio();b.blur();Ads.due()?Ads.show('',reset):reset()}};
+ else if(b.id=='go'){audio();b.blur();Ads.due()?Ads.show('',utVerk):utVerk()}};
 /* Reklam: platshållare. Byt ut show() mot en riktig annonstjänst i appen. Glest i början, tätare efter några timmar. */
 const Ads={gap:()=>clamp(420-S.time/60*3,150,420),due:()=>!S.noAds&&S.runs>=12&&S.time-S.adAt>Ads.gap(),
  show(why,done){let n=5;const e=$('ad'),x=$('adx');e.hidden=false;$('adwhy').textContent=why||'Ad break';x.disabled=true;x.textContent=n;const t=setInterval(()=>{if(--n>0)x.textContent=n;else{clearInterval(t);x.disabled=false;x.textContent='Close'}},1000);
@@ -1055,7 +1055,11 @@ function dev(held){const e=$('dev'),txt=(k,t)=>e.querySelector(`[data-dev=${k}]`
   // Reset and start on the Moon: allt rensas, även jorden, och man börjar sitt allra första liv på månen (ägarens önskemål)
   if(k=='wipe'||k=='wipem'){if(wipe!=k){wipe=k;txt('wipe','Reset all progress');txt('wipem','Reset and start on the Moon');x.target.textContent='Tap again to wipe everything';return}const {mute,nomus}=S;S=structuredClone(fresh);if(k=='wipem')Object.assign(S,{w:1,mute,nomus,st:{end:1}});startW=null;devU=0;e.hidden=true;save();reset();return}
   if(k=='close')e.hidden=true;save();ui()}}
-function workshop(){$('title').textContent='Workshop';$('earn').hidden=true;$('sub').hidden=false;$('dbl').hidden=true;$('sub').textContent=WO?'Your tool: '+toolName():'Your ride: '+RIDES[S.lv.motor];mode='shop';ui()}
+/* Går man in i verkstaden från startplatsen lever världen vidare, och den är likadan när man kommer ut (ägarens önskemål).
+   run.verk = det som himlen beror på. Har det ändrats (Rebirth, annan värld, dunkar, ballonger eller mynt) byggs den om, annars inte */
+const himmel=()=>JSON.stringify([S.reb,S.w,S.pk.mCoin,S.pk.mBalloon,S.pk.mCan,S.pk.lucky,S.pk.mCan&&S.lv.motor>0]);
+function utVerk(){if(mode!='shop'||run.verk!=himmel())return reset();run.verk='';mode='ready';paged=false;tab='up';idle=0;P.fuel=STAT.fuel(S.lv.tank);marks=passed();run.old=S.life;run.top=S.best;ui()}
+function workshop(){if(mode=='ready'){run.verk=himmel();inp.down=false;inp.keys={};pull={x:0,y:0};dpull={x:0,y:0};charge=0}$('title').textContent='Workshop';$('earn').hidden=true;$('sub').hidden=false;$('dbl').hidden=true;$('sub').textContent=WO?'Your tool: '+toolName():'Your ride: '+RIDES[S.lv.motor];mode='shop';ui()}
 $('tnt').onpointerdown=e=>{e.preventDefault();audio();mineBoom()};$('tnt').onclick=e=>{if(!e.detail)mineBoom()};
 $('open').onclick=()=>{inc('window');workshop()};
 // Inställningar: spelet står still så länge rutan är öppen
@@ -1087,7 +1091,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=183,BUILT='23 Dec 2026, 23:25';
+const VERSION=184,BUILT='23 Dec 2026, 23:34';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1689,7 +1693,7 @@ let dpr=1,safeT=0,safeB=0;function size(){dpr=Math.min(2,devicePixelRatio||1);co
 // Speltiden: verkstaden räknas med, men inte inställningarna eller när telefonen ligger orörd på startplatsen i mer än en minut
 function clock(t){if(t>1||paused()||introOn()||mode=='ready'&&idle>60)return;S.played+=t;S.lifeT+=t}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();
+let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;const verk=mode=='shop'&&run.verk;if(verk)mode='ready';for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();if(verk){mode='shop';idle=0;$('gnome').hidden=true}
   // På månen står siffran kvar på grävdjupet när man slungas upp och har landat (ägarens önskemål). Bara Mars har höjdmätare
   $('height').textContent=run.mine?.deep&&run.mine.f!='dig'&&(mode!='moon'||run.moon.land)?'-'+digTxt(run.mine.deep):run.mine&&!run.blast&&P.y<REST?(mineDepth()>=.05?'-':'')+digTxt(mineDepth()):mode=='dig'&&!run.blast?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):mode=='moon'&&!run.moon.land?metresTxt(Math.max(0,P.y-FOOT)*50)+' up':fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
   wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:0);if(stop&&mode=='mine')roar(false);if(mode=='fly'||mode=='moon'){roar(!stop&&(P.burn||P.boost>0))}music();
