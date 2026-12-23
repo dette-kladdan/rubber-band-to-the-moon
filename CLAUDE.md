@@ -309,7 +309,8 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+Månen:
+- **Ostsorterna ska se tydligt olika ut** (ägarens önskemål: det är svårt att se vilka som tar längre tid att gräva igenom). Hårdare ost ser tåligare ut, med egen form för varje sort: Cheddar ljusgul kil med stora hål, Gouda rund och orange med tjock mörk vaxkant och en utskuren bit utan hål, Blue cheese vit och knölig med blå ådror, Edam klotrund i blankt rött vax med lite gult som tittar fram, Golden cheese som en guldtacka i ostform med glitter. Sten förblir grå och kantig. Hålen som blir kvar får ostens form. Bara utseendet: tid och värde ändras inte.
 
 ## Idélistan: kanske senare
 
