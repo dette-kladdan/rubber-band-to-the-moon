@@ -259,6 +259,9 @@ Så här vill ägaren ha det:
 - **Första världen: jorden till månen.** Månen är målet och slutet på varvet. Allt efter månen (planeterna, solsystemets kant) ska bort.
 - **Sedan börjar spelet om på månen**, med samma spel men ny grafik och nya hinder. Man behåller stjärnstoft och det man har gjort med sina Rebirth.
 - **Välj startplats vid Rebirth:** har man nått månen får man välja om nästa liv ska starta på jorden eller på månen. Kommer man längre kan man välja de andra planeterna också. Det svarar på hur man byter värld och att man kan gå tillbaka till jorden.
+- **Varje planet blir en egen bana**, och man behåller allt stjärnstoft och det man har låst upp.
+- **Stjärnstoftet fortsätter där förra banan slutade.** Månens bana ger mer från början än jordens gör på slutet, och nästa planet ännu mer. `dustFor()` får alltså inte börja om från noll på en ny bana.
+- **Det nya som låses upp på månen kostar mycket mer stjärnstoft**, eftersom man tjänar så mycket mer där. Att tänka på: de gamla köpen från jorden blir då nästan gratis. Antingen får de vara det (man känner sig stark), eller så får de fler och dyrare nivåer. Och startar man om på jorden efteråt får det inte ge så lite att valet blir meningslöst.
 - **Realistiskt upp till månen, skojigt och påhittat efter.** På månen kommer ufon, utomjordingar och hittepådjur i stället för fåglar.
 - **Längre väg till månen än i dag**, för att den är slutet. Ägaren har inte sagt hur lång. Bottarna behöver nu ungefär 3,5 till 4,5 timmar. Assistentens gissning är det dubbla.
 - **Mer händelserikt på vägen, särskilt i rymden**: flera miljöombyten och fler sorters hinder. Ägaren tycker att det går väldigt fort från rymden till månen och att det mest är satelliter.
@@ -282,8 +285,7 @@ Förslag kring det, inget är bestämt:
 
 Att bestämma innan bygget:
 - Får man något eget för att nå månen?
-- Planeterna som startplatser: ska de bli egna världar efter månen (en bana per planet, med egna hinder), eller är de kvar som platser på vägen? Punkten ovan om att allt efter månen ska bort säger emot det senare.
-- Startplatsen ska löna sig olika, så att valet betyder något. Förslag: högre upp ger mer stjärnstoft men svårare hinder. Räknas rekordet för sig på varje plats?
+- Räknas rekordet för sig på varje plats, och ger samma höjd stjärnstoft en gång per plats?
 - Vad börjar om på månen: mynt och uppgraderingar som vid en Rebirth, och räknas höjden från noll? Vad är målet där, och hur många världar ska det bli?
 - Hur blir vägen längre utan att bli seg: dyrare uppgraderingar, fler Rebirth eller fler steg? **Vägen till första Rebirth rörs inte.**
 - Vart tar de saker som i dag låses upp efter månen vägen, och ska de stora smällarna flyttas ner så att de syns före månen eller sparas till månvärlden? Ägaren vill att de ska locka uppåt.
