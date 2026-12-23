@@ -223,6 +223,14 @@ Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram no
 
 **Många små steg:** ägaren vill ha många nivåer med små prishopp hellre än få och dyra.
 
+**Månen som startplats** (version 149, ägarens beslut, första utkastet). Har man landat på månen (`S.st.end`) visar Rebirth-sidan två knappar, jorden eller månen. Målet från månen är **Mars**.
+- **`WO`** är världen man är i (0 jorden, 1 månen) och `S.w` är den sparade. `setWorld(w)` byter innehållet i `MARKS`, `BIG`, `FOE`, `ZONES`, `LAYERS` och fågelns läte **på plats**, så att resten av koden inte behöver veta något. Allt som är eget för en värld ligger i `WORLDS`. En ny planet är en ny rad där, en skala i `metres`, en palett i `PAL` och en gård.
+- **Samma `u`-höjder som på jorden**: hindren är jordens sorter med egen bild, eget namn och egen statistik (`MK`: fågel → rymdko, drönare → ufo, väderballong → månmanet, plan → ostlastbil, satellit → moderskepp, och `sk()` ger nyckeln, till exempel `k_cow`).
+- **Rekordet är eget för varje värld.** `goTo(w)` lägger undan den andra världens `best` och `rebU` i `S.alt`. `S.openU` är alltid jordens, och på månen är allt som öppnats på jorden öppet. "Restart this life" kan också byta värld, så att man aldrig fastnar.
+- **Balans:** `DUSTM` 4 (stoft per höjd mot jorden), `moonCost` (4 gånger pris som ökar 20 % per nivå), `MOONLIGHT` .7 (tyngdkraften). Med 2 300 stoft i början når boten Mars på 4 till 5 timmar och 4 till 5 Rebirths, med 1 500 på knappt 7 och med 3 500 på under 2. Stoft x10 gav Mars på en timme.
+- **Skillnader mot jorden:** ingen atmosfär (`inAir`), egna zoner (`moonZone`), månbas med tomtens stuga under en kupol, jorden på himlen, ost under ytan, egna milstolpar och bedrifter (`x1` till `x7`). Mars har samma landning som månen men röd palett och lite starkare dragning.
+- **Fuskmenyn:** "Move to the Moon / Earth" byter värld direkt.
+
 ## Balans
 
 Målet är att spelet ska räcka i flera dagar. Ägaren vill hellre ha dyrt än billigt.
@@ -267,7 +275,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget härifrån förrän ägaren säger till, och stäm av hur det ska fungera först. "Bygg listan" gäller bara bygglistan ovanför.
 
-**Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147, se **Månen är målet** ovan. Månvärlden ska tänkas igenom innan den byggs
+**Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** och **Månen som startplats** ovan. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
 
 Så här vill ägaren ha det:
 - **Första världen: jorden till månen.** Månen är målet och slutet på varvet. Allt efter månen (planeterna, solsystemets kant) ska bort.
