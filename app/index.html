@@ -149,6 +149,8 @@ const scaleM=(far,low)=>u=>{if(u<=far[0][0])return low(u);let i=0;while(i<far.le
 const metres=scaleM(FAR,u=>u+(u/SPACE)**3*1e5);
 // Skalan i sparfiler före version 4
 const metresV3=scaleM([[4000,384.47e6],[4900,54.6e9],[5700,265e9],[6600,588e9],[7500,1.2e12],[8300,2.6e12],[9100,4.3e12],[9800,5.9e12],[END,18.2e12]],u=>u+(u/SPACE)**3*1e5+(u>SPACE?(u-SPACE)**2*150:0));
+// Månen är målet och slutet på resan. Skalan ovan går längre ut, för solsystemet är avstängt men inte borttaget (git-taggen solsystemet har hela)
+const GOAL=MOON;
 const units=m=>{let a=0,b=END;for(let i=0;i<48;i++){const k=(a+b)/2;metres(k)<m?a=k:b=k}return a};
 // Hindren i den ordning man möter dem: [namn i plural, från u, till u, vikt, krossbonus, smäll-ljud i text, färg]
 const FOE={bird:['birds',12,380,1,1,'SCREECH!','#23233f'],drone:['drones',70,700,1,1.5,'Crunch!','#f2752e'],probe:['weather balloons',450,1900,1,2.5,'Pop!','#f4efe2'],plane:['planes',1000,1700,1,2.5,'Kaboom!','#fff'],
@@ -166,7 +168,7 @@ const UPS=[
  {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:brake(steps(35,1.55,5,1.12,11))},
  {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:brake(steps(19,1.61,5,1.12,11)),need:['motor',1,'an engine']},
  {id:'magnet',name:'Magnet',txt:'Pulls in coins',max:16,cost:brake(steps(12,1.52,10,1.12))},
- {id:'ram',name:'Ram nose',txt:l=>{const k=KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?(l?'Smashes everything so far':'Next: ???'):k?(q<1?'Hitting '+FOE[k][0]+' slows you less':q<2?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:24,cost:l=>RAMCOST[l/RAMSTEP|0]*[2.4,4.1,6.3][l%RAMSTEP]},
+ {id:'ram',name:'Ram nose',txt:l=>{const k=l<18&&KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?(l?'Smashes everything so far':'Next: ???'):k?(q<1?'Hitting '+FOE[k][0]+' slows you less':q<2?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:18,cost:l=>RAMCOST[l/RAMSTEP|0]*[2.4,4.1,6.3][l%RAMSTEP]},
  // at = höjden i meter (högsta någonsin) som låser upp uppgraderingen. Kräver också en första Rebirth
  {id:'light',at:300,name:'Feather weight',txt:l=>'Lighter and faster. Gravity: '+upTo(l,12,l=>'-'+Math.round(100*airy(l))+'%'),max:12,cost:brake(steps(24,1.62,5,1.12,11))},
  {id:'turbo',at:2500,name:'Turbocharger',txt:l=>'Hold the gas and pressure builds. Full power: '+upTo(l,8,l=>'+'+Math.round(100*TURBO*l)+'%')+'. A crash resets it',max:8,cost:brake(steps(30,1.7,5,1.12,11)),need:['motor',1,'an engine']},
@@ -199,8 +201,10 @@ const PERKS=[
  {id:'wind',at:1e8,name:'Second wind',txt:perkTxt('wind',5,'Refills an empty tank once.',l=>8*l+'% of the tank'),max:5,cost:l=>60*1.7**l},
  {id:'spare',at:2e8,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets.',l=>'+'+l),max:2,cost:l=>180*3**l},
  {id:'wreck',at:7e4,name:'Wrecking crew',txt:perkTxt('wreck',6,'More coins for everything you smash.',l=>'+'+25*l+'%'),max:6,cost:l=>60*1.6**l},
- {id:'mCoin',at:8e8,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
+ {id:'mCoin',at:3.844e8,name:'More coins',txt:perkTxt('mCoin',5,'Chance of extra rows.',l=>8*l+'%'),max:5,cost:l=>20*1.8**l},
  ...KINDS.map((k,i)=>({id:'m_'+k,at:[1.5e9,8e9,54.6e9,1.5e11,628e9,1.3e12,2.9e12,4.5e12][i],kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones to smash.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.at-b.at);
+// Det som låstes upp bortom månen är avstängt. load() betalar tillbaka stoftet
+const OFF=PERKS.filter(u=>u.at>metres(GOAL)),onlyPerks=PERKS.filter(u=>!OFF.includes(u));PERKS.splice(0,PERKS.length,...onlyPerks);
 // Lågornas färger, och hur ofta den tama skatan hämtar något
 const GLOW=[['Lime',['#d9ff7a','#5fcf3a']],['Ice',['#ffffff','#7fdcff']],['Bubblegum',['#ffd0ea','#ff5fb0']],['Midnight',['#8f9bff','#3a2fb0']],['Gold',['#fff1b8','#e9b11a']],['Rainbow',null]],petGap=l=>2.6-.35*l;
 const startCoins=l=>l?Math.round(30*2.5**l):0;
@@ -220,7 +224,7 @@ const shut=u=>!(u.id in S.lv)&&!S.reb;
 // Höjderna spreds ut i version 125. Det som en äldre sparning redan hade öppnat ligger kvar i S.had
 const OLDAT={hand:1500,start:4000,coinx:4000,lean:1e4,boost:1e4,plan:3e4,ion:3e4,lucky:4e5,flame:1e5,wind:2e7,spare:2e7,mCoin:3.844e8,m_drone:1.5e9,m_plane:54.6e9,m_rock:628e9};
 const over=(u,h)=>S.reb>0&&metres(h)>=u.at*.999,opened=u=>!u.at||S.had[u.id]>0||over(u,S.openU),waits=u=>!opened(u)&&over(u,S.best)&&!(u.kind&&!seen(u.kind));
-const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?KINDS[l/RAMSTEP|0]:u.kind;return shut(u)?'Opens after your first rebirth':waits(u)&&!l?'Unlocks at your next rebirth':!opened(u)&&!l?'??? Reach '+metresTxt(u.at)+' to unlock':u.need&&S.lv[u.need[0]]<u.need[1]?'Needs '+u.need[2]:k&&!seen(k)&&(u.id=='ram'||!l)?(u.id=='ram'&&l?'Next obstacle waits at '+fmt(FOE[k][1]):'??? Fly to '+fmt(FOE[k][1])+' to unlock'):''};
+const lockTxt=(u,l=(u.id in S.lv?S.lv:S.pk)[u.id])=>{const k=u.id=='ram'?l<u.max&&KINDS[l/RAMSTEP|0]:u.kind;return shut(u)?'Opens after your first rebirth':waits(u)&&!l?'Unlocks at your next rebirth':!opened(u)&&!l?'??? Reach '+metresTxt(u.at)+' to unlock':u.need&&S.lv[u.need[0]]<u.need[1]?'Needs '+u.need[2]:k&&!seen(k)&&(u.id=='ram'||!l)?(u.id=='ram'&&l?'Next obstacle waits at '+fmt(FOE[k][1]):'??? Fly to '+fmt(FOE[k][1])+' to unlock'):''};
 // Mynt för höjden: varje enhet är värd mer ju högre man når
 // Över PAYU (cirka 1 km) styr PAYE hur fort det ökar. Den bär upp tempot efter första Rebirth, tillsammans med rabatten i DEAL.
 const PAYU=450,PAYE=2.8,heightPay=u=>Math.ceil(u<PAYU?u*(1.2+u/200):PAYU*(1.2+PAYU/200)*(u/PAYU)**PAYE);
@@ -230,8 +234,8 @@ const REBIRTH_M=300,DUSTA=60,DUSTP=1.7,EDGEDUST=500;
 const dustFor=u=>metres(u)<REBIRTH_M*.999?0:Math.floor(35+DUSTA*(u/590)**DUSTP+1e-6);
 // Nästa Rebirth måste ge minst REBMORE mer än allt som redan är betalt, och aldrig under REBMIN (räcker till en ny sak), så att den alltid är värd att göra.
 // rebNeed = höjden (u) det tar, uppåt till en jämn siffra
-const REBMORE=.25,REBMIN=20,atEdge=u=>u>=END-3;
-const rebNeed=()=>{if(!S.rebU)return units(REBIRTH_M);if(atEdge(S.rebU))return END;const d=dustFor(S.rebU),u=590*((d+Math.max(REBMIN,Math.ceil(d*REBMORE))-35)/DUSTA)**(1/DUSTP);if(u>=END)return END;const m=metres(u),e=10**(Math.floor(Math.log10(m))-1);return Math.min(END,units(Math.ceil(m/e)*e))};
+const REBMORE=.25,REBMIN=20,atEdge=u=>u>=GOAL-3;
+const rebNeed=()=>{if(!S.rebU)return units(REBIRTH_M);if(atEdge(S.rebU))return GOAL;const d=dustFor(S.rebU),u=590*((d+Math.max(REBMIN,Math.ceil(d*REBMORE))-35)/DUSTA)**(1/DUSTP);if(u>=GOAL)return GOAL;const m=metres(u),e=10**(Math.floor(Math.log10(m))-1);return Math.min(GOAL,units(Math.ceil(m/e)*e))};
 const canReb=()=>atEdge(S.life)||metres(S.life)>=metres(rebNeed())*.999,rebGain=()=>canReb()?dustFor(S.life)-dustFor(S.rebU)||EDGEDUST:0;
 // Atmosfären: ett tjockt band mellan 60 och 100 km med en slingrande gång av tunn luft. Luften håller emot med en kraft gånger tätheten.
 // Kraften är AIRK vid motor 17 och sjunker fort med starkare motor (airPow), så att en svag måste följa gången medan en stark plöjer rakt igenom. Gången är ny vid varje skott och börjar rakt ovanför farkosten
@@ -343,8 +347,8 @@ const MARKS=[
  [7.8e12,'makemake','Makemake','A dwarf planet found just after Easter 2005.'],
  [10.4e12,'v1','Voyager 1 takes the lead','Here it became the farthest thing we ever built, in 1998.'],
  [12.2e12,'pioneer','Pioneer 10','We heard from it for the last time around here in 2003.']
-].map(([m,k,n,f])=>({m,k,n,f,d:m<1e3?1:m<1e4?2:m<1e5?3:m<3e8?5:m<1e12?12:20,u:units(m)})).sort((a,b)=>a.u-b.u);
-const BIG=[['moon',9],['venus',7],['mars',7],['mercury',5],['sun',14],['ceres',3.5],['jupiter',12],['europa',3],['saturn',8],['titan',3.5],['uranus',8],['neptune',8],['triton',3.5],['pluto',4.5],['eris',4.5]].map(([k,z],i)=>({m:MARKS.find(m=>m.k==k),z,x:i%2?1:-1}));
+].map(([m,k,n,f])=>({m,k,n,f,d:k=='moon'?500:m<1e3?1:m<1e4?2:m<1e5?3:m<3e8?5:m<1e12?12:20,u:units(m)})).filter(m=>m.u<=GOAL).sort((a,b)=>a.u-b.u);
+const BIG=[['venus',7],['mars',7],['mercury',5],['sun',14],['ceres',3.5],['jupiter',12],['europa',3],['saturn',8],['titan',3.5],['uranus',8],['neptune',8],['triton',3.5],['pluto',4.5],['eris',4.5]].map(([k,z],i)=>({m:MARKS.find(m=>m.k==k),z,x:i%2?1:-1})).filter(b=>b.m);
 
 /* ---------- Bedrifter: [id, namn, text, statistik, mål, stjärnstoft, hemlig] ---------- */
 const AWARDS=[
@@ -352,7 +356,6 @@ const AWARDS=[
  ['d1','Signal lost','Smash 100 drones','k_drone',100,8],['d2','Total carnage','Smash 30 drones in one flight','r_drone',30,15],
  ['w1','Cloudy with a chance of you','Smash 50 weather balloons','k_probe',50,12],['p1','Air traffic uncontrolled','Smash 100 planes','k_plane',100,15],
  ['as','Lost and found','Rescue 25 astronauts drifting in space','astro',25,15],['s1','No signal on channel 5','Smash 100 satellites','k_sat',100,18],['r1','Revenge of the dinosaurs','Smash 500 asteroids','k_rock',500,30],
- ['c1','Make a wish','Smash 50 comets','k_comet',50,30],['i1','Cocktail party','Smash 200 ice blocks','k_ice',200,35],
  ['o1','Butterfingers','Crash into 50 things','hits',50,5],['o2','Human pinball','Crash into 500 things','hits',500,20],
  ['pa','Party pooper','Bounce on 300 balloons','balloons',300,8],['fu','Free petrol','Grab 200 fuel cans','cans',200,10],
  ['m1','Pocket money','Collect 1,000 coins in the air','coins',1000,4],['m2','Coin vacuum','Collect 100,000 coins in the air','coins',100000,25],['co','Clean streak','Grab 60 coins without hitting anything','combo',60,8],
@@ -362,16 +365,17 @@ const AWARDS=[
  ['fl','That was embarrassing','Fly less than 20 centimetres','flop',1,2],['pp','Paper champion','Reach 60 metres without an engine','paper',60,6,0,'m'],
  ['ng','Look, no gas','Own an engine and reach 100 metres without using it','nogas',100,10,0,'m'],['cl','Not a scratch','Reach 2,000 metres without hitting or smashing anything','clean',2000,15,0,'m'],
  ['cr','Crater maker','Hit the ground at 400 metres per second','crash',400,8],['ho','Home sweet home','Land on the slingshot after passing 100 metres','home',1,10],
- ['sa','Naughty list','Fly past Santa 24 times','santa',24,12],['mo','Moon commuter','Fly past the Moon 25 times','moon',25,40],
+ ['sa','Naughty list','Fly past Santa 24 times','santa',24,12],['mo','Moon commuter','Land on the Moon 25 times','moon',25,40],
  ['re','Here we go again','Rebirth once','reb',1,5],['r2','Cat','Rebirth 9 times','reb',9,60],
  ['ze','Zen garden','Do absolutely nothing at the slingshot for 60 seconds','zen',60,5,1],['ni','Go to bed','Launch between 3 and 4 in the morning','night',1,8,1],['wi','Just looking','Open the workshop 40 times from the slingshot','window',40,5,1],
- ['en','Out of this world','Leave the Solar System','end',1,150]
+ ['sl','Feather touch','Make 5 soft landings on the Moon','softland',5,60],
+ ['en','One small step','Land on the Moon','end',1,150]
 ].map(([id,n,f,s,goal,d,secret,unit])=>({id,n,f,s,goal,d,secret,unit}));
 
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:7,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{}};
+ fresh={v:8,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(UPS),pk:zero(PERKS),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{}};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -393,7 +397,7 @@ function questPool(w){const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.
  ['cans','cans',S.pk.mCan?lots('cans'):0,g=>`Grab ${n(g)} fuel cans`],
  ['pop','balloons',S.pk.mBalloon?lots('balloons'):0,g=>`Bounce on ${n(g)} balloons`],
  ['bump','hits',lots('hits',.4),g=>`Crash into ${n(g)} things`],
- ['top','top',Math.min(tidy(metres(up*x(1.06,1.45))),metres(END-30)),g=>`Reach ${mt(g)}`,1],
+ ['top','top',Math.min(tidy(metres(up*x(1.06,1.45))),384e6),g=>`Reach ${mt(g)}`,1],
  ['clean','clean',S.life>30?tidy(metres(Math.min(S.life*x(.4,.55),x(320,500)))):0,g=>`Reach ${mt(g)} without touching any obstacle${S.pk.boost?' or using the booster':''}`,1],
  ['fast','kmh',most('kmh',40,x(1.35,1.8)),g=>`Reach ${n(g)} km/h. Falling counts.`],
  ['dig','deep',most('deep',4,x(1.6,2.3)),g=>`Dig ${mt(g)} into the ground`,1],
@@ -427,7 +431,7 @@ function pickQuests(w,keep=[]){const l=[...keep],busy=new Set([...l,...S.q[w?'d'
 const questDone=q=>q.p>=q.g,questsReady=()=>['d','w'].flatMap(t=>S.q[t]?.l||[]).filter(q=>questDone(q)&&!q.c).length;
 // Ny dag eller ny vecka: slumpa nya. Klara uppdrag som inte hann hämtas betalas ut av sig själva
 // Achievements öppnas vid första Rebirth (S.st nollas då) och Quests vid andra. Inget räknas innan dess
-function quests(){if(S.reb<2||mode=='fly'||mode=='dig')return;let ny=false;
+function quests(){if(S.reb<2||mode=='fly'||mode=='dig'||mode=='moon')return;let ny=false;
  // QV höjs när svårigheten ändras: då byts uppdrag som inte är klara
  // Version 3 gjorde belöningen till en fast summa: uppdragen och framstegen är kvar, och det som redan är klart betalar som utlovat
  if(S.q.v==2){S.q.v=3;for(const t of ['d','w'])for(const q of S.q[t]?.l||[])if(!questDone(q))q.d=questPay(t=='w');ny=true}
@@ -443,7 +447,7 @@ function questHTML(){return [['d','Today'],['w','This week']].map(([t,name],j)=>
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:7,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
+ S={...structuredClone(fresh),...d,v:8,rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
  // Säcken var timmar till och med version 135, nu är den mynt
  if(d.sackH==null){S.sackH=Math.min(SACKMAX,S.sack);S.sack=S.sackH*gnomeHour(Math.min(S.pk.gnome,d.sackL||S.pk.gnome))}delete S.sackL;
  if(d.openU==null&&S.reb)S.openU=(d.v||1)<4?units(metresV3(S.best)):S.best; // före version 114 öppnades allt direkt på höjden: inget försvinner
@@ -462,9 +466,11 @@ function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old
  if((d.v||1)<5)for(const k in lv)if(k!='ram')lv[k]=Math.min(lv[k]*2,UPS.find(u=>u.id==k).max);
  // Version 7: Ram nose har tre steg per hinder i stället för sex (samma pris för hela hindret). Halva steg avrundas uppåt
  if(d.v==5||d.v==6)lv.ram=Math.ceil(lv.ram/2);
+ // Version 8: månen är målet. Rekord längre bort räknas som månen, och stoftet för det som stängdes av betalas tillbaka
+ if((d.v||1)<8){for(const k of ['best','life','rebU','openU'])S[k]=Math.min(S[k],GOAL);lv.ram=Math.min(lv.ram,18);for(const u of OFF){for(let l=0;l<(d.pk?.[u.id]||0);l++)S.dust+=Math.round(u.cost(l));for(const o of [S.pk,S.use,S.had,S.last||{}])delete o[u.id]}}
  // hit = nådd, paid = stjärnstoftet är hämtat. Varje milstolpe ger stjärnstoft en enda gång
  for(const m of MARKS)if(m.u<=S.best+.01||S.paid[m.k])S.hit[m.k]=1}
-try{const raw=localStorage.getItem(KEY),d=JSON.parse(raw);if(d){if((d.v||1)<7)localStorage.setItem(KEY+(['','-backup','-backup','-backup3','-backup4','-backup5','-backup6'][d.v||1]),raw);load(d)}}catch{}
+try{const raw=localStorage.getItem(KEY),d=JSON.parse(raw);if(d){if((d.v||1)<8)localStorage.setItem(KEY+(['','-backup','-backup','-backup3','-backup4','-backup5','-backup6','-backup7'][d.v||1]),raw);load(d)}}catch{}
 const passed=()=>MARKS.filter(m=>m.u<=S.life).length;
 let marks=passed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -548,7 +554,7 @@ const belt=y=>y>5400&&y<5720;
 /* ---------- Zonerna mellan rymden och månen: [från u, till u, skylt] ----------
    Varje zon har egna saker att möta och en egen bakgrund (zoneBg). Det mesta är varianter (v) av satelliter och asteroider,
    så att Ram nose, uppdrag och bedrifter fungerar som vanligt */
-const ZONES=[[2440,2790,'Low orbit','#8fffd0'],[2790,3040,'Junk belt!','#ffd9a0'],[3040,3400,'Solar storm! Hold on','#ff9fd6'],[3400,3590,'Satellite ring','#8fc0f5'],[3590,3900,'Meteor shower!','#ffc933'],[3900,4060,'Almost at the Moon!','#e8e6f0']];
+const ZONES=[[2440,2790,'Low orbit','#8fffd0'],[2790,3040,'Junk belt!','#ffd9a0'],[3040,3400,'Solar storm! Hold on','#ff9fd6'],[3400,3590,'Satellite ring','#8fc0f5'],[3590,3900,'Meteor shower!','#ffc933'],[3900,3975,'Almost at the Moon!','#e8e6f0']];
 const zoneAt=y=>ZONES.findIndex(z=>y>=z[0]&&y<z[1]),ISS=2682;
 // Solstormen: byar som trycker i sidled, -1 till 1. Går i vågor efter höjden, så att den går att läsa av på strimmorna
 const gust=y=>{const [a,b]=ZONES[2];if(y<a||y>b)return 0;const s=Math.sin((y-a)*.07+run.air.p);return Math.sign(s)*smooth((Math.abs(s)-.3)/.5)*smooth((y-a)/30)*smooth((b-y)/30)};
@@ -570,13 +576,13 @@ function station(){run.iss=1;const x=kant(P.x+(P.x>0?-1:1)*7.6,9);bit('iss',x,IS
 // Så avgör skicklighet och inte tur. I atmosfären ligger den i gången
 const reach=t=>{t=Math.max(0,t);return STAT.steer(S.lv.wing)/1.7*(t-(1-Math.exp(-1.7*t))/1.7)};
 function canX(y){if(y>AIR0&&y<AIR1)return kant(airX(y)+rnd(-1.5,1.5),1.5);const p=run.can&&run.can[1]>P.y?run.can:[P.x,P.y],v=Math.max(P.vy,26),t=Math.min((y-p[1])/v,TIPS+Math.max(8,cam+H/PX-P.y)/v)-.3,d=Math.min(14,reach(t)*rnd(.4,.85)),e=Math.random()<.5?-1:1,L=fri?1/0:R-1.5;return Math.abs(p[0]+e*d)<=L?p[0]+e*d:clamp(p[0]-e*d,-L,L)}
-function fill(){const lim=Math.min(cam+H/PX+8,END-25),m=Object.fromEntries(PERKS.map(u=>[u.id,pk(u.id)]));
+function fill(){const lim=Math.min(cam+H/PX+8,GOAL-30),m=Object.fromEntries(PERKS.map(u=>[u.id,pk(u.id)]));
  if(!run.iss&&nextY>ISS-20&&nextY<ISS+30)station();
  while(nextY<lim){for(const lane of [-2,0,2])spawn(nextY+(lane?rnd(-2,2):0),lane*V,m);const y=nextY;
   nextY+=(y<30?rnd(4,6):rnd(8,12)+Math.min(8,y/160))*(belt(y)?.6:1)}
  // Med tom tank kommer inga nya dunkar (ägarens idé), så man får aldrig låta den gå tom
  // Dunkarna läggs ut längre fram i hög fart, så att pilarna hinner varna för dem
- const far=Math.min(lim+(mode=='fly'?Math.max(0,P.vy)*TIPS:0),END-25);while(nextCan<far){if(S.lv.motor&&m.mCan&&(mode!='fly'||P.fuel>0)){const y=nextCan+rnd(-4,4),x=canX(y),d=(fri?Math.random()<.5:x>0)?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',kant(x+d*rnd(9,22),1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*Math.max(0,m.mCan-1))}}
+ const far=Math.min(lim+(mode=='fly'?Math.max(0,P.vy)*TIPS:0),GOAL-30);while(nextCan<far){if(S.lv.motor&&m.mCan&&(mode!='fly'||P.fuel>0)){const y=nextCan+rnd(-4,4),x=canX(y),d=(fri?Math.random()<.5:x>0)?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',kant(x+d*rnd(9,22),1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=(rnd(60,85)+nextCan/CANGAP)/(1+.1*Math.max(0,m.mCan-1))}}
 function spawn(y,cx,m){const zon=zoneAt(y);if(zon>=0){zoneSpawn(zon,y,cx);if(Math.random()<m.mCoin*.08)coins(y+rnd(1,8),cx);return}
  const q=Math.random(),danger=y<14?0:belt(y)?.85:clamp(.3+y/900,.3,.62),bal=y=>add('balloon',cx+rnd(-V,V)*.85,y,{rx:.9,ry:1.1,hue:Math.random()*4|0});
  if(q<danger)foe(y,0,cx);else if(y<450&&q<danger+.34){if(m.mBalloon)bal(y)}else coins(y,cx);
@@ -655,6 +661,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(mode=='ready')petFly(dt);
  if(mode=='dig')return dig(dt);
  if(toasts.length&&(toastT+=dt)>(toasts.length>1?.8:2.2)){toasts.shift();toastT=0}
+ if(mode=='moon')return moonStep(dt);
  if(mode!='fly')return;
  run.t+=dt;
  const alt=clamp(P.y/SPACE,0,1),plunge=P.vy<0&&!P.burn&&run.peak-(P.y-REST)>6,g=plunge?(16+11*(P.fall+=dt))*(1+Math.max(0,run.peak-2000)/2500):14*(1-.72*alt)*(1-airy(S.lv.light)),steer=STAT.steer(S.lv.wing),hold=inp.down||K.up;
@@ -727,7 +734,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
  // I sidled följer kameran först när farkosten lämnar mitten av skärmen
  // Utan väggar hinner kameran ikapp mjukt: håller man tummen åt sidan ligger farkosten kvar vid tummen medan världen rullar förbi
  camX=fri?clamp(lerp(camX,P.x,1-Math.exp(-dt*CAMFRI)),P.x-V+SIDE,P.x+V-SIDE):camAt(P.x);hemat();fill();
- if(P.y-REST>=END-1)end(true);
+ if(P.vy>0&&P.y-REST>=GOAL)moonStart();
  else if(P.y<.6&&P.vy<0){const f=clamp(-P.vy/60,.15,1);P.y=.6;hi('crash',Math.round(-P.vy));if(Math.abs(P.x)<1.2&&metres(run.peak)>100)inc('home');run.hot=P.heat;run.fell=metres(Math.max(0,(run.fs||0)-REST));run.pit=pitFor(-P.vy);run.slam=run.pit?clamp((-P.vy-60)/500,.1,1):0;run.it=time;P.vy=0;P.burn=false;shake=f>.4?f*1.6:0;puff(P.x,.6,10+f*40,'#d9c48f',5+f*12);beep(150-f*60,35,.15+f*.5,'sine',.3);roar(false);
   if(run.pit){run.dug=pitMetres(run.pit);run.oldDeep=S.st.deep||0;hi('deep',Math.round(run.dug))}
   if(run.pit&&!window.FAST){mode='dig';run.rocket=0;digT=0;digN=0;digS=0;slam();P.boom=false;P.safe=0;P.a=Math.PI;ui()}else touchdown(f)}}
@@ -760,8 +767,8 @@ function end(edge){mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true
  const had=news([],waits);S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);const ny=news(had,waits);
  if(!run.boosted){if(m<.2)inc('flop');if(!S.lv.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k).u)inc(k);if(edge)inc('end');hi('top',m);for(const x of MARKS)if(x.u<=u)count('past_'+x.k,1);flown();save();
- const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=edge?'You left the Solar System!':fmt(u)+(ever?', highest ever!':rec?', new best!':'');
- $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');if(ny.length){$('sub').textContent='Unlocks at your next rebirth: '+ny.join(', ')+'!';$('sub').hidden=false}$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=run.sum-Math.round((run.coins+run.bonus)*mult);
+ const ever=S.reb>0&&u>run.top,rec=ever||run.old>0&&u>run.old;$('title').textContent=edge?(run.moon?.first?'You made it to the Moon!':'Back on the Moon!'):fmt(u)+(ever?', highest ever!':rec?', new best!':'');
+ $('sub').hidden=!run.pit;if(run.pit)$('sub').textContent='Dug '+metresTxt(run.dug)+' into the ground'+(run.dug>run.oldDeep&&run.oldDeep?'. Deepest yet!':run.oldDeep?'. Your deepest: '+metresTxt(S.st.deep):'!');if(edge){$('sub').textContent=(run.moon?.land?landTxt(run.moon.land)+' ':'')+(run.moon?.first?moonStats():'Rebirth for more stardust, or fly here again.');$('sub').hidden=false}if(ny.length&&!run.moon?.first){$('sub').textContent='Unlocks at your next rebirth: '+ny.join(', ')+'!';$('sub').hidden=false}$('earn').hidden=false;$('dbl').hidden=false;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=run.sum-Math.round((run.coins+run.bonus)*mult);
  $('parts').innerHTML=[['Height',short(base)],['Collected',short(Math.round(run.coins))],['Bonus',short(run.bonus)],...(mult>1?[['Coin boost','×'+mult]]:[]),...(run.dust?[['To claim',DUST+run.dust]]:[])].map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
  roar(false);if(rec||edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));
  clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?sceneOn()?(CUT+sceneLen())*1000:1300+(run.hot||0)*1200:650)}
@@ -770,7 +777,7 @@ let endT=0;const toShop=()=>{clearTimeout(endT);if(mode=='done'){mode='shop';ui(
 let countFrom=0,countTo=0,countT=9,moneyGap=0,payT=9;
 // Mynten uppe till höger, samma uträkning överallt: i luften och i marken räknas det man har plockat med. Efter landningen räknas resten (moneyGap) upp,
 // så att siffran aldrig sjunker på vägen
-const moneyNow=()=>mode=='fly'||mode=='dig'?S.money+(run.coins+run.bonus)*STAT.mult():S.money-((mode=='done'||mode=='shop')&&!window.FAST?moneyGap*(1-clamp((payT-FLY)/PAYS,0,1)):mode=='ready'?sackGap*(1-clamp((sackT-LOOTFLY)/(LOOTN*LOOTGAP),0,1)):0);
+const moneyNow=()=>mode=='fly'||mode=='dig'||mode=='moon'?S.money+(run.coins+run.bonus)*STAT.mult():S.money-((mode=='done'||mode=='shop')&&!window.FAST?moneyGap*(1-clamp((payT-FLY)/PAYS,0,1)):mode=='ready'?sackGap*(1-clamp((sackT-LOOTFLY)/(LOOTN*LOOTGAP),0,1)):0);
 // När summan har räknats upp flyger mynten från den till plånboken uppe till höger, och siffran där stiger medan de landar
 const FLY=.5,PAYS=.6;
 // Samma sak när man tömmer tomtens säck: LOOTN mynt, ett var LOOTGAP sekund, som flyger i LOOTFLY sekunder. sackGap = det som inte har räknats upp än
@@ -810,7 +817,7 @@ addEventListener('popstate',()=>{if(paged)closePage()});
 const milesReady=()=>MARKS.filter(m=>S.hit[m.k]&&!S.paid[m.k]);
 const ready=a=>!S.ach[a.id]&&(S.st[a.s]||0)>=a.goal,claims=()=>S.reb?AWARDS.filter(ready).length:0;
 function ui(){quests();const shop=mode=='shop',n=claims(),qr=questsReady(),mr=milesReady().length;$('sheet').hidden=!shop;$('start').hidden=mode!='ready';$('rocket').hidden=!(mode=='fly'&&run.rocket&&!P.boost);$('best').textContent=S.life?'Best '+fmt(S.life):'';$('ever').textContent=S.reb&&S.best>S.life?'(highest ever '+fmt(S.best)+')':'';$('rebs').textContent=S.reb&&mode=='ready'?'Rebirths: '+S.reb:'';$('money').textContent=num(moneyNow());
- $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Do it all again');
+ $('hint').textContent=S.runs<2?'Drag down anywhere, then let go':S.runs<5?'Let go when the arrow is right in the middle':S.lv.motor&&S.runs%3==0?'Hold to thrust, you fly towards your thumb':'Next goal: '+(MARKS[marks]?.n??'Land on the Moon again');
  $('go').textContent=run?.t?'Launch again!':'To the slingshot';$('open').innerHTML='Workshop'+(n||mr||qr||canReb()?' <em class="bang">!</em>':'');
  if(!shop||paged)dropPay();if(!shop)return;
  $('sheet').classList.toggle('full',paged);PANES.forEach((k,i)=>$(k).hidden=!paged||tab!=TABS[i]);
@@ -844,7 +851,7 @@ function milesHTML(){const is=m=>S.hit[m.k],todo=milesReady().reverse(),got=MARK
   (next?'<h3>Next new place</h3>'+row(next,''):'')+(got.length?`<h3>Claimed ${got.length} of ${MARKS.length}</h3>`+got.map(m=>row(m,'')).join(''):'')+(left.length?'<h3>Still to find</h3>'+left.map(m=>`<div class="lock"><u>?</u><b>???</b><em>${metresTxt(m.m)}</em></div>`).join(''):'')}
 function claimMile(k){for(const m of milesReady())if(k=='all'||m.k==k){S.paid[m.k]=1;S.dust+=m.d}save()}
 // Bedrifter om något man inte har flugit upp till än är gömda. Ger höjden (u) där bedriften dyker upp, 0 = syns alltid
-const awardAt=a=>{const k=a.s.slice(2),m={santa:'santa',moon:'moon',end:'neptune'}[a.s];return a.s=='astro'?ZONES[0][0]:/^[kr]_/.test(a.s)&&FOE[k]?FOE[k][1]:m?MARKS.find(x=>x.k==m).u:0};
+const awardAt=a=>{const k=a.s.slice(2),m={santa:'santa',moon:'moon',end:'moon',softland:'moon'}[a.s];return a.s=='astro'?ZONES[0][0]:/^[kr]_/.test(a.s)&&FOE[k]?FOE[k][1]:m?MARKS.find(x=>x.k==m).u:0};
 const far=a=>!S.ach[a.id]&&!ready(a)&&S.best<awardAt(a);
 function achHTML(){const gone=AWARDS.filter(far);const o=a=>ready(a)?0:S.ach[a.id]?2:1,v=a=>Math.min(a.goal,S.st[a.s]||0),q=(a,x)=>a.unit?metresTxt(x):num(x);
  return `<h3>${AWARDS.filter(a=>S.ach[a.id]).length} of ${AWARDS.length} claimed</h3>`+AWARDS.filter(a=>!far(a)).sort((a,b)=>o(a)-o(b)).map(a=>{const k=o(a),hide=a.secret&&k==1;
@@ -894,7 +901,7 @@ for(const t of ['pointerdown','mousedown','click'])$('dev').addEventListener(t,e
 // Allt som låses upp, i ordning efter höjd. Hämtas ur UPS, PERKS och FOE, så att listan alltid stämmer
 function whenHTML(){const big=t=>t[0].toUpperCase()+t.slice(1),row=(ok,a,b)=>`<div class="${ok?'':'no'}"><span>${ok?'✓':'○'} ${a}</span><em>${b}</em></div>`,cost=u=>(u.id in S.lv?COIN:DUST)+num(Math.round(u.cost(0))),l=[];
  for(const u of [...UPS,...PERKS])if(u.at){const m=Math.max(u.at,u.kind?metres(FOE[u.kind][1]):0);l.push([m,row(opened(u)&&!(u.kind&&!seen(u.kind)),u.name,waits(u)?'next rebirth':cost(u))])}
- l.push([6e4,row(S.best>=AIR0,'Thick air','obstacle')]);for(const z of ZONES)l.push([metres(z[0]),row(S.best>=z[0],z[2].replace(/!.*/,''),'zone')]);for(const k of KINDS)l.push([metres(FOE[k][1]),row(seen(k),big(FOE[k][0]),'obstacle')]);
+ l.push([6e4,row(S.best>=AIR0,'Thick air','obstacle')]);for(const z of ZONES)l.push([metres(z[0]),row(S.best>=z[0],z[2].replace(/!.*/,''),'zone')]);for(const k of KINDS)if(FOE[k][1]<GOAL)l.push([metres(FOE[k][1]),row(seen(k),big(FOE[k][0]),'obstacle')]);
  l.sort((a,b)=>a[0]-b[0]);const me=metres(S.best);let h=`<h3>From the start</h3>`+UPS.filter(u=>!u.at).map(u=>row(true,u.name,cost(u))).join('')+'<h3>Rebirths</h3>'+row(S.reb>0,'1st: Achievements and the stardust shop',`at ${metresTxt(REBIRTH_M)}`)+row(S.reb>1,'2nd: Quests','')+'<h3>By height, after the first rebirth</h3>',was='',here=false;
  for(const [m,x] of l){if(!here&&m>me*1.001){here=true;h+=`<div class="me"><span>You are here</span><em>best ${fmt(S.best)}</em></div>`}const t=metresTxt(m);if(t!=was)h+=`<h3>${was=t}</h3>`;h+=x}
  return h+(here?'':`<div class="me"><span>You are here</span><em>best ${fmt(S.best)}</em></div>`)}
@@ -949,7 +956,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=146,BUILT='23 Dec 2026, 03:09';
+const VERSION=147,BUILT='23 Dec 2026, 03:24';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -960,14 +967,14 @@ $('set').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target==$('s
 $('rocket').onpointerdown=e=>{e.preventDefault();audio();fire()};$('rocket').onclick=()=>{fire()};
 // Farkosten siktar mot tummens läge i sidled
 const wx=e=>(e.clientX/scale-W/2)/PX;
-cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;else if(mode=='done'&&sceneOn()&&time-run.ct>CUT+.5)toShop();try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
+cv.onpointerdown=e=>{audio();if(mode=='dig')digT=1;else if(mode=='moon'&&run.moon.land?.t>2.2)moonDone();else if(mode=='done'&&sceneOn()&&time-run.ct>CUT+.5)toShop();try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.sx=e.clientX;inp.sy=e.clientY};
 cv.onpointermove=e=>{if(!inp.down)return;inp.x=wx(e);if(mode=='ready'){let x=(e.clientX-inp.sx)/scale/PX*.6,y=-Math.max(0,(e.clientY-inp.sy)/scale/PX*.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),mp=maxPull(),k=l>mp?mp/l:1;pull={x:x*k,y:y*k}}};
 // Räkna in tiden sedan senaste bildrutan, så att träffen avgörs när man släpper och inte av bilduppdateringen
 const release=()=>{if(charge&&!window.FAST)charge+=clamp((performance.now()-last)/1000,0,.05)*devSpeed/METER.sweep;launch()};
 cv.onpointerup=()=>{if(!inp.down)return;inp.down=false;if(mode=='ready')release()};
 cv.onpointercancel=()=>{inp.down=false;pull={x:0,y:0}};
 const KEYS={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',' ':'up'};
-onkeydown=e=>{if(paused()){if(e.key=='Escape')settings(false);return}if((e.key=='Enter'||e.key=='Shift')&&!e.repeat&&fire())return e.preventDefault();const k=KEYS[e.key];if(!k||e.target.closest?.('button'))return;e.preventDefault();audio();if(mode=='dig'&&!e.repeat)digT=1;inp.keys[k]=true};
+onkeydown=e=>{if(paused()){if(e.key=='Escape')settings(false);return}if((e.key=='Enter'||e.key=='Shift')&&!e.repeat&&fire())return e.preventDefault();const k=KEYS[e.key];if(!k||e.target.closest?.('button'))return;e.preventDefault();audio();if(mode=='dig'&&!e.repeat)digT=1;if(mode=='moon'&&!e.repeat&&run.moon.land?.t>2.2)moonDone();inp.keys[k]=true};
 onkeyup=e=>{const k=KEYS[e.key];if(!k)return;const was=inp.keys[k];inp.keys[k]=false;if(k=='up'&&was&&mode=='ready')release()};
 onblur=()=>{inp.keys={};inp.down=false;if(mode=='ready')pull={x:0,y:0}};
 
@@ -1235,9 +1242,10 @@ let hazeC=null;function haze(){if(cam+H/PX<AIR0||cam>AIR1+3)return;const q=.75,w
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=airAt((x0+i+.5)*q,(y0+h-j-.5)*q),k=(j*w+i)*4;d[k]=255;d[k+1]=205-v*105;d[k+2]=165-v*75;d[k+3]=255*Math.min(.82,v*.8)}
  o.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(hazeC,W/2+(x0*q-camX)*PX,H-((y0+h)*q-cam)*PX,w*q*PX,h*q*PX)}
 function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.translate(rnd(-6,6)*shake,rnd(-6,6)*shake);
+ if(run.moon&&mode!='ready')return moonDraw();
  const u=Math.max(0,cam);let k=0;while(k<SKY.length-2&&u>SKY[k+1][0])k++;const a=SKY[k],b=SKY[k+1],t=clamp((u-a[0])/(b[0]-a[0]),0,1),gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix(a[1],b[1],t));gr.addColorStop(1,mix(a[2],b[2],t));c.fillStyle=gr;c.fillRect(-9,-9,W+18,H+18);
  const st=clamp((u-1500)/800,0,1);if(st){c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=st*(.35+hash(i+9)*.65);const s=1+hash(i+5)*1.8;c.fillRect(wrap(hash(i)*W-farX()*s*2,W),wrap(hash(i+31)*H+cam*(s*s),H),s,s)}c.globalAlpha=1}
- limb();zoneBg();if(cam<160)E(W*.8-parX()*.6,H*.2+(cam+7)*2.6,44,44,'#fff3cf');
+ limb();zoneBg();moonAhead();if(cam<160)E(W*.8-parX()*.6,H*.2+(cam+7)*2.6,44,44,'#fff3cf');
  const ca=clamp(1-(u-1100)/500,0,1);if(ca)clouds(3.5,.45,.4,170,ca);
  if(cam<260){peaks('#b5dbe3','#a3ccd8','#e9f6f7',9,150,150,.055,11);peaks('#93c3d1','#7fb1c2','#eef9fa',7,125,118,.11,37)}
  if(ca)clouds(8,.75,.6,250,ca);
@@ -1436,7 +1444,7 @@ function doomSound(q){const n=tierOf(run.fell);if(!ac||S.mute)return;const k=cla
  if(n){const b=CUT+BANG;to('sawtooth',[40,130],1.05,.07,CUT+.1,9,14);sus('lowpass',3200,40,3,.5,b);to('sine',[120,20],2.2,.36,b);for(let i=0;i<10;i++)sus('lowpass',rnd(400,1200),120,rnd(.1,.25),.2,b+.3+i*.16);klang(7,700,2600,.03,1.6)}}
 
 // Fast skylt överst när en milstolpe passeras, så att man hinner se den
-function toast(){const m=toasts[0];if(!m||mode=='ready')return;c.save();const q=Math.min(1,toastT*6);c.translate(W/2,150+safeT-(1-q)*30);c.globalAlpha=q;c.font='400 20px "Lilita One",sans-serif';const w=Math.max(c.measureText(m.n).width,run.news.includes(m.k)?160:70),t=w+104;
+function toast(){const m=toasts[0];if(!m||mode=='ready')return;c.save();const q=Math.min(1,toastT*6);c.translate(W/2,150+safeT-(1-q)*30);c.globalAlpha=q;c.font='400 20px "Lilita One",sans-serif';const w=Math.max(c.measureText(m.n).width,run.news.includes(m.k)?c.measureText('+'+m.d+' stardust to claim').width-18:70),t=w+104;
  B('#23233f',-t/2,-36,t,72,36);c.save();c.translate(-t/2+36,0);medal(m,31);c.restore();c.textAlign='left';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(m.n,-t/2+78,-11);c.fillStyle='#ffc933';c.fillText(run.news.includes(m.k)?'+'+m.d+' stardust to claim':metresTxt(m.m),-t/2+78,14);c.restore()}
 /* Milstolparnas bilder, ritade i en ruta på ungefär -30..30 */
 const land=(f='#57a35a')=>B(f,-40,22,80,30),earth=(y,rad)=>{E(0,y,rad,rad,'#3f7fd9');E(-rad*.35,y-rad*.45,rad*.4,rad*.25,'#57a35a');E(rad*.35,y+rad*.05,rad*.3,rad*.4,'#57a35a')};
@@ -1541,11 +1549,83 @@ onresize=size;size();reset();
 function clock(t){if(t>1||paused()||introOn()||mode=='ready'&&idle>60)return;S.played+=t;S.lifeT+=t}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();
-  $('height').textContent=mode=='dig'?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
-  wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:0);if(mode=='fly'){roar(!stop&&(P.burn||P.boost>0))}music();
+  $('height').textContent=mode=='dig'?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):mode=='moon'&&!run.moon.land?metresTxt(Math.max(0,P.y-FOOT)*50)+' up':fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
+  wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:0);if(mode=='fly'||mode=='moon'){roar(!stop&&(P.burn||P.boost>0))}music();
   if(mode=='shop'&&countT>=1&&payT<FLY+PAYS)payT+=dt;if(mode!='ready')$('money').textContent=num(moneyNow());
   if(mode=='shop'&&countT<1){countT=calm?1:Math.min(1,countT+dt/.7);$('sum').textContent='+'+num(lerp(countFrom,countTo,1-(1-countT)**3));if(countT>=1)pay()}}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
+/* ---------- Månen: målet för hela resan, ett eget litet landningsspel (ägarens idé) ----------
+   moonStart() tar över när man når GOAL: hela vyn vrids ett halvt varv, så att månen som låg rakt fram hamnar under skeppet.
+   Sedan flyger man själv ner med samma kontroller som vanligt (håll = bromsa med motorn, tummen styr) och ska sätta sig mjukt, helst på plattan.
+   P.y och cam räknas här från månens yta. Hur det än går har man nått månen: en krasch ger bara ingen bonus */
+const MOONH=230,MOONG=4,MOONT=13,SOFT=6,BUMPY=12,FLIP=1.9,FOOT=1.75,PADR=3.4,MOONFUEL=14,MOONPAY=[0,.15,.4],PADPAY=.25;
+// Månklotet på himlen: växer hela vägen dit. e = hur långt ner på skärmen kanten når, r = radien
+const ballAt=u=>{const q=clamp((u-2900)/1092,0,1);return {e:H*(.13+.17*q*q),r:13+607*q**5,x:(1-q)*W*.2}};
+function ball(x,y,r,up){c.save();c.translate(x,y);if(up)c.rotate(Math.PI);if(r<300){c.globalAlpha=.14;E(0,0,r*1.25,r*1.25,'#fffbe8');c.globalAlpha=1}E(0,0,r,r,'#c0bdcc');c.beginPath();c.arc(0,0,r,0,7);c.clip();
+ // Kratrarna sitter nära den synliga kanten. På en stor måne ligger de tätare ihop, så att de aldrig blir jättelika
+ const s=Math.min(1.6,r/100),w=Math.min(1,520/r);for(let i=0;i<26;i++){const a=-Math.PI/2+(hash(i+3)-.5)*Math.PI*1.5*w,d=r-(.08+hash(i+17)*.8)*Math.min(r*1.1,420),q=(5+hash(i+8)*15)*s;c.save();c.translate(Math.cos(a)*d,Math.sin(a)*d);E(0,0,q*1.25,q*.8,i%4?'#aaa7b8':'#b3b0c0');E(q*.1,q*.12,q*.95,q*.55,'#9794a7');c.restore()}
+ c.restore()}
+function moonAhead(){if(cam<2900||cam>4100||run.moon)return;const b=ballAt(cam);c.globalAlpha=clamp((cam-2900)/80,0,1);ball(W/2+b.x-parX()*b.x/W*4,b.e-b.r,b.r,true);c.globalAlpha=1}
+function moonStart(){const s=P.y-cam,hu=H/PX,rel=P.x-camX;run.peak=GOAL;run.rocket=0;P.boost=P.fling=P.heat=P.tb=P.fall=P.thick=P.spin=0;P.burn=false;P.thr=0;
+ run.moon={t:0,v:clamp(P.vy*.4,9,18),cam0:cam,fx:farX(),b:ballAt(cam),pad:rnd(.25,1)*(R-7)*(Math.random()<.5?-1:1),land:null,hop:0,first:!S.st.end};
+ if(window.FAST&&!window.MOONTEST){run.bonus+=Math.round(heightPay(GOAL)*MOONPAY[1]);return end(true)}
+ mode='moon';P.x=clamp(-rel/(1-(R-V)/(R-SIDE)),SIDE-R,R-SIDE);camX=camAt(P.x);skift=0;P.vx*=-.5;P.a=-Math.PI;P.y=MOONH;cam=P.y-(hu-s);P.fuel=STAT.fuel(S.lv.tank);run.fuelAt=-9;items=[];bits=[];texts=[];
+ for(let y=36;y<MOONH-55;y+=12){const x=rnd(-R+4,R-4);if(y%24)coins(y,0);else for(let i=0;i<2;i++)bit('mrock',kant(x+i*rnd(12,20)-10),y+rnd(-3,3),{vx:rnd(.4,2)*(i?1:-1),w:rnd(-1,1)});if(Math.random()<.35)coins(y+5,0)}
+ for(const i of items)if(i.k=='coin')i.val*=1+(GOAL/250|0);
+ beep(420,70,1.5,'sine',.2);beep(90,160,1.6,'triangle',.12);ui()}
+function moonStep(dt){const M=run.moon,hu=H/PX;M.t+=dt;
+ if(M.land){const l=M.land;l.t+=dt;P.burn=false;if(l.t>.9&&!l.flag){l.flag=1;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.28,'triangle',.18),i*130));if(!calm)for(let i=0;i<70;i++)bits.push({x:camX+rnd(-V,V),y:cam+hu+rnd(0,9),vx:rnd(-1,1),vy:-rnd(4,9),t:0,l:rnd(2.5,4),r:rnd(.12,.24),col:['#ffc933','#e8473d','#8fe8ff','#7ed862','#ff9fd6'][i%5]})}if(l.t>6)moonDone();return}
+ const f=calm?1:smooth(M.t/FLIP),fly=f>=1,K=inp.keys,hold=fly&&(inp.down||K.up),full=STAT.fuel(S.lv.tank);
+ if(fly&&!M.told){M.told=1;say('Land gently! Hold to brake',P.x,P.y-7,'#ffc933',-7)}
+ let want=0;if(fly){if(K.left||K.right)want=(K.right?1:0)-(K.left?1:0);else if(inp.down)want=clamp((camX+inp.x-P.x)*AIMX/2.2-P.vx*.09,-1,1)}
+ P.vx+=want*30*dt;P.vx*=Math.exp(-dt*1.7);P.burn=hold&&P.fuel>0;P.thr=clamp(P.thr+(P.burn?dt/.25:-dt/.25),0,1);
+ if(P.burn){P.fuel=Math.max(0,P.fuel-dt*full/MOONFUEL);bits.push({x:P.x-Math.sin(P.a)*1.1,y:P.y-Math.cos(P.a)*1.1,vx:rnd(-1,1),vy:P.vy*.4-rnd(6,11),t:0,l:rnd(.15,.4),r:rnd(.2,.45),col:flameCol()});if(P.y<9&&Math.random()<dt*50)bits.push({x:P.x+rnd(-1,1),y:.3,vx:rnd(-9,9),vy:rnd(.5,2.5),t:0,l:rnd(.5,1),r:rnd(.2,.5),col:'#d5d3dc'})}
+ P.vy=fly?clamp(P.vy+(MOONT*P.thr*(P.burn?1:0)-MOONG)*dt,-20,4):-M.v;P.a=fly?turn(P.a,clamp(P.vx*.05,-.5,.5),1-Math.exp(-dt*7)):-Math.PI*(1-f);
+ P.x+=P.vx*dt;P.y+=P.vy*dt;P.safe-=dt;if(Math.abs(P.x)>R-SIDE){P.x=Math.sign(P.x)*(R-SIDE);P.vx*=-.4}if(P.y>MOONH+15){P.y=MOONH+15;P.vy=Math.min(0,P.vy)}
+ const mag=STAT.magnet(S.lv.magnet);for(const i of items){i.t+=dt;i.x+=i.vx*dt;if(Math.abs(i.x)>R&&i.x*i.vx>0)i.vx*=-1;if(i.got){const s=1-Math.exp(-dt*13);i.x+=(P.x-i.x)*s;i.y+=(P.y-i.y)*s+P.vy*dt}
+  const dx=i.x-P.x,dy=i.y-P.y;if(i.k=='coin'&&mag&&Math.hypot(dx,dy)<mag+.8)i.got=1;if((dx/(i.rx+.7))**2+(dy/(i.ry+.8))**2>=1)continue;
+  if(i.k=='coin'){i.dead=1;run.coins+=i.val*(1+.1*S.lv.polish);run.combo++;inc('coins',i.val);hi('combo',run.combo);beep(700+Math.min(run.combo,14)*50,1100+Math.min(run.combo,14)*60,.08,'sine',.1);puff(i.x,i.y,4,'#ffc933')}
+  else if(P.safe<=0){P.safe=1;run.combo=0;run.touch++;i.vx=Math.sign(dx||1)*5;P.vx=-Math.sign(dx||1)*9;P.vy*=.6;P.fuel*=.92;shake=.7;puff(P.x,P.y,12,'#d5d3dc',8);smack('rock',0);say('Ouch!',P.x,P.y+1,'#ff8a7a')}}
+ items=items.filter(i=>!i.dead);cam=Math.max(-7,lerp(cam,P.y-hu*.66,fly?1-Math.exp(-dt*3):0)+(fly?0:P.vy*dt));camX=camAt(P.x);
+ if(P.y<=FOOT&&P.vy<0){const v=-P.vy,h=Math.max(v,M.hop);P.y=FOOT;for(let i=0;i<14+v*2;i++){const d=Math.random()<.5?-1:1;bits.push({x:P.x+d*rnd(0,1.4),y:.3,vx:d*rnd(2,6+v),vy:rnd(.5,2+v*.35),g:4,t:0,l:rnd(.8,1.8),r:rnd(.18,.5),col:i%3?'#d5d3dc':'#a9a6b6'})}
+  // Halvhårt: en studs i den svaga dragningskraften, sedan står man
+  if(v>SOFT&&v<=BUMPY&&!M.hop){M.hop=v;P.vy=v*.35;shake=.6;beep(120,50,.25,'sine',.25);return}
+  const g=h<=SOFT?2:h<=BUMPY?1:0,on=Math.abs(P.x-M.pad)<PADR,pay=Math.round(heightPay(GOAL)*(MOONPAY[g]+(on&&g?PADPAY:0)));run.bonus+=pay;P.vy=P.vx=0;P.a=0;P.burn=false;roar(false);if(g==2)inc('softland');
+  if(!g){boom(.55);shake=1.5;beep(90,30,.7,'sawtooth',.2)}else beep(90,45,.3,'sine',.25);
+  M.land={t:0,g,on,pay,x:clamp(P.x+(P.x>0?-3.4:3.4),SIDE-R,R-SIDE)};items=[];texts=[];ui()}}
+function moonDone(){if(mode=='moon'&&run.moon.land)end(true)}
+const landTxt=l=>(l.g==2?'Soft landing':l.g?'Bumpy landing':'Crash landing')+(l.on&&l.g?', right on the pad!':l.g?'!':'. It still counts!');
+// Marken: grus, kratrar och stenar, plattan med blinkande lampor och ett sken som syns långt uppifrån
+function moonGround(){const M=run.moon,top=H+cam*PX;
+ peaks('#8f8ca0','#7f7c92','#a5a2b4',7,120,170,.12,23);peaks('#a5a2b4','#918ea3','#bdbac8',6,70,120,.4,57);
+ at(M.pad,0,()=>{const g=c.createLinearGradient(0,-1500,0,0);g.addColorStop(0,'#ffc93300');g.addColorStop(1,'#ffc93344');Q(g,[-PADR*PX*.8,0],[-26,-1500],[26,-1500],[PADR*PX*.8,0])});
+ if(top<-H)return;
+ at(0,0,()=>{const w=R*PX+W;B('#c4c1cd',-w,0,w*2,H);B('#d5d3dc',-w,0,w*2,14);for(let i=0;i<46;i++){const x=(hash(i+200)-.5)*w*1.9,y=22+hash(i+240)*110,q=9+hash(i+280)*26;E(x,y,q*1.3,q*.42,'#aeabba');E(x+2,y+2,q,q*.27,'#9a97a8')}
+  for(let i=0;i<16;i++){const x=(hash(i+320)-.5)*w*1.8,q=4+hash(i+350)*9;if(Math.abs(x/PX-M.pad)<5)continue;Q('#a9a6b6',[x-q,2],[x-q*.6,-q*.9],[x+q*.4,-q],[x+q,2]);Q('#8f8ca0',[x+q*.1,2],[x+q*.4,-q],[x+q,2])}});
+ at(M.pad>0?-11:11,1.35,()=>ART.lander({t:time,hue:0}));
+ at(M.pad,0,()=>{const w=PADR*PX;B('#4a4658',-w-6,-3,w*2+12,12,4);B('#ffc933',-w,-3,w*2,5,2);for(let i=-3;i<3;i++)Q('#23233f',[i*w/3+4,-3],[i*w/3+13,-3],[i*w/3+8,2],[i*w/3-1,2]);for(const d of [-1,1]){L('#4a4658',3,[d*(w+2),0],[d*(w+2),-15]);const on=calm||(time*2.2|0)%2;if(on){c.globalAlpha=.35;E(d*(w+2),-18,11,11,'#e8473d');c.globalAlpha=1}E(d*(w+2),-18,4.5,4.5,on?'#ff8a7a':'#a83a34')}})}
+function moonFlag(l){if(l.t<.9)return;const q=out((l.t-.9)/.8);at(l.x,0,()=>{L('#fff',3.5,[0,2],[0,-74]);const y=-26-46*q,s=calm?0:Math.sin(time*3)*2;Q('#e8473d',[1,y],[44,y+s],[44,y+28+s],[1,y+28]);c.save();c.translate(22,y+14+s*.5);L('#ffc933',3.4,[0,9],[0,1]);L('#ffc933',3.4,[0,1],[-7,-8]);L('#ffc933',3.4,[0,1],[7,-8]);L('#fff',1.8,[-7,-8],[0,-3],[7,-8]);c.restore()});
+ at(l.x-1.3,1.4+(calm?0:Math.abs(Math.sin(l.t*2.6))*1.1),()=>ART.astro({t:time}))}
+function moonDraw(){const M=run.moon,f=calm?1:smooth(M.t/FLIP),gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgb(9,7,28)');gr.addColorStop(1,'rgb(34,26,74)');c.fillStyle=gr;c.fillRect(-9,-9,W+18,H+18);
+ c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=.35+hash(i+9)*.65;const s=1+hash(i+5)*1.8;c.fillRect(wrap(hash(i)*W-M.fx*s*2,W),wrap(hash(i+31)*H+(M.cam0-(MOONH-P.y)*.25*f)*(s*s),H),s,s)}c.globalAlpha=1;
+ if(f>.5){c.save();c.globalAlpha=(f-.5)*2;c.translate(W*.88,H*.17);earthPic(24);c.restore()}
+ c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';const skriv=(s,x,y,z,col)=>{c.font=`400 ${z}px "Lilita One",sans-serif`;const w=c.measureText(s).width,q=Math.min(1,(W-24)/w);c.save();c.translate(x,y);c.scale(q,q);c.strokeStyle='#23233f';c.lineWidth=z/4;c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0);c.restore()};
+ if(f<1)skriv('The Moon has got you!',W/2,H*.47,27,'#ffc933');
+ c.save();if(f<1){c.translate(W/2,H/2);c.rotate(Math.PI*(1-f));c.translate(-W/2,-H/2)}
+ const k=clamp(1-P.y/MOONH,0,1),e=lerp(M.b.e,H*.37,k),r=lerp(M.b.r,3200,k*k);ball(W/2,H-e+r,r);moonGround();
+ for(const i of items)at(i.x,i.y,()=>ART[i.v||i.k](i),i.w?i.t*i.w:0);if(M.land)moonFlag(M.land);
+ for(const p of bits){c.globalAlpha=1-p.t/p.l;if(p.s){c.globalAlpha=Math.min(1,(p.l-p.t)*3);at(p.x,p.y,()=>PART[p.s](p),p.a,p.z);continue}at(p.x,p.y,()=>E(0,0,p.r*PX,p.r*PX,p.col))}c.globalAlpha=1;player();c.restore();
+ c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';if(mode=='moon'&&!M.land&&f>=1){if(P.y<100){
+  // Farten nedåt: grönt = mjuk landning, gult = studs, rött = krasch
+  const v=Math.max(0,-P.vy),col=v<=SOFT?'#7ed862':v<=BUMPY?'#ffc933':'#ff6b5e',x0=W/2-86,y=112+safeT;c.globalAlpha=.86;B('#23233f',x0-12,y-23,196,50,16);c.globalAlpha=1;
+  B('#3f8f3a',x0,y+8,172*SOFT/20,8,[4,0,0,4]);B('#b98a1a',x0+172*SOFT/20,y+8,172*(BUMPY-SOFT)/20,8);B('#a83a34',x0+172*BUMPY/20,y+8,172*(20-BUMPY)/20,8,[0,4,4,0]);const X=x0+172*clamp(v/20,0,1);B('#fff',X-3,y+4,6,16,3);
+  c.textAlign='center';c.font='400 17px "Lilita One",sans-serif';c.fillStyle=col;c.fillText(v<=SOFT?'Good landing speed':v<=BUMPY?'A bit fast':'Too fast, brake!',W/2,y-7)}fuelGauge();
+  const px=W/2+(M.pad-camX)*PX;if(px<30||px>W-30){const d=px<30?-1:1,X=d<0?30:W-30,Y=H*.55;E(X,Y,20,20,'#ffc933');Q('#23233f',[X+d*11,Y],[X-d*6,Y-10],[X-d*6,Y+10]);c.textAlign='center';skriv('PAD',X,Y+32,15,'#ffc933')}}
+ if(M.land&&mode=='moon'){const l=M.land;if(l.t>.9){const z=calm?1:Math.min(1,.5+(l.t-.9)*2.4);skriv(M.first?'You made it to':'Back on',W/2,H*.27,30*z,'#fff');skriv('the Moon!',W/2,H*.27+46,52*z,'#ffc933')}
+  if(l.t>1.7){skriv(landTxt(l),W/2,H*.27+92,20,l.g==2?'#7ed862':l.g?'#ffe08a':'#ff8a7a');if(l.pay)skriv('Landing bonus +'+num(l.pay),W/2,H*.27+119,18,'#fff')}
+  if(l.t>2.5&&M.first)skriv(moonStats(),W/2,H*.27+146,16,'#8fe8ff')}
+ for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);skriv(x.s,clamp(W/2+(x.x-camX)*PX,60+x.s.length*4,W-60-x.s.length*4),H-(x.y-cam)*PX,24,x.col)}c.globalAlpha=1;if(!M.land)toast()}
+const moonStats=()=>`${num(S.runs)} flights, ${num(S.reb)} rebirth${S.reb==1?'':'s'}, ${span(S.played||S.time)}`;
 /* ---------- Startskärmen ---------- */
 // Studions logga i knappt två sekunder, sedan titeln tills man trycker. Ett tryck hoppar vidare. Trycket gör också att musiken får starta.
 // Testerna sätter NOINTRO innan sidan laddas för att slippa den

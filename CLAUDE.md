@@ -174,6 +174,14 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 **Nya val vid varje Rebirth** (ägarens idé, ersätter Undo all purchases): vid Rebirth kommer allt stjärnstoft tillbaka och köpen nollas, så att man placerar ut allt på nytt. Mitt i ett liv ligger köpen fast. Vill man ändra dem får man börja om livet med "Restart this life" (`restart()`), längst ner i Rebirth-menyn: en reklamfilm (gratis med Remove ads), sedan nollas mynt, uppgraderingar och livets höjd, och allt stoft kommer tillbaka. Det räknas inte som en Rebirth och ger inget nytt stoft. Knappen syns bara när man inte kan göra en Rebirth, för den är alltid bättre. Ägaren vill inte straffa spelaren med avgifter i stoft. Efter Rebirth öppnas Rebirth-menyn direkt. Knappen "Buy the same as last life" (`same()`, `S.last`) köper samma som i förra livet. Piggy bank och Old blueprints ger allt direkt när man köper dem (`perkNow()`), eftersom man inte har dem kvar vid nästa Rebirth. Fuskmenyns knapp återställer när som helst.
 
+**Månen är målet** (`GOAL`, version 147, ägarens beslut). Man når månen, får landa själv i ett litet minispel, och sedan gör man Rebirth. Delarna:
+- `moonAhead()` ritar månen som växer på himlen från u=2900. Vid `GOAL` tar `moonStart()` över: läget blir `mode=='moon'`, och hela vyn vrids ett halvt varv så att månen hamnar under skeppet. `run.moon` håller allt om landningen.
+- `moonStep()` är landningen: samma kontroller som vanligt (håll = bromsa, tummen styr), svag dragningskraft, mynt och månstenar på vägen ner, full tank från början. `P.y` och `cam` räknas från månens yta.
+- Upp till `SOFT` nedåt är mjukt, till `BUMPY` studsar man, över det blir det krasch. Mjukt ger mest mynt och plattan ger extra (`MOONPAY`, `PADPAY`). **Alla landningar räknas**, en krasch ger bara ingen bonus. Månens milstolpe ger 500 stjärnstoft en gång.
+- Månen har ingen atmosfär, så ingen glöd eller luftbroms där.
+- Med `window.FAST` hoppar bottarna över landningen. Tester som vill landa sätter `window.MOONTEST=1`.
+- **Solsystemet bortom månen är avstängt, inte borttaget.** Skalan (`FAR`), kometer, isblock och de stora smällarna (`TIERS`) ligger kvar i koden, och git-taggen `solsystemet` är sista versionen med allt. Milstolpar och köp längre bort filtreras bort (`OFF`), och `load()` betalade tillbaka stoftet (sparfil version 8). More coins flyttades till månen.
+
 **Zonerna till månen** (`ZONES`, `zoneSpawn()`, `zoneBg()`): sträckan från rymden till månen är uppdelad i sex zoner, med en skylt, egen bakgrund och egna saker i varje. Den här världen ska vara realistisk, det påhittade sparas till månvärlden.
 
 | Zon | Vad som händer |
@@ -259,7 +267,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget härifrån förrän ägaren säger till, och stäm av hur det ska fungera först. "Bygg listan" gäller bara bygglistan ovanför.
 
-**Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan, ska tänkas igenom innan något byggs)
+**Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147, se **Månen är målet** ovan. Månvärlden ska tänkas igenom innan den byggs
 
 Så här vill ägaren ha det:
 - **Första världen: jorden till månen.** Månen är målet och slutet på varvet. Allt efter månen (planeterna, solsystemets kant) ska bort.
@@ -272,10 +280,7 @@ Så här vill ägaren ha det:
 - **Längre väg till månen än i dag**, för att den är slutet. Ägaren har inte sagt hur lång. Bottarna behöver nu ungefär 3,5 till 4,5 timmar. Assistentens gissning är det dubbla.
 - **Mer händelserikt på vägen, särskilt i rymden**: flera miljöombyten och fler sorters hinder. Ägaren tycker att det går väldigt fort från rymden till månen och att det mest är satelliter.
 
-Så ser det ut i dag:
-- Efter månen ligger 41 milstolpar, hindren komet och isblock, tio saker att låsa upp ("More ..."), några bedrifter och alla stora smällar (`TIERS`: jorden går i bitar först vid Mars avstånd).
-
-Zonerna från rymden till månen är byggda (version 118, se **Zonerna till månen** ovan). Kvar: landningen på månen som final, när månen blir målet.
+Zonerna från rymden till månen och månlandningen är byggda.
 
 Månvärlden, ägarens idéer. Den ska kännas som en ny bana med nya mekaniker, och vara mer lekfull än den första:
 - **Flygande kossor** som svävar förbi i stället för fåglar, och **ufon**.
@@ -296,7 +301,6 @@ Att bestämma innan bygget:
 - Hur blir vägen längre utan att bli seg: dyrare uppgraderingar, fler Rebirth eller fler steg? **Vägen till första Rebirth rörs inte.**
 - Vart tar de saker som i dag låses upp efter månen vägen, och ska de stora smällarna flyttas ner så att de syns före månen eller sparas till månvärlden? Ägaren vill att de ska locka uppåt.
 - Undertiteln "and Beyond" passar bra: det är månvärlden.
-- Spara den nuvarande versionen som en git-tagg innan solsystemet tas bort, och bestäm vad som händer med sparningar som redan är förbi månen.
 
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
