@@ -286,7 +286,13 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 Ägaren vill inte att småsaker byggs en och en. Skriv upp dem här direkt, bekräfta kort och vänta. Bygg allt på en gång när ägaren säger till, ge ut det som en version och töm listan. Bygg direkt bara om ägaren ber om det eller om något är trasigt och hindrar spelandet.
 
-(tom just nu)
+**Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
+
+Månen:
+- **Ta bort milstolparna uppe i luften.** Man hinner inte se dem när man slungas upp. Milstolparna nere i gruvan är kvar. Att lösa då: Mars ligger bland dem i `MMARKS` och ger 500 kristaller, uppdraget och bedriften om höjd ("Get blasted ... up"), och den första milstolpen är sedan Solid rock på 25 m.
+- **Ta bort ostarna som svävar i luften** vid starten. De hör till det gamla flyget och går inte att fånga längre.
+- **Hålen man har grävt ska vara kvar** när man faller ner igen efter smällen.
+- **Egen musik på månen**, inte samma som på jorden: lugn och svävande med eko och djupa syntar, mörkare och märkligare ju djupare man kommer.
 
 ## Idélistan: kanske senare
 
