@@ -152,7 +152,8 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Bombastisk månlandning** (från jorden till månen): ägaren tycker att landningen känns fattig och tråkig, det ska vara något stort när man väl kommer fram. Godkänd riktning: kameran zoomar in, jorden syns i bakgrunden, dammet sprutar vid nedslaget och en fet fanfar drar igång. I dag finns redan en liten jord på himlen, lite damm, konfetti, flagga och fyra toner, så allt det behöver bli mycket större. Rör inte belöningarna.
+- **Skylten efter månlandningen ska vara kvar längre**: man hinner knappt läsa statistiken (flygningar, Rebirths, speltid). Den kommer efter 2,5 s och allt försvinner efter 6 s (`moonStep()`, `moonDraw()`), alltså 3,5 s. Assistentens förslag, inte bestämt: låt den stå kvar tills man trycker.
 
 ## Idélistan: kanske senare
 
