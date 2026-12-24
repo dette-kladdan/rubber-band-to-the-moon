@@ -156,6 +156,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - **Skylten efter månlandningen ska vara kvar längre**: man hinner knappt läsa statistiken (flygningar, Rebirths, speltid). Den kommer efter 2,5 s och allt försvinner efter 6 s (`moonStep()`, `moonDraw()`), alltså 3,5 s. **Beslut:** den ska stå kvar tills man väljer, med två val: fortsätta på månen eller fortsätta sin runda på jorden (ägarens idé). Samma sak på kommande planeter.
   - **Månen = Rebirth direkt med månen som startplats** (ägarens beslut, `rebirth()`, `startAt()`), inget följer med från jorden utöver det vanliga. Jorden = vidare till resultatet och verkstaden som i dag, med mynt och uppgraderingar kvar. Månvalet måste säga att det är en Rebirth. Landningens pengar och milstolpen ska räknas in först (`end()`), och tummen från landningen får inte råka välja.
 - **Tomten dyker upp när man har landat**, på olika sätt varje gång man kommer till en ny planet (ägarens idé). Ägarens exempel: han svävar ner med ett paraply, dimper ner från himlen så att det blir en liten krater efter honom, eller kommer bara gående. Det ska vara kul, fler sätt är välkomna. Hör ihop med den bombastiska landningen.
+- **Fler hyss för tomten** (ägarens önskemål): mer han kan hålla på och krångla med när han strosar runt på ytan. Läggs till i `HYSS`. Stäm av vilka före bygget.
 
 ## Idélistan: kanske senare
 
