@@ -215,6 +215,8 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 
 **Alla tre är öppna direkt och man väljer själv** (ägarens beslut). Man väljer på marken, ungefär som på månen där en slangbella skjuter uppåt och en neråt: på Mars står det flera slangbellor, en för varje spel. På Mars leder alla tre till ett spel.
 
+**Alla tre byggs på en gång** (ägarens beslut), ingen egen provbana för asteroidbältet.
+
 Fasta krav från ägaren: slangbellan är med på varje planet, korta och snabba rundor där man alltid kommer lite längre, något nytt på varje planet, och det måste fungera i porträttläge på telefon.
 
 Assistentens förslag, inte bestämt:
@@ -229,7 +231,7 @@ Att bestämma innan bygget:
 - Hur gör man ufona omspelbara: fler vågor och svårare för varje gång? Framkomsten till Mars är samma spel, så de måste skiljas åt.
 - Vad händer om någon tycker att ett av spelen är tråkigt? Kedjan tvingar en att köra alla tre.
 - Bältet får inte kännas som jorden en gång till, eftersom man även där flyger och väjer.
-- Vad betyder Rebirth på Mars?
+- Vad betyder Rebirth på Mars? Förslag: hur långt man har kommit i asteroidbältet styr när det är dags och hur mycket man får, som höjden på jorden. De tre valutorna och uppgraderingarna nollas, det permanenta behålls.
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
 
