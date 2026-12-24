@@ -41,7 +41,8 @@ console.log(JSON.stringify(await p.evaluate(([w,seed,max,spara])=>{
   for(let g=0;g<200;g++){let o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&(w.köp!='slump'||price(u)<=S.money));if(!o.length)break;const u=val(o);if(!buy(u.id))break;k('upp')}
   if((S.lv.ram/RAMSTEP|0)>ram0)k('kross');
   buy('plog');for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break;k('köp')}
-  torr=S.life>före*1.02?0:torr+1;const g=rebGain();
+  torr=S.life>före*1.02?0:torr+1;const g=rebVärt()?rebGain():0; // man får göra det tidigare, men då är det inte värt det
+  
   // Upplevelsen av flygningen, före en eventuell Rebirth
   leda+=t/60;for(const x in kul)leda-=FUN[x]*(x=='upp'?Math.min(2,kul[x]):1);
   const m=sek/60;for(const x of ['eiffel','burj','everest','space','moon','mars','jupiter','pluto','edge'])if(S.hit[x]&&!(x in först)){först[x]={min:m,flyg:n,reb:S.reb,dag};if(x=='moon'&&spara){spar.push(innan);return {id:w.id,seed,min:m,först,reb,spar}}}

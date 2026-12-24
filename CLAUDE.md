@@ -136,7 +136,6 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - **Månen från 100 km: avvakta, ändra inget** (ägaren tyckte först att det rusade, 200 till 549 km på en runda, men sedan att det nog är rimligt och börjar stanna upp). Vill ägaren ändra: upplåsningarna ska komma med ungefär lika lång tid emellan. Uppmätt med botten: 25 % längre gruva från 100 km ger bara cirka 10 till 30 minuter till kärnan, 50 % ger cirka 30 till 60. Förslag vid 50 %: Alien chests vid 350 km och Moon worm vid 600 km i stället för 420 och 950, då kommer de cirka en timme isär.
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
-- Rebirth så fort man slår sitt bästa finns bara på månen. Ägaren vill ha det likadant på jorden, men lade jorden åt sidan så länge.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - Mars (version 199 och 200) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
 - Ska smällen på månen låta tyngre? Avvaktar.

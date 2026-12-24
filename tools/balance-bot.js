@@ -16,7 +16,7 @@ while(secs/60<maxMin&&performance.now()-t0<52000){n++;reset();pull={x:0,y:-MAXPU
  claimMile('all');for(const a of AWARDS)if(ready(a)){S.ach[a.id]=1;S.dust+=a.d}
  for(;;){const o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}
  buy('plog');for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}
- stall=run.peak>=S.life&&run.peak>0?0:stall+1;const g=rebGain();
+ stall=run.peak>=S.life&&run.peak>0?0:stall+1;const g=rebVärt()?rebGain():0;
  if(stall>9&&g>=6){const l=S.life;rebirth();stall=0;if(S.reb<6||S.reb%5==0)log.push((secs/60).toFixed(0)+'min #'+n+' rebirth '+S.reb+' at '+fmt(l)+' gain '+g+' perks '+Object.values(S.pk).join('/'))}
  if(secs-lastLog>maxMin*4){lastLog=secs;log.push((secs/60).toFixed(0)+'min #'+n+' '+fmt(run.peak)+' '+run.t.toFixed(0)+'s +'+num(run.sum)+' lv '+Object.values(S.lv).join('/'))}
 }log.push('FÖRDUBBLING '+dbl.join(' | '));if(QU)log.push('UPPDRAG dag '+kl+'/'+tot+' vecka '+wk+'/'+wt+' stjärnstoft '+qs+' flygningar per klart uppdrag, dag '+mid(tag.d)+' ('+tag.d[0]+' till '+tag.d.at(-1)+') vecka '+mid(tag.w)+'\nMISSADE '+miss.join(' | '));log.push('SLUT '+(secs/60).toFixed(0)+'min best '+fmt(S.best)+' reb '+S.reb+' awards '+Object.keys(S.ach).length+' saknas '+AWARDS.filter(a=>!S.ach[a.id]).map(a=>a.id+':'+(S.st[a.s]||0)).join(' '));return log.join('\n')},[+sk,+maxMin,+fps,+(process.env.QUEST||0)]));await b.close()})()
