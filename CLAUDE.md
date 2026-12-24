@@ -199,6 +199,12 @@ Att bestämma innan bygget:
 
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
+**Mars som värld: klättra uppför vulkanen Olympus Mons** (godkänd som idé av ägaren, detaljerna filas på senare, bygg inget än)
+
+Ägarens krav: **varje planet får en ny mekanik** (jorden är att flyga, månen att gräva), och den måste fungera i porträttläge på telefon.
+- Grundidén: man hoppar uppför vulkanen mellan avsatser. Uppgraderingarna ger högre hopp, bättre grepp och jetpack. När man når toppen skjuter utbrottet iväg en mot nästa planet.
+- Att lösa: hoppen måste styras med bara tummen och kännas annorlunda än att flyga. Akta så att det inte blir det bortvalda "lager med öppningar som man studsar mot".
+
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
 
 - **Bossar:** man kommer fram till en boss på vägen (ägarens idé). Förslag att välja bland: en arg satellit, en jättelik rymdmask, en vid varje planet. Man studsar på den, åker förbi den eller skjuter sig igenom den.
