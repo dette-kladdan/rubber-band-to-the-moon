@@ -203,14 +203,25 @@ Att bestämma innan bygget:
 
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
-**Mars som värld: klättra uppför vulkanen Olympus Mons** (godkänd som idé av ägaren. En provbana finns i fuskmenyn sedan version 197, se `docs/manen.md`. Ägaren ska känna på den, bygg inte vidare på världen än)
+**Mars som värld: tre minispel som hjälper varandra** (ägarens idé efter att ha provat vulkanen, bygg inget än)
 
-Ägarens krav: **varje planet får en ny mekanik** (jorden är att flyga, månen att gräva), och den måste fungera i porträttläge på telefon.
-- Grundidén: man hoppar uppför vulkanen mellan avsatser. Uppgraderingarna ger högre hopp, bättre grepp och jetpack. När man når toppen skjuter utbrottet iväg en mot nästa planet.
-- **Slangbellan är med hela vägen** (ägarens beslut), så riktningen är dra och släpp: man hänger på en avsats, drar bakåt, siktar och släpper. Inte en gubbe som studsar av sig själv.
-- Korta, snabba rundor där man alltid kommer lite längre (ägarens beslut), inte en lång klättring.
-- Rundan, ägaren tycker att det låter rimligt (siffrorna är gissningar, inget är provat): varje runda börjar vid foten med den stora slangbellan, som tar en högre ju mer man har uppgraderat den. Sedan har man ett fåtal skott från avsats till avsats, och rundan är slut när de är slut (cirka 30 till 45 sekunder). En miss kostar ett skott och en bit höjd. Bästa höjden räknas. Man glider om man siktar för länge.
-- Att lösa: det ska kännas annorlunda än att flyga. Akta så att det inte blir det bortvalda "lager med öppningar som man studsar mot".
+Ägaren tyckte att vulkanklättringen i provbanan (version 197, `docs/manen.md`) var ganska kul, men att den inte riktigt passar in eller går att skala upp till en hel planet. Den blir därför ett av tre minispel. Det ena låser upp uppgraderingar till nästa:
+1. **Ufona** (Space Invaders, finns redan som framkomsten till Mars, ägaren tyckte att den var rätt kul).
+2. **Vulkanen** (Olympus Mons, provbanan finns).
+3. **Asteroidbältet**, slutprovet: man uppgraderar skeppet så bra som möjligt för att klara sig igenom det och flyga vidare till nästa planet, Jupiter.
+
+Fasta krav från ägaren: slangbellan är med på varje planet, korta och snabba rundor där man alltid kommer lite längre, något nytt på varje planet, och det måste fungera i porträttläge på telefon.
+
+Assistentens förslag, inte bestämt:
+- Ufona ger skrot som uppgraderar slangbellan, greppet och jetpacken på vulkanen. Vulkanen ger något (till exempel malm) som uppgraderar skeppet: sköld, motor och kanon.
+- Slangbellan skjuter iväg skeppet in i bältet, och bästa sträckan räknas. Når man igenom väntar Jupiter.
+
+Att bestämma innan bygget:
+- Är alla tre öppna från början, eller öppnas de ett i taget?
+- Hur gör man ufona omspelbara: fler vågor och svårare för varje gång? Framkomsten till Mars är samma spel, så de måste skiljas åt.
+- Hur får man lagom skäl att gå tillbaka till de tidigare spelen, utan att det blir tjatigt att behöva köra dem?
+- Bältet får inte kännas som jorden en gång till, eftersom man även där flyger och väjer.
+- Vad betyder Rebirth på Mars?
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
 
