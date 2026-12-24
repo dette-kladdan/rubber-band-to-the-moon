@@ -40,12 +40,13 @@ console.log(JSON.stringify(await p.evaluate(([w,seed,max,spara])=>{
   const ram0=S.lv.ram/RAMSTEP|0,val=o=>w.köp=='slump'?o[Math.random()*o.length|0]:w.köp=='motor'&&o.find(u=>u.id=='motor'&&price(u)<S.money)||o.sort((a,b)=>price(a)-price(b))[0];
   for(let g=0;g<200;g++){let o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)&&(w.köp!='slump'||price(u)<=S.money));if(!o.length)break;const u=val(o);if(!buy(u.id))break;k('upp')}
   if((S.lv.ram/RAMSTEP|0)>ram0)k('kross');
-  for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break;k('köp')}
+  buy('plog');for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break;k('köp')}
   torr=S.life>före*1.02?0:torr+1;const g=rebGain();
   // Upplevelsen av flygningen, före en eventuell Rebirth
   leda+=t/60;for(const x in kul)leda-=FUN[x]*(x=='upp'?Math.min(2,kul[x]):1);
   const m=sek/60;for(const x of ['eiffel','burj','everest','space','moon','mars','jupiter','pluto','edge'])if(S.hit[x]&&!(x in först)){först[x]={min:m,flyg:n,reb:S.reb,dag};if(x=='moon'&&spara){spar.push(innan);return {id:w.id,seed,min:m,först,reb,spar}}}
-  if(torr>=w.om&&g>=w.vinst){const h=metres(S.life);if(spara)spar.push({...fil(S.reb,sek-livAt),e:1});rebirth();livAt=sek;if(spara)spar.push(fil(S.reb,0));for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}torr=0;k('omstart');leda-=FUN.omstart;reb.push({min:m,h,g});stoft.omstart+=g}
+  if(torr>=w.om&&g>=w.vinst||g>0&&waits(plogP)){ // skrotfältet: plogen väntar på en Rebirth
+   const h=metres(S.life);if(spara)spar.push({...fil(S.reb,sek-livAt),e:1});rebirth();livAt=sek;if(spara)spar.push(fil(S.reb,0));buy('plog');for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}torr=0;k('omstart');leda-=FUN.omstart;reb.push({min:m,h,g});stoft.omstart+=g}
   leda=Math.max(0,leda);
   if(leda>w.tål){if(!tr)tr={från:m-leda,h:metres(S.life),reb:S.reb,torr,lv:Object.values(S.lv).join('/'),n};tr.till=m;tr.max=Math.max(tr.max||0,leda);tr.flyg=n-tr.n}else if(tr){tråk.push(tr);tr=null}
   if(m-sidst>max/240){sidst=m;linje.push([+m.toFixed(1),Math.round(metres(S.life)),Math.round(metres(S.best)),+(leda/w.tål).toFixed(2)])}

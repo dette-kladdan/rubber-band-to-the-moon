@@ -187,3 +187,4 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
   - **Bossmusik** och rött sken genom hela fältet (`skBo`, samma `bossTick` som på månen) och en vall av hela vrak på slutet (`skMur`). Ingen boss med livmätare.
   - Meteorregnet slutar nu där fältet börjar, och skylten "Almost at the Moon!" är ersatt av "The junkyard!".
   - Botten, en körning per nivå före och efter: skicklighet 0,9 nådde 262 000 km efter 921 minuter (förut 931), 0,5 efter 1 229 (förut 1 013). Slumpen är stor och tätheten höjdes efter mätningen. Priset är ett första försök.
+  - **Version 215:** jordens bottar i fuskmenyn (`BOTS`) är omkörda med skrotfältet. Botten gör Rebirth så fort plogen väntar och köper den först. Average player når månen efter 5 Rebirths och 6 h 10 min, Fast rebirther efter 13 och 10 h 21 min. Båda fastnar i fältet en gång (151 000 och 142 000 km) och når månen i nästa liv. Före fältet: 4 Rebirths och 5 h 16 min, 13 och 10 h 21 min.

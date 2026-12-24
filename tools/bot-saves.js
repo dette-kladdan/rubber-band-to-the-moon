@@ -3,7 +3,7 @@
 // Två sparfiler per varv (ägarens önskemål): när varvet börjar, och precis innan nästa Rebirth (e = 1). Sist en före flygningen till månen eller grävningen till kärnan
 const fs=require('fs'),path=require('path'),{execFile}=require('child_process'),fil=path.join(__dirname,'..','app','index.html'),arg=process.argv.slice(2);
 // b = vilken lista i menyn (BOTTAR i spelet): 0 den vanliga spelaren, 1 samma spelare som gör Rebirth så fort det går
-const KOR=[{},{OM:'0',VINST:'1'}],kor=(env,i)=>arg[i]?Promise.resolve(JSON.parse(fs.readFileSync(arg[i]))):new Promise((ok,fel)=>execFile('node',[path.join(__dirname,'bot-panel.js'),'1','3','700'],{env:{...process.env,...env,SPARA:'1'},maxBuffer:1e8},(e,ut)=>e?fel(e):ok(JSON.parse(ut))));
+const KOR=[{},{OM:'0',VINST:'1'}],kor=(env,i)=>arg[i]?Promise.resolve(JSON.parse(fs.readFileSync(arg[i]))):new Promise((ok,fel)=>execFile('node',[path.join(__dirname,'bot-panel.js'),'1','3','1100'],{env:{...process.env,...env,SPARA:'1'},maxBuffer:1e8},(e,ut)=>e?fel(e):ok(JSON.parse(ut))));
 // Bara det som inte är noll, så att raden blir kort
 const kort=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>v!==0&&v!==false&&k!='seen').map(([k,v])=>[k,v&&typeof v=='object'?kort(v):typeof v=='number'?+v.toPrecision(7):v]));
 // node tools/bot-saves.js månen gör om bara månens bottar, raden "const MBOTS=" (en minut)
