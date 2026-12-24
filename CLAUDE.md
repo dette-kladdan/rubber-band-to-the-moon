@@ -154,6 +154,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 - **Bombastisk månlandning** (från jorden till månen): ägaren tycker att landningen känns fattig och tråkig, det ska vara något stort när man väl kommer fram. Godkänd riktning: kameran zoomar in, jorden syns i bakgrunden, dammet sprutar vid nedslaget och en fet fanfar drar igång. I dag finns redan en liten jord på himlen, lite damm, konfetti, flagga och fyra toner, så allt det behöver bli mycket större. Rör inte belöningarna.
 - **Skylten efter månlandningen ska vara kvar längre**: man hinner knappt läsa statistiken (flygningar, Rebirths, speltid). Den kommer efter 2,5 s och allt försvinner efter 6 s (`moonStep()`, `moonDraw()`), alltså 3,5 s. Assistentens förslag, inte bestämt: låt den stå kvar tills man trycker.
+- **Tomten dyker upp när man har landat**, på olika sätt varje gång man kommer till en ny planet (ägarens idé). Ägarens exempel: han svävar ner med ett paraply, dimper ner från himlen så att det blir en liten krater efter honom, eller kommer bara gående. Det ska vara kul, fler sätt är välkomna. Hör ihop med den bombastiska landningen.
 
 ## Idélistan: kanske senare
 
