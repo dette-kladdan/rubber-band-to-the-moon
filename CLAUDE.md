@@ -115,6 +115,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Tummen är det enda reglaget i luften. Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
 - **Slangbellan är det som hela spelet kretsar runt och ska alltid vara med**, på varje planet (ägarens beslut).
 - **Samma upplägg på varje planet** (ägarens beslut): korta, snabba rundor. Man kör en runda, köper uppgraderingar och kommer lite längre varje gång. Bara mekaniken i rundan är ny.
+- **En planet ska ta runt 8 timmar att klara** (ägarens riktmärke, "kanske"). Det gäller nya planeter. Jorden är färdigbalanserad och ändras inte för den sakens skull.
 - Slangbellan som skjuter uppåt på månen gör ingen nytta och ska vara så, den är bara en kul grej (ägarens beslut).
 - Spelets namn, repots namn och nyckeln `snodden-v1`.
 
@@ -207,6 +208,7 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 
 **Mars, nästa steg** (första versionen är byggd i version 199, se `docs/manen.md`)
 - **Rebirth på Mars.** Ägarens tanke är att det är hur långt man har kommit i asteroidbältet som styr när det är dags. Vad man får och vad som nollas är inte bestämt. Månens och jordens stoft får inte påverkas utan att ägaren har sagt ja.
+- **Från ungefär 1 till 8 timmar.** Den vanliga boten nådde Jupiter på 51 minuter i version 199, utan Rebirth. Assistentens förslag, inte bestämt: gör det inte med bara högre priser, för då blir det 500 likadana rundor. Låt Rebirth bära längden: ungefär 8 till 10 liv, det första på 30 till 45 minuter, med permanenta köp som ändrar hur spelen spelas. Bältet blir längre och svårare med egna sträckor mellan Vesta, Ceres och Hygiea, och varje sträcka har något nytt. Nytt även i vulkanen och bland ufona längs vägen.
 - Milstolpar, bedrifter och quests för Mars.
 - **Jupiter** med eget minispel vid framkomsten.
 
