@@ -163,7 +163,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Vindtunnel vid fartaket på månen** (ägarens idé): när fallfarten i grottor och dynamithål närmar sig taket (`fallMax()`) susar tunna vita linjer uppåt runt spelaren, först få och svaga, sedan fler och tydligare. Ett svagt vinande växer samtidigt, och precis vid taket skakar skärmen lite extra. Växer gradvis. Bara på månen, balansen ändras inte. Inga linjer eller skakningar med `calm`.
 
 ## Idélistan: kanske senare
 
