@@ -8,7 +8,7 @@ if(process.env.PATCH)await p.evaluate(x=>eval(x),process.env.PATCH);
 const o=await p.evaluate(([seed,max,dust,sk,om,snabb,RAK])=>{let r=seed*7919;Math.random=()=>{r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 window.FAST=1;const process_om=om;S=structuredClone(fresh);S.mute=true;Object.assign(S,{asked:1,w:1,dust});S.st.end=1;setWorld(1);for(const f of ['beep','smack','cry','roar'])try{eval(f+'=()=>{}')}catch{}
 const fil=(n,e)=>({n,e,t:Math.round(sek),s:{...JSON.parse(JSON.stringify({...S,q:{}})),bot:1,played:Math.round(sek),time:Math.round(sek)}});const spar=[],D=1/30,t0=performance.now(),log=[],rows=[];let sek=0,digs=0,torr=0,dag=0,dagS=0;const nyDag=()=>{dag++;dagS=0;window.NOW=new Date(2026,0,4+dag,18).getTime();quests()};nyDag();
-const perks=()=>{for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}};perks();
+const perks=()=>{buy('kross');for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}};perks();
 const gräv=()=>{{const q=1-Math.abs(Math.random()-Math.random())*(1-.6*sk);mineGo(.25+.75*q**1.5)}let t=2;while(mode=='mine'&&t<200){t+=D;inp.down=true;let tx=P.x,best=0;for(const i of items){if(i.k!='berg')continue;const dy=P.y-i.y,dx=Math.abs(i.x-P.x);if(dy<.5||dy>12||dx>dy*Math.tan(tiltMax(S.lv.steer))+1)continue;const v=BERG[i.b][2]/BERG[i.b][1]/(3+dy);if(v>best&&i.b!='stone'){best=v;tx=i.x}}
  if(!best&&Math.random()<sk)for(const i of items)if(i.b=='stone'&&P.y-i.y>0&&P.y-i.y<7&&Math.abs(i.x-P.x)<i.r+1)tx=P.x+(P.x>i.x?1:-1)*5;
  if(run.mine.tnt&&items.filter(i=>i.k=='berg'&&Math.hypot(i.x-P.x,i.y-P.y)<6.5).length>4)mineBoom();

@@ -258,7 +258,8 @@ const PC=1,MPERKS=[
  {id:'glow',dep:67000,name:'Cave chargers',txt:perkTxt('glow',5,'Caves charge your battery.',l=>'+'+(.3*l).toFixed(1)+' s per second'),max:5,cost:l=>PC*90*1.8**l,need:['cave',1,'Caves']},
  {id:'kana',dep:160e3,name:'Ice slides',txt:perkTxt('kana',5,'Smooth streaks of ice in the rock. Follow them and slide far down, without using the battery.',l=>'about '+(.8+.3*l).toFixed(1)+' per dig'+(l>1?', longer and faster':'')),max:5,cost:l=>PC*110*1.7**l},
  {id:'kista',dep:420e3,name:'Alien chests',txt:perkTxt('kista',5,'Somebody left these behind. Touch one and see what happens.',l=>'about '+(.8+.3*l).toFixed(1)+' per dig'+(l>1?', with more in them':'')),max:5,cost:l=>PC*130*1.7**l},
- {id:'mask',dep:950e3,name:'Moon worm',txt:perkTxt('mask',5,'A giant worm crosses your way. Hit it and ride it down, straight through everything.',l=>'about '+(.5+.2*l).toFixed(1)+' per dig'+(l>1?', and a longer ride':'')),max:5,cost:l=>PC*170*1.7**l}];
+ {id:'mask',dep:950e3,name:'Moon worm',txt:perkTxt('mask',5,'A giant worm crosses your way. Hit it and ride it down, straight through everything.',l=>'about '+(.5+.2*l).toFixed(1)+' per dig'+(l>1?', and a longer ride':'')),max:5,cost:l=>PC*170*1.7**l},
+ {id:'kross',dep:1.49e6,name:'Core breaker',txt:()=>'Bites through the thick crust around the core, so you do not get stuck in it.',max:1,cost:l=>PC*250}];
 const ALLU=[...UPS,...MUPS],ALLP=[...PERKS,...MPERKS],moleEat=l=>1.9-.2*l;
 /* Gruvan. Allt mäts i meter under marken (1 u = 1 m). Värdet fördubblas var MINEX:e meter, så att djupet alltid lönar sig bäst */
 /* Gruvan är LÅNG gånger längre från 1 km och neråt, så att metrarna inte rusar (ägarens önskemål, version 205). Allt nedanför är uträknat för en gruva på 1 000 u:
@@ -305,11 +306,13 @@ const rebNeed=()=>{if(!S.rebU)return units(REBIRTH_M);if(atEdge(S.rebU))return G
 // Månen betalar i Moon Crystals, för nya djup (crysD, S.rebD = djupast som är betalt). Höjden följer av djupet och betalar inget eget
 const REBM=250,REBD=digU(REBM*.997),crysD=d=>d<REBD?0:Math.floor(55*(djupK(d)/REBD)**1.7+1e-6),moonGain=()=>Math.max(0,crysD(S.ml||0)-crysD(S.rebD||0));
 // Nästa Rebirth på månen: djupet i meter som krävs, uppåt till två siffror. Första gången REBM, sedan minst REBMORE mer än allt som redan är betalt
-const moonNeed=()=>{if(!S.rebD)return REBM;const m=digM(djupU(REBD*((crysD(S.rebD)+Math.max(REBMIN,REBMORE*crysD(S.rebD)))/55)**(1/1.7))),e=10**(Math.floor(Math.log10(m))-1);return Math.min(1.73e6,Math.ceil(m/e-1e-6)*e)};
-/* Man får göra Rebirth så fort man har slagit sitt bästa, på både jorden och månen (ägarens beslut, version 212). Den första kräver fortfarande 300 m och 250 m. rebVärt() är det gamla kravet, minst 25 % mer,
+const moonNeed=()=>{if(!S.rebD)return REBM;const m=digM(djupU(REBD*((crysD(S.rebD)+Math.max(REBMIN,REBMORE*crysD(S.rebD)))/55)**(1/1.7))),e=10**(Math.floor(Math.log10(m))-1);return Math.min(Math.floor(digM(SKAL)/1e4)*1e4,Math.ceil(m/e-1e-6)*e)};
+// Bossen före kärnan: VÄGG = där det tjocka berget börjar (jättetrögt utan Core breaker), SKAL = skalet runt kärnan. Se bossSteg
+const VÄGG=digU(1.5e6),SKAL=MINEND-14;
+/* På månen får man göra Rebirth så fort man har slagit sitt bästa (ägarens beslut, version 212). Jorden väntar vi med och den kräver fortfarande rebNeed(). rebVärt() är det gamla kravet, minst 25 % mer,
    och styr utropstecknen och tjatet, så att man ser när det är värt det */
-const rebVärt=()=>canReb()&&(atEdge(S.life)||(WO?deepOK(S.ml,moonNeed()):metres(S.life)>=metres(rebNeed())*.999));
-const canReb=()=>WO&&deepOK(S.ml,REBM)&&moonGain()>0||atEdge(S.life)||!WO&&metres(S.life)>=REBIRTH_M*.999&&dustFor(S.life)>dustFor(S.rebU),rebGain=()=>canReb()?WO?moonGain()||edgeDust():dustFor(S.life)-dustFor(S.rebU)||edgeDust():0;
+const rebVärt=()=>canReb()&&(!WO||atEdge(S.life)||deepOK(S.ml,moonNeed())||PERKS.some(u=>u.id=='kross'&&waits(u)));
+const canReb=()=>WO&&deepOK(S.ml,REBM)&&moonGain()>0||atEdge(S.life)||!WO&&metres(S.life)>=metres(rebNeed())*.999,rebGain=()=>canReb()?WO?moonGain()||edgeDust():dustFor(S.life)-dustFor(S.rebU)||edgeDust():0;
 // Atmosfären: ett tjockt band mellan 60 och 100 km med en slingrande gång av tunn luft. Luften håller emot med en kraft gånger tätheten.
 // Kraften är AIRK vid motor 17 och sjunker fort med starkare motor (airPow), så att en svag måste följa gången medan en stark plöjer rakt igenom. Gången är ny vid varje skott och börjar rakt ovanför farkosten
 const AIR0=units(6e4),AIR1=units(1e5),AIRK=85,airPow=()=>AIRK*Math.min(1.3,(36/Math.max(1,STAT.thrust(S.lv.motor)))**4),smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
@@ -496,7 +499,7 @@ function undoPerks(){const g=spent();S.dust+=g;S.pk=zero(ALLP);S.use={};save();r
 // Har man kört fast kan man börja om samma liv mot en reklamfilm: mynt, uppgraderingar och livets höjd nollas och allt stoft kommer tillbaka.
 // Det räknas inte som en Rebirth. Kan man göra en Rebirth är den alltid bättre, så då syns inte knappen
 const canRestart=()=>S.reb>0&&!canReb()&&(spent()>0||startAt()!=S.w||S.life>0||UPS.some(u=>S.lv[u.id]));
-function restart(){if(!canRestart())return false;const dit=startAt();if(spent()){S.last={...S.last,...Object.fromEntries(PERKS.map(u=>[u.id,S.pk[u.id]]))};undoPerks()}S.life=0;S.lifeT=S.ml=S.mbest=0;S.lv=zero(ALLU);if(S.dbg)S.dbg={};S.money=S.sack=S.sackH=0;goTo(dit);startW=null;save();return true}
+function restart(){if(!canRestart())return false;const dit=startAt();if(spent()){S.last={...S.last,...Object.fromEntries(PERKS.map(u=>[u.id,S.pk[u.id]]))};undoPerks()}S.life=0;S.lifeT=S.ml=S.mbest=0;S.lv=zero(ALLU);S.skal=null;if(S.dbg)S.dbg={};S.money=S.sack=S.sackH=0;goTo(dit);startW=null;save();return true}
 // Piggy bank och Old blueprints ger allt direkt när man köper dem
 function perkNow(id){const l=S.pk[id];if(id=='start')S.money+=startCoins(l)-startCoins(l-1);if(id=='plan')dbgHel();if(id=='plan')for(const u of UPS)if(u.id!='ram'&&opened(u))S.lv[u.id]=Math.max(S.lv[u.id],Math.min(u.max,3*l))}
 const canSame=()=>S.last&&!spent()&&PERKS.some(u=>S.last[u.id]);
@@ -633,6 +636,11 @@ function moonTick(i,t,dj){const b=(i>>5)%4,s=i%32,hz=n=>110*2**(n/12),C=dj>.75||
  if(s%4==0&&Math.random()<.36-.2*dj){const f=hz(C[Math.random()*C.length|0]+(dj>.5?12:24));ton(mu.pluck,f,t,1.9+dj*2,'sine',.1,.012);ton(mu.pluck,f*2.76,t,.5,'sine',.014)}
  if(dj>.3&&(s==0||s==3||s==16||s==19)){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(45,t+.16);g.gain.setValueAtTime((s%16?.12:.2)*dj,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g).connect(mu.beat);o.start(t);o.stop(t+.3)}
  if(dj>.5&&s==12&&Math.random()<.5){const o=ac.createOscillator(),g=ac.createGain(),f=hz(C[1]+12);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*rnd(.68,1.4),t+2.6);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05*dj,t+.9);g.gain.exponentialRampToValueAtTime(.0004,t+2.8);o.connect(g).connect(mu.pad);o.start(t);o.stop(t+2.9)}}
+/* Bossmusiken (ägarens önskemål: tyngre när man närmar sig kärnan). bo = 0 till 1: snabbare och fler trummor, malande bas och hotfulla ackord. Sista delen går på vid skalet */
+function bossTick(i,t,bo){const s=i%16,b=(i>>4)%4,hz=n=>55*2**(n/12),rot=[0,0,1,-2][b],slag=(a,z,v,l)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(z,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(mu.beat);o.start(t);o.stop(t+l+.02)};
+ if(s%8==0||s==3&&bo>.3||s==11||s%4==0&&bo>.6)slag(150,42,.55,.3);if(s==4||s==12){ton(mu.beat,185,t,.13,'square',.09);if(noise){const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;f.type='highpass';f.frequency.value=1400;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);n.connect(f).connect(g).connect(mu.beat);n.start(t);n.stop(t+.18)}}
+ if(s%2==0||bo>.5)ton(mu.beat,hz(rot+[0,0,12,0,0,1,0,6,0,0,12,0,3,0,1,0][s]),t,.16,'sawtooth',.11+.05*bo);
+ if(!s)[0,3,6,12].forEach(n=>ton(mu.pad,hz(24+rot+n),t,1.7,'sawtooth',.03+.02*bo,.05));if(bo>.85&&s%2==0)ton(mu.pluck,hz(36+rot+[0,3,6,3,12,6,3,1][s/2]),t,.14,'square',.05);if(s==14&&b==3)slag(420,70,.3,.35)}
 // En sextondel. sp = hur långt ut i rymden man är, 0 till 1
 function tick(i,t,sp,air){const b=(i>>4)%8,s=i%16,turn=(i>>7)%4,r=CHORDS[b],p=mu.pluck;if(s%4==2)t+=.025;
  const m=s%2?null:MEL[b][s/2];if(m!=null&&!(turn==3&&b<4)&&Math.random()>.06+sp*.5){const f=tonHz(m+(turn==1&&b>3||sp>.5?7:0));ton(p,f,t,.55+sp*.8,'sine',.17);ton(p,f*3.01,t,.13,'sine',.035);ton(p,f*2,t,.3,'triangle',.03)}
@@ -647,7 +655,8 @@ function music(){if(!ac||ac.state!='running'||S.nomus&&!mu)return;if(!mu)musicOn
  const set=(k,a,v,q)=>{if(mu.was[k]!=null&&Math.abs(mu.was[k]-v)<=Math.abs(v)*.02&&(v||!mu.was[k]))return;mu.was[k]=v;a.setTargetAtTime(v,n,q)};
  set('out',mu.out.gain,lvl,gone?.05:.4);const dj=WO&&(mode=='mine'||mode=='fly')?clamp(-P.y/800,0,1)**.7:0;
  set('f',mu.f.frequency,mode=='shop'?1500:WO?5200-3900*dj:9000,.3);set('beat',mu.beat.gain,WO?.9:air,.3);set('pad',mu.pad.gain,WO?1:sp,.8);set('echo',mu.echo.gain,WO?.7:.12+sp*.5,.5);set('pluck',mu.pluck.gain,WO?.8:1-sp*.35,.5);set('d',mu.d.delayTime,BEAT*(WO?4:3),.2);set('fb',mu.fb.gain,WO?.55:.4,.3);
- if(mu.next<n)mu.next=n+.06;while(mu.next<n+.2){if(lvl)WO?moonTick(mu.i,mu.next,dj):tick(mu.i,mu.next,sp,air);mu.i++;mu.next+=BEAT}}
+ const bm=mode=='mine'&&run.mine,bo=bm&&bm.f=='dig'&&bm.boss!=null&&!bm.skalB?bm.skalK?1:.25+.55*bm.boss:0;if(bo){set('out',mu.out.gain,lvl*1.5,.2);set('f',mu.f.frequency,6500,.2)}
+ if(mu.next<n)mu.next=n+.06;while(mu.next<n+.2){if(bo&&lvl)bossTick(mu.i,mu.next,bo);else if(lvl)WO?moonTick(mu.i,mu.next,dj):tick(mu.i,mu.next,sp,air);mu.i++;mu.next+=BEAT*(bo?.86-.12*bo:1)}}
 // Tyst när appen ligger i bakgrunden
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else audio()});
 
@@ -1000,7 +1009,7 @@ function nextGoal(){if(!S.reb)return '';const n=[...PERKS,...UPS].filter(u=>(u.a
  return n?`<p class="gets goal">The next upgrade unlocks at <b>${metresTxt(n.dep||n.at)}</b></p>`:''}
 function rebHTML(){const väntar=news([],waits),g=rebGain(),ok=canReb(),shown=PERKS.filter(u=>S.pk[u.id]||!lockTxt(u)||u.need&&opened(u));
  return `<div class="big"><div class="purse">${DUST}<b>${num(S.dust)}</b> ${WO?'Moon Crystals':'stardust'}</div>${S.reb?`<p class="tiny" id="rebn">Rebirths so far: <b>${rebHere()}</b></p>`:''}${reborn?`<p class="gets">${reborn}</p></div>`:`<p>Start over from the ${WO?'spoon':'paper ball'}. You lose your ${CASH()} and upgrades, and get all your ${SD()} back to spend in a new way.</p>
- ${ok||canRestart()?pickHTML():''}<button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for +${DUST}${num(g)}`):WO?S.rebD&&S.rebD<MINEND-4?`Dig deeper than ${digTxt(S.rebD)} in this life first`:`Dig down to ${metresTxt(moonNeed())} in this life first`:S.rebU&&!atEdge(S.rebU)?`Fly higher than ${fmt(S.rebU)} in this life first`:`Reach ${fmt(rebNeed())} in this life first`}</button>${ok&&!rebVärt()?`<p class="gets">${WO?'Dig down to':'Fly to'} <b>${WO?metresTxt(moonNeed()):fmt(rebNeed())}</b> first and you get ${DUST}${num(WO?crysD(digU(moonNeed()))-crysD(S.rebD||0):dustFor(rebNeed())-dustFor(S.rebU)||edgeDust())}</p>`:''}${väntar.length?`<p class="gets">Your next rebirth unlocks <b>${väntar.join(', ')}</b></p>`:''}${nextGoal()}<p class="tiny">${WO?`This life: ${digTxt(S.ml||0)} down. Every new depth pays crystals once, and deeper down pays more.${S.rebD?` Already paid: ${digTxt(S.rebD)} down.`:''}`:`Best this life: ${fmt(S.life)}. ${ok&&rebVärt()?'Fly higher first and you get more.':''}${S.rebU?` You already got stardust for everything up to ${fmt(S.rebU)}, so only new heights count.${ok?'':` At ${fmt(rebNeed())} you get ${DUST}${num(dustFor(rebNeed())-dustFor(S.rebU)||edgeDust())}.`}`:' Each height pays stardust once, and higher up pays more.'}`}</p></div>`}
+ ${ok||canRestart()?pickHTML():''}<button id="rebirth" ${ok?'':'disabled'}>${ok?(sure?'Tap again to start over':`Rebirth for +${DUST}${num(g)}`):WO?S.rebD&&S.rebD<MINEND-4?`Dig deeper than ${digTxt(S.rebD)} in this life first`:`Dig down to ${metresTxt(moonNeed())} in this life first`:`Reach ${fmt(rebNeed())} in this life first`}</button>${WO&&ok&&!rebVärt()?`<p class="gets">Dig down to <b>${metresTxt(moonNeed())}</b> first and you get ${DUST}${num(crysD(digU(moonNeed()))-crysD(S.rebD||0))}</p>`:''}${väntar.length?`<p class="gets">Your next rebirth unlocks <b>${väntar.join(', ')}</b></p>`:''}${nextGoal()}<p class="tiny">${WO?`This life: ${digTxt(S.ml||0)} down. Every new depth pays crystals once, and deeper down pays more.${S.rebD?` Already paid: ${digTxt(S.rebD)} down.`:''}`:`Best this life: ${fmt(S.life)}. ${ok?'Fly higher first and you get more.':''}${S.rebU?` You already got stardust for everything up to ${fmt(S.rebU)}, so only new heights count.${ok?'':` At ${fmt(rebNeed())} you get ${DUST}${num(dustFor(rebNeed())-dustFor(S.rebU)||edgeDust())}.`}`:' Each height pays stardust once, and higher up pays more.'}`}</p></div>`}
  <h3>${spent()?'Yours until your next rebirth':'Spend your '+SD()}</h3>`+(canSame()?`<button id="same" class="wide"><b>Buy the same as last life</b><span>Everything you had, in one tap</span></button>`:'')+shown.map(perk).join('')+
   soon(PERKS)+(PERKS.some(u=>u.kind&&opened(u)&&!S.pk[u.id]&&!seen(u.kind))?'<p class="more">Fly higher to discover more</p>':'')+
   (canRestart()&&!reborn?`<button id="restart" class="wide"><b>${sureR?'Tap again to restart':'Restart this life'}</b><span>Stuck? Start over from the ${WO?'spoon':'paper ball'}. You lose your ${CASH()} and upgrades, and get all your ${SD()} back.${S.noAds?'':' Watch an ad'}</span></button>`:'')}
@@ -1019,7 +1028,7 @@ function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;if(!own)perkNow(id);save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
 // Namnen på det som är upplåst, minus det som var det förut
 const news=(had=[],ok=opened)=>[...PERKS,...UPS].filter(u=>(u.at||u.dep)&&ok(u)&&!(u.kind&&!seen(u.kind))&&!(ok==waits&&(S.lv[u.id]||S.pk[u.id]))).map(u=>u.name).filter(n=>!had.includes(n));
-function rebirth(){const g=rebGain(),dit=startAt();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.last,...Object.fromEntries(PERKS.map(u=>[u.id,S.pk[u.id]]))};undoPerks()}S.rebU=Math.max(S.rebU,S.life);if(S.w){S.rebD=Math.max(S.rebD||0,S.ml||0);S.openD=Math.max(S.openD||0,S.st.mdeep||0)}if(!S.w)S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=Object.fromEntries(['deep','mdeep','mdm','end','mars'].filter(k=>S.st[k]).map(k=>[k,S.st[k]]));inc(S.w?'mreb':'reb');S.life=0;S.lifeT=S.ml=S.mbest=0;S.tjat=0;hände='';S.lv=zero(ALLU);if(S.dbg)S.dbg={};S.money=S.sack=S.sackH=0;const w=S.w;goTo(dit);startW=null;marks=0;if(S.reb>1&&w==S.w)freshQuests();save();return true}
+function rebirth(){const g=rebGain(),dit=startAt();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.last,...Object.fromEntries(PERKS.map(u=>[u.id,S.pk[u.id]]))};undoPerks()}S.rebU=Math.max(S.rebU,S.life);if(S.w){S.rebD=Math.max(S.rebD||0,S.ml||0);S.openD=Math.max(S.openD||0,S.st.mdeep||0)}if(!S.w)S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=Object.fromEntries(['deep','mdeep','mdm','end','mars'].filter(k=>S.st[k]).map(k=>[k,S.st[k]]));inc(S.w?'mreb':'reb');S.life=0;S.lifeT=S.ml=S.mbest=0;S.tjat=0;hände='';S.lv=zero(ALLU);S.skal=null;if(S.dbg)S.dbg={};S.money=S.sack=S.sackH=0;const w=S.w;goTo(dit);startW=null;marks=0;if(S.reb>1&&w==S.w)freshQuests();save();return true}
 // Rebirth från knappen på Rebirth-sidan eller från skylten efter landningen
 function nyttLiv(){const g=rebGain(),had=news(),ik=DUST;if(rebirth()){audio();beep(200,1200,.8,'triangle',.25);const ny=news(had),m=`Reborn with +${ik}${num(g)}! `+(S.last?`All your ${SD()} ${WO?'are':'is'} back. Spend ${WO?'them':'it'} any way you like, if you regret it you can restart the life from here.`:`Spend your ${SD()} on whatever you like.`)+(S.reb==1?' Achievements are open too.':S.reb==2?' Quests and the gnome\'s home are open too.':'')+(ny.length?` New: <b>${ny.join(', ')}</b>`:'');reset();workshop();openPage('rb');reborn=m;ui();below();if(S.reb==1&&!S.asked)askRate()}}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id!='restart')sureR=0;if(hemKlick(b))return;
@@ -1090,7 +1099,7 @@ function dev(held){const e=$('dev'),txt=(k,t)=>e.querySelector(`[data-dev=${k}]`
   if(/^s\d+$/.test(k)){if(ask!=k){ask=k;return point()}ask='';if(loadSlot(k.slice(1)))e.hidden=true;return}
   if(/^g\d$/.test(k)){vald=vald==k[1]?-1:+k[1];ask='';return point()}
   if(/^b\d+$/.test(k)){if(ask!=k){ask=k;return point()}ask='';if(loadBot(k.slice(1)))e.hidden=true;else point('Could not save your own game, so nothing was loaded.');return}
-  if(k=='world'){if(ask!=k){ask=k;point();x.target.textContent='Tap again. You lose upgrades, not stardust or crystals';return}ask='';S.st.end=S.st.end||1;S.reb=S.reb||1;S.openU=GOAL;startW=1-S.w;S.lv=zero(ALLU);if(S.dbg)S.dbg={};S.money=S.sack=S.sackH=0;S.lifeT=S.ml=S.mbest=0;goTo(startW);startW=null;S.q={};devU=0;e.hidden=true;save();reset();return}
+  if(k=='world'){if(ask!=k){ask=k;point();x.target.textContent='Tap again. You lose upgrades, not stardust or crystals';return}ask='';S.st.end=S.st.end||1;S.reb=S.reb||1;S.openU=GOAL;startW=1-S.w;S.lv=zero(ALLU);S.skal=null;if(S.dbg)S.dbg={};S.money=S.sack=S.sackH=0;S.lifeT=S.ml=S.mbest=0;goTo(startW);startW=null;S.q={};devU=0;e.hidden=true;save();reset();return}
   if(ask){ask='';point()}
   if(k=='debug'){if(S.dbg){dbgHel();S.dbg=0}else S.dbg={};txt(k,(S.dbg?'☑':'☐')+' Debug mode');x.target.closest('button').setAttribute('aria-pressed',!!S.dbg);save();ui();return}
   if(k=='klätt'){e.hidden=true;return marsTill()}if(k=='msak'){S.ma??=nyMars();for(const k in S.ma.s)S.ma.s[k]+=500;S.ma.rub=(S.ma.rub||0)+100;S.ma.open=BÄL;S.ma.reb=S.ma.reb||1}
@@ -1185,7 +1194,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=211,BUILT='24 Dec 2026, 18:36';
+const VERSION=212,BUILT='24 Dec 2026, 19:25';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2635,7 +2644,7 @@ function mineBreak(i,mild){const M=run.mine,g=BERG[i.b],ost=OST.includes(i.b),v=
  if(i.b!='stone')for(let j=0;j<3+i.r*3;j++)items.push({k:'bit',b:i.b,x:i.x+rnd(-1,1)*i.r,y:i.y+rnd(-1,1)*i.r,r:.3,q:Math.random(),t:-rnd(.05,.3)})}
 // Dynamiten: allt inom räckhåll sprängs, man får det som var i, och det blir en grotta
 function mineBoom(){const M=run.mine;if(mode!='mine'||M.f!='dig'||!M.tnt||M.bang>time||paused())return false;M.tnt--;M.bang=time+.4;const r=6.5,n0=M.n;inc('tnt');for(const i of [...items])if(!i.dead&&i.k=='berg'&&Math.hypot(i.x-P.x,i.y-P.y)<r+i.r)mineBreak(i);hi('tntbig',M.n-n0);smäll(r);say('Boom!',P.x,P.y+3,'#ffc933');ui();return true}
-function smäll(r){const h={k:'cave',x:P.x,y:P.y,r,ry:r*.85,q:.5,t:0,p:tagg()};items.unshift(h);run.mine.golv=botten(h)+.65;puff(P.x,P.y,30,'#ff7b2e',r*2.5);puff(P.x,P.y,22,'#ffc933',r*2);puff(P.x,P.y,16,'#6f6376',r*1.4);if(!calm)shake=1.3;beep(150,34,.5,'sine',.34);beep(320,50,.3,'sawtooth',.16);buzz(90)}
+function smäll(r){const h={k:'cave',x:P.x,y:P.y,r,ry:r*.85,q:.5,t:0,p:tagg()};items.unshift(h);run.mine.golv=Math.max(botten(h)+.65,!run.mine.skalB&&P.y>-SKAL-.1?-SKAL+.65:-1e9);if(run.mine.skalK&&S.skal&&run.mine.f=='dig')S.skal.hp-=.08;puff(P.x,P.y,30,'#ff7b2e',r*2.5);puff(P.x,P.y,22,'#ffc933',r*2);puff(P.x,P.y,16,'#6f6376',r*1.4);if(!calm)shake=1.3;beep(150,34,.5,'sine',.34);beep(320,50,.3,'sawtooth',.16);buzz(90)}
 const BLINK=1.25;
 // Tungt dån för jättesmällen och nedslaget, k = 0 till 1
 function dån(k){if(!ac||S.mute)return;crash(k);to('sine',[120,24],.5+k,.24+k*.2);to('triangle',[70,28],.7+k,.14+k*.12);sus('lowpass',600,45,.8+k*1.5,.22+k*.3,.04)}
@@ -2718,15 +2727,41 @@ const SUG=6;
 function hålSug(M,dt){let n=0;for(const i of [...items])if(i.sug&&!i.dead){n++;i.sug+=dt/i.sugT;const k=Math.min(1,i.sug)**2,v=k*4;i.y=lerp(i.sy,P.y-.3,k)+Math.cos(v)*k*(1-k)*4;i.x=lerp(i.sx,P.x,k)+Math.sin(v)*k*(1-k)*4;if(i.sug>=1)mineBreak(i)}
  if(toolAt(S.lv.bit)<10||M.batt<=0||P.y>-1)return;const l=items.filter(i=>i.k=='berg'&&!i.dead&&!i.sug&&!i.mun&&Math.hypot(i.x-P.x,i.y-P.y)<SUG+i.r*.5).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y));
  for(const i of l.slice(0,4-n)){i.sug=.001;i.sugT=clamp(i.hp/chew()*.6,.28,1.6);i.sx=i.x;i.sy=i.y;hål(M,i);beep(110,320,.2,'sine',.06)}if(n&&!calm)shake=Math.max(shake,.12)}
+/* Bossen (ägarens idé, version 212): slutet ska kännas som en boss, inte svischa förbi.
+   1. Från VÄGG blir det jättetrögt: utan Core breaker (kross) kryper man fram (KRYP) och hinner aldrig till kärnan. Man märker det direkt, och nästa Rebirth låser upp den.
+   2. Det tjocka berget: farten bromsas (BOSSV), rött ljus och tung musik. Med Core breaker går det lättare. M.boss = 0 till 1 på vägen.
+   3. Skalet: liv i S.skal = {hp, x}. Skadan sitter kvar till nästa grävning, men blir hel vid Rebirth eller när man har kommit igenom. BOSST = sekunder med verktyg 26 */
+const KRYP=[.9,.4],BOSSV=[8.5,6.5],BOSST=8;
+function bossSteg(M,dt,on){const d=-P.y,har=pk('kross');if(d<VÄGG)return;
+ if(M.boss==null){M.boss=0;if(!har)M.stopp=time;else say('THE CORE CRUST!',P.x,P.y+5,'#ff7b2e');smack('rock',1);dån(.45);if(!calm)shake=1.2;buzz(150)}
+ M.boss=clamp((d-VÄGG)/(SKAL-VÄGG),0,1);if(M.skalB)return;
+ const v=har?lerp(BOSSV[0],BOSSV[1],M.boss)*(M.rid||M.rush?1.7:1):lerp(KRYP[0],KRYP[1],M.boss);M.vt=lerp(M.vt??Math.max(v,P.v),v,1-Math.exp(-dt*5));P.v=Math.min(P.v,M.vt);if(!har&&on&&(M.stick=(M.stick||0)-dt)<=0){M.stick=.1;spets(3,9,['#ffc933','#ff7b2e']);beep(rnd(60,100),40,.08,'square',.05);buzz(12);if(!calm)shake=Math.max(shake,.2)}if(!calm)shake=Math.max(shake,.05+.1*M.boss);
+ if(d<SKAL)return;
+ const s=S.skal??={hp:1,x:P.x},h0=s.hp;if(!M.skalK){M.skalK=1;s.hp-=.03+Math.min(.05,P.v*.004);if(!calm)shake=1;buzz(80);smack('rock',1);beep(70,34,.6,'sine',.3)}
+ if(M.rush&&!M.ks){M.ks=1;s.hp-=.12;dån(.3);if(!calm)shake=1.2}
+ P.y=-SKAL;P.v=0;M.spar=0;M.rid=0;if(on){s.hp-=(har?1:.1)*dt/BOSST*(chew()/(1.15*1.22**26))**.6*(1+.1*S.lv.over*Math.min(1,M.skalK/2));M.skalK+=dt;if((M.stick=(M.stick||0)-dt)<=0){M.stick=.075;spets(4,11,['#ffc933','#ff7b2e']);if(!calm)shake=Math.max(shake,.3);beep(rnd(60,110),38,.07,'square',.06);buzz(14)}}
+ for(const g of [.66,.33])if(h0>g&&s.hp<=g&&s.hp>0){say('CRACK!',P.x,P.y+4,'#ffc933');smack('rock',1);dån(.35);if(!calm)shake=1.3;buzz(90);puff(P.x,P.y,34,'#ff7b2e',14);puff(P.x,P.y,20,'#6f6376',10)}
+ if(s.hp<=0){S.skal=null;M.skalB=P.x||.01;M.skalK=0;M.batt=Math.max(M.batt,4);P.v=16;inc('skal');say('YOU BROKE THROUGH!',P.x,P.y+5,'#ffc933');dån(.9);if(!calm)shake=1.8;buzz(200);for(const [k,n,v] of [['#ffc933',50,20],['#ff7b2e',50,17],['#6f6376',30,13],['#fff',20,12]])puff(P.x,P.y-2,n,k,v)}}
+// Det tjocka berget: glödande sprickor, ritas under gångarna
+function bossBak(M){const topp=cam+H/PX;if(cam>-VÄGG+2)return;const y0=gY(-VÄGG),y1=gY(-SKAL),p=calm?.7:.6+.4*Math.sin(time*(3+4*(M.boss||0)));c.fillStyle='#2a0c14aa';c.fillRect(-20,y0,W+40,y1-y0);
+ for(let j=Math.max(Math.ceil(VÄGG/2.4),Math.floor(-topp/2.4));j<=Math.min((SKAL-1)/2.4,-cam/2.4+1);j++)for(let e=0;e<4;e++){const h=hash(j*13+e*5),tät=.35+.6*(j*2.4-VÄGG)/(SKAL-VÄGG);if(h>tät)continue;const x=(hash(j*7+e*3)*2-1)*R,y=-j*2.4-hash(j+e)*2,l=[[x,y]];for(let k=1;k<5;k++)l.push([x+(hash(j+k*3+e)-.5)*2.6+k*(h>tät/2?.9:-.9),y-k*.5*(hash(j*3+k)+.4)]);const q=l.map(([a,b])=>[gX(a),gY(b)]);c.globalAlpha=.35+.3*p;L('#ff3b1e',6,...q);c.globalAlpha=1;L(p>.7?'#ffc933':'#ff7b2e',2,...q)}
+ if(y0>-60)for(let k=Math.floor(-R/1.6);k<R/1.6;k++){const x=gX(k*1.6),w=1.6*PX,h=hash(k*3)*9;if(x<-w||x>W+w)continue;Q(k%2?'#4a1f28':'#3c1820',[x,y0-6-h],[x+w*.5,y0-13-h],[x+w+1,y0-5-h],[x+w+1,y0+20+h],[x+w*.4,y0+30-h],[x,y0+19]);L('#a8483a',3,[x,y0-6-h],[x+w*.5,y0-13-h],[x+w,y0-5-h])}}
+// Skalet runt kärnan, med sprickor efter hur mycket liv som är kvar. Har man kommit igenom finns ett hål
+function skalArt(M){if(cam>-SKAL+3)return;const s=S.skal,y=gY(-SKAL),h=7*PX,b=M.skalB,sk=M.skalK&&M.f=='dig'&&!calm?Math.sin(time*90)*1.6:0;for(let k=Math.floor(-R/2);k<R/2;k++){if(b&&Math.abs(k*2+1-b)<2.6)continue;const x=gX(k*2)+sk,w=2*PX+1,u=hash(k*5)*8;if(x<-w||x>W+w)continue;Q('#23233f',[x,y+2-u],[x+w*.5,y-5-u],[x+w,y+2-u],[x+w,y+h],[x,y+h]);Q(k%2?'#6b2a2a':'#5a2226',[x+2,y+6-u],[x+w*.5,y-u],[x+w-2,y+6-u],[x+w-2,y+h*.55],[x+2,y+h*.55]);Q('#7f3a30',[x+2,y+h*.58],[x+w-2,y+h*.58],[x+w-2,y+h-4],[x+2,y+h-4]);L('#d9694a',3,[x+3,y+6-u],[x+w*.5,y-u],[x+w-3,y+6-u]);for(const q of [.18,.82])E(x+w*q,y+h*.47,2.6,2.6,'#ffc933')}
+ if(s&&!b){const n=Math.ceil((1-s.hp)*13),p=calm?1:.7+.3*Math.sin(time*9);for(let i=0;i<n;i++){const a=-.15-2.85*hash(i*7+2),l=(2+hash(i+9)*7)*(.5+.7*(1-s.hp)),q=[[s.x,-SKAL]];for(let k=1;k<5;k++)q.push([s.x+Math.cos(a+(hash(i*3+k)-.5)*.6)*l*k/4,Math.max(-SKAL-6.8,-SKAL+Math.sin(a+(hash(i+k*5)-.5)*.6)*l*k/4)]);const z=q.map(([a,b])=>[gX(a),gY(b)]);c.globalAlpha=p*.6;L('#ff5a1e',9*(1.2-s.hp),...z);c.globalAlpha=1;L('#fff1b8',3,...z)}}}
+// Ovanpå allt: rött sken i kanterna, skalets livmätare och skylten vid spärren
+function bossArt(M){if(M.f=='dig'&&M.boss!=null&&!M.skalB){const p=(calm?.6:.5+.5*Math.sin(time*(4+5*M.boss)))*(.25+.35*M.boss),g=c.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.68);g.addColorStop(0,'#ff2a1e00');g.addColorStop(1,'#ff2a1e');c.globalAlpha=p;c.fillStyle=g;c.fillRect(-9,-9,W+18,H+18);c.globalAlpha=1}
+ if(M.f=='dig'&&!M.skalB&&M.boss>.75){const w=W-70,x=35,y=150+safeT,k=clamp(S.skal?.hp??1,0,1);ord('The shell of the core',W/2,y-12,20);B('#23233f',x-4,y-4,w+8,24,12);if(k>.03)B('#e8473d',x,y,w*k,16,8);if(k>.08)B('#ff8a6a',x+6,y+3,w*k-12,4,2)}
+ if(M.stopp&&time-M.stopp<4.5&&M.f!='up'){const köp=opened(PERKS.find(u=>u.id=='kross'));ord('SO THICK!',W/2,H*.2,46);ord(köp?'You need the Core breaker':'Your next rebirth gives you',W/2,H*.2+40,22);ord(köp?'from the Rebirth menu':'something that bites through',W/2,H*.2+68,22)}}
 const sugKlar=()=>{for(const i of [...items])if(i.sug&&!i.dead)mineBreak(i)};
 function mineDig(M,dt,K){if(M.ko&&koStep(M,dt))return;if(M.rush&&(P.v<1.5||mineDepth()>M.rmål+.5)){ // sträckan tar slut även om grottor ger ny fart, annars plöjde man hela vägen till kärnan
   say('Cow kick: +'+metresTxt(digM(mineDepth())-digM(M.rush)),P.x,P.y+4,'#ffc933');M.rush=0}
-while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
+while(M.row<Math.min(SKAL-5,-cam+6)){mineRow(M.row);M.row+=3}
  const d=mineDepth(),li=mineLayer(d);if(li>M.la){M.la=li;say(MNAME[li],P.x,P.y-5,'#fff');beep(330,660,.35,'triangle',.14)}
  for(const m of DEEP)if(d>=m.v&&!S.hit[m.k]){S.hit[m.k]=1;run.dust+=m.d;run.news.push(m.k);toasts.push(m);beep(520,1040,.35,'triangle',.2)}
  // Djupet betalar hela tiden, precis som höjden på jorden
  if(d>M.deep){const v=(d-M.deep)*.45*mineVal(d)*oreK();run.coins+=v;M.tj.djup+=v;M.deep=d}
- const cave=items.some(i=>i.k=='cave'&&((P.x-i.x)/i.r)**2+((P.y-i.y)/i.ry)**2<1),hold=inp.down||K.up||K.down,on=M.batt>0,tr=Math.max(1,hard(d)/minePow(S.lv.bit)),cr=on?mineSpeed(S.lv.bit)/tr**.55:0;
+ const cave=!M.skalK&&items.some(i=>i.k=='cave'&&((P.x-i.x)/i.r)**2+((P.y-i.y)/i.ry)**2<1),hold=inp.down||K.up||K.down,on=M.batt>0,tr=Math.max(1,hard(d)/minePow(S.lv.bit)),cr=on?mineSpeed(S.lv.bit)/tr**.55:0;
  const is=mSpec(M,dt);hålSug(M,dt);
  // P.a = riktningen: 0 rakt ner. Styrningen avgör hur mycket och hur fort man svänger
  const AMAX=tiltMax(S.lv.steer);if(hold){const tx=inp.down?camX+inp.x-P.x:((K.right?1:0)-(K.left?1:0))*6,ty=inp.down?P.y-(cam+inp.y):4,mål=clamp(Math.atan2(tx,Math.max(ty,Math.abs(tx)*.16+.2)),-AMAX,AMAX);P.a+=(mål-P.a)*(1-Math.exp(-dt*(1.6+.35*S.lv.steer)))}else P.a*=Math.exp(-dt*.7);
@@ -2734,7 +2769,7 @@ while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
  let tug=M.tug&&!M.tug.dead?M.tug:null;
  if(M.rid)P.v=lerp(P.v,M.rid.v,1-Math.exp(-dt*9));else if(is&&!cave)P.v=Math.min(Math.max(P.v,kanaV(pk('kana')||1)),P.v+45*dt);else if(cave)P.v=Math.min(Math.max(P.v,M.fall??=fallMax()),P.v+18*dt);else if(P.y>0)P.v+=M.g0*dt;else if(!tug)P.v=P.v>cr?Math.max(cr,P.v-((P.v-cr)*(on?.8*tr**.35:1.7)*(1-.06*pk('grav'))+1.5)*dt):P.v+(cr-P.v)*(1-Math.exp(-dt*4));
  {const k=cave&&!M.rush?smooth(clamp((P.v/M.fall-.5)/.48,0,1)):0;M.vind=lerp(M.vind||0,k,1-Math.exp(-dt*(k>(M.vind||0)?9:2.6)));if(k>.95&&!calm)shake=Math.max(shake,.2)}
- if(tug)P.x+=Math.sin(P.a)*(.5+.55*S.lv.steer)*dt;else{P.x+=Math.sin(P.a)*P.v*dt;P.y-=Math.cos(P.a)*P.v*dt}if(M.f=='dig'&&!M.top&&P.y>0)P.x=RIG+M.x0*P.y/M.y1;if(!M.slapp&&P.y<=RIGR){M.slapp=1;snap=1}P.x=clamp(P.x,-R+1,R-1);P.y=Math.max(-(MINEND-3),P.y);
+ if(tug)P.x+=Math.sin(P.a)*(.5+.55*S.lv.steer)*dt;else{P.x+=Math.sin(P.a)*P.v*dt;P.y-=Math.cos(P.a)*P.v*dt}if(M.f=='dig'&&!M.top&&P.y>0)P.x=RIG+M.x0*P.y/M.y1;if(!M.slapp&&P.y<=RIGR){M.slapp=1;snap=1}P.x=clamp(P.x,-R+1,R-1);P.y=Math.max(-(MINEND-3),P.y);bossSteg(M,dt,on);
  M.tug=null;for(const i of items){if(i.k=='bit'){if(i.t>0){const dx=P.x-i.x,dy=P.y-i.y,l=Math.hypot(dx,dy),s=Math.min(1,dt*(P.v+16+i.t*40)/Math.max(.3,l));i.x+=dx*s;i.y+=dy*s;if(l<.9){i.dead=1;if(Math.random()<.5)beep(800+Math.random()*500,1300,.05,'sine',.05)}}continue}
   if(i.k!='berg'||i.dead||i.sug)continue;const dx=i.x-P.x,dy=i.y-P.y,l=Math.hypot(dx,dy)||.01,nå=i.r+.72;if(l>nå)continue;if(M.rush||M.rid){mineBreak(i);continue}const fram=(dx*Math.sin(P.a)-dy*Math.cos(P.a))/l;
   if(fram<.5){ // man skrapar förbi: kanten nöts, och man glider mjukt ut åt sidan eller neråt. Aldrig uppåt, och aldrig allt på en bild
@@ -2863,7 +2898,7 @@ const TOOLART=[
   for(let i=0;i<4;i++){c.strokeStyle=['#ff7b2e','#ffc933','#ff5fd0','#fff1b8'][i];c.lineWidth=4.4-i*.7;c.beginPath();c.arc(0,0,21-i*2.4,v+i*1.6,v+i*1.6+2.6);c.stroke()}E(0,0,13,13,'#fff1b8');E(0,0,11.5,11.5,'#05030a');c.rotate(-.22);c.strokeStyle='#ffc933';c.lineWidth=3;c.beginPath();c.ellipse(0,0,25,6,0,-.25,Math.PI+.25);c.stroke();c.strokeStyle='#fffdf6';c.lineWidth=1.2;c.stroke();c.restore()}];
 function drillBody(a,b){B(a,-15,-20,30,31,9);B(b,-15,4,30,7,[0,0,6,6]);B('#fffdf6',-15,-1,30,4)}
 function drillTip(t,a,b,bara){if(!bara){for(const d of [-1,1]){B('#23233f',d>0?13:-20,-13,7,21,3);for(let i=0;i<3;i++)B('#8794a8',d>0?14:-19,-11+i*7,5,3,1)}drillBody('#c9352c','#8d1f19')}Q(a,[-16,9],[16,9],[0,40]);c.save();c.beginPath();c.moveTo(-16,9);c.lineTo(16,9);c.lineTo(0,40);c.clip();for(let i=-1;i<4;i++){const y=9+((i+t%1)*10);L(b,4,[-16,y],[16,y+7])}c.restore()}
-function drillArt(t=0){if(calm&&t)t=1;const k=toolAt(S.lv.bit),bar=k<4;c.save();TOOLART[k](t);c.restore();const y=bar?-8:-9;
+function drillArt(t=0){if(calm&&t)t=1;const k=toolAt(S.lv.bit),bar=k<4;c.save();TOOLART[k](t);c.restore();if(WO&&pk('kross')){for(const d of [-1,1]){Q('#c9352c',[d*13,2],[d*24,7],[d*22,20],[d*9,36],[d*13,20]);Q('#ffc933',[d*15,6],[d*21,9],[d*19,19],[d*12,29],[d*16,18])}if(t){c.globalAlpha=.3;E(0,38,15,13,'#ff7b2e');c.globalAlpha=1}}const y=bar?-8:-9;
  if(bar){E(0,y,14,14,'#8fe8ff55');Q('#fff',[-9,y-4],[-3,y-9],[6,y-8],[10,y-1],[6,y+8],[-4,y+9],[-10,y+3]);Q('#d9dce6',[10,y-1],[6,y+8],[-4,y+9],[2,y+2]);for(const d of [-1,1]){E(d*3.4,y-1,1.5,2,'#23233f');L('#fff',3.4,[d*9,y+6],[d*4,5])}c.strokeStyle='#d9f8ff';c.lineWidth=2;c.beginPath();c.arc(0,y,14,0,7);c.stroke();E(-5,y-7,3.4,2,'#ffffffcc')}
  else{E(0,y,9,9,'#23233f');E(0,y,7,7,'#8fe8ff');E(0,y+1.4,5.2,5,'#fffdf6');for(const d of [-1,1])E(d*2,y+.6,1,1.3,'#23233f')}
  if(S.lv.lamp){B('#4a4658',-4,y-17,8,4,1);E(0,y-13,4,3,'#fff1b8')}}
@@ -2879,7 +2914,7 @@ function rig(){const t=-RIGH*PX,hem=!run.mine;at(RIG,0,()=>{E(0,3,25,7,'#1d1420'
 // Räknas i u, alltså hur långt man gräver på skärmen. Räknat i meter kom mörkret alldeles för tvärt
 const MÖRK=[digU(50),digU(250)],lampR=(d=0)=>(S.lv.lamp?4+.95*S.lv.lamp:2.5)*lerp(1,.33,clamp((djupK(d)-MÖRK[1])/600,0,1));
 function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet ritas då av draw()
- const M=run.mine,p=[],sx=x=>W/2+(x-camX)*PX,sy=y=>H-(y-cam)*PX,topp=cam+H/PX;under();
+ const M=run.mine,p=[],sx=x=>W/2+(x-camX)*PX,sy=y=>H-(y-cam)*PX,topp=cam+H/PX;under();bossBak(M);
  // g = kantens bredd i lagrets mörka färg. Först alla kanter, sedan allt mörkt, så att hål, gångar och grottor flyter ihop
  const kontur=(p,g,f)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=c.strokeStyle=f;if(g){c.lineJoin='round';c.lineWidth=g*2;c.stroke()}c.fill()};
  const cave=(i,g,f)=>at(i.x,i.y,()=>{if(!i.p)return E(0,0,i.r*PX+g,i.ry*PX+g,f);const p=i.p.map(([v,k])=>[Math.cos(v)*i.r*k*PX,-Math.sin(v)*i.ry*k*PX]);kontur(p,g,f);if(!g)p.forEach(([x,y],j)=>{if(j%3==1){const s=1.1+hash(j+i.x)*.16;Q(f,[x*.97-y*.05,y*.97+x*.05],[x*s,y*s],[x*.97+y*.05,y*.97-x*.05])}})}),
@@ -2905,11 +2940,11 @@ function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet 
  if(M.krater){const {x,y,r,ry,k,t}=M.krater,h=clamp(1-(time-t)/(1+k*2.5),0,1);for(let i=0;i<7+k*9;i++){const u=hash(i+31)*1.7-.85,X=sx(x+u*r),Y=sy(y-Math.sqrt(1-u*u)*ry*.9)-2,s=(3+hash(i+37)*6)*(.7+k*.7),l=LAYERS[mineLayer(-y)];Q(l[1+i%2],[X-s,Y+s*.4],[X-s*.4,Y-s*.8],[X+s*.7,Y-s*.6],[X+s,Y+s*.4])}
   if(h){for(const [w,f] of [[.52,'#c9352c'],[.36,'#ff7b2e'],[.2,'#ffc933']]){c.globalAlpha=h*.75;E(sx(x),sy(y-ry*.86),r*w*PX,ry*w*.34*PX,f)}c.globalAlpha=1}}
  if(streck)smul(spår,1.85,0);smul(schakt,1.9,300);smul(mull,1.2,900);c.restore();
- for(const i of items)if(i.k=='kana'&&i.y-i.L<topp&&i.y>cam)kanaArt(i,topp);
+ skalArt(M);for(const i of items)if(i.k=='kana'&&i.y-i.L<topp&&i.y>cam)kanaArt(i,topp);
  for(const i of items){if(i.k=='mask'){if(i.y-3<topp&&i.y+3>cam)maskArt(i);continue}if(i.k=='kana')continue;if(i.k=='cave'||i.y-i.r>topp||i.y+i.r<cam)continue;if(i.k=='bit')at(i.x,i.y,()=>{c.scale(.55,.55);ART.cheese({})},i.q*6);else at(i.x,i.y,()=>{if(i.sug){const k=1-.8*Math.min(1,i.sug)**2;c.rotate(calm?0:i.sug*5);c.scale(k,k)}i.k=='kista'?kistaArt(i):bergArt(i)})}
  if(cam<-MINEND+6){const p=calm?0:Math.sin(time*3)*.25;at(0,-MINEND-15,()=>{for(const [q,f] of [[18.5,'#ff7b2e55'],[17.3,'#ff7b2e88'],[16,'#ff7b2e'],[14.6,'#ffc933'],[12.6,'#fff1b8']])E(0,0,(q+p*(q>16?2:1))*PX,(q+p*(q>16?2:1))*PX,f)});at(clamp(P.x,-6,6)+2.4,-MINEND+1.9,()=>{c.scale(1.5,1.5);ART.cow({t:time})})}
  // Mörkret (ägarens beslut): fullt ljust ner till 50 m, smyger på jämnt till 250 m och är sedan kolsvart utanför lampans ljus. Där öppnas Headlamp vid första Rebirth. Kärnan lyser själv
- const dark=clamp((mineDepth()-MÖRK[0])/(MÖRK[1]-MÖRK[0]),0,1)*(1-smooth((mineDepth()-MINEND+45)/30)),ljus=lerp(Math.max(13,lampR()),lampR(mineDepth()),dark)+P.heat*9*(run.blast?1:0)+(run.chock?(4+run.chock.k*16)*clamp(1-(time-run.chock.t)/(.8+run.chock.k*1.6),0,1):0);
+ const dark=clamp((mineDepth()-MÖRK[0])/(MÖRK[1]-MÖRK[0]),0,1)*(1-smooth((mineDepth()-MINEND+45)/30))*(1-.55*smooth((mineDepth()-VÄGG)/12)),ljus=lerp(Math.max(13,lampR()),lampR(mineDepth()),dark)+P.heat*9*(run.blast?1:0)+(run.chock?(4+run.chock.k*16)*clamp(1-(time-run.chock.t)/(.8+run.chock.k*1.6),0,1):0);
  if(!bara)for(const q of bits){c.globalAlpha=1-q.t/q.l;if(q.s){c.globalAlpha=Math.min(1,(q.l-q.t)*3);at(q.x,q.y,()=>PART[q.s](q),q.a,q.z);continue}at(q.x,q.y,()=>E(0,0,q.r*PX,q.r*PX,q.col))}c.globalAlpha=1;
  if(!bara)ridArt(M);if(!bara){const sk=M.tug&&!calm&&M.f=='dig',b=M.f=='blink',q=mineBody(M);at(q[0]+(sk||b&&!calm?Math.sin(time*97)*.07:0),q[1]+(sk?Math.cos(time*79)*.07:0),()=>{if(M.ball)return ballArt();drillArt(P.burn?time*(M.tug?7:4):0);if(b&&Math.sin((BLINK-M.w)**1.8*32)>0){c.globalAlpha=.6;E(0,2,21,30,'#ff3b2e');c.globalAlpha=1}},M.ball?-P.a:-q[2])}
  // Mörkret: lampan avgör hur långt man ser. Det som glittrar syns ändå som små blänk
@@ -2918,9 +2953,9 @@ function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet 
   // Det ovanliga lyser svagt i mörkret, så att man hinner styra dit
   for(const i of items){if(i.k=='kista'&&i.y<topp&&i.y>cam){c.globalAlpha=dark*.7;at(i.x,i.y,()=>{E(0,0,24,22,'#7ed86244');E(0,2,5,5,'#7ed862')});c.globalAlpha=1}else if(i.k=='mask'&&i.y<topp&&i.y>cam&&Math.hypot(i.x-P.x,i.y-P.y)>ljus*1.1)for(const d of [-1,1])at(i.x,i.y,()=>{E(d*8,0,5,5,'#ff9fd6');E(d*8,0,2,2,'#23233f')});else if(i.k=='kana')for(let k=0;k<i.L;k++){const y=i.y-k;if(y<topp&&y>cam&&hash(i.q*70+k+Math.floor(time*3))<.35)at(kanaX(i,y)+hash(k)*1.4-.7,y,()=>E(0,0,2,2,'#c9f2ff'))}}}
  moleArt(M);if(!bara){if(M.f=='dig')kraftArt(M);rushArt(M);vindArt(M);koArt(M)}for(const i of items)if(i.k=='berg'&&i.y<topp&&i.y>cam)hpBar(i);
- if(M.f=='dig'){batteryGauge(M);P.spd=lerp(P.spd||0,P.v*3.6*(digM(mineDepth()+.5)-digM(Math.max(0,mineDepth()-.5)))/(mineDepth()<.5?mineDepth()+.5:1),.3);gauge()}
+ if(M.f=='dig'){bossArt(M);batteryGauge(M);P.spd=lerp(P.spd||0,P.v*3.6*(digM(mineDepth()+.5)-digM(Math.max(0,mineDepth()-.5)))/(mineDepth()<.5?mineDepth()+.5:1),.3);gauge()}
  if(pk('tmap')&&M.f=='dig'){const i=items.filter(i=>i.k=='berg'&&!i.dead&&i.y<P.y-1&&i.y>P.y-45&&BERG[i.b][2]>5).sort((a,b)=>BERG[b.b][2]*b.r**2-BERG[a.b][2]*a.r**2)[0];if(i&&(i.y<cam||Math.abs(i.x-camX)>W/PX/2)){const X=clamp(sx(i.x),34,W-34),Y=clamp(sy(i.y),130,H-150-safeB),a=Math.atan2(sy(i.y)-Y,sx(i.x)-X);c.save();c.translate(X,Y);c.save();c.rotate(a);Q('#ffc933',[31,0],[17,-10],[17,10]);c.restore();E(0,0,20,20,'#ffc933');E(0,0,17,17,'#fffdf6');c.scale(.8,.8);ART.cheese({});c.restore()}}
- if(S.mdigs<3&&M.f=='dig'&&!inp.down&&mineDepth()<6)holdTxt()}
+ if(M.f!='dig')bossArt(M);if(S.mdigs<3&&M.f=='dig'&&!inp.down&&mineDepth()<6)holdTxt()}
 function holdTxt(){c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.font='400 24px "Lilita One",sans-serif';c.lineWidth=6;c.strokeStyle='#23233f';c.fillStyle='#fff';[['Hold to steer',.74],['You dig towards your thumb',.74]].forEach(([t,k],i)=>{c.strokeText(t,W/2,H*k+i*32);c.fillText(t,W/2,H*k+i*32)})}
 // Samma mätare som för bränslet, med batteriet i stället
 function batteryGauge(M){fuelDial(M.batt,M.max,()=>{c.scale(1.35,1.35);ART.cell()})}

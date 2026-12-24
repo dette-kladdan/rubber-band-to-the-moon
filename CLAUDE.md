@@ -92,6 +92,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 
 - **Språk:** ordentlig svenska, avslappnad ton, gärna lite svordomar. Korta svar. Svara snabbt på enkla frågor.
 - **Fråga varje gång** om en ny sak ska på bygglistan eller byggas direkt, om ägaren inte redan har sagt vilket. Bygg aldrig utan att ägaren vet om det.
+- **Diskutera först** (ägaren tyckte att assistenten var för snabb på att bygga): prata igenom idén och vänta på ett tydligt "bygg" eller "kör". Att ägaren gillar en idé eller funderar högt räcker inte.
 - **Varna innan något kan påverka jorden**: säg vad som kan hända och vänta på svar.
 - **Spara på användningen:** inga stora provspelningar, långa botkörningar eller onödiga bilder. Kör jordkollen bara när jorden eller delad kod berörs.
 - **Läs hur spelet funkar innan du föreslår något**, och föreslå inte det som är bortvalt.
@@ -133,6 +134,8 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 **Lösa trådar, väntar på ägaren**
 - Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Taket för fallfarten (version 204) var ett första steg, och ägaren tycker fortfarande att månen är lite för lätt (ungefär 17 km ner, 4 Rebirth på månen). Ägarens tanke vid 18 km: metrarna tickar för fort, djupet fördubblas på ungefär en skärmhöjd. Gruvan gjordes därför 15 % längre från 1 km i version 205 (ägaren ville ha det bara lite längre). Ägaren ska känna efter. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
 - **Månen från 100 km: avvakta, ändra inget** (ägaren tyckte först att det rusade, 200 till 549 km på en runda, men sedan att det nog är rimligt och börjar stanna upp). Vill ägaren ändra: upplåsningarna ska komma med ungefär lika lång tid emellan. Uppmätt med botten: 25 % längre gruva från 100 km ger bara cirka 10 till 30 minuter till kärnan, 50 % ger cirka 30 till 60. Förslag vid 50 %: Alien chests vid 350 km och Moon worm vid 600 km i stället för 420 och 950, då kommer de cirka en timme isär.
+- Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
+- Rebirth så fort man slår sitt bästa finns bara på månen. Ägaren vill ha det likadant på jorden, men lade jorden åt sidan så länge.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - Mars (version 199 och 200) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
 - Ska smällen på månen låta tyngre? Avvaktar.

@@ -11,7 +11,7 @@ const kör=async(b,fil,frö)=>{const p=await b.newPage({viewport:{width:390,heig
   for(let n=0;n<260;n++){reset();const mp=maxPull();pull={x:Math.sin(n)*.4,y:-mp*.98};charge=.3+(n%7)*.09;launch();let i=0;while(mode=='fly'&&i++<9000){inp.down=P.fuel>0&&P.vy>-5;inp.x=6*Math.sin(i/90+n);inp.y=9;bits.length=texts.length=0;step(1/30)}inp.down=false;clearTimeout(endT);if(mode=='done')toShop();
    claimMile('all');for(const a of AWARDS)if(!moonAch(a)&&ready(a)){S.ach[a.id]=1;S.dust+=a.d}
    for(let k=0;k<40;k++){const o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}
-   if(n%65==64&&(typeof rebVärt=='undefined'?canReb():rebVärt())){rebirth();for(let k=0;k<20;k++){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}}
+   if(n%65==64&&canReb()){rebirth();for(let k=0;k<20;k++){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}}
    liv.push([n,S.reb,Math.round(S.money),S.dust,S.best.toFixed(3)].join(' '))}
   return {ut,liv}},frö);await p.close();if(fel.length)throw Error(fel[0]);return r};
 (async()=>{const b=await chromium.launch(),nu=path.join(rot,'app','index.html');let fel=0,sist='';
