@@ -135,6 +135,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Taket för fallfarten (version 204) var ett första steg, och ägaren tycker fortfarande att månen är lite för lätt (ungefär 17 km ner, 4 Rebirth på månen). Ägarens tanke vid 18 km: metrarna tickar för fort, djupet fördubblas på ungefär en skärmhöjd. Gruvan gjordes därför 15 % längre från 1 km i version 205 (ägaren ville ha det bara lite längre). Ägaren ska känna efter. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
 - **Månen från 100 km: avvakta, ändra inget** (ägaren tyckte först att det rusade, 200 till 549 km på en runda, men sedan att det nog är rimligt och börjar stanna upp). Vill ägaren ändra: upplåsningarna ska komma med ungefär lika lång tid emellan. Uppmätt med botten: 25 % längre gruva från 100 km ger bara cirka 10 till 30 minuter till kärnan, 50 % ger cirka 30 till 60. Förslag vid 50 %: Alien chests vid 350 km och Moon worm vid 600 km i stället för 420 och 950, då kommer de cirka en timme isär.
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
+- Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Rebirth så fort man slår sitt bästa finns bara på månen. Ägaren vill ha det likadant på jorden, men lade jorden åt sidan så länge.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - Mars (version 199 och 200) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
@@ -243,6 +244,7 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 **Annat**
 
 - **Fler achievements** (ägarens idé): många, men med små belöningar, för att det är kul att samla. De ska inte rubba balansen. Exempel från samtalet: knäck skalet runt kärnan utan att batteriet tar slut, gör tio Rebirth.
+- **Tomten ger buffar** (ägarens idé): Galaxy Jewels ska räcka till mer än kosmetiska saker. Man får juveler som belöning när man klarar en planet (landar på månen, landar på Mars och så vidare). Sakerna man köper till tomtens hem gör att han mår bättre, och ju bättre han mår desto bättre buffar ger han. Vilka buffar och hur starka är inte bestämt.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 

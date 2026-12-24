@@ -179,3 +179,11 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
   - På månen är det grävbandet som går av, den lilla slangbellan uppåt fungerar. På Mars går alla tre av.
   - Utvecklarläget har "Break the slingshot" för att prova direkt.
   - **Version 208:** hammaren låter `klonk()` (duns, knäck och metall) i stället för ett pip (ägarens önskemål). Det tredje slaget är tyngst.
+- **Skrotfältet före månen** (version 214, ägarens idé, jordens motsvarighet till bossen vid månens kärna). Ligger mellan `SK0` (strax under 130 000 km) och `SK1` (strax före månen) och blir tätare och tätare.
+  - **Utan Junk plow** sjunker högsta farten ju längre in man kommer (`skTak`), så att man kommer en bit in men aldrig fram. Extraraketen och slangbellan tar slut en bit in, så fältet går inte att hoppa över.
+  - **Junk plow** (`plog`, 100 stjärnstoft, en nivå) blir klar vid 130 000 km (`SKREB`) och öppnas vid nästa Rebirth. Den sitter på nosen och knuffar undan skrotet (`knuff`). Farten och bränslet är som vanligt med plogen.
+  - **Rebirth i takt med fältet** (ägarens beslut): man ska få känna på fältet en gång, och då ska en Rebirth vara redo. `rebNeed()` stannar därför vid `SKREB` om nästa krav annars hade legat längre bort. Lägre krav är orörda, och vägen till första Rebirth också.
+  - Den som redan har varit så högt före sin senaste Rebirth kan köpa plogen direkt.
+  - **Bossmusik** och rött sken genom hela fältet (`skBo`, samma `bossTick` som på månen) och en vall av hela vrak på slutet (`skMur`). Ingen boss med livmätare.
+  - Meteorregnet slutar nu där fältet börjar, och skylten "Almost at the Moon!" är ersatt av "The junkyard!".
+  - Botten, en körning per nivå före och efter: skicklighet 0,9 nådde 262 000 km efter 921 minuter (förut 931), 0,5 efter 1 229 (förut 1 013). Slumpen är stor och tätheten höjdes efter mätningen. Priset är ett första försök.

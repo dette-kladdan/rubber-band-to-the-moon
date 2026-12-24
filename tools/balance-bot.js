@@ -15,7 +15,7 @@ while(secs/60<maxMin&&performance.now()-t0<52000){n++;reset();pull={x:0,y:-MAXPU
  if(QU){const dag=Math.floor(secs/60/QU);if(dag!=qd){for(const q of S.q.d?.l||[]){tot++;if(questDone(q))kl++;else miss.push(q.n+' ('+num(q.p)+')')}if(dag%7==0)for(const q of S.q.w?.l||[]){wt++;if(questDone(q))wk++;else miss.push('VECKA '+q.n+' ('+num(q.p)+')')}qd=dag}window.NOW=new Date(2026,0,5+dag,12).getTime();quests();for(const t of ['d','w'])for(let i=0;i<3;i++){const q=S.q[t]?.l[i];if(claimQuest(t,i))qs+=q.d}}
  claimMile('all');for(const a of AWARDS)if(ready(a)){S.ach[a.id]=1;S.dust+=a.d}
  for(;;){const o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}
- for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}
+ buy('plog');for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}
  stall=run.peak>=S.life&&run.peak>0?0:stall+1;const g=rebGain();
  if(stall>9&&g>=6){const l=S.life;rebirth();stall=0;if(S.reb<6||S.reb%5==0)log.push((secs/60).toFixed(0)+'min #'+n+' rebirth '+S.reb+' at '+fmt(l)+' gain '+g+' perks '+Object.values(S.pk).join('/'))}
  if(secs-lastLog>maxMin*4){lastLog=secs;log.push((secs/60).toFixed(0)+'min #'+n+' '+fmt(run.peak)+' '+run.t.toFixed(0)+'s +'+num(run.sum)+' lv '+Object.values(S.lv).join('/'))}
