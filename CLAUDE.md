@@ -21,7 +21,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
-- `tools/mars-klatt.js`: tre bottar klättrar i Mars provbana, skriver ut höjd och tid per runda (en mapp som andra argument ger bilder).
+- `tools/mars-kedja.js`: tre bottar kör Mars tre spel i tur och ordning, köper och skriver ut hur det går (en mapp som andra argument ger bilder).
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -124,15 +124,15 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
-- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars som värld och fler världar är inte byggda.
+- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är tre spel i en kedja: vulkanen, ufona och asteroidbältet (version 199). Fler världar är inte byggda.
 - **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
-- En ny värld får en rad i `WORLDS`, egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
+- En ny värld får en rad i `WORLDS` (Mars är undantaget, den är fristående), egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
 
 **Lösa trådar, väntar på ägaren**
 - Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Behövs: ungefär vilket djup, vilken Rebirth och vilka nivåer. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
-- Reglerna i Mars minispel bestämde assistenten, ägaren ska prova och justera.
+- Mars (version 199) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
@@ -141,6 +141,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 ## Sparfilen: gör inte sönder den
 
 - Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 15). Byt inte nyckel.
+- Mars har en egen del, `S.ma`, som inte rör resten. Läget före Mars finns kvar under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
 - Version 1 och 2 sparas orörda under `snodden-v1-backup` vid omräkningen, version 3 under `snodden-v1-backup3` och version 4 under `snodden-v1-backup4`. Version 5 dubblade antalet nivåer med samma styrka och sparas under `snodden-v1-backup5`. Version 6 gjorde dunkar och ballonger till upplåsningar, och den som redan hade köpt fler av dem behåller sina.
@@ -204,34 +205,10 @@ Att bestämma innan bygget:
 
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
-**Mars som värld: tre minispel som hjälper varandra** (ägarens idé efter att ha provat vulkanen, bygg inget än)
-
-Ägaren tyckte att vulkanklättringen i provbanan (version 197, `docs/manen.md`) var ganska kul, men att den inte riktigt passar in eller går att skala upp till en hel planet. Den blir därför ett av tre minispel.
-
-**Spelen är en kedja som går runt** (ägarens beslut), så att man hela tiden måste variera mellan de tre:
-1. **Vulkanen** (Olympus Mons, provbanan finns): där hittar man grejer som gör en bättre på ufona.
-2. **Ufona** (Space Invaders, finns redan som framkomsten till Mars, ägaren tyckte att den var rätt kul): gör en bättre på att flyga genom asteroidbältet.
-3. **Asteroidbältet** (inte byggt): gör en bättre på att klättra i vulkanen. Det är också slutprovet: man uppgraderar skeppet så bra som möjligt, och tar man sig hela vägen igenom flyger man vidare till nästa planet, Jupiter.
-
-**Alla tre är öppna direkt och man väljer själv** (ägarens beslut). Man väljer på marken, ungefär som på månen där en slangbella skjuter uppåt och en neråt: på Mars står det flera slangbellor, en för varje spel. På Mars leder alla tre till ett spel.
-
-**Alla tre byggs på en gång** (ägarens beslut), ingen egen provbana för asteroidbältet.
-
-Fasta krav från ägaren: slangbellan är med på varje planet, korta och snabba rundor där man alltid kommer lite längre, något nytt på varje planet, och det måste fungera i porträttläge på telefon.
-
-Assistentens förslag, inte bestämt:
-- Varje spel har en egen valuta som bara köper uppgraderingar till nästa: kristaller från vulkanen till kanonen (tätare skott, fler hjärtan, bredare skott), skrot från ufona till skeppet (sköld, motor, styrning), metall från asteroiderna till klättringen (starkare band, fler skott, bättre grepp, jetpack).
-- Varje runda ger alltid något, även när det går dåligt, så att man aldrig kan köra fast i kedjan.
-- Priserna stiger så att en eller två rundor i varje spel räcker för ett köp. Då byter man spel av sig själv i stället för att nöta samma.
-- Slangbellan skjuter iväg skeppet in i bältet, och bästa sträckan räknas. Når man igenom väntar Jupiter.
-
-Att bestämma innan bygget:
-- Hur får tre slangbellor plats i porträttläge? Assistentens förslag: ufona rakt upp i mitten, vulkanen vid berget på ena sidan och skeppet på en ramp på andra sidan. Man drar i den man vill köra.
-- Bältet är öppet från början men ska vara för svårt utan uppgraderingar (assistentens förslag), så att man ser målet direkt.
-- Hur gör man ufona omspelbara: fler vågor och svårare för varje gång? Framkomsten till Mars är samma spel, så de måste skiljas åt.
-- Vad händer om någon tycker att ett av spelen är tråkigt? Kedjan tvingar en att köra alla tre.
-- Bältet får inte kännas som jorden en gång till, eftersom man även där flyger och väjer.
-- Vad betyder Rebirth på Mars? Förslag: hur långt man har kommit i asteroidbältet styr när det är dags och hur mycket man får, som höjden på jorden. De tre valutorna och uppgraderingarna nollas, det permanenta behålls.
+**Mars, nästa steg** (första versionen är byggd i version 199, se `docs/manen.md`)
+- **Rebirth på Mars.** Ägarens tanke är att det är hur långt man har kommit i asteroidbältet som styr när det är dags. Vad man får och vad som nollas är inte bestämt. Månens och jordens stoft får inte påverkas utan att ägaren har sagt ja.
+- Milstolpar, bedrifter och quests för Mars.
+- **Jupiter** med eget minispel vid framkomsten.
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
 
