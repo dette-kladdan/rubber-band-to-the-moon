@@ -1128,7 +1128,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=192,BUILT='24 Dec 2026, 04:54';
+const VERSION=193,BUILT='24 Dec 2026, 05:22';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1582,7 +1582,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  if(run.mine&&!run.blast&&mode!='ready'&&cam+H/PX<-6){mineDraw();return efter()}
  const sky0=WO?SKYM:SKY,u=Math.max(0,cam);let k=0;while(k<sky0.length-2&&u>sky0[k+1][0])k++;const a=sky0[k],b=sky0[k+1],t=clamp((u-a[0])/(b[0]-a[0]),0,1),gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix(a[1],b[1],t));gr.addColorStop(1,mix(a[2],b[2],t));c.fillStyle=gr;c.fillRect(-9,-9,W+18,H+18);
  const st=WO?1:clamp((u-1500)/800,0,1);if(st){c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=st*(.35+hash(i+9)*.65);const s=1+hash(i+5)*1.8;c.fillRect(wrap(hash(i)*W-camX*s*2,W),wrap(hash(i+31)*H+cam*(s*s),H),s,s)}c.globalAlpha=1}
- limb();zoneBg();moonAhead();if(cam<160){if(WO){c.save();c.translate(W*.8-camX*.6,H*.24+(cam+7)*2.6);earthPic(34);c.restore()}else E(W*.8-camX*.6,H*.2+(cam+7)*2.6,44,44,'#fff3cf')}if(WO)moonScape();
+ limb();zoneBg();moonAhead();if(cam<(WO?260:160)){if(WO){c.save();c.translate(W*.8-camX*.6,H*.24+(cam+7)*2.6);earthPic(34);c.restore()}else E(W*.8-camX*.6,H*.2+(cam+7)*2.6,44,44,'#fff3cf')}if(WO)moonScape();
  const ca=WO?0:clamp(1-(u-1100)/500,0,1);if(ca)clouds(3.5,.45,.4,170,ca);
  if(cam<260&&!WO){peaks('#b5dbe3','#a3ccd8','#e9f6f7',9,150,150,.055,11);peaks('#93c3d1','#7fb1c2','#eef9fa',7,125,118,.11,37)}
  if(ca)clouds(8,.75,.6,250,ca);
@@ -1989,7 +1989,8 @@ Object.assign(BITS,{cheese:['sat',.75,.65],mother:['sat',2.1,.8]});
 // Månklotet när man slår i riktigt hårt
 function moonWorld(G){E(0,0,G,G,'#c0bdcc');c.save();c.beginPath();c.arc(0,0,G,0,7);c.clip();for(const [x,y,r] of [[-.4,-.45,.24],[.2,-.6,.13],[.45,-.15,.2],[-.1,.05,.12],[-.55,.2,.15],[.1,.45,.26],[.6,.45,.12],[-.3,.7,.14],[.75,-.5,.1]]){E(x*G,y*G,r*G,r*G*.86,'#a5a2b4');E((x+.02)*G,(y+.03)*G,r*G*.8,r*G*.64,'#8f8ca0')}c.globalAlpha*=.4;c.beginPath();c.arc(0,0,G*1.7,0,7);c.arc(-G*.36,-G*.36,G*1.14,0,7,true);c.fillStyle='#17123d';c.fill();c.restore()}
 // Bakgrunden och gården på månen
-function moonScape(){if(cam<260){peaks('#5f5c78','#534f6b','#75728c',10,130,170,.055,23);peaks('#7b7890','#6b6881','#908da4',8,100,135,.11,57)}if(cam<90){hills('#918ea3',5.4,20,.011,1,.24);hills('#a5a2b4',3.4,14,.016,4,.52)}}
+// Bergen ritas tills de har glidit ur bild (cirka 493 för den bortre kedjan), annars försvinner de tvärt
+function moonScape(){if(cam<540){peaks('#5f5c78','#534f6b','#75728c',10,130,170,.055,23);peaks('#7b7890','#6b6881','#908da4',8,100,135,.11,57)}if(cam<90){hills('#918ea3',5.4,20,.011,1,.24);hills('#a5a2b4',3.4,14,.016,4,.52)}}
 function moonYard(){
  const sten=(x,q)=>at(x,0,()=>{Q('#a5a2b4',[-q,3],[-q*.7,-q],[q*.3,-q*1.2],[q,3]);Q('#8f8ca0',[q*.1,3],[q*.3,-q*1.2],[q,3])});for(const [x,q] of [[-25,18],[-18.5,9],[11.5,8],[17,13],[29,20],[-32,12],[34,10]])sten(x,q);
  at(21.5,0,()=>{ // ostgruvan
