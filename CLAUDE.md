@@ -347,7 +347,11 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Tomten knatar runt och har hyss för sig på alla planeter** (ägarens idé): på hemskärmen, på jorden, månen och kommande världar. I dag knatar han bara på jorden, och bara med uppgraderingen som samlar mynt (`gn`), annars sitter han vid tältet. Nu ska han alltid gå omkring, sätta sig hemma ibland och göra ett hyss då och då. På månen har han rymdhjälm utanför kupolen och hoppar högt i den svaga dragningskraften.
+  - Förslag på hyss överallt: gungar i slangbellan och ramlar ur, tar en tupplur, dansar, jagar en fjäril (jorden) eller en liten ufo (månen).
+  - Förslag på månen: kör en liten månbil i cirklar, äter ost ur marken, hoppar för högt och svävar ner långsamt, ritar en gubbe i måndammet, tittar ner i hålet och ropar.
+  - Förslag på jorden: vattnar gräsmattan och sig själv, klättrar i flaggstången, bråkar med skatan om en smörgås.
+  - Bygg hyssen som en lista (`HYSS`), där varje hyss säger vilka världar det gäller, så att nya planeter bara behöver nya rader. Bara utseende: inga pengar, ingen balans. Han får aldrig vara i vägen när man siktar: börjar man dra springer han undan.
 
 ## Idélistan: kanske senare
 
