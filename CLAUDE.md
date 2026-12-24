@@ -115,6 +115,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Tummen är det enda reglaget i luften. Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
 - **Slangbellan är det som hela spelet kretsar runt och ska alltid vara med**, på varje planet (ägarens beslut).
 - **Samma upplägg på varje planet** (ägarens beslut): korta, snabba rundor. Man kör en runda, köper uppgraderingar och kommer lite längre varje gång. Bara mekaniken i rundan är ny.
+- Slangbellan som skjuter uppåt på månen gör ingen nytta och ska vara så, den är bara en kul grej (ägarens beslut).
 - Spelets namn, repots namn och nyckeln `snodden-v1`.
 
 **Bortvalt, föreslå det inte igen**
@@ -210,7 +211,7 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 2. **Vulkanen** (Olympus Mons, provbanan finns).
 3. **Asteroidbältet**, slutprovet: man uppgraderar skeppet så bra som möjligt för att klara sig igenom det och flyga vidare till nästa planet, Jupiter.
 
-**Alla tre är öppna direkt och man väljer själv** (ägarens beslut). Man väljer på marken, ungefär som på månen där en slangbella skjuter uppåt och en neråt: på Mars står det flera slangbellor, en för varje spel. Ägaren påpekade att den uppåt på månen inte gör någon nytta. På Mars leder alla tre till ett spel.
+**Alla tre är öppna direkt och man väljer själv** (ägarens beslut). Man väljer på marken, ungefär som på månen där en slangbella skjuter uppåt och en neråt: på Mars står det flera slangbellor, en för varje spel. På Mars leder alla tre till ett spel.
 
 Fasta krav från ägaren: slangbellan är med på varje planet, korta och snabba rundor där man alltid kommer lite längre, något nytt på varje planet, och det måste fungera i porträttläge på telefon.
 
