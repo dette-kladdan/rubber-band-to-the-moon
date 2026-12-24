@@ -206,7 +206,7 @@ Att bestämma innan bygget:
 
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
-**Månen: nya upplåsningar mellan 67 km och kärnan** (ägarens önskemål). Cave chargers vid 67 km är den sista, och därefter är två tredjedelar av gruvan kvar (18 av 27 skärmar, 8 till 9 av bottens 13 Rebirth). Assistentens förslag, inget är godkänt. Månen är redan lite för lätt, så de får inte göra den mycket lättare:
+**Månen: nya upplåsningar mellan 67 km och kärnan** (ägarens önskemål). Cave chargers vid 67 km är den sista, och därefter är två tredjedelar av gruvan kvar (18 av 27 skärmar, 8 till 9 av bottens 13 Rebirth). Assistentens förslag, inget är godkänt. Ägaren: det börjar gå lite trögt en bit ner, mest för att det inte händer något nytt. De nya sakerna ska vara roliga men också en riktig hjälp, och Rebirth ska ge lite fler kristaller djupt ner så att man har råd med dem:
 - **Ice slides** (110 km): blanka isstråk att åka kana längs, styrningen avgör hur länge.
 - **Alien chests** (200 km): sällsynta kistor med en slumpad kraft i några sekunder.
 - **Red hot** (400 km): krossar man många block i snabb följd glöder verktyget och skär genom allt en kort stund.
