@@ -178,3 +178,4 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
   - Med **Remove ads** går den aldrig sönder. En reklam man valt själv ("Double it", "Restart this life") ger minst 5 minuter till nästa gång.
   - På månen är det grävbandet som går av, den lilla slangbellan uppåt fungerar. På Mars går alla tre av.
   - Utvecklarläget har "Break the slingshot" för att prova direkt.
+  - **Version 208:** hammaren låter `klonk()` (duns, knäck och metall) i stället för ett pip (ägarens önskemål). Det tredje slaget är tyngst.

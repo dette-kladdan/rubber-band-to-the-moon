@@ -575,6 +575,8 @@ function beep(f,to,t=.12,type='sine',v=.12){if(!ac||S.mute)return;const o=ac.cre
 function crash(f){if(!ac||S.mute)return;roar(false);const n=ac.currentTime,s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),t=.5+f*.7;s.buffer=noise;q.frequency.setValueAtTime(2400,n);q.frequency.exponentialRampToValueAtTime(80,n+t);g.gain.setValueAtTime(.25+f*.2,n);g.gain.exponentialRampToValueAtTime(.001,n+t);s.connect(q).connect(g).connect(ac.destination);s.start();s.stop(n+t)}
 let noise;
 let engF=null;
+// Hammarslaget: en träig duns i botten, ett kort knäck och metall som klingar av. k = hur tungt slaget är (ägaren ville ha mer klonk och mindre pip)
+function klonk(k=1){if(!ac||S.mute)return;const q=rnd(.93,1.07);roar(false);sus('bandpass',2600*q,700,.035,.5*k,0,1.2);sus('lowpass',900,180,.09,.55*k);beep(330*q,150,.13,'triangle',.34*k);beep(185*q,80,.16,'sine',.3*k);beep(712*q,700*q,.17,'sine',.09*k);beep(1187*q,1170*q,.11,'sine',.05*k)}
 function roar(on){if(!ac)return;if(!eng){const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();eng=ac.createGain();s.buffer=noise=b;s.loop=true;f.frequency.value=420;engF=f;eng.gain.value=0;s.connect(f).connect(eng).connect(ac.destination);s.start()}const v=(P.boost?1:P.thr)+P.tb*.35;engF.frequency.setTargetAtTime(230+250*v,ac.currentTime,.08);eng.gain.setTargetAtTime(on&&!S.mute?.09+.08*v:0,ac.currentTime,.05)}
 
 // Lätt sus när man faller, 0 = tyst, 1 = snabbast
@@ -1169,7 +1171,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=207,BUILT='24 Dec 2026, 17:17';
+const VERSION=208,BUILT='24 Dec 2026, 17:20';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1950,7 +1952,7 @@ let slNejAt=-9,slHit=0,slPrat=0;function slNej(){if(time-slNejAt<3)return;slNejA
 function slTick(dt){if(!slTrasig())return;const kvar=S.trasig-Date.now();if(kvar>LAGT)S.trasig=Date.now()+LAGT;if(S.noAds||kvar<=0&&$('ad').hidden)return slHel();
  const ready=mode=='ready';if(run.brast&&(ready||mode=='mars')&&!introOn()){run.brast=0;const x=ready?slX()-1.7:0;beep(700,90,.28,'sawtooth',.14);beep(160,60,.2,'square',.1);puff(x,2.6,20,'#e8473d',8);say('SNAP!',x,5,'#ffc933');if(!calm)shake=.5;buzz(50)}
  if(ready&&(slPrat+=dt)>13){slPrat=0;if(!prat&&!introOn())säg(SLREPLIK[1][Math.random()*SLREPLIK[1].length|0],1)}
- const n=Math.floor(time/4.6)*9+Math.floor(time%4.6/.8);if(n!=slHit){slHit=n;const i=Math.floor(time%4.6/.8);if((ready||mode=='mars')&&!calm&&i>0&&i<4)beep(rnd(900,1050),420,.05,'triangle',.06)}}
+ const n=Math.floor(time/4.6)*9+Math.floor(time%4.6/.8);if(n!=slHit){slHit=n;const i=Math.floor(time%4.6/.8);if((ready||mode=='mars')&&!calm&&i>0&&i<4)klonk(i==3?1:.7)}}
 // Tomten med hammaren: tre slag, sedan tittar han på vad han har gjort
 function slGubbe(x,y){const t=calm?4:time%4.6,f=t%.8/.8,slår=t<2.4,s=slår?f<.7?lerp(.35,-1.35,smooth(f/.7)):lerp(-1.35,.35,((f-.7)/.3)**2):t<3?lerp(.35,-1.1,smooth((t-2.4)/.6)):-1.1;
  at(x,y,()=>{c.scale(-1,1);E(4,2,22,4,'#23233f33');c.save();c.rotate(slår?.05+.1*Math.max(0,s):0);gnome(0,0,slår?1:Math.sin(t*4)*.7);c.restore();c.save();c.translate(10,-15);c.rotate(s);L('#a86f42',3.6,[0,0],[20,0]);B('#8794a8',16,-8,8,15,2);B('#c3ccd8',16,-8,8,4,2);E(0,0,3.4,3.4,'#f3c7a0');c.restore();
