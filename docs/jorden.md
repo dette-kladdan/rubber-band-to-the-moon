@@ -167,3 +167,5 @@ Senaste botmätningen, i speltid:
 Ägaren tyckte att höjden drog iväg för fort efter 3 till 4 km, så första livet ska ta stopp före det (se Väggen) och Rebirth är vägen vidare. Botens rad `FÖRDUBBLING` visar när varje fördubbling av höjden nås och efter hur många Rebirth. Den ska vara någorlunda jämn. Rattarna är `steps()`, `RAMCOST`, `heightPay()` och `dustFor()`.
 
 Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth när den kört fast. Människor lär behöva längre tid.
+
+- **Version 201, nästa mål på Rebirth-sidan** (ägarens önskemål): under "Your next rebirth unlocks" står alltid en ruta med nästa djup eller höjd som ger något mer (`nextGoal()`). Den säger bara hur långt man ska, inte vad det är. Den syns från första Rebirth, även när inget väntar. På Mars är det `mål` i `marsRebRuta()`. Det är bara text och påverkar inte balansen.
