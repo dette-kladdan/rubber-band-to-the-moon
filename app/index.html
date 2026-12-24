@@ -1229,7 +1229,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=217,BUILT='24 Dec 2026, 20:26';
+const VERSION=218,BUILT='24 Dec 2026, 20:39';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2020,7 +2020,10 @@ $('hjalp').onclick=()=>{audio();slHjälp()};
 // Speltiden: verkstaden räknas med, men inte inställningarna eller när telefonen ligger orörd på startplatsen i mer än en minut
 function clock(t){if(t>1||paused()||introOn()||mode=='ready'&&idle>60||mode=='mars'&&MA.f=='mark'&&MA.t>60)return;S.played+=t;S.lifeT+=t}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;const verk=mode=='shop'&&run.verk;if(verk)mode='ready';for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();if(verk){mode='shop';idle=0;$('gnome').hidden=true}if(!stop)slTick(dt);lagaUI();hemVy(dt);
+// Med tom tank går tiden mjukt fortare runt vändningen på jorden (ägarens önskemål, version 218), annars hänger man där uppe i flera sekunder med bra aerodynamik.
+// Bara tiden ändras, stegen är lika långa, så banan och höjden blir desamma. Inte om det finns en extraraket eller Second wind kvar att vänta på
+const VANDX=2.5,VANDV=16,vändTid=dt=>{const på=!WO&&mode=='fly'&&!run.blast&&S.lv.motor&&P.fuel<=0&&!run.rocket&&!run.wind&&!P.boost&&!P.fling,mål=på?1+VANDX*clamp(1-Math.abs(P.vy)/VANDV,0,1):1;if(mode!='fly')return run.vt=1;return run.vt=lerp(run.vt||1,mål,1-Math.exp(-dt*8))};
+let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;const verk=mode=='shop'&&run.verk;if(verk)mode='ready';for(let r=stop?0:dt*devSpeed*vändTid(dt);r>0;r-=1/60)step(Math.min(r,1/60));draw();if(verk){mode='shop';idle=0;$('gnome').hidden=true}if(!stop)slTick(dt);lagaUI();hemVy(dt);
   // På månen står siffran kvar på grävdjupet när man slungas upp och har landat (ägarens önskemål). Bara Mars har höjdmätare
   if(mode=='mars')marsHud();else $('height').textContent=run.mine?.deep&&run.mine.f!='dig'&&(mode!='moon'||run.moon.land)&&!(mode=='moon'&&run.moon.inv)?'-'+digTxt(run.mine.deep):run.mine&&!run.blast&&P.y<REST?(mineDepth()>=.05?'-':'')+digTxt(mineDepth()):mode=='dig'&&!run.blast?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):mode=='moon'&&run.moon.inv?invNamn(run.moon.inv):mode=='moon'&&!run.moon.land?metresTxt(Math.max(0,P.y-FOOT)*50)+' up':fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
   wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:!stop&&mode=='mine'&&run.mine.f=='dig'&&run.mine.vind>.04?run.mine.vind*.6:0);if(stop&&mode=='mine')roar(false);if(mode=='fly'||mode=='moon'){roar(!stop&&(P.burn||P.boost>0))}music();
