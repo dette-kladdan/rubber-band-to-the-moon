@@ -1,0 +1,6 @@
+// node tools/bilder/milstolpar.js <mapp>: skärmbilder läggs i mappen
+const UT=process.argv[2]||require('os').tmpdir(),APP='file://'+require('path').resolve(__dirname,'../../app/index.html');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const w of [0,1]){const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(()=>{window.NOINTRO=1});await p.goto(APP);await p.waitForTimeout(300);
+console.log(w,JSON.stringify(await p.evaluate(w=>{S=structuredClone(fresh);Object.assign(S,{asked:1,mute:true,w,reb:4,mdigs:20,runs:50,st:{end:1,mdeep:300}});S.best=S.openU=3992;S.life=w?0:units(5000);S.ml=w?200:0;setWorld(w);for(const m of allMarks())if(moonMark(m)?m.deep&&m.u>-200&&(m.u<=200):1)S.hit[m.k]=1;for(const m of allMarks().slice(0,12))S.paid[m.k]=1;reset();
+ return {marks:MARKS.length,all:allMarks().length,redo:milesReady().map(m=>m.n).slice(0,12),n:milesReady().length,deep:DEEP.map(m=>[m.n,m.u,m.m,m.d])}},w)));
+await p.evaluate(()=>{workshop();openPage('ms')});await p.waitForTimeout(500);await p.screenshot({path:UT+`/ms${w}a.png`});await p.evaluate(()=>$('miles').scrollTop=9e9);await p.waitForTimeout(200);await p.screenshot({path:UT+`/ms${w}b.png`})}await b.close()})()

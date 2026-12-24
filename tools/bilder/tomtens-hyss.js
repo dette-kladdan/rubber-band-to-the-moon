@@ -1,0 +1,5 @@
+// node tools/bilder/tomtens-hyss.js <mapp>: skärmbilder läggs i mappen
+const UT=process.argv[2]||require('os').tmpdir(),APP='file://'+require('path').resolve(__dirname,'../../app/index.html');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([0,1].map(async w=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(()=>{window.NOINTRO=1;window.requestAnimationFrame=()=>0});await p.goto(APP);
+const ks=await p.evaluate(w=>{S=structuredClone(fresh);Object.assign(S,{asked:1,mute:true,w,reb:4,hus:w?0:3,mdigs:20,runs:50,st:{end:1}});setWorld(w);reset();return HYSS.filter(h=>!h.v||h.v.includes(w)).map(h=>h.k)},w);let n=0;
+for(const k of ks)for(const q of [.22,.5,.72]){await p.evaluate(([k,q])=>{const h=HYSS.find(h=>h.k==k);gn.ute=1;gn.kvar=2;gn.hy={h,t:h.T*q,x:h.x()};gn.x=gn.to=gn.hy.x;gn.dir=k=='hålet'||k=='stången'?1:gn.x<0?1:-1;gn.at=time;draw()},[k,q]);await p.screenshot({path:UT+`/hy${w}_${n++}.png`,clip:{x:0,y:430,width:390,height:300}})}console.log(w,n,ks.join())}));await b.close()})()

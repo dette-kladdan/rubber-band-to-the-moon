@@ -1,0 +1,163 @@
+# Jordens regler och det som är gemensamt
+
+Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
+
+## Reglerna
+
+**Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Kraften ändras steglöst med avståndet till mitten (`aim()`, `power()`): ×0,8 längst ut, ×1,15 vid 90 % och ×1,3 vid 100 %, som bara är en pixel hög. Från 95 % räknas skottet som perfekt i bedrifterna (ägarens gräns). Mätaren är ritad som en trästolpe för att passa miljön, och färgskalan ska vara en mjuk gradient. Startläget är slumpat. Rubber band styr hur långt man kan dra (`maxPull()`): utan uppgraderingar går bandet knappt att töja och man kommer nästan ingenstans, cirka 0,4 m eller 1,1 m vid perfekt avfyrning. Det är ägarens önskemål, så gör inte starten snällare.
+
+**Styrning:** farkosten flyger mot tummens läge i sidled. Utan vingar går det knappt att styra. Hålls fingret nere gasar motorn. En joystick provades och valdes bort, så gå inte tillbaka till den.
+
+**Kamera:** i sidled är den låst till farkostens läge (`camAt()`): mitten av världen är mitten av skärmen och världens kant är skärmens kant. Då hamnar farkosten alltid under tummen och stannar där. Förut stod kameran still nära mitten och gled sedan efter, och då drog farkosten iväg till väggen fast tummen var stilla. Ägaren tyckte att det kändes konstigt. Världen är tre skärmbredder.
+
+**Fall:** när man faller utan att gasa ökar farten hela vägen ner. Rundan slutar vid marken, aldrig i luften. Nosen följer rörelsen. Raketer exploderar, pappersbollen dunsar. I fallet hörs ett lätt vindsus, aldrig motorljudet.
+
+**Smällen:** `run.hot` (hettan vid nedslaget) styr kraterns storlek, skakning och ljud. Hur illa det går för planeten styrs av höjden man föll från (`run.fell`). Från 20 km (`LOW`) klipper det till rymden, och jorden får ett allt större hål (`damage()`). Sedan går allt i bitar i tur och ordning (`TIERS`): jorden från Mars avstånd, månen från Jupiter, solsystemet från Uranus, galaxen från Pluto och universum från 12,2 miljarder km. Varje steg visar också de tidigare. Ett tryck hoppar över. Allt är helt igen vid nästa skott, och pappersbollen exploderar aldrig. Ägaren vill att de stora smällarna ska komma högt upp, så att det alltid finns något värre att flyga mot.
+
+**Fallet:** ju fortare man faller, desto mer händer runt farkosten: vindstrimmor, eld, vitglödgat, blå plasma och en stjärntunnel vid ljusets hastighet, med "LIGHT SPEED!" (`blaze()`, `HEAT`, `P.heat` 0 till 1). Tanken är att det ska locka en att flyga högre. Effekten gäller bara fallet, inte vägen upp. Hettan smyger alltid igång från noll där fallet börjar (`run.fs`) och byggs upp hela vägen till marken, hur fort man än faller från början. Farten bestämmer bara hur het den är vid nedslaget.
+
+**Nedslag:** ju högre fart, desto djupare borrar man sig ner genom jord, sten, magma och till sist jordens mitt. Det tar högst drygt två sekunder och går att trycka bort. Djupet ger inga mynt, bara ett eget rekord (`S.st.deep`). Explosionen slår upp en krater, större ju djupare man kommit. Pappersbollen exploderar inte och gör bara en liten buckla. **Träffen vid ytan** (`slam()`, `gravel()`, `bowl()`, ägarens idé) växer med farten (`run.slam`, 0 till 1): grus och sten sprutar upp, en krater med vallar och sprickor slås upp i gräset, slangbellan slungas iväg och kameran dröjer kvar upp till 0,6 sekunder innan den följer med ner. Allt är helt igen vid nästa skott.
+
+**Hastighetsmätare:** rund med visare och stor siffra, nere till vänster. Visaren har växlar (`GEARS`): när den slår i toppen byter mätaren till nästa skala, som står längst ner till höger på den. Med en enda skala stod visaren nästan still, och ägaren tyckte att det kändes fel. Byter från km/h till ljusets hastighet. Farten som visas (`P.spd`) har tröghet: en dutt på gasen ska inte ge 100 000 km/h direkt, för ägaren tycker att det känns orealistiskt. `P.kmh` är den verkliga farten och styr hettan i fallet. I fallet behålls skalan från toppen så att farten stiger hela vägen ner.
+
+**Före avfyrning:** fåglar, mynt och ballonger rör sig, men bara kring sin egen plats, så att väntan inte ändrar banan.
+
+**Ram nose:** tre nivåer per hinder (`RAMSTEP`), från att bromsa lite mindre till att krossa. Det var sex till och med version 140, men ägaren ville ha färre och dyrare steg: ett helt hinder ska kosta lika mycket och krossas lika tidigt i spelet som förut. Tanken är att varje ny sorts hinder ska sätta stopp första gången man möter det, så priset hoppar kraftigt mellan sorterna. Krossade hinder ger mynt, inte bränsle. Nästa sort är låst och visas som "???" tills rekordet har nått höjden där den finns. En krock tar 5 % av bränslet och 70 % av farten uppåt. Man får inget för att flyga tätt förbi, det togs bort på ägarens begäran. Uppgraderingen Shell är också borttagen på ägarens begäran.
+
+**Krockar:** fåglar piper, skriker eller vrålar beroende på Ram nose-nivån, och tappar fjädrar. Krossade hinder går sönder i bitar i samma färger som hindret. Varje hinder har egna ljud. Planet ska vara en mörk, kort smäll: ägaren tyckte att det gamla tjutet och klangerna var väldigt jobbiga. Krockar i rad staplas inte, nästa tonar ner den förra (`ut`, `förra`).
+
+**Magnet:** ett mynt som magneten har fått tag i (`i.got`) följer med i farkostens fart och når alltid fram.
+
+**Ljud och musik:** ställs in var för sig under kugghjulet uppe till höger (`S.mute` = effekter av, `S.nomus` = musik av). Musiken är egen och görs i kod: plock på bakgården, trummor och bas i luften, svävande toner och eko i rymden. Den dämpas i fallet och tystnar vid nedslaget.
+
+**Mynt:** kommer från höjd, fångade mynt och krossade hinder. Milstolpar ger inga mynt.
+
+**Milstolpar:** ger bara stjärnstoft, en enda gång, och det måste hämtas med Claim. `S.hit` = nådd, `S.paid` = hämtad.
+
+**Botpanelen (`tools/bot-panel.js`):** åtta påhittade spelare med olika träffsäkerhet, speltid per dag, köpvanor och tålamod. `node tools/bot-panel.js 1 1 600` kör nummer 1 med frö 1 i 600 minuter och skriver JSON. `OM=99999` stänger av Rebirth. Kör flera frön, turen spelar stor roll. Mätning i december 2026: Vanliga spelaren når månen på cirka 270 minuter med Rebirth och 175 utan, men tar sig ut ur Solsystemet på cirka 490 minuter medan den som aldrig gör Rebirth inte kommer dit på 600. Tråkigast är det efter månen.
+
+**Ingen gratis myntbonus per Rebirth:** ägaren tog bort de 20 % mynt man fick för varje Rebirth, för de saknade tak och gick att samla hur mycket som helst. Mer mynt köper man med Coin printer (max 20 nivåer). Lägg inte tillbaka den.
+
+**Stjärnstoftet är knutet till höjden:** varje höjd betalas en enda gång (`dustFor()` är allt upp till en höjd, `S.rebU` den högsta som är betald, `rebGain()` skillnaden). Alla har fått lika mycket på samma höjd oavsett väg. Första Rebirth kräver 300 m. Nästa måste ge minst 25 % mer än allt som redan är betalt (`REBMORE`), och minst 20 stoft (`REBMIN`, räcker till en ny sak), så efter 350 m är det runt 930 m. Förut räckte ett enda nytt stoft, och då kändes Rebirth meningslös. Ägarens idé, som ersatte ett krav som ökade för varje Rebirth. Den som redan har nått kanten får ett fast belopp för varje nytt varv (`EDGEDUST`), annars går de sista sakerna inte att låsa upp.
+
+**Vägen fram till första Rebirth är färdigbalanserad** enligt ägaren. Ändra den inte utan att bli ombedd.
+
+**Tama skatan** flyger runt farkosten i en egen bana med tröghet (`petFly()`, `petDraw()`), framför och bakom. Den ska aldrig sitta fast på ett ställe bredvid skeppet.
+
+**Nya saker låses upp på höjder:** varje sak i `PERKS` har en höjd i meter (`at`), en sak per höjd och ungefär dubbelt så högt för varje sak, från 300 m till Neptunus (ägarens idé, metrarna tickar på fort högt upp). Bara 300 m har flera, och Garden gnome ska ligga på 10 km. Wrecking crew ligger på 70 km (förut vid månen), för mellan 40 och 100 km fick bottarna vänta nästan en och en halv timme utan något nytt. Flyttas en höjd uppåt ska det som redan var öppnat i en sparning ligga kvar (`S.had`, `OLDAT`). När rekordet (`S.best`) når dit blir den klar (`waits()`), men den **öppnas först vid nästa Rebirth** (`opened()`, som räknar på `S.openU` = rekordet vid senaste Rebirth). Ägarens idé, så att varje Rebirth ger något nytt. Det som väntar visas med namn och "Unlocks at your next rebirth" i butiken, på resultatskärmen (`news()`) och i Rebirth-rutan. Resten är hemligt, bara en rad med ??? som säger nästa höjd. Sparningar från före version 114 behåller allt de hade. Samma regel gäller uppgraderingarna i `UPS` som har `at`. Förut låstes saker upp per Rebirth, men då kunde man göra många små Rebirth på nästan samma höjd för att få allt. Ägarens önskemål. Höjderna ska vara jämnt fördelade över resan, så kontrollera med boten om du flyttar dem.
+
+**Rekord:** "Best" gäller livet man är i (`S.life`) och börjar om efter en Rebirth. "Highest ever" (`S.best`) visas som en liten parentes under tills man har slagit det. Det som är upplåst, till exempel hinder och bedrifter, följer alltid det högsta någonsin.
+
+**Quests:** tre uppdrag om dagen och tre i veckan (nya vid midnatt och på måndagar, telefonens klocka), från andra Rebirth. `questPool()` är listan med mallar. Bara de som passar slumpas fram, och målen räknas ut från hur flygningarna brukar gå just nu (`S.avg`) och livets höjd. Ägaren vill att man ska få nöta: ett dagsuppdrag siktar på cirka 35 flygningar och ett veckouppdrag på cirka 200 (`F`). Höj `QV` när svårigheten ändras, så byts gamla uppdrag ut. De ger en **fast summa** stjärnstoft, 5 för ett dagsuppdrag och 15 för ett veckouppdrag, oavsett hur långt man har kommit (`questPay()`, ägarens beslut i version 144). Förut följde de höjden och hur mycket stoft man hade handlat för, och då var alla sex värda nästan två Rebirths. Klara uppdrag som inte har hämtats betalas ut vid bytet. Efter en Rebirth byts uppdrag ut som man har blivit för svag för. Nya mallar läggs till som en rad i listan och lyssnar på en räknare i `inc()` eller `hi()`. Testa med `QUEST=30 node tools/balance-bot.js .5 900`, där en dag är 30 minuters spel.
+
+**Gömt tills man har varit där:** uppgraderingar, permanenta köp och bedrifter om något man inte har flugit upp till än visas inte (`seen()`, `awardAt()`). Under listan står hur högt man ska för att upptäcka mer. Gör likadant med allt nytt som hör till en viss höjd.
+
+**Haggler** ger högst 50 % lägre priser, med alla tolv nivåer (`DEAL=.944`, 6 % på första). Den kostar från 30 stoft och 1,6 gånger mer per nivå, 14 000 för alla, så att man inte ska nå dit (ägarens beslut). Förut var det 30 % för 8 stoft, och då kunde ägaren köpa sig till -83 % på en gång. Den starka rabatten bar upp hela resan efter Everest, så i stället betalar höjder över 1 km bättre (`PAYE=2.8`, förut 1,6). Ändrar man den ena måste man köra bottarna och justera den andra. Första livet påverkas inte, för det slutar under 1 km.
+
+**Väggen:** ägaren vill att det ska ta stopp ungefär vid Eiffeltornet, så att man nästan måste göra Rebirth. Det ska komma av att priserna är rätt balanserade. En nivå har samma pris i alla liv (`brake()`: 1,38 gånger extra per nivå till nivå 12, sedan 1,12), och inget i butiken ska be om ursäkt för priset. Ägaren ogillade en tidigare version med texten "Much cheaper after a rebirth" och priser som sjönk av antalet Rebirth. Vägen förbi väggen är det man köper för stjärnstoft, främst Haggler (30 % billigare per nivå, `DEAL`). Haggler ska stiga brant i pris, annars rusar man till månen redan i tredje livet. Den vanliga boten når Eiffeltornet på ungefär 22 minuter, månen på cirka 170 efter 5 Rebirth, och inte ens Everest på 450 minuter utan.
+
+**Stjärnstoftsbutiken är stängd till första Rebirth** (`shut()`). Milstolpar, uppdrag och bedrifter ger stoft innan dess, men det går inte att handla för det. Ägarens önskemål.
+
+**Rebirth:** möjlig från 300 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, milstolpar och bedrifter behålls. Köpen för stjärnstoft nollas och stoftet kommer tillbaka (se **Nya val vid varje Rebirth**).
+
+**Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Booster rocket når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
+
+**Butiken:** en uppgradering per rad i en enda kolumn, med priset till höger (ägarens önskemål). Håll texterna korta så att raderna blir låga. Grön prisknapp betyder att man har råd. Farkosten ligger kvar överst när man scrollar bland uppgraderingarna.
+
+**Resultatskärm:** intjänade mynt ska synas stort överst och Launch-knappen ska ligga direkt under, utan att man behöver scrolla.
+
+**Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
+
+**Bränsle:** en dunk ger två sekunder (`CANFUEL`), hur stor tanken än är, men högst 30 % av tanken (`CANPART`). Utan det taket var en dunk mer än en full tank i början, och man kom nästan dubbelt så långt på en enda. Ägaren valde det, för med procent av tanken kunde man flyga nästan hur länge som helst. Räckvidden ska komma från Fuel tank, så de högsta nivåerna rymmer extra mycket. Bensinmätaren (`fuelGauge()`) är rund i samma stil som hastighetsmätaren, nere till höger, och siffran är sekunder kvar. Extraraketens knapp ligger i mitten längst ner, mellan mätarna.
+
+**Pilar mot dunkar** (`canTips()`, ägarens idé): i full fart hann man inte styra mot dunkarna. En liten dunk med pil i skärmkanten visar var nästa är, drygt en sekund (`TIPS`) innan den syns. Bara dunkar man hinner nå, högst två, och bara i hög fart uppåt. Dunkar utanför skärmen åt sidan, i samma höjd, visas av `hudmap()` med samma märke.
+
+**Gasen:** motorn varvar upp medan man håller in gasen (`P.thr`, `spool()`, `thrustAt()`) och tappar varv när man släpper. Med bränsle kvar tappar man dessutom fart utan gas (`COAST`), men med tom tank glider man som vanligt. Det finns för att duttande annars gav över 500 gånger längre flygningar än att hålla in gasen. Kontrollera det om thrust, tyngdkraft eller bränsle ändras: att hålla in ska alltid vara bäst.
+
+**Kameran:** på väg upp ligger skeppet ungefär en tredjedel upp på skärmen, även i hög fart, så att man hinner se och reagera på det som kommer. I fallet ligger det högre, så att man ser nedåt.
+
+**Gummibandet:** skottet kastar upp farkosten en egen sträcka (`slingU()`, `P.fling`) som varken luften eller motorns toppfart bromsar. Tidigare åts skottet upp direkt, och ett maxat band gav bara några procent mer höjd med en bra motor. Ägaren vill att varje nivå ska kännas rejält. Bränslet sparas under kastet, hinder kan inte träffa, men mynten går att ta. Kortet visar hur högt ett perfekt skott når. Priset stiger lika fort som motorns, annars går resan för fort. Ägaren vill behålla kraften men tyckte att bandet var för bra för tidigt, därför påslaget nedan.
+
+**Startskärmen (`#intro`):** först loggan för ägarens studio **Dettzon Games** (två T) i knappt två sekunder, sedan titeln ovanpå bakgården tills man trycker. Ett tryck hoppar vidare, och trycket gör att musiken får starta. Testerna sätter `NOINTRO`.
+
+**Spelets namn är Snap to the Moon**, med undertiteln "and Beyond" (ägarens beslut i december 2026). Under ikonen på hemskärmen står "Snap to Moon", för längre namn klipps av. Studion heter Dettzon Games. Förut hette spelet Rubber band to the Moon, och repot och adressen heter så fortfarande. Byt inte namn på repot utan att fråga: då slutar adressen som ligger på ägarens hemskärm att fungera. Nyckeln `snodden-v1` till sparfilen ska aldrig ändras.
+
+**Achievements öppnas vid första Rebirth och Quests vid andra** (ägarens idé), så att första livet är enkelt och varje Rebirth öppnar något nytt. I menyn visas en ruta med ??? så länge. Inget räknas i förväg: `S.st` nollas vid första Rebirth, så Achievements börjar på noll då (ägarens beslut, en hög att hämta provades först). Milestones syns från början.
+
+**Pilen i menyerna** (`below()`, `#down`): syns så länge det finns mer nedanför, och säger vad man missar: nya saker, sådant man har råd med eller belöningar att hämta. Nyss upplåsta saker har märket NEW tills de har synts på skärmen (`S.seen`).
+
+**Tomten** (`gnome` i `PERKS`, "Garden gnome", ägarens idé) låses upp vid 10 km och samlar mynt hela tiden, både medan man spelar och när spelet är stängt. Varje timme ger **en halv flygning** till livets bästa höjd på första nivån och **tre** på högsta (`gnomeHour()`). Det fortsätter samlas i upp till 24 timmar (`SACKMAX`). Man kan hämta redan efter **fem minuter** (`SACKMIN`). Allt detta är ägarens val, eftersom man hinner flera Rebirth på en dag. Han knatar runt på gården (`gn`, `gnomeWalk()`), stannar och tittar sig omkring, för ägaren tyckte att han såg ut som en staty. Har han samlat något springer han till en fri plats bredvid slangbellan och hoppar med ett utropstecken tills man trycker på honom (`#gnome`, en osynlig knapp över honom, och `collect()`), och då flyger mynten till myntmätaren. Ingen ruta, det ville ägaren inte ha. Varje stund räknas på livets bästa höjd och tomtens nivå **just då** och läggs i säcken som mynt (`S.sack`, timmarna i `S.sackH`). Ägarens krav: det ska inte löna sig att vänta med att hämta tills man flyger högre. Säcken töms vid Rebirth och Restart this life, precis som mynten.
+
+**Mynten uppe till höger** räknas alltid ut i `moneyNow()`. Siffran får aldrig sjunka mellan luften och resultatet: i luften och i marken räknas det plockade med, och resten av summan (`moneyGap`) räknas upp medan mynten flyger dit från summan (`pay()`). Tomtens mynt räknas upp på samma sätt när de landar (`sackGap`, `drawLoot()`).
+
+**Antalet Rebirths** (`S.reb`) syns under rekordet vid slangbellan, överst i Rebirth-menyn och i inställningarna. Det visas först efter den första, utom i inställningarna.
+
+**Nya val vid varje Rebirth** (ägarens idé, ersätter Undo all purchases): vid Rebirth kommer allt stjärnstoft tillbaka och köpen nollas, så att man placerar ut allt på nytt. Mitt i ett liv ligger köpen fast. Vill man ändra dem får man börja om livet med "Restart this life" (`restart()`), längst ner i Rebirth-menyn: en reklamfilm (gratis med Remove ads), sedan nollas mynt, uppgraderingar och livets höjd, och allt stoft kommer tillbaka. Det räknas inte som en Rebirth och ger inget nytt stoft. Knappen syns bara när man inte kan göra en Rebirth, för den är alltid bättre. Ägaren vill inte straffa spelaren med avgifter i stoft. Efter Rebirth öppnas Rebirth-menyn direkt. Knappen "Buy the same as last life" (`same()`, `S.last`) köper samma som i förra livet. Piggy bank och Old blueprints ger allt direkt när man köper dem (`perkNow()`), eftersom man inte har dem kvar vid nästa Rebirth. Fuskmenyns knapp återställer när som helst.
+
+**Månen är målet** (`GOAL`, version 147, ägarens beslut). Man når månen, får landa själv i ett litet minispel, och sedan gör man Rebirth. Delarna:
+- `moonAhead()` ritar månen som växer på himlen från u=2900. Vid `GOAL` tar `moonStart()` över: läget blir `mode=='moon'`, och hela vyn vrids ett halvt varv så att månen hamnar under skeppet. `run.moon` håller allt om landningen.
+- `moonStep()` är landningen: samma kontroller som vanligt (håll = bromsa, tummen styr), svag dragningskraft, mynt och månstenar på vägen ner, full tank från början. `P.y` och `cam` räknas från månens yta.
+- Upp till `SOFT` nedåt är mjukt, till `BUMPY` studsar man, över det blir det krasch. Mjukt ger mest mynt och plattan ger extra (`MOONPAY`, `PADPAY`). **En krasch räknas inte** (ägarens beslut): då stannar rekordet på `NEAR`, strax under månen. En studs räknas. Månens milstolpe ger 500 stjärnstoft en gång.
+- Månen har ingen atmosfär, så ingen glöd eller luftbroms där.
+- Med `window.FAST` hoppar bottarna över landningen. Tester som vill landa sätter `window.MOONTEST=1`.
+- **Solsystemet bortom månen är avstängt, inte borttaget.** Skalan (`FAR`), kometer, isblock och de stora smällarna (`TIERS`) ligger kvar i koden, och sista versionen med allt är version 146, commit `4936d16f7241c7f44724790cf092063de1490b47` på `main` (hämta med `git show 4936d16:app/index.html`). Taggen `solsystemet` som nämns i koden gick inte att skicka till GitHub från molnmiljön. Milstolpar och köp längre bort filtreras bort (`OFF`), och `load()` betalade tillbaka stoftet (sparfil version 8). More coins flyttades till månen.
+
+**Zonerna till månen** (`ZONES`, `zoneSpawn()`, `zoneBg()`): sträckan från rymden till månen är uppdelad i sex zoner, med en skylt, egen bakgrund och egna saker i varje. Den här världen ska vara realistisk, det påhittade sparas till månvärlden.
+
+| Zon | Vad som händer |
+|---|---|
+| Low orbit | Norrsken, satelliter, raketsteg och astronauter. Rymdstationen (`station()`) kommer en gång per flygning, lite vid sidan av så att man hinner runt |
+| Junk belt | Svärmar av skrot. En krock med en skrotbit bromsar bara hälften så mycket |
+| Solar storm | Få hinder, men vindbyar (`gust()`) trycker i sidled. Strimmorna (`storm()`) visar åt vilket håll |
+| Satellite ring | Rader av stora tv-satelliter över hela världen, med mynt i luckorna |
+| Meteor shower | Meteorer på snedden, alla åt samma håll en bit i taget, och gamla Apollosteg |
+| Almost at the Moon | Måndamm, månstenar och månlandare |
+
+Sakerna är varianter (`v`, `BITS`) av satelliter och asteroider, så att Ram nose, uppdrag och bedrifter fungerar som vanligt. Skrot räknas inte som satelliter och ger mindre mynt. Skrotet finns i sex sorter som ska gå att känna igen (solpanel, parabol, raketmotor, skiftnyckel, tank, satellitkropp), för ägaren frågade vad de gamla fyrkanterna var. Asteroider finns först från Meteor shower. **Astronauter** (`astro`) är inga hinder: man räddar dem och får mynt.
+
+Sidoväggarna är beslutade: de finns alltid. Ett prov utan väggar (version 142–185) gav cirka 19 % längre tid till månen och togs bort i version 186.
+
+**What unlocks when** i fuskmenyn (`whenHTML()`) visar allt som låses upp, i ordning efter höjd. Listan läses ur `UPS`, `PERKS` och `FOE`, men raderna om Rebirth är skrivna för hand.
+
+**Atmosfären** (`airAt()`, `airX()`, `haze()`, ägarens idé): mellan 60 och 100 km ligger ett tjockt band av glödande dis som är olika tätt, med mjuka övergångar. En slingrande gång med tunn luft går igenom det, ny vid varje skott och alltid med början rakt ovanför farkosten. Mynten följer gången och hindren hålls utanför den. Utanför bromsas man mycket, men man kryper fram i stället för att fastna. Bromsen (`airPow()`) sjunker fort med motorn: motor 17 måste hålla sig i gången, 19 till 21 klarar misstag men tappar mycket, och från 24 plöjer man rakt igenom nästan gratis. Slangbellans kast och extraraketen påverkas inte. Bottarna följer gången, och resan till månen blev ungefär en halvtimme längre för dem. Ägaren sa nej till lager med öppningar som man studsar mot.
+
+**Betygsskylten:** efter första Rebirth ber spelet en enda gång om ett betyg på Google Play (`askRate()`, `S.asked`). Den har en knapp och ett litet kryss i hörnet. Den kan visas igen från fuskmenyn. Spelet finns inte på Google Play än: fyll i `PLAY` med adressen till spelets sida när det gör det. Ge aldrig belöning för betyg och fråga inte först om spelaren gillar spelet, det är emot Googles regler.
+
+**Menyerna är egna skärmar:** efter en flygning visas resultatet, Launch again och en stor knapp per meny (`#tabs`). Varje meny öppnas i helskärm (`openPage()`, klassen `full`) med rubrik och pengar överst, listan i mitten, och tillbakaknapp (till vänster) och Launch fast längst ner. Ägaren spelar med en hand, så det man trycker på ofta ska gå att nå med tummen längst ner. Telefonens bakåtknapp stänger menyn. Ägaren tyckte att listan förut var för liten, man såg bara 2,5 uppgraderingar.
+
+**Högsta nivån är hemlig:** korten i Upgrades och Rebirth visar bara den nivå man har, aldrig hur många som finns, och ingen stapel. Skriv inte ut taket någon annanstans heller. Först när allt är köpt står det Max. Ägarens önskemål: man ska inte veta hur långt man kan komma.
+
+**Sparplatser i fuskmenyn:** en plats per Rebirth (Rebirth 1, Rebirth 2 och så vidare, First life före den första). Save as lägger en kopia av hela sparfilen under `snodden-v1-point`, och ett tryck på en plats går tillbaka dit hur många gånger som helst. Ägaren använder dem för att testa balansen från en viss Rebirth utan att spela om allt. Under dem ligger **Bot saves** (`BOTS`, `loadBot()`): två bottars spel efter varje Rebirth, med stoftet inte utplacerat, och ett precis före månen. Average player är den vanliga spelaren, Fast rebirther är samma spelare som gör Rebirth så fort det går. Den snabba behövde 11 till 13 Rebirths och 7,7 till 8,9 timmar till månen, den vanliga 4 till 5 och 4,8 till 5,9 timmar (version 138), så det lönar sig att vänta. Ägarens spel sparas först på platsen Your own game (`OWN`), och ett botspel (`S.bot`) sparas på egna platser så att det aldrig skriver över ägarens. Kör `node tools/bot-saves.js` när balansen har ändrats, annars visar de fel. Undo rebirth purchases tar bort alla köp för stjärnstoft och ger tillbaka stoftet enligt dagens priser. Fuskmenyn är spärrad tills fingret som öppnade den har lyfts, annars trycker man på något av misstag.
+
+**Speltid:** inställningarna visar total speltid (`S.played`) och tiden i det här livet (`S.lifeT`, nollas vid Rebirth). Bra att fråga ägaren om när starten ska balanseras.
+
+**Nya uppgraderingar efter Rebirth** (ägarens idé): `at` i `UPS`, på samma sätt som i `PERKS`. Efter första Rebirth dyker Feather weight (mindre gravitation, `airy()`) upp längst ner i Upgrades. Den ska märkas direkt. Sedan kommer Turbocharger, Afterburner, Coin polish och sist Aerodynamics, en i taget på allt högre höjd. Tills dess syns bara en rad med ???. Aerodynamics bromsar mindre när gasen är släppt eller tanken är tom (`slip()`, mest på de första nivåerna så att det märks direkt). Turbocharger bygger tryck så länge man gasar (`P.tb`, `turbo()`, fullt efter 4 sekunder) och ger då upp till 5 % mer kraft per nivå. En krock eller släppt gas tömmer trycket, så det lönar sig att väja. En egen mätare ovanför hastighetsmätaren (`turboGauge()`) visar trycket och hur många procent kraft man får just nu. Kontrollera att det inte lönar sig att dutta på gasen om du ändrar den eller `spool()`.
+
+**Starten:** ägaren har sagt flera gånger att man kommer för högt för snabbt. Dra inte ner priserna i början. Riktvärde för den vanliga boten: cirka 15 m efter 3 minuter, 70 m efter 5 och 200 m efter 12.
+
+**Dunkarna ska handla om skicklighet, inte tur** (ägarens krav): varje dunk läggs så långt i sidled som man hinner från förra dunken med sin fart och sina vingar, men sällan rakt fram (`canX()`, `reach()`). Ibland ligger en till på andra sidan (`CANTWO`). Den som styr rätt tar runt 80 till 90 %, den som flyger rakt fram nästan inga. För att man inte ska kunna flyga hur länge som helst ger varje dunk i samma flygning 5 % mindre än den förra (`CANLESS`), och med tom tank kommer inga nya dunkar (ägarens idé). Ändra inte avståndet mellan dunkarna utan att köra bottarna: glesare gjorde vägen till månen 100 minuter längre.
+
+**Dunkar och ballonger** finns inte från början. De låses upp med stjärnstoft, `mCan` och `mBalloon`: första nivån lägger ut dem i himlen, resten ger fler. Ägarens idé, så att första Rebirth ger något man verkligen märker. Tillsammans med Wider sweet spot är det de tre första sakerna. Rebirth vid 300 m och milstolparna dit ger 57, och bedriften för första Rebirth ger 5 till. Därför kostar de 20 var, så att nästan alla har råd med en av varje. Uppdrag om dem dyker bara upp när de är upplåsta.
+
+**Extraraketen (Booster rocket, id `boost`, hette förut Head start):** man skjuts först iväg med slangbellan. Sedan trycker man på den röda knappen, en gång per flygning och när som helst i luften, och skjuts iväg en gång till (`fire()`). Höjden läggs ovanpå den man redan har, så gummibandet gör alltid nytta. Den syns under farkosten tills den är använd. Skjutsen är 5 % av motorstyrkan per nivå (`BOOST`, `engineU()`, ägarens idé), så den växer när man köper Engine. Motorstyrkan är ungefär hur långt motorn orkar med en lika bra tank, minst 200 u så att raketen aldrig är helt död i början av ett liv. Kortet visar procenten och vad skjutsen blir uppe vid livets bästa höjd.
+
+**Många små steg:** ägaren vill ha många nivåer med små prishopp hellre än få och dyra.
+
+## Balans
+
+Målet är att spelet ska räcka i flera dagar. Ägaren vill hellre ha dyrt än billigt.
+
+Senaste botmätningen, i speltid:
+
+| Mål | Skicklighet 0.5 | Skicklighet 0 |
+|---|---|---|
+| Burj Khalifa (828 m) | 14 till 16 min | 23 min |
+| Mount Everest | 71 till 155 min | 324 till 528 min |
+| Rymdgränsen (100 km) | 182 till 310 min | inte nådd på 900 min |
+| Månen | 271 till 372 min, efter cirka 5 Rebirth | inte nådd |
+| Jupiter | 572 till 763 min | inte nådd |
+| Solsystemets kant | inte nådd på 900 min | inte nådd |
+
+Ägaren tyckte att höjden drog iväg för fort efter 3 till 4 km, så första livet ska ta stopp före det (se Väggen) och Rebirth är vägen vidare. Botens rad `FÖRDUBBLING` visar när varje fördubbling av höjden nås och efter hur många Rebirth. Den ska vara någorlunda jämn. Rattarna är `steps()`, `RAMCOST`, `heightPay()` och `dustFor()`.
+
+Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth när den kört fast. Människor lär behöva längre tid.
