@@ -346,7 +346,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Tomten pratar självmant ibland** (ägarens idé): på hemskärmen vräker han ur sig en kommentar utan att man trycker, bara ibland. Han ska kunna påminna, till exempel när en Rebirth är redo. Förslag: tidigast några sekunder efter att man kommit till hemskärmen, högst en gång var tredje till femte runda, och aldrig samma två gånger i rad. Påminnelser går före skämt (Rebirth redo, uppdrag eller milstolpar att hämta, råd med nästa hussteg), och var och en kommer inte tillbaka förrän efter en stund så att han inte tjatar. Aldrig medan man siktar eller flyger, och bubblan får inte täcka knappar. Gäller både jorden och månen, bara utseende, ingen balans.
 
 ## Idélistan: kanske senare
 
