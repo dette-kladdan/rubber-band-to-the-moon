@@ -282,6 +282,7 @@ Sidoväggarna är beslutade: de finns alltid. Ett prov utan väggar (version 142
 - **Version 180, Mine lift**: hissen lämnar en riktig gång (`M.trail`), förut täcktes schaktet igen när han började gräva.
 - **Version 181, avstånd mellan grottorna** (ägarens beslut): alltid minst en hel skärm berg (`GROTTMELLAN`) mellan två grottor, annars fick man för mycket fart av två i rad. I gengäld kommer nästa snabbare när avståndet är nått. Bottarna når kärnan på 11 till 12 timmar.
 - **Version 182, dyrare från nivå 15** (`mdyr`, ägarens önskemål på Rebirth 7, som hade råd med en av varje varje runda): Slingshot, Digging tool och Battery blir 15 % dyrare per nivå utöver det vanliga. Bottarna når kärnan på drygt 15 timmar (förut 11 till 12). Ägaren tjänar klart mer per runda än bottarna, så lita på den känslan före deras tider långt fram.
+- **Version 187, mynt och kross följer höjden på jorden** (ägarens önskemål): `myntVal`, `krossVal` och `astroVal` är en andel av `heightPay` på höjden där saken finns, men aldrig mindre än de gamla värdena. Mynt och kross blir cirka 20 % av höjdens pengar i stället för 2 %. Skatan (`pet`) plockar bara mynt, aldrig dunkar, och är dubbelt så snabb (`petGap`). Den vanliga boten når månen efter knappt 6 h i stället för 7, första Rebirth är oförändrad. Månen rörs inte.
 - **Version 186, tomtens hem** (ägarens idé): det Galaxy Jewels går till. Gemensamt för alla planeter, rörs aldrig av Rebirth och påverkar inte balansen. Koden ligger samlad under "Tomtens hem" i `app/index.html`.
   - Tomten finns på gården från första starten och sitter i ett pinntält. Pengar samlar han först när Rebirth-uppgraderingen Garden gnome är köpt, då går han runt som förut. Den gamla röda stugan och staketet framför är borta.
   - `HEM` = sex steg: pinntält (gratis), tält 50, koja 100, stuga 200, stort hus 350, tomteslott 600 (`S.hus`). På månen står samma hem i en kupol till höger, som växer med huset. Flaggan där är flyttad till vänster.
@@ -341,8 +342,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Jorden: fågeln (Rebirth-uppgraderingen `pet`) ska bara plocka mynt, aldrig bensindunkar.** Ändra urvalet av `pet.go` och texten på kortet. I gengäld ska den plocka fler mynt än nu (ägarens önskemål): förslag dubbelt så ofta, `petGap` halverad, alltså 1,1 s på nivå 1 till 0,4 s på nivå 5. Påverkar balansen på jorden lite: den som har fågeln får mindre bränsle men fler mynt. Ägaren ska ha fått varningen innan det byggs.
-- **Jorden: mer pengar för mynt och krossade saker högre upp** (ägarens önskemål: 277 000 av höjden mot 3 700 av mynt och kross på en runda känns för lite). Förslag: värdet följer höjden och tar över när det blir mer än i dag. Mynt `max(1+(y/250|0), heightPay(y)*.0008)`, kross `max(4+P.y/120, heightPay(P.y)*.01/3)*q[4]`, astronauter `max((4+P.y/120)*5, heightPay(P.y)*.015)`. Mätt tillsammans med nya skatan, vanliga boten, fyra spel: mynt och kross blir cirka 20 % av höjdens pengar i stället för 2 %, första Rebirth oförändrad, månen efter 5 h 53 i stället för 7 h. Halva beloppen gav ungefär samma tid och 10 %. Gör om jordens botsparfiler efteråt.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
