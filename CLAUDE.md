@@ -21,6 +21,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
+- `tools/mars-klatt.js`: tre bottar klättrar i Mars provbana, skriver ut höjd och tid per runda (en mapp som andra argument ger bilder).
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -201,7 +202,7 @@ Att bestämma innan bygget:
 
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
-**Mars som värld: klättra uppför vulkanen Olympus Mons** (godkänd som idé av ägaren, detaljerna filas på senare, bygg inget än)
+**Mars som värld: klättra uppför vulkanen Olympus Mons** (godkänd som idé av ägaren. En provbana finns i fuskmenyn sedan version 197, se `docs/manen.md`. Ägaren ska känna på den, bygg inte vidare på världen än)
 
 Ägarens krav: **varje planet får en ny mekanik** (jorden är att flyga, månen att gräva), och den måste fungera i porträttläge på telefon.
 - Grundidén: man hoppar uppför vulkanen mellan avsatser. Uppgraderingarna ger högre hopp, bättre grepp och jetpack. När man når toppen skjuter utbrottet iväg en mot nästa planet.
