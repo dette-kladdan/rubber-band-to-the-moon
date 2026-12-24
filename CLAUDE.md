@@ -162,7 +162,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
   - Överallt: skruvar på farkosten, får en del över och gömmer den bakom ryggen, skjuter iväg sig själv med slangbellan av misstag och dalar ner i en liten fallskärm.
 - **Fler repliker för tomten** (ägarens önskemål): fler saker han kastar ur sig ibland, i `REPLIK` och `tomtPrat()`, på engelska. Gärna även till de nya hyssen och till entrén efter landningen.
 - **Eget minispel för varje planet man kommer till** (ägarens beslut): framkomsten till Mars ska inte vara en likadan landning som på månen. **Mars blir ett litet Space Invaders**: ufon kommer och man skjuter ner dem. I dag delar Mars månens landning (`moonStart()`, `moonStep()`, `WO`). Störst på listan, bygg den som en egen version efter månlandningen.
-  - Assistentens förslag, inte bestämt: tummen styr i sidled och farkosten skjuter av sig själv, tre korta vågor och ett moderskepp sist, tre träffar tål man. Klarar man det landar man och får skylten, tomten och valen. Annars räknas Mars inte, precis som en krasch på månen.
+  - Assistenten får bestämma reglerna, ägaren justerar efter att ha provat: tummen styr i sidled och farkosten skjuter av sig själv, tre korta vågor och ett moderskepp sist, tre träffar tål man. Alla ufon behöver inte skjutas ner, men ett som når ner till farkosten kostar en träff. Moderskeppet måste skjutas ner. Klarar man det landar man och får skylten, tomten och valen. Annars räknas Mars inte, precis som en krasch på månen.
 
 ## Idélistan: kanske senare
 
