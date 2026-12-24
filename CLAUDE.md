@@ -206,24 +206,28 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 
 **Mars som värld: tre minispel som hjälper varandra** (ägarens idé efter att ha provat vulkanen, bygg inget än)
 
-Ägaren tyckte att vulkanklättringen i provbanan (version 197, `docs/manen.md`) var ganska kul, men att den inte riktigt passar in eller går att skala upp till en hel planet. Den blir därför ett av tre minispel. Det ena låser upp uppgraderingar till nästa:
-1. **Ufona** (Space Invaders, finns redan som framkomsten till Mars, ägaren tyckte att den var rätt kul).
-2. **Vulkanen** (Olympus Mons, provbanan finns).
-3. **Asteroidbältet**, slutprovet: man uppgraderar skeppet så bra som möjligt för att klara sig igenom det och flyga vidare till nästa planet, Jupiter.
+Ägaren tyckte att vulkanklättringen i provbanan (version 197, `docs/manen.md`) var ganska kul, men att den inte riktigt passar in eller går att skala upp till en hel planet. Den blir därför ett av tre minispel.
+
+**Spelen är en kedja som går runt** (ägarens beslut), så att man hela tiden måste variera mellan de tre:
+1. **Vulkanen** (Olympus Mons, provbanan finns): där hittar man grejer som gör en bättre på ufona.
+2. **Ufona** (Space Invaders, finns redan som framkomsten till Mars, ägaren tyckte att den var rätt kul): gör en bättre på att flyga genom asteroidbältet.
+3. **Asteroidbältet** (inte byggt): gör en bättre på att klättra i vulkanen. Det är också slutprovet: man uppgraderar skeppet så bra som möjligt, och tar man sig hela vägen igenom flyger man vidare till nästa planet, Jupiter.
 
 **Alla tre är öppna direkt och man väljer själv** (ägarens beslut). Man väljer på marken, ungefär som på månen där en slangbella skjuter uppåt och en neråt: på Mars står det flera slangbellor, en för varje spel. På Mars leder alla tre till ett spel.
 
 Fasta krav från ägaren: slangbellan är med på varje planet, korta och snabba rundor där man alltid kommer lite längre, något nytt på varje planet, och det måste fungera i porträttläge på telefon.
 
 Assistentens förslag, inte bestämt:
-- Ufona ger skrot som uppgraderar slangbellan, greppet och jetpacken på vulkanen. Vulkanen ger något (till exempel malm) som uppgraderar skeppet: sköld, motor och kanon.
+- Varje spel har en egen valuta som bara köper uppgraderingar till nästa: kristaller från vulkanen till kanonen (tätare skott, fler hjärtan, bredare skott), skrot från ufona till skeppet (sköld, motor, styrning), metall från asteroiderna till klättringen (starkare band, fler skott, bättre grepp, jetpack).
+- Varje runda ger alltid något, även när det går dåligt, så att man aldrig kan köra fast i kedjan.
+- Priserna stiger så att en eller två rundor i varje spel räcker för ett köp. Då byter man spel av sig själv i stället för att nöta samma.
 - Slangbellan skjuter iväg skeppet in i bältet, och bästa sträckan räknas. Når man igenom väntar Jupiter.
 
 Att bestämma innan bygget:
 - Hur får tre slangbellor plats i porträttläge? Assistentens förslag: ufona rakt upp i mitten, vulkanen vid berget på ena sidan och skeppet på en ramp på andra sidan. Man drar i den man vill köra.
 - Bältet är öppet från början men ska vara för svårt utan uppgraderingar (assistentens förslag), så att man ser målet direkt.
 - Hur gör man ufona omspelbara: fler vågor och svårare för varje gång? Framkomsten till Mars är samma spel, så de måste skiljas åt.
-- Hur får man lagom skäl att gå tillbaka till de tidigare spelen, utan att det blir tjatigt att behöva köra dem?
+- Vad händer om någon tycker att ett av spelen är tråkigt? Kedjan tvingar en att köra alla tre.
 - Bältet får inte kännas som jorden en gång till, eftersom man även där flyger och väjer.
 - Vad betyder Rebirth på Mars?
 
