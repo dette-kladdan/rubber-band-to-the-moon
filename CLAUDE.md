@@ -343,7 +343,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Månen: uppskjutningen ska likna jordens flygning** (ägarens önskemål): fort upp genom berget som nu (`mineUp`), men sedan längre tid uppe vid vändningen, och därefter accelererar man ner som på jorden, med samma känsla av att farten byggs upp (`blast`, `run.bg`, `P.heat`, `blaze`). Ersätter det gamla beslutet att fallet tar högst två sekunder. Bara utseende: höjden, djupet och pengarna ändras inte. Man landar fortfarande i sitt eget hål, och det går att trycka bort. Jorden rörs inte.
+- **Månen: uppskjutningen ska likna jordens flygning** (ägarens önskemål): fort upp genom berget som nu (`mineUp`), men sedan längre tid uppe vid vändningen, och därefter accelererar man ner som på jorden, med samma känsla av att farten byggs upp (`blast`, `run.bg`, `P.heat`, `blaze`). Ersätter det gamla beslutet att fallet tar högst två sekunder. När man landar blir det en liten smäll (`mineLand`), större ju högre man föll. Bara utseende: höjden, djupet och pengarna ändras inte. Förslag på falltid: cirka 1,5 s från låg höjd, 3 s från några hundra u, högst 5 s från de högsta (jordens egen fart rakt av gav upp till 10 s). Man landar fortfarande i sitt eget hål, och det går att trycka bort. Jorden rörs inte.
 
 ## Idélistan: kanske senare
 
