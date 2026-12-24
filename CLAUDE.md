@@ -20,6 +20,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
+- `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -119,11 +120,14 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
-- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Mars och fler världar är inte byggda.
+- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars som värld och fler världar är inte byggda.
+- **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
 - En ny värld får en rad i `WORLDS`, egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
 
 **Lösa trådar, väntar på ägaren**
+- Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Behövs: ungefär vilket djup, vilken Rebirth och vilka nivåer. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
+- Reglerna i Mars minispel bestämde assistenten, ägaren ska prova och justera.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
@@ -152,8 +156,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Eget minispel för varje planet man kommer till** (ägarens beslut): framkomsten till Mars ska inte vara en likadan landning som på månen. **Mars blir ett litet Space Invaders**: ufon kommer och man skjuter ner dem. I dag delar Mars månens landning (`moonStart()`, `moonStep()`, `WO`). Störst på listan, bygg den som en egen version efter månlandningen.
-  - Assistenten får bestämma reglerna, ägaren justerar efter att ha provat: tummen styr i sidled och farkosten skjuter av sig själv, tre korta vågor och ett moderskepp sist, tre träffar tål man. Alla ufon behöver inte skjutas ner, men ett som når ner till farkosten kostar en träff. Moderskeppet måste skjutas ner. Klarar man det landar man och får skylten, tomten och valen. Annars räknas Mars inte, precis som en krasch på månen.
+(tom just nu)
 
 ## Idélistan: kanske senare
 
