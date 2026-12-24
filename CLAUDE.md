@@ -341,7 +341,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Jorden: fågeln (Rebirth-uppgraderingen `pet`) ska bara plocka mynt, aldrig bensindunkar.** Ändra urvalet av `pet.go` och texten på kortet. Påverkar balansen på jorden lite: den som har fågeln får mindre bränsle men fler mynt. Ägaren ska ha fått varningen innan det byggs.
+- **Jorden: fågeln (Rebirth-uppgraderingen `pet`) ska bara plocka mynt, aldrig bensindunkar.** Ändra urvalet av `pet.go` och texten på kortet. I gengäld ska den plocka fler mynt än nu (ägarens önskemål): förslag dubbelt så ofta, `petGap` halverad, alltså 1,1 s på nivå 1 till 0,4 s på nivå 5. Påverkar balansen på jorden lite: den som har fågeln får mindre bränsle men fler mynt. Ägaren ska ha fått varningen innan det byggs.
 
 ## Idélistan: kanske senare
 
