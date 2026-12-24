@@ -130,6 +130,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Lösa trådar, väntar på ägaren**
 - Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Behövs: ungefär vilket djup, vilken Rebirth och vilka nivåer. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
+- Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - Reglerna i Mars minispel bestämde assistenten, ägaren ska prova och justera.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
