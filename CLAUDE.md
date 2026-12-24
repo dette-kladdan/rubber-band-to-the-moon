@@ -112,6 +112,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Sidoväggarna finns alltid. Smällen på månen går inte att hoppa över.
 - Milstolpar ger inga mynt. Belöningar hämtas med Claim.
 - Tummen är det enda reglaget i luften. Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
+- **Slangbellan är det som hela spelet kretsar runt och ska alltid vara med**, på varje planet (ägarens beslut).
 - Spelets namn, repots namn och nyckeln `snodden-v1`.
 
 **Bortvalt, föreslå det inte igen**
@@ -203,7 +204,9 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 
 Ägarens krav: **varje planet får en ny mekanik** (jorden är att flyga, månen att gräva), och den måste fungera i porträttläge på telefon.
 - Grundidén: man hoppar uppför vulkanen mellan avsatser. Uppgraderingarna ger högre hopp, bättre grepp och jetpack. När man når toppen skjuter utbrottet iväg en mot nästa planet.
-- Att lösa: hoppen måste styras med bara tummen och kännas annorlunda än att flyga. Akta så att det inte blir det bortvalda "lager med öppningar som man studsar mot".
+- **Slangbellan är med hela vägen** (ägarens beslut), så riktningen är dra och släpp: man hänger på en avsats, drar bakåt, siktar och släpper. Inte en gubbe som studsar av sig själv.
+- Assistentens förslag, inte bestämt: man börjar glida om man siktar för länge, så att greppet betyder något, och missar man ramlar man en bit och försöker igen.
+- Att lösa: det ska kännas annorlunda än att flyga. Akta så att det inte blir det bortvalda "lager med öppningar som man studsar mot".
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
 
