@@ -131,7 +131,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
 
 **Lösa trådar, väntar på ägaren**
-- Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Taket för fallfarten (version 204) var ett första steg, och ägaren tycker fortfarande att månen är lite för lätt (ungefär 17 km ner, 4 Rebirth på månen). Ägarens tanke vid 18 km: metrarna tickar för fort, djupet fördubblas på ungefär en skärmhöjd. Uppmätt: 0,65 skärmar vid 500 m till 2 km, 1,0 vid 18 km, 1,7 vid 100 km. Assistentens förslag, inte godkänt: gör gruvan längre från ungefär 1 km (`DJUP`, `MINEND`), så att en fördubbling tar ungefär två skärmar. Gamla sparfiler räknas om så att djupet i meter är kvar. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
+- Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Taket för fallfarten (version 204) var ett första steg, och ägaren tycker fortfarande att månen är lite för lätt (ungefär 17 km ner, 4 Rebirth på månen). Ägarens tanke vid 18 km: metrarna tickar för fort, djupet fördubblas på ungefär en skärmhöjd. Gruvan gjordes därför 15 % längre från 1 km i version 205 (ägaren ville ha det bara lite längre). Ägaren ska känna efter. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - Mars (version 199 och 200) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
 - Ska smällen på månen låta tyngre? Avvaktar.
@@ -141,7 +141,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 ## Sparfilen: gör inte sönder den
 
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 15). Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 16). Byt inte nyckel.
 - Mars har en egen del, `S.ma`, som inte rör resten. Läget före Mars finns kvar under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
