@@ -207,7 +207,7 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - Grundidén: man hoppar uppför vulkanen mellan avsatser. Uppgraderingarna ger högre hopp, bättre grepp och jetpack. När man når toppen skjuter utbrottet iväg en mot nästa planet.
 - **Slangbellan är med hela vägen** (ägarens beslut), så riktningen är dra och släpp: man hänger på en avsats, drar bakåt, siktar och släpper. Inte en gubbe som studsar av sig själv.
 - Korta, snabba rundor där man alltid kommer lite längre (ägarens beslut), inte en lång klättring.
-- Assistentens förslag, inte bestämt: varje runda börjar vid foten med den stora slangbellan, som tar en högre ju mer man har uppgraderat den. Sedan har man ett fåtal skott från avsats till avsats, och rundan är slut när de är slut (cirka 30 till 45 sekunder). En miss kostar ett skott och en bit höjd. Bästa höjden räknas. Man glider om man siktar för länge.
+- Rundan, ägaren tycker att det låter rimligt (siffrorna är gissningar, inget är provat): varje runda börjar vid foten med den stora slangbellan, som tar en högre ju mer man har uppgraderat den. Sedan har man ett fåtal skott från avsats till avsats, och rundan är slut när de är slut (cirka 30 till 45 sekunder). En miss kostar ett skott och en bit höjd. Bästa höjden räknas. Man glider om man siktar för länge.
 - Att lösa: det ska kännas annorlunda än att flyga. Akta så att det inte blir det bortvalda "lager med öppningar som man studsar mot".
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
