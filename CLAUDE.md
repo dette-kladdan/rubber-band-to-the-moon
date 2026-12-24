@@ -345,6 +345,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
 - **Månen: smällen är för mesig** (ägaren provade från 3 100 m, version 189). **Vänta med bygget: ägaren provar fler djup först och återkommer.**
+  - **Mycket högre upp** (ägaren: 104 km ner gav bara 15 km upp, men kärnan ska räcka till Mars). Förslag: från 250 m djup `max(gamla blastU, units(300*(m/250)**e))` med `e = ln(5,42e10/300)/ln(1737400/250)` (cirka 2,15), så att kurvan i riktiga meter slutar precis på Mars. 1 km ner ger 5,9 km upp, 3,1 km ger 67 km, 10 km ger 832 km, 104 km ger 128 000 km, 800 km ger 10 miljoner km. Tak strax under Mars före kärnan (`atEdge`, `NEAR`). Fallet tar högst 5 s. Påverkar inte pengar eller Rebirth, bara bedriften y17 (1 000 km upp), som blir för lätt: föreslå 1 miljon km. Uppdragen `top` följer med av sig själva.
   - Nedslaget ska påverka miljön: en **stor krater** där man landar, större ju hårdare nedslag (som `bowl()` på jorden), inte bara partiklar.
   - Mer kraft tidigare: vid 3 100 m är `run.hit` 0,57 och `slam` vid ytan bara 0,38 (10 m: 0,16 och 0,12, 50 km: 0,73 och 0,54). Högre kurva, mer skak och ett tyngre ljud (`crash`, `sus`, inte bara `beep`).
 
