@@ -160,6 +160,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
   - Månen: rider på en kossa som kastar av honom, mejslar en ostaty av sig själv och äter upp näsan, spelar golf och får tillbaka bollen i skallen, lagar parabolen med hammare så att det gnistrar.
   - Jorden: gräsklipparen drar iväg med honom, korven på grillen tar eld och han springer runt och viftar, slåss med en trädgårdsslang.
   - Överallt: skruvar på farkosten, får en del över och gömmer den bakom ryggen, skjuter iväg sig själv med slangbellan av misstag och dalar ner i en liten fallskärm.
+- **Fler repliker för tomten** (ägarens önskemål): fler saker han kastar ur sig ibland, i `REPLIK` och `tomtPrat()`, på engelska. Gärna även till de nya hyssen och till entrén efter landningen.
 
 ## Idélistan: kanske senare
 
