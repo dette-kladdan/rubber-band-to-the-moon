@@ -21,7 +21,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
-- `tools/mars-kedja.js`: tre bottar kör Mars tre spel i tur och ordning, köper och skriver ut hur det går (en mapp som andra argument ger bilder).
+- `tools/mars-kedja.js`: tre bottar kör Mars tre spel i tur och ordning, köper, gör Rebirth och skriver ut hur det går (760 rundor för hela resan, en mapp som andra argument ger bilder).
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -125,7 +125,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
-- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är tre spel i en kedja: vulkanen, ufona och asteroidbältet (version 199). Fler världar är inte byggda.
+- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är tre spel i en kedja: vulkanen, ufona och asteroidbältet (version 199), med egen Rebirth och rubiner (version 200). Fler världar är inte byggda.
 - **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
 - En ny värld får en rad i `WORLDS` (Mars är undantaget, den är fristående), egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
@@ -133,7 +133,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 **Lösa trådar, väntar på ägaren**
 - Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Behövs: ungefär vilket djup, vilken Rebirth och vilka nivåer. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
-- Mars (version 199) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
+- Mars (version 199 och 200) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
@@ -206,11 +206,7 @@ Att bestämma innan bygget:
 
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
-**Mars, nästa steg** (första versionen är byggd i version 199, se `docs/manen.md`)
-- **Rebirth på Mars ska fungera likadant som på jorden och månen** (ägarens beslut): en egen valuta som man bara får genom Rebirth på Mars och som bara gäller där, och den låser upp nya uppgraderingar och saker. Hur långt man har kommit i asteroidbältet styr när det är dags (ägarens tanke).
-  - Följer av att det är likadant: magma, skrot, järn och vanliga köp nollas, det permanenta köps för valutan, man får tillbaka den vid nästa Rebirth och kan lägga om den, varje sträcka betalar en enda gång, och nya saker blir klara på en viss sträcka och öppnas vid nästa Rebirth (??? innan dess).
-  - Assistentens förslag, inte bestämt: valutan heter Rubies. Första köpen är krok (hugger tag i avsatsen när man precis missar), ostlaser mot ufona och studs från sten till sten i bältet.
-- **Från ungefär 1 till 8 timmar.** Den vanliga boten nådde Jupiter på 51 minuter i version 199, utan Rebirth. Assistentens förslag, inte bestämt: gör det inte med bara högre priser, för då blir det 500 likadana rundor. Låt Rebirth bära längden: ungefär 8 till 10 liv, det första på 30 till 45 minuter, med permanenta köp som ändrar hur spelen spelas. Bältet blir längre och svårare med egna sträckor mellan Vesta, Ceres och Hygiea, och varje sträcka har något nytt. Nytt även i vulkanen och bland ufona längs vägen.
+**Mars, nästa steg** (spelen är byggda i version 199 och Rebirth i version 200, se `docs/manen.md`)
 - Milstolpar, bedrifter och quests för Mars.
 - **Jupiter** med eget minispel vid framkomsten.
 
