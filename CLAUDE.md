@@ -344,7 +344,9 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Månen: smällen är för mesig** (ägaren provade från 3 100 m, version 189). **Vänta med bygget: ägaren provar fler djup först och återkommer.**
+  - Nedslaget ska påverka miljön: en **stor krater** där man landar, större ju hårdare nedslag (som `bowl()` på jorden), inte bara partiklar.
+  - Mer kraft tidigare: vid 3 100 m är `run.hit` 0,57 och `slam` vid ytan bara 0,38 (10 m: 0,16 och 0,12, 50 km: 0,73 och 0,54). Högre kurva, mer skak och ett tyngre ljud (`crash`, `sus`, inte bara `beep`).
 
 ## Idélistan: kanske senare
 
