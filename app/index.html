@@ -1229,7 +1229,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=216,BUILT='24 Dec 2026, 20:03';
+const VERSION=217,BUILT='24 Dec 2026, 20:26';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2915,8 +2915,23 @@ function hpBar(i){if(time-i.at>.7||i.hp>=i.hp0)return;at(i.x,i.y,()=>{const w=26
 // Bara pappersbollen med hjälm, när maskinen har sprängts
 function ballArt(){E(0,0,14,14,'#8fe8ff55');Q('#fff',[-9,-4],[-3,-9],[6,-8],[10,-1],[6,8],[-4,9],[-10,3]);Q('#d9dce6',[10,-1],[6,8],[-4,9],[2,2]);for(const d of [-1,1])E(d*3.4,-1,1.5,2,'#23233f');c.strokeStyle='#d9f8ff';c.lineWidth=2;c.beginPath();c.arc(0,0,14,0,7);c.stroke();E(-5,-7,3.4,2,'#ffffffcc')}
 // Verktygen, från sked till rymdborr. Pappersbollen sköter grävandet, med hjälm och allt. t = tid medan man gräver (0 = stilla), spetsen är neråt
-const TOOLART=[
- t=>{c.translate(0,t?-4+4*Math.cos(t*3):0);c.rotate(Math.sin(t*3)*.42);L('#8794a8',4.5,[0,4],[0,24]);E(0,31,7.5,10.5,'#8794a8');E(0,30,6,8.6,'#c3ccd8');E(-1.6,28,2,4,'#f2f5f9')},
+// Skeden (ägarens önskemål, version 217: den såg ut som en pendel) växer per nivå: tesked, matsked, soppslev. Den hugger ner, bänder loss en bit och slänger den över axeln.
+// SKEDV = ett helt tag i t, skedLäge(t) = [hur långt ner skeden är stucken, vinkel, var i taget 0 till 1]
+const SKEDV=2.7,SKEDN=['Teaspoon','Tablespoon','Soup ladle'],skedLäge=t=>{if(!t)return [0,-.28,-1];const q=t%SKEDV/SKEDV,m=(a,b)=>smooth((q-a)/(b-a));return [-13+17*m(.1,.22)-11*m(.55,.72)-6*m(.78,.98),-.28+.12*m(.1,.22)+.75*m(.28,.55)+1.75*m(.58,.7)-2.62*m(.78,.98),q]};
+function ostbit(x,y,r,a){c.save();c.translate(x,y);c.rotate(a);Q('#d99a1c',[-r,-r*.6],[r*.7,-r],[r,r*.6],[-r*.5,r]);Q('#ffd23f',[-r*.8,-r*.45],[r*.6,-r*.8],[r*.7,r*.3],[-r*.45,r*.65]);E(r*.1,-r*.1,r*.24,r*.24,'#d99a1c');c.restore()}
+function skedArt(t){const n=clamp(S.lv.bit,0,2),[s,a,q]=skedLäge(t),w=[7.5,10,13.5][n],h=[10,13,13.5][n],y=36-h,g=[2.6,3.4,4.2][n],end=-30;
+ c.save();c.translate(0,5);c.rotate(a);c.translate(0,s);
+ // Skaftet, med en liten blomma på teskeden, snirklar på matskeden och en krok på sleven
+ L('#4a5468',g+3,[0,end],[0,y-h+3]);
+ if(n==2){c.strokeStyle='#4a5468';c.lineWidth=7;c.lineCap='round';c.beginPath();c.arc(5,end,5,Math.PI,.4);c.stroke();c.strokeStyle='#e8473d';c.lineWidth=4;c.stroke();L('#e8473d',g,[0,end],[0,y-h+3]);L('#ff8a7a',1.3,[-1,end+2],[-1,4])}
+ else{L('#c3ccd8',g,[0,end],[0,y-h+3]);L('#fff',1.1,[-.8,end+2],[-.8,y-h]);if(n){E(0,end,6,8,'#4a5468');E(0,end,4.4,6.4,'#ffc933');E(0,end,2,3.4,'#c08d21')}else{for(let i=0;i<5;i++)E(Math.sin(i*1.257)*3.6,end-Math.cos(i*1.257)*3.6,3,3,'#4a5468');for(let i=0;i<5;i++)E(Math.sin(i*1.257)*3.4,end-Math.cos(i*1.257)*3.4,2,2,'#ff9fd6');E(0,end,1.9,1.9,'#ffc933')}}
+ // Skedbladet: blank kant, mörkare grop och blänk
+ E(0,y,w+1.8,h+1.8,'#4a5468');E(0,y,w,h,n==2?'#e3e8ef':'#dfe5ee');E(0,y+.8,w*.76,h*.78,'#8f9cb2');E(.6,y+2.2,w*.62,h*.6,'#aab6c8');
+ if(q>.3&&q<.68)ostbit(0,y-1,w*.78,.2);
+ c.globalAlpha=.95;E(-w*.55,y-h*.35,w*.14,h*.26,'#fff');E(w*.5,y+h*.5,w*.1,h*.1,'#fff');c.globalAlpha=1;c.restore();
+ // Biten flyger över axeln
+ if(q>=.68){const u=(q-.68)/.32;c.globalAlpha=1-u*u*u;ostbit(-24-30*u,-8-46*u+44*u*u,w*.78,u*7);for(const d of [0,1,2])E(-20-(20+d*7)*u,-4-(44-d*12)*u+40*u*u,1.8,1.8,'#ffd23f');c.globalAlpha=1}}
+const TOOLART=[skedArt,
  t=>{c.translate(0,Math.sin(t*3.4)*4);L('#7a4a2b',5.5,[0,2],[0,20]);L('#a86f42',3,[0,2],[0,20]);Q('#8794a8',[-9,17],[9,17],[9,30],[0,40],[-9,30]);Q('#c3ccd8',[-7,19],[2,19],[2,35],[-7,29])},
  t=>{c.rotate(-.35+Math.max(-.2,Math.sin(t*3.6))*.75);L('#7a4a2b',5.5,[0,0],[0,30]);L('#a86f42',3,[0,0],[0,30]);Q('#6f7d94',[-19,37],[-8,26],[8,26],[19,37],[8,32],[-8,32]);Q('#c3ccd8',[-19,37],[-8,26],[0,26],[0,30],[-8,31])},
  t=>{const y=t?Math.abs(Math.sin(t*14))*5:0;L('#c3ccd8',5,[0,16],[0,31+y]);Q('#8794a8',[-4,29+y],[4,29+y],[0,41+y]);L('#23233f',4.5,[-15,-1],[15,-1]);B('#d18a10',-8,-3,16,22,4);B('#ffc933',-8,-3,11,22,4);B('#23233f',-8,6,16,4)},
@@ -2934,13 +2949,13 @@ const TOOLART=[
   for(let i=0;i<4;i++){c.strokeStyle=['#ff7b2e','#ffc933','#ff5fd0','#fff1b8'][i];c.lineWidth=4.4-i*.7;c.beginPath();c.arc(0,0,21-i*2.4,v+i*1.6,v+i*1.6+2.6);c.stroke()}E(0,0,13,13,'#fff1b8');E(0,0,11.5,11.5,'#05030a');c.rotate(-.22);c.strokeStyle='#ffc933';c.lineWidth=3;c.beginPath();c.ellipse(0,0,25,6,0,-.25,Math.PI+.25);c.stroke();c.strokeStyle='#fffdf6';c.lineWidth=1.2;c.stroke();c.restore()}];
 function drillBody(a,b){B(a,-15,-20,30,31,9);B(b,-15,4,30,7,[0,0,6,6]);B('#fffdf6',-15,-1,30,4)}
 function drillTip(t,a,b,bara){if(!bara){for(const d of [-1,1]){B('#23233f',d>0?13:-20,-13,7,21,3);for(let i=0;i<3;i++)B('#8794a8',d>0?14:-19,-11+i*7,5,3,1)}drillBody('#c9352c','#8d1f19')}Q(a,[-16,9],[16,9],[0,40]);c.save();c.beginPath();c.moveTo(-16,9);c.lineTo(16,9);c.lineTo(0,40);c.clip();for(let i=-1;i<4;i++){const y=9+((i+t%1)*10);L(b,4,[-16,y],[16,y+7])}c.restore()}
-function drillArt(t=0){if(calm&&t)t=1;const k=toolAt(S.lv.bit),bar=k<4;c.save();TOOLART[k](t);c.restore();if(WO&&pk('kross')){for(const d of [-1,1]){Q('#c9352c',[d*13,2],[d*24,7],[d*22,20],[d*9,36],[d*13,20]);Q('#ffc933',[d*15,6],[d*21,9],[d*19,19],[d*12,29],[d*16,18])}if(t){c.globalAlpha=.3;E(0,38,15,13,'#ff7b2e');c.globalAlpha=1}}const y=bar?-8:-9;
- if(bar){E(0,y,14,14,'#8fe8ff55');Q('#fff',[-9,y-4],[-3,y-9],[6,y-8],[10,y-1],[6,y+8],[-4,y+9],[-10,y+3]);Q('#d9dce6',[10,y-1],[6,y+8],[-4,y+9],[2,y+2]);for(const d of [-1,1]){E(d*3.4,y-1,1.5,2,'#23233f');L('#fff',3.4,[d*9,y+6],[d*4,5])}c.strokeStyle='#d9f8ff';c.lineWidth=2;c.beginPath();c.arc(0,y,14,0,7);c.stroke();E(-5,y-7,3.4,2,'#ffffffcc')}
+function drillArt(t=0){if(calm&&t)t=1;const k=toolAt(S.lv.bit),bar=k<4,tag=!k&&t?skedLäge(t):0;c.save();if(tag){c.translate(calm?0:Math.sin(t*31)*.7*(tag[2]>.28&&tag[2]<.56),tag[0]*.28);c.rotate(-.12*Math.sin(tag[2]*6.28))}c.save();TOOLART[k](t);c.restore();if(WO&&pk('kross')){for(const d of [-1,1]){Q('#c9352c',[d*13,2],[d*24,7],[d*22,20],[d*9,36],[d*13,20]);Q('#ffc933',[d*15,6],[d*21,9],[d*19,19],[d*12,29],[d*16,18])}if(t){c.globalAlpha=.3;E(0,38,15,13,'#ff7b2e');c.globalAlpha=1}}const y=bar?-8:-9;
+ if(bar){E(0,y,14,14,'#8fe8ff55');Q('#fff',[-9,y-4],[-3,y-9],[6,y-8],[10,y-1],[6,y+8],[-4,y+9],[-10,y+3]);Q('#d9dce6',[10,y-1],[6,y+8],[-4,y+9],[2,y+2]);for(const d of [-1,1]){E(d*3.4,y-1,1.5,2,'#23233f');L('#fff',3.4,[d*9,y+6],[d*4,5]);if(!k)E(d*3.2,5+d*1.6,2.9,2.7,'#fff')}c.strokeStyle='#d9f8ff';c.lineWidth=2;c.beginPath();c.arc(0,y,14,0,7);c.stroke();E(-5,y-7,3.4,2,'#ffffffcc')}
  else{E(0,y,9,9,'#23233f');E(0,y,7,7,'#8fe8ff');E(0,y+1.4,5.2,5,'#fffdf6');for(const d of [-1,1])E(d*2,y+.6,1,1.3,'#23233f')}
- if(S.lv.lamp){B('#4a4658',-4,y-17,8,4,1);E(0,y-13,4,3,'#fff1b8')}}
+ if(S.lv.lamp){B('#4a4658',-4,y-17,8,4,1);E(0,y-13,4,3,'#fff1b8')}c.restore()}
 // Varje verktyg har sitt eget ljud. Ger tiden till nästa
-function toolSound(){const k=toolAt(S.lv.bit),f=rnd(.94,1.06);if(k==0){beep(2100*f,1900*f,.09,'sine',.07);return .33}if(k==1){beep(260*f,110,.12,'sawtooth',.05);return .31}if(k==2){beep(1500*f,800,.05,'square',.035);beep(180,70,.07,'triangle',.12);return .29}if(k==3){beep(105*f,62,.05,'square',.07);return .085}if(k==5){beep(1250*f,420,.13,'sawtooth',.03);return .15}if(k==6){beep(620*f,240,.16,'sawtooth',.03);beep(130*f,90,.14,'triangle',.08);return .15}if(k==7){beep(rnd(1800,3200),300,.06,'square',.03);beep(90*f,55,.07,'sawtooth',.05);return rnd(.07,.16)}if(k==8){beep(340*f,900*f,.16,'sine',.05);return .17}if(k==9){beep(1400*f,180,.18,'sine',.05);beep(70*f,140,.16,'triangle',.1);return .19}if(k==10){beep(150*f,34,.3,'sine',.17);beep(900*f,60,.26,'sawtooth',.022);return .24}return .5}
-const toolName=()=>TOOLS[toolAt(S.lv.bit)][1];let picKeyT='',picUrlT='';
+function toolSound(){const k=toolAt(S.lv.bit),f=rnd(.94,1.06);if(k==0){const tug=run.mine?.tug,v=tug?7:4,q=time*v%SKEDV/SKEDV,klink=q<.4,nästa=(klink?.6:1.2)-q;if(klink){beep(2300*f,2150*f,.12,'sine',.07);beep(3450*f,3300*f,.07,'sine',.03);beep(300*f,140,.05,'triangle',.08)}else{beep(210*f,620*f,.09,'sine',.13);beep(900*f,500,.04,'triangle',.03)}return Math.max(.08,nästa*SKEDV/v/(tug?.7:1))}if(k==1){beep(260*f,110,.12,'sawtooth',.05);return .31}if(k==2){beep(1500*f,800,.05,'square',.035);beep(180,70,.07,'triangle',.12);return .29}if(k==3){beep(105*f,62,.05,'square',.07);return .085}if(k==5){beep(1250*f,420,.13,'sawtooth',.03);return .15}if(k==6){beep(620*f,240,.16,'sawtooth',.03);beep(130*f,90,.14,'triangle',.08);return .15}if(k==7){beep(rnd(1800,3200),300,.06,'square',.03);beep(90*f,55,.07,'sawtooth',.05);return rnd(.07,.16)}if(k==8){beep(340*f,900*f,.16,'sine',.05);return .17}if(k==9){beep(1400*f,180,.18,'sine',.05);beep(70*f,140,.16,'triangle',.1);return .19}if(k==10){beep(150*f,34,.3,'sine',.17);beep(900*f,60,.26,'sawtooth',.022);return .24}return .5}
+const toolName=()=>SKEDN[S.lv.bit]||TOOLS[toolAt(S.lv.bit)][1];let picKeyT='',picUrlT='';
 function toolPic(){const key=[S.lv.bit,S.lv.lamp].join();if(key==picKeyT)return picUrlT;const o=document.createElement('canvas'),was=c;o.width=o.height=176;c=o.getContext('2d',{willReadFrequently:true});c.save();c.translate(88,66);c.scale(2,2);drillArt();c.restore();c=was;picKeyT=key;return picUrlT=o.toDataURL()}
 // Ställningen på gården: en slangbella åt andra hållet. Verktyget hänger i bandet mellan stolparna och dras uppåt
 function rigBand(front,x,y){const t=2.4+S.lv.spring*.1,k=`hsl(${4+S.lv.spring*11.4},82%,${front?58:42}%)`;L(k,t,[(front?-22:22),-RIGH*PX],[x,y])}
