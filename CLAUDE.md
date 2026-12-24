@@ -343,7 +343,12 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Månen: uppskjutningen ska likna jordens flygning** (ägarens önskemål): fort upp genom berget som nu (`mineUp`), men sedan längre tid uppe vid vändningen, och därefter accelererar man ner som på jorden, med samma känsla av att farten byggs upp (`blast`, `run.bg`, `P.heat`, `blaze`). Ersätter det gamla beslutet att fallet tar högst två sekunder. När man landar blir det en liten smäll (`mineLand`), större ju högre man föll. Bara utseende: höjden, djupet och pengarna ändras inte. Förslag på falltid: cirka 1,5 s från låg höjd, 3 s från några hundra u, högst 5 s från de högsta (jordens egen fart rakt av gav upp till 10 s). Man landar fortfarande i sitt eget hål, och det går att trycka bort. Jorden rörs inte.
+- **Månen: uppskjutningen ska vara som på jorden** (ägarens beskrivning, ersätter det gamla beslutet att fallet tar högst två sekunder):
+  1. En **riktig smäll** nere i berget som skjuter upp en i himlen, olika långt beroende på hur djupt man kom. Från kärnan är smällen så stor att den skjutsar en till Mars.
+  2. Uppe i luften ska **inbromsningen vara långsammare**, så att han stannar kvar ett tag där uppe.
+  3. Sedan **accelererar han neråt, fortare och fortare**. Ju högre upp, desto hårdare nedslag (vindstrimmor och eld som på jorden, `P.heat`, `blaze`).
+  4. **Smällen vid landningen beror på hur hårt nedslaget är** (`mineLand`), från en liten puff till en rejäl explosion.
+  Höjden, djupet och pengarna ändras inte, man landar i sitt eget hål, det går att trycka bort, och jorden rörs inte. Falltid cirka 1,5 s från låg höjd till högst cirka 5 s (jordens egen fart rakt av gav upp till 10 s). Inga ostgejsrar.
 
 ## Idélistan: kanske senare
 
