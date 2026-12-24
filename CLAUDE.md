@@ -131,7 +131,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
 
 **Lösa trådar, väntar på ägaren**
-- Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Behövs: ungefär vilket djup, vilken Rebirth och vilka nivåer. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
+- Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Taket för fallfarten (version 204) var ett första steg, och ägaren tycker fortfarande att månen är lite för lätt (ungefär 17 km ner, 4 Rebirth på månen). Behövs: ungefär vilket djup, vilken Rebirth och vilka nivåer. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - Mars (version 199 och 200) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
 - Ska smällen på månen låta tyngre? Avvaktar.

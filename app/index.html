@@ -1162,7 +1162,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=203,BUILT='24 Dec 2026, 16:15';
+const VERSION=204,BUILT='24 Dec 2026, 16:35';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2623,6 +2623,9 @@ function koArt(M){const k=M.ko;if(!k)return;const t=k.t,fall=clamp(t/.3,0,1),y=k
  if(t>KOT-.03&&t<KOT+.22){const q=(t-KOT+.03)/.25;at(k.x,k.y+.5,()=>{c.globalAlpha=1-q;const n=9,R1=26+58*q,p=[];for(let i=0;i<n*2;i++){const v=i/n*Math.PI,s=i%2?.45:1;p.push([Math.cos(v)*R1*s,Math.sin(v)*R1*s])}Q('#ffc933',...p);Q('#fff',...p.map(([x,y])=>[x*.6,y*.6]));c.globalAlpha=1})}}
 // Fartstrecken medan man far iväg
 function rushArt(M){if(!M.rush||calm)return;const n=Math.min(12,4+P.v/9|0);c.save();c.lineCap='round';for(let i=0;i<n;i++){const v=hash(i+Math.floor(time*18)*7),x=(hash(i*3+Math.floor(time*18))-.5)*3.4,l=1.5+v*Math.min(7,P.v*.09);at(P.x+x,P.y+1+v*6,()=>{c.globalAlpha=.25+.4*v;L(i%3?'#fff':'#ffc933',2.4,[0,0],[0,-l*PX])},-P.a);}c.restore();c.globalAlpha=1}
+// Fallet i grottor och dynamithål har ett tak som växer med osten man har lagt på uppgraderingar i det här livet, så att flera hål i rad inte ger hur mycket fart som helst (ägarens idé).
+// Bara farten som hålet ger begränsas. Kommer man redan fortare, från slangbellan eller kon, behåller man det
+const mineSpent=()=>MUPS.reduce((n,u)=>{for(let l=0;l<(S.lv[u.id]||0);l++)n+=u.cost(l);return n},0),fallMax=()=>Math.min(34,9+.95*Math.log2(1+mineSpent()/25));
 function mineDig(M,dt,K){if(M.ko&&koStep(M,dt))return;if(M.rush&&(P.v<1.5||mineDepth()>M.rmål+.5)){ // sträckan tar slut även om grottor ger ny fart, annars plöjde man hela vägen till kärnan
   say('Cow kick: +'+metresTxt(digM(mineDepth())-digM(M.rush)),P.x,P.y+4,'#ffc933');M.rush=0}
 while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
@@ -2634,7 +2637,7 @@ while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
  // P.a = riktningen: 0 rakt ner. Styrningen avgör hur mycket och hur fort man svänger
  const AMAX=tiltMax(S.lv.steer);if(hold){const tx=inp.down?camX+inp.x-P.x:((K.right?1:0)-(K.left?1:0))*6,ty=inp.down?P.y-(cam+inp.y):4,mål=clamp(Math.atan2(tx,Math.max(ty,Math.abs(tx)*.16+.2)),-AMAX,AMAX);P.a+=(mål-P.a)*(1-Math.exp(-dt*(1.6+.35*S.lv.steer)))}else P.a*=Math.exp(-dt*.7);
  let tug=M.tug&&!M.tug.dead?M.tug:null;
- if(cave)P.v=Math.min(Math.max(P.v,34),P.v+18*dt);else if(P.y>0)P.v+=M.g0*dt;else if(!tug)P.v=P.v>cr?Math.max(cr,P.v-((P.v-cr)*(on?.8*tr**.35:1.7)*(1-.06*pk('grav'))+1.5)*dt):P.v+(cr-P.v)*(1-Math.exp(-dt*4));
+ if(cave)P.v=Math.min(Math.max(P.v,M.fall??=fallMax()),P.v+18*dt);else if(P.y>0)P.v+=M.g0*dt;else if(!tug)P.v=P.v>cr?Math.max(cr,P.v-((P.v-cr)*(on?.8*tr**.35:1.7)*(1-.06*pk('grav'))+1.5)*dt):P.v+(cr-P.v)*(1-Math.exp(-dt*4));
  if(tug)P.x+=Math.sin(P.a)*(.5+.55*S.lv.steer)*dt;else{P.x+=Math.sin(P.a)*P.v*dt;P.y-=Math.cos(P.a)*P.v*dt}if(M.f=='dig'&&!M.top&&P.y>0)P.x=RIG+M.x0*P.y/M.y1;if(!M.slapp&&P.y<=RIGR){M.slapp=1;snap=1}P.x=clamp(P.x,-R+1,R-1);P.y=Math.max(-(MINEND-3),P.y);
  M.tug=null;for(const i of items){if(i.k=='bit'){if(i.t>0){const dx=P.x-i.x,dy=P.y-i.y,l=Math.hypot(dx,dy),s=Math.min(1,dt*(P.v+16+i.t*40)/Math.max(.3,l));i.x+=dx*s;i.y+=dy*s;if(l<.9){i.dead=1;if(Math.random()<.5)beep(800+Math.random()*500,1300,.05,'sine',.05)}}continue}
   if(i.k!='berg'||i.dead)continue;const dx=i.x-P.x,dy=i.y-P.y,l=Math.hypot(dx,dy)||.01,nå=i.r+.72;if(l>nå)continue;if(M.rush){mineBreak(i);continue}const fram=(dx*Math.sin(P.a)-dy*Math.cos(P.a))/l;
