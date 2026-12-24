@@ -230,13 +230,14 @@ const OFF=PERKS.filter(u=>u.at>metres(GOAL)),onlyPerks=PERKS.filter(u=>!OFF.incl
    På månen gräver man upp ost (S.money) och köper det som tar en djupare. Djupet är allt: smällen på slutet kastar upp en olika högt, och från månens kärna ända till Mars.
    dep = djupet (i meter) som gör saken klar. Den öppnas vid nästa Rebirth, precis som på jorden (S.openD = djupast vid senaste Rebirth). S.lv och S.pk har alltid plats för båda världarnas saker (ALLU, ALLP).
    Man börjar gräva med en sked och kan knappt svänga. TOOLS = [från nivå, namn] */
-const TOOLS=[[0,'Spoon'],[3,'Shovel'],[7,'Pickaxe'],[11,'Jackhammer'],[15,'Drill'],[20,'Laser drill'],[26,'Space drill']],toolAt=l=>{let i=TOOLS.length-1;while(l<TOOLS[i][0])i--;return i},
+// Nytt verktyg var tredje nivå hela vägen (ägarens beslut, version 210). Det sista är ett svart hål som suger in blocken, se hålSug
+const TOOLS=['Spoon','Shovel','Pickaxe','Jackhammer','Drill','Laser drill','Plasma drill','Lightning drill','Space drill','Antimatter drill','Black hole drill'].map((n,i)=>[3*i,n]),toolAt=l=>{let i=TOOLS.length-1;while(l<TOOLS[i][0])i--;return i},
  tiltMax=l=>.1+1.32*(l/12)**.85,shotV=l=>6+3.1*l,kickP=l=>.17+.085*l;
 // dep = djupet (m) som låser upp. De ligger på det minsta djup som varje Rebirth kan kräva (moonNeed från 250 m), så att ingen Rebirth blir tom på nytt (ägarens önskemål)
 // mdyr: från nivå 15 blir varje nivå 15 % dyrare utöver det vanliga, annars hade man råd med en av varje varje runda (ägarens önskemål)
 const mcost=(a,g)=>l=>a*g**l,mdyr=(a,g)=>l=>a*g**l*1.15**Math.max(0,l-14),MUPS=[
  {id:'spring',dig:1,name:'Slingshot',txt:l=>'Perfect start: '+upTo(l,30,l=>Math.round(shotV(l)*3.6)+' km/h'),max:30,cost:mdyr(10,1.58)},
- {id:'bit',dig:1,name:'Digging tool',txt:l=>'Chews faster through rocks and cheese'+(TOOLS[toolAt(l)+1]?.[0]==l+1?'. Next level is a new tool!':''),max:30,cost:mdyr(15,1.57)},
+ {id:'bit',dig:1,name:'Digging tool',txt:l=>(toolAt(l)==10?'Swallows everything around it':'Chews faster through rocks and cheese')+(TOOLS[toolAt(l)+1]?.[0]==l+1?'. Next level is a new tool!':''),max:30,cost:mdyr(15,1.57)},
  {id:'cell',dig:1,name:'Battery',txt:l=>'Dig for longer: '+upTo(l,30,l=>mineTime(l).toFixed(1)+' s'),max:30,cost:mdyr(12,1.55)},
  {id:'steer',dig:1,name:'Steering',txt:l=>l?'Turn more, and faster':'You can hardly turn at all. This helps',max:12,cost:mcost(30,1.95)},
  {id:'lamp',dig:1,dep:250,name:'Headlamp',txt:'See more in the dark',max:10,cost:mcost(500,1.8)},
@@ -1174,7 +1175,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=209,BUILT='24 Dec 2026, 17:31';
+const VERSION=210,BUILT='24 Dec 2026, 18:27';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2618,7 +2619,7 @@ const hål=(M,i)=>M.holes.push({x:i.x,y:i.y,r:i.r*1.25,v:(i.q-.5)*1.4,p:bergP(i)
 const tagg=(n=17)=>{const a=rnd(0,6.3),b=rnd(0,6.3),d=rnd(.09,.2),e=rnd(.05,.13);return Array.from({length:n},(_,i)=>{const v=(i+rnd(-.32,.32))/n*Math.PI*2;return [v,1+d*Math.sin(v+a)+e*Math.sin(2*v+b)+(i%2?1:-1)*rnd(.01,.11)]})};
 const botten=h=>{const p=h.p.map(([v,k])=>[Math.cos(v)*h.r*k,Math.sin(v)*h.ry*k]);let y=0;p.forEach(([x,q],i)=>{const [a,b]=p[(i+1)%p.length];if(x<=0!=a<=0)y=Math.min(y,q-(b-q)*x/(a-x))});return h.y+y};
 // Blocket går sönder: det sprutar, och osten flyger till en
-function mineBreak(i,mild){const M=run.mine,g=BERG[i.b],ost=OST.includes(i.b),v=g[2]*i.r*i.r*mineVal(-i.y)*oreK()*(ost?1+.1*S.lv.grate:1);{const k=mild?'mole':ost?'ost':'sten';M.tj[k]+=v;M.tj.n[k]++}i.dead=1;hål(M,i);M.n++;M.kinds[i.b]=(M.kinds[i.b]||0)+1;inc('o_rock');inc('o_'+i.b);if(ost){inc('o_cheese');if(M.batt>0)M.batt=Math.min(M.max,M.batt+.06*pk('chee'));M.kinds.ost=(M.kinds.ost||0)+1}run.coins+=v;
+function mineBreak(i,mild){const M=run.mine,g=BERG[i.b],ost=OST.includes(i.b),v=g[2]*i.r*i.r*mineVal(-i.y)*oreK()*(ost?1+.1*S.lv.grate:1);{const k=mild?'mole':ost?'ost':'sten';M.tj[k]+=v;M.tj.n[k]++}i.dead=1;i.sug||hål(M,i);M.n++;M.kinds[i.b]=(M.kinds[i.b]||0)+1;inc('o_rock');inc('o_'+i.b);if(ost){inc('o_cheese');if(M.batt>0)M.batt=Math.min(M.max,M.batt+.06*pk('chee'));M.kinds.ost=(M.kinds.ost||0)+1}run.coins+=v;
  flis(i,Math.round(12+i.r*16),7+i.r*5);puff(i.x,i.y,Math.round(6+i.r*5),g[4],6+i.r*2);if(!calm&&!mild)shake=Math.max(shake,.25+i.r*.38);smack('rock',clamp(i.r/2.4,.2,1)*(mild?.5:1));if(!mild)buzz(20+i.r*22|0);
  say((ost&&!S.seen['o_'+i.b]?ONAME[i.b]+'! ':'')+'+'+num(Math.max(1,v)),...(mild?[clamp(i.x,camX-W/PX/2+2.5,camX+W/PX/2-2.5),Math.min(i.y+1,cam+H/PX-9)]:[i.x,i.y+1]),ost?'#ffc933':'#fff');if(ost)S.seen['o_'+i.b]=1;
  if(i.b!='stone')for(let j=0;j<3+i.r*3;j++)items.push({k:'bit',b:i.b,x:i.x+rnd(-1,1)*i.r,y:i.y+rnd(-1,1)*i.r,r:.3,q:Math.random(),t:-rnd(.05,.3)})}
@@ -2701,6 +2702,13 @@ function rushArt(M){if(!M.rush||calm)return;const n=Math.min(12,4+P.v/9|0);c.sav
 const mineSpent=()=>MUPS.reduce((n,u)=>{for(let l=0;l<(S.lv[u.id]||0);l++)n+=u.cost(l);return n},0),fallMax=()=>Math.min(34,9+.95*Math.log2(1+mineSpent()/25));
 // Vindtunneln (ägarens idé): ju närmare taket fallfarten är, desto fler och tydligare streck susar uppåt runt en. M.vind = 0 till 1, styr även vinandet (wind)
 function vindArt(M){const k=M.f=='dig'?M.vind||0:0;if(calm||k<.04)return;c.save();c.lineCap='round';for(let i=0;i<24*k;i++){const v=hash(i+3),q=(time*(1.5+v)+hash(i+41))%1,s=i%2?1:-1,x=s*(1+hash(i+77+Math.floor(time*(1.5+v)+hash(i+41))*13)*2.6);at(P.x+x,P.y-7+q*17,()=>{c.globalAlpha=k*(.25+.45*v)*Math.sin(q*Math.PI);L('#fff',1.4+1.2*v,[0,0],[0,-(1.2+2.6*k*(.5+v))*PX])})}c.restore();c.globalAlpha=1}
+/* Black hole drill, det sista verktyget (ägarens önskemål: något riktigt brutalt). Så länge batteriet räcker sugs blocken inom SUG u in i hålet, högst fyra åt gången.
+   Tiden beror på hur sega de är, så djupet spelar fortfarande roll. i.sug = 0 till 1, blocket krymper på vägen och betalar som vanligt */
+const SUG=6;
+function hålSug(M,dt){let n=0;for(const i of [...items])if(i.sug&&!i.dead){n++;i.sug+=dt/i.sugT;const k=Math.min(1,i.sug)**2,v=k*4;i.y=lerp(i.sy,P.y-.3,k)+Math.cos(v)*k*(1-k)*4;i.x=lerp(i.sx,P.x,k)+Math.sin(v)*k*(1-k)*4;if(i.sug>=1)mineBreak(i)}
+ if(toolAt(S.lv.bit)<10||M.batt<=0||P.y>-1)return;const l=items.filter(i=>i.k=='berg'&&!i.dead&&!i.sug&&!i.mun&&Math.hypot(i.x-P.x,i.y-P.y)<SUG+i.r*.5).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y));
+ for(const i of l.slice(0,4-n)){i.sug=.001;i.sugT=clamp(i.hp/chew()*.6,.28,1.6);i.sx=i.x;i.sy=i.y;hål(M,i);beep(110,320,.2,'sine',.06)}if(n&&!calm)shake=Math.max(shake,.12)}
+const sugKlar=()=>{for(const i of [...items])if(i.sug&&!i.dead)mineBreak(i)};
 function mineDig(M,dt,K){if(M.ko&&koStep(M,dt))return;if(M.rush&&(P.v<1.5||mineDepth()>M.rmål+.5)){ // sträckan tar slut även om grottor ger ny fart, annars plöjde man hela vägen till kärnan
   say('Cow kick: +'+metresTxt(digM(mineDepth())-digM(M.rush)),P.x,P.y+4,'#ffc933');M.rush=0}
 while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
@@ -2709,7 +2717,7 @@ while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
  // Djupet betalar hela tiden, precis som höjden på jorden
  if(d>M.deep){const v=(d-M.deep)*.45*mineVal(d)*oreK();run.coins+=v;M.tj.djup+=v;M.deep=d}
  const cave=items.some(i=>i.k=='cave'&&((P.x-i.x)/i.r)**2+((P.y-i.y)/i.ry)**2<1),hold=inp.down||K.up||K.down,on=M.batt>0,tr=Math.max(1,hard(d)/minePow(S.lv.bit)),cr=on?mineSpeed(S.lv.bit)/tr**.55:0;
- const is=mSpec(M,dt);
+ const is=mSpec(M,dt);hålSug(M,dt);
  // P.a = riktningen: 0 rakt ner. Styrningen avgör hur mycket och hur fort man svänger
  const AMAX=tiltMax(S.lv.steer);if(hold){const tx=inp.down?camX+inp.x-P.x:((K.right?1:0)-(K.left?1:0))*6,ty=inp.down?P.y-(cam+inp.y):4,mål=clamp(Math.atan2(tx,Math.max(ty,Math.abs(tx)*.16+.2)),-AMAX,AMAX);P.a+=(mål-P.a)*(1-Math.exp(-dt*(1.6+.35*S.lv.steer)))}else P.a*=Math.exp(-dt*.7);
  if(is){const w=Math.atan(is.A*is.w*Math.cos((is.y-P.y)*is.w+is.s));P.a+=(w-P.a)*(1-Math.exp(-dt*7));P.x+=(kanaX(is,P.y)-P.x)*(1-Math.exp(-dt*4))}
@@ -2718,7 +2726,7 @@ while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
  {const k=cave&&!M.rush?smooth(clamp((P.v/M.fall-.5)/.48,0,1)):0;M.vind=lerp(M.vind||0,k,1-Math.exp(-dt*(k>(M.vind||0)?9:2.6)));if(k>.95&&!calm)shake=Math.max(shake,.2)}
  if(tug)P.x+=Math.sin(P.a)*(.5+.55*S.lv.steer)*dt;else{P.x+=Math.sin(P.a)*P.v*dt;P.y-=Math.cos(P.a)*P.v*dt}if(M.f=='dig'&&!M.top&&P.y>0)P.x=RIG+M.x0*P.y/M.y1;if(!M.slapp&&P.y<=RIGR){M.slapp=1;snap=1}P.x=clamp(P.x,-R+1,R-1);P.y=Math.max(-(MINEND-3),P.y);
  M.tug=null;for(const i of items){if(i.k=='bit'){if(i.t>0){const dx=P.x-i.x,dy=P.y-i.y,l=Math.hypot(dx,dy),s=Math.min(1,dt*(P.v+16+i.t*40)/Math.max(.3,l));i.x+=dx*s;i.y+=dy*s;if(l<.9){i.dead=1;if(Math.random()<.5)beep(800+Math.random()*500,1300,.05,'sine',.05)}}continue}
-  if(i.k!='berg'||i.dead)continue;const dx=i.x-P.x,dy=i.y-P.y,l=Math.hypot(dx,dy)||.01,nå=i.r+.72;if(l>nå)continue;if(M.rush||M.rid){mineBreak(i);continue}const fram=(dx*Math.sin(P.a)-dy*Math.cos(P.a))/l;
+  if(i.k!='berg'||i.dead||i.sug)continue;const dx=i.x-P.x,dy=i.y-P.y,l=Math.hypot(dx,dy)||.01,nå=i.r+.72;if(l>nå)continue;if(M.rush||M.rid){mineBreak(i);continue}const fram=(dx*Math.sin(P.a)-dy*Math.cos(P.a))/l;
   if(fram<.5){ // man skrapar förbi: kanten nöts, och man glider mjukt ut åt sidan eller neråt. Aldrig uppåt, och aldrig allt på en bild
    const e=(nå-l)*(1-Math.exp(-dt*7));P.x=clamp(P.x-dx/l*e,-R+1,R-1);if(dy>0)P.y-=dy/l*e;P.v*=Math.exp(-dt*1.5);if(on){i.hp-=chew()*.6*dt;i.at=time;if(i.hp<=0)mineBreak(i)}continue}
   if(P.v>3){const s=smash(P.v,cr),kvar=i.hp;i.hp-=s;i.at=time;if(i.hp<=0){P.v*=1-.4*Math.min(1,kvar/s)*.85**S.lv.hull;mineBreak(i);continue}
@@ -2738,7 +2746,7 @@ while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
  if(d>=MINEND-3.1&&!M.cow){M.cow=1;const v=mineVal(MINEND)*60;run.bonus+=v;M.tj.ko=v;say('Who put a cow here? +'+num(v),P.x,P.y+4,'#ffc933');cry('bird',0);M.batt=M.x=M.kick=0;M.core=1;inc('core');P.v=0}
  roar(P.burn&&toolAt(S.lv.bit)>3);if(P.burn&&(M.snd-=dt)<=0)M.snd=toolSound()*(tug?.7:1);
  if(M.batt<=0&&M.x){M.batt=M.max*.1*M.x;M.x=0;run.fuelAt=time;say('Backup battery!',P.x,P.y+3,'#8fe8ff');puff(P.x,P.y,16,'#8fe8ff',7);beep(320,960,.3,'triangle',.2)}
- if(M.batt<=0){M.batt=0;if(P.v<.9&&!cave||tug){if(M.kick)return koStart(M);molnad(M);M.f='blink';M.w=BLINK;M.snd=0;P.v=0;P.burn=false;P.thr=0;roar(false);ui()}}}
+ if(M.batt<=0){M.batt=0;if(P.v<.9&&!cave||tug){sugKlar();if(M.kick)return koStart(M);molnad(M);M.f='blink';M.w=BLINK;M.snd=0;P.v=0;P.burn=false;P.thr=0;roar(false);ui()}}}
 /* Smällen slungar pappersbollen rakt upp genom berget och ut i himlen, i en enda rörelse (ägarens beslut: ingen gång att följa, inget hopp vid ytan). Ju djupare smäll, desto högre, och från kärnan ända till Mars.
    Man är nästan direkt uppe (tg, runt 0,3 s), och de sista A enheterna saktar man in under ts sekunder (ägarens beskrivning). Allt är en enda formel från smällen till toppen.
    Farten dör ut mjukt mot toppen (både fart och broms är noll där), man hänger en liten stund, och fallet börjar lika mjukt: dragningen växer från noll (run.bg * tiden).
@@ -2833,7 +2841,16 @@ const TOOLART=[
  t=>{const y=t?Math.abs(Math.sin(t*14))*5:0;L('#c3ccd8',5,[0,16],[0,31+y]);Q('#8794a8',[-4,29+y],[4,29+y],[0,41+y]);L('#23233f',4.5,[-15,-1],[15,-1]);B('#d18a10',-8,-3,16,22,4);B('#ffc933',-8,-3,11,22,4);B('#23233f',-8,6,16,4)},
  t=>drillTip(t,'#c3ccd8','#8794a8'),
  t=>{drillBody('#3f7fd9','#2a5aa0');Q('#23233f',[-9,10],[9,10],[5,20],[-5,20]);const k=t&&!calm?1+Math.sin(t*20)*.25:t?1:.35;c.globalAlpha=.45;Q('#ff5fd0',[-5*k,20],[5*k,20],[2,43],[-2,43]);c.globalAlpha=1;L('#ffd9f4',2.4,[0,20],[0,20+22*Math.min(1,k)]);if(t)E(0,42,5*k,4*k,'#ff9fe2')},
- t=>{for(const d of [-1,1]){Q('#ff7b2e',[d*20,-12],[d*14,-12],[d*17,-22-(t&&!calm?Math.sin(t*17)*5+5:0)]);B('#4a4a7a',d>0?13:-21,-13,8,21,4)}drillBody('#7b5cf0','#5a3fc0');drillTip(t,'#8fe8ff','#ff9fd6',1)}];
+ // Plasma: tre munstycken med en gemensam het låga
+ t=>{const k=t&&!calm?1+Math.sin(t*22)*.14:t?1:.6;drillBody('#1fa39a','#13706b');for(const x of [-11,0,11]){B('#23233f',x-4,8,8,11,2);B('#ffc933',x-4,14,8,3,1)}c.globalAlpha=.5;Q('#5affd6',[-17,19],[17,19],[9,19+17*k],[0,19+27*k],[-9,19+17*k]);c.globalAlpha=1;for(const x of [-11,0,11])Q('#d9fff6',[x-3.4,19],[x+3.4,19],[x*.45,19+(x?14:21)*k])},
+ // Blixtar: en stämgaffel som gnistrar i spetsen
+ t=>{drillBody('#ffc933','#d18a10');for(const d of [-1,1]){Q('#4a4a7a',[d*5,10],[d*15,10],[d*17,25],[d*8,36],[d*9,24]);for(const y of [13,18])L('#ff7b2e',3,[d*6,y],[d*15,y]);E(d*8.5,34,3.6,3.6,'#8fe8ff')}const n=calm?1:Math.floor((t||time*.5)*14),z=j=>hash(n*7+j)*8-4;for(const [f,w] of [['#6fa8ff',5],['#fff',2]]){L(f,w,[-8,34],[-3,31+z(1)],[2,35+z(2)],[8,34]);if(t){L(f,w,[0,34],[z(3)*1.6,42],[z(4)*1.6,46],[z(5)*2.4,56]);L(f,w*.7,[8,34],[17+z(6),40],[20+z(7),50])}}},
+ t=>{for(const d of [-1,1]){Q('#ff7b2e',[d*20,-12],[d*14,-12],[d*17,-22-(t&&!calm?Math.sin(t*17)*5+5:0)]);B('#4a4a7a',d>0?13:-21,-13,8,21,4)}drillBody('#7b5cf0','#5a3fc0');drillTip(t,'#8fe8ff','#ff9fd6',1)},
+ // Antimateria: två magneter som håller en laddad kula på plats
+ t=>{drillBody('#e9edf5','#a9b4c8');const r=calm?0:t*7,k=t&&!calm?1+Math.sin(t*23)*.12:1;for(const d of [-1,1]){Q('#23233f',[d*15,-6],[d*25,2],[d*25,24],[d*14,38],[d*12,32],[d*18,22],[d*18,6],[d*13,4]);Q('#e8473d',[d*25,16],[d*25,24],[d*14,38],[d*12,32],[d*18,22],[d*18,16])}c.globalAlpha=.35;E(0,25,16*k,16*k,'#b6ff5c');c.globalAlpha=1;E(0,25,10*k,10*k,'#3ddc84');E(0,25,6*k,6*k,'#f4ffd9');c.save();c.translate(0,25);for(let i=0;i<3;i++){c.rotate(1.047);c.strokeStyle='#b6ff5c';c.lineWidth=1.6;c.beginPath();c.ellipse(0,0,15,5,0,0,7);c.stroke();E(Math.cos(r+i*2)*15,Math.sin(r+i*2)*5,2.2,2.2,'#fff')}c.restore()},
+ // Det svarta hålet: allt runt omkring dras in i en virvel
+ t=>{const v=calm?0:(t||.6)*5;for(const d of [-1,1]){Q('#1d1420',[d*13,-16],[d*28,-4],[d*26,18],[d*19,34],[d*19,14],[d*13,4]);Q('#ffc933',[d*24,0],[d*28,-4],[d*26,18],[d*19,34],[d*22,16])}drillBody('#3a2a5c','#1d1420');c.save();c.translate(0,30);if(t){c.globalAlpha=.13;E(0,0,52,52,'#b06bff');E(0,0,36,36,'#ff7b2e');c.globalAlpha=1}
+  for(let i=0;i<4;i++){c.strokeStyle=['#ff7b2e','#ffc933','#ff5fd0','#fff1b8'][i];c.lineWidth=4.4-i*.7;c.beginPath();c.arc(0,0,21-i*2.4,v+i*1.6,v+i*1.6+2.6);c.stroke()}E(0,0,13,13,'#fff1b8');E(0,0,11.5,11.5,'#05030a');c.rotate(-.22);c.strokeStyle='#ffc933';c.lineWidth=3;c.beginPath();c.ellipse(0,0,25,6,0,-.25,Math.PI+.25);c.stroke();c.strokeStyle='#fffdf6';c.lineWidth=1.2;c.stroke();c.restore()}];
 function drillBody(a,b){B(a,-15,-20,30,31,9);B(b,-15,4,30,7,[0,0,6,6]);B('#fffdf6',-15,-1,30,4)}
 function drillTip(t,a,b,bara){if(!bara){for(const d of [-1,1]){B('#23233f',d>0?13:-20,-13,7,21,3);for(let i=0;i<3;i++)B('#8794a8',d>0?14:-19,-11+i*7,5,3,1)}drillBody('#c9352c','#8d1f19')}Q(a,[-16,9],[16,9],[0,40]);c.save();c.beginPath();c.moveTo(-16,9);c.lineTo(16,9);c.lineTo(0,40);c.clip();for(let i=-1;i<4;i++){const y=9+((i+t%1)*10);L(b,4,[-16,y],[16,y+7])}c.restore()}
 function drillArt(t=0){if(calm&&t)t=1;const k=toolAt(S.lv.bit),bar=k<4;c.save();TOOLART[k](t);c.restore();const y=bar?-8:-9;
@@ -2841,7 +2858,7 @@ function drillArt(t=0){if(calm&&t)t=1;const k=toolAt(S.lv.bit),bar=k<4;c.save();
  else{E(0,y,9,9,'#23233f');E(0,y,7,7,'#8fe8ff');E(0,y+1.4,5.2,5,'#fffdf6');for(const d of [-1,1])E(d*2,y+.6,1,1.3,'#23233f')}
  if(S.lv.lamp){B('#4a4658',-4,y-17,8,4,1);E(0,y-13,4,3,'#fff1b8')}}
 // Varje verktyg har sitt eget ljud. Ger tiden till nästa
-function toolSound(){const k=toolAt(S.lv.bit),f=rnd(.94,1.06);if(k==0){beep(2100*f,1900*f,.09,'sine',.07);return .33}if(k==1){beep(260*f,110,.12,'sawtooth',.05);return .31}if(k==2){beep(1500*f,800,.05,'square',.035);beep(180,70,.07,'triangle',.12);return .29}if(k==3){beep(105*f,62,.05,'square',.07);return .085}if(k==5){beep(1250*f,420,.13,'sawtooth',.03);return .15}if(k==6){beep(340*f,900*f,.16,'sine',.05);return .17}return .5}
+function toolSound(){const k=toolAt(S.lv.bit),f=rnd(.94,1.06);if(k==0){beep(2100*f,1900*f,.09,'sine',.07);return .33}if(k==1){beep(260*f,110,.12,'sawtooth',.05);return .31}if(k==2){beep(1500*f,800,.05,'square',.035);beep(180,70,.07,'triangle',.12);return .29}if(k==3){beep(105*f,62,.05,'square',.07);return .085}if(k==5){beep(1250*f,420,.13,'sawtooth',.03);return .15}if(k==6){beep(620*f,240,.16,'sawtooth',.03);beep(130*f,90,.14,'triangle',.08);return .15}if(k==7){beep(rnd(1800,3200),300,.06,'square',.03);beep(90*f,55,.07,'sawtooth',.05);return rnd(.07,.16)}if(k==8){beep(340*f,900*f,.16,'sine',.05);return .17}if(k==9){beep(1400*f,180,.18,'sine',.05);beep(70*f,140,.16,'triangle',.1);return .19}if(k==10){beep(150*f,34,.3,'sine',.17);beep(900*f,60,.26,'sawtooth',.022);return .24}return .5}
 const toolName=()=>TOOLS[toolAt(S.lv.bit)][1];let picKeyT='',picUrlT='';
 function toolPic(){const key=[S.lv.bit,S.lv.lamp].join();if(key==picKeyT)return picUrlT;const o=document.createElement('canvas'),was=c;o.width=o.height=176;c=o.getContext('2d',{willReadFrequently:true});c.save();c.translate(88,66);c.scale(2,2);drillArt();c.restore();c=was;picKeyT=key;return picUrlT=o.toDataURL()}
 // Ställningen på gården: en slangbella åt andra hållet. Verktyget hänger i bandet mellan stolparna och dras uppåt
@@ -2879,7 +2896,7 @@ function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet 
   if(h){for(const [w,f] of [[.52,'#c9352c'],[.36,'#ff7b2e'],[.2,'#ffc933']]){c.globalAlpha=h*.75;E(sx(x),sy(y-ry*.86),r*w*PX,ry*w*.34*PX,f)}c.globalAlpha=1}}
  if(streck)smul(spår,1.85,0);smul(schakt,1.9,300);smul(mull,1.2,900);c.restore();
  for(const i of items)if(i.k=='kana'&&i.y-i.L<topp&&i.y>cam)kanaArt(i,topp);
- for(const i of items){if(i.k=='mask'){if(i.y-3<topp&&i.y+3>cam)maskArt(i);continue}if(i.k=='kana')continue;if(i.k=='cave'||i.y-i.r>topp||i.y+i.r<cam)continue;if(i.k=='bit')at(i.x,i.y,()=>{c.scale(.55,.55);ART.cheese({})},i.q*6);else at(i.x,i.y,()=>i.k=='kista'?kistaArt(i):bergArt(i))}
+ for(const i of items){if(i.k=='mask'){if(i.y-3<topp&&i.y+3>cam)maskArt(i);continue}if(i.k=='kana')continue;if(i.k=='cave'||i.y-i.r>topp||i.y+i.r<cam)continue;if(i.k=='bit')at(i.x,i.y,()=>{c.scale(.55,.55);ART.cheese({})},i.q*6);else at(i.x,i.y,()=>{if(i.sug){const k=1-.8*Math.min(1,i.sug)**2;c.rotate(calm?0:i.sug*5);c.scale(k,k)}i.k=='kista'?kistaArt(i):bergArt(i)})}
  if(cam<-MINEND+6){const p=calm?0:Math.sin(time*3)*.25;at(0,-MINEND-15,()=>{for(const [q,f] of [[18.5,'#ff7b2e55'],[17.3,'#ff7b2e88'],[16,'#ff7b2e'],[14.6,'#ffc933'],[12.6,'#fff1b8']])E(0,0,(q+p*(q>16?2:1))*PX,(q+p*(q>16?2:1))*PX,f)});at(clamp(P.x,-6,6)+2.4,-MINEND+1.9,()=>{c.scale(1.5,1.5);ART.cow({t:time})})}
  // Mörkret (ägarens beslut): fullt ljust ner till 50 m, smyger på jämnt till 250 m och är sedan kolsvart utanför lampans ljus. Där öppnas Headlamp vid första Rebirth. Kärnan lyser själv
  const dark=clamp((mineDepth()-MÖRK[0])/(MÖRK[1]-MÖRK[0]),0,1)*(1-smooth((mineDepth()-MINEND+45)/30)),ljus=lerp(Math.max(13,lampR()),lampR(mineDepth()),dark)+P.heat*9*(run.blast?1:0)+(run.chock?(4+run.chock.k*16)*clamp(1-(time-run.chock.t)/(.8+run.chock.k*1.6),0,1):0);
