@@ -210,6 +210,8 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 2. **Vulkanen** (Olympus Mons, provbanan finns).
 3. **Asteroidbältet**, slutprovet: man uppgraderar skeppet så bra som möjligt för att klara sig igenom det och flyga vidare till nästa planet, Jupiter.
 
+**Alla tre är öppna direkt och man väljer själv** (ägarens beslut). Man väljer på marken, ungefär som på månen där en slangbella skjuter uppåt och en neråt: på Mars står det flera slangbellor, en för varje spel. Ägaren påpekade att den uppåt på månen inte gör någon nytta. På Mars leder alla tre till ett spel.
+
 Fasta krav från ägaren: slangbellan är med på varje planet, korta och snabba rundor där man alltid kommer lite längre, något nytt på varje planet, och det måste fungera i porträttläge på telefon.
 
 Assistentens förslag, inte bestämt:
@@ -217,7 +219,8 @@ Assistentens förslag, inte bestämt:
 - Slangbellan skjuter iväg skeppet in i bältet, och bästa sträckan räknas. Når man igenom väntar Jupiter.
 
 Att bestämma innan bygget:
-- Är alla tre öppna från början, eller öppnas de ett i taget?
+- Hur får tre slangbellor plats i porträttläge? Assistentens förslag: ufona rakt upp i mitten, vulkanen vid berget på ena sidan och skeppet på en ramp på andra sidan. Man drar i den man vill köra.
+- Bältet är öppet från början men ska vara för svårt utan uppgraderingar (assistentens förslag), så att man ser målet direkt.
 - Hur gör man ufona omspelbara: fler vågor och svårare för varje gång? Framkomsten till Mars är samma spel, så de måste skiljas åt.
 - Hur får man lagom skäl att gå tillbaka till de tidigare spelen, utan att det blir tjatigt att behöva köra dem?
 - Bältet får inte kännas som jorden en gång till, eftersom man även där flyger och väjer.
