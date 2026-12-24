@@ -80,7 +80,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `wreck()`, `WRECK`, `PART` | Fjädrar och vrakdelar: vad som lossnar och hur bitarna ritas. |
 | `music()`, `tick()`, `MEL`, `CHORDS` | Musiken, en sextondel i taget. |
 | `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
-| `Ads` | Platshållare för reklam. |
+| `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan går sönder ibland och tomten lagar den, se version 207 i `docs/jorden.md`. |
 | `dev()`, `DEV` | Utvecklarläget. |
 | `SHIPS`, `ride()` | De 30 raketerna (namn, färger, mått och bild), en per nivå på Engine. |
 | `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |

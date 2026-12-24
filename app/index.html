@@ -31,6 +31,7 @@ body.ost .coin,body.ost #total .coin{border-radius:0;box-shadow:none;background:
 .coin{width:18px;height:18px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 3px #e79a16;flex:none;display:inline-block}
 #gear{pointer-events:auto;width:44px;justify-content:center;padding:0}
 #start{position:fixed;inset:auto 0 0;padding:0 16px calc(20px + var(--sb));text-align:center;pointer-events:none;color:#fff}
+#laga{position:fixed;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(80px + var(--sb));width:calc(100% - 32px);max-width:400px;display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:18px;padding:6px 6px 6px 14px;box-shadow:0 3px 0 #b9b6aa}#laga[hidden]{display:none}#laga p{margin:0;flex:1;line-height:1.15;color:var(--ink)}#laga b{display:block;font:400 17px 'Lilita One',sans-serif}#laga span{font:800 14px Nunito,sans-serif}#laga button{background:#e0459b;color:#fff;border-radius:14px;padding:5px 14px;min-height:44px;box-shadow:0 3px 0 #9c2467;font-size:17px;line-height:1.05}#laga small{display:block;font:800 12px Nunito,sans-serif}.lagar #hint{visibility:hidden}
 #start p{margin:0 0 10px;font-size:17px;text-shadow:0 2px 0 #23233f99}
 #start button{pointer-events:auto;background:var(--sun);color:var(--ink);padding:0 26px;border-radius:24px;box-shadow:0 4px 0 #d18a10;height:48px}
 #sheet{position:fixed;inset:auto 0 0;margin:auto;max-width:560px;max-height:calc(100% - 78px - var(--st));display:flex;flex-direction:column;background:var(--paper);border-radius:26px 26px 0 0;padding:16px 16px calc(18px + var(--sb))}
@@ -136,6 +137,7 @@ body.ost .coin,body.ost #total .coin{border-radius:0;box-shadow:none;background:
 <div id="arr" hidden role="dialog" aria-label="Where to next?"><button id="arr-ny"></button><button id="arr-kvar"></button></div>
 <div id="kl" hidden role="dialog" aria-label="Mars upgrades"></div>
 <div id="mnav" hidden><button id="mhem"></button><button id="mreb" hidden></button><button id="mverk"></button></div>
+<div id="laga" hidden><p><b id="lagat"></b><span id="lagak"></span></p><button id="hjalp">Help him<small>Watch an ad</small></button></div>
 <button id="gnome" hidden aria-label="Collect coins from the gnome"></button>
 <div id="rate" hidden role="dialog" aria-modal="true" aria-labelledby="rate-h"><div><button id="rate-no" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14" stroke="#6b6978" stroke-width="3.4" stroke-linecap="round"/></svg></button><svg id="stars" width="200" height="40" viewBox="-23 -23 230 46" aria-hidden="true"><defs><path id="star" d="M0 -20L5.9 -8.1L19 -6.2L9.5 3.1L11.8 16.2L0 10L-11.8 16.2L-9.5 3.1L-19 -6.2L-5.9 -8.1Z"/></defs><g fill="#ffc933" stroke="#e79a16" stroke-width="3" stroke-linejoin="round"><use href="#star" x="0"/><use href="#star" x="46"/><use href="#star" x="92"/><use href="#star" x="138"/><use href="#star" x="184"/></g></svg><h2 id="rate-h">Your first rebirth!</h2><p id="rate-p"></p><button id="rate-yes">Rate on Google Play</button></div></div>
 <button id="intro" hidden aria-label="Dettzon Games presents Snap to the Moon and Beyond. Tap to play">
@@ -149,7 +151,7 @@ body.ost .coin,body.ost #total .coin{border-radius:0;box-shadow:none;background:
 <span id="studio"><svg viewBox="0 0 300 250" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M112 14V106" stroke="#23233f" stroke-width="17"/><g id="band-d"><path d="M112 22C200 14 200 106 112 98" stroke="#23233f" stroke-width="19"/><path d="M112 22C200 14 200 106 112 98" stroke="#e8473d" stroke-width="10"/></g></g><g fill="#ffc933" stroke="#23233f" stroke-width="5"><circle cx="112" cy="22" r="11"/><circle cx="112" cy="98" r="11"/></g>
 <g font-family="Lilita One,Arial Black,sans-serif" text-anchor="middle"><text id="s-name" x="150" y="182" font-size="70" fill="#fffdf6" stroke="#23233f" stroke-width="13" stroke-linejoin="round" paint-order="stroke">Dettzon</text><text id="s-games" x="154" y="222" font-size="30" letter-spacing="9" fill="#23233f">GAMES</text></g></svg></span></button>
 <div id="ad" hidden><p id="adwhy"></p><h2>Ad placeholder</h2><p>A real ad would play here in the finished app.</p><button id="adx">5</button></div>
-<div id="dev" hidden><h2>Developer mode</h2><p id="devp"></p><button data-dev="keep">Save here</button><div id="slots"></div><div><h3>Bot saves</h3><p>Bots have already played this far. Your own game is saved before you load one.</p><div id="bots"></div></div><hr><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="j">+500 Galaxy Jewels</button><button data-dev="world"></button><button data-dev="fram"></button><button data-dev="klätt">Go to Mars</button><button data-dev="msak">+500 of everything on Mars</button><button data-dev="when">What unlocks when</button><div id="when" hidden></div><button data-dev="sack">Fill the gnome's sack</button><button data-dev="perks">Undo rebirth purchases</button><button data-dev="max">Max all upgrades</button><button data-dev="ach">Complete all achievements</button><button data-dev="ad">Show an ad</button><button data-dev="rate">Show the rating sign</button><button data-dev="ads">Turn ads back on</button>
+<div id="dev" hidden><h2>Developer mode</h2><p id="devp"></p><button data-dev="keep">Save here</button><div id="slots"></div><div><h3>Bot saves</h3><p>Bots have already played this far. Your own game is saved before you load one.</p><div id="bots"></div></div><hr><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="j">+500 Galaxy Jewels</button><button data-dev="world"></button><button data-dev="fram"></button><button data-dev="klätt">Go to Mars</button><button data-dev="msak">+500 of everything on Mars</button><button data-dev="when">What unlocks when</button><div id="when" hidden></div><button data-dev="sack">Fill the gnome's sack</button><button data-dev="perks">Undo rebirth purchases</button><button data-dev="max">Max all upgrades</button><button data-dev="ach">Complete all achievements</button><button data-dev="brott">Break the slingshot</button><button data-dev="ad">Show an ad</button><button data-dev="rate">Show the rating sign</button><button data-dev="ads">Turn ads back on</button>
 <label for="devu" id="devl">Every launch jumps to</label><select id="devu"></select><label for="devs">Game speed</label><select id="devs"><option value="1">Normal</option><option value="2">2x</option><option value="4">4x</option></select>
 <button data-dev="wipe">Reset all progress</button><button data-dev="wipem">Reset and start on the Moon</button><button data-dev="close">Close</button></div>
 <script>
@@ -444,7 +446,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:16,jewels:0,hus:0,dek:{},val:{},rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0,tjat:0,tyst:0};
+ fresh={v:16,jewels:0,hus:0,dek:{},val:{},rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,lagad:0,trasig:0,noAds:false,mute:false,nomus:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0,tjat:0,tyst:0};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -520,7 +522,7 @@ function questHTML(){return [['d','Today'],['w','This week']].map(([t,name],j)=>
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:16,openD:d.openD??(d.reb?d.st?.mdeep||0:0),rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},dek:{...d.dek},val:{...d.val},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
+ S={...structuredClone(fresh),...d,v:16,openD:d.openD??(d.reb?d.st?.mdeep||0:0),rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lagad:d.lagad??d.played??d.time??0,trasig:d.trasig||0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},dek:{...d.dek},val:{...d.val},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
  // Version 16: gruvan blev längre. Samma djup i meter, nytt u
  if((d.v||1)<16){for(const k of ['ml','rebD','openD'])if(S[k])S[k]=djupU(S[k]);if(S.st.mdeep)S.st.mdeep=djupU(S.st.mdeep)}
  // Säcken var timmar till och med version 135, nu är den mynt
@@ -645,7 +647,7 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,y:0,sx:0,sy:0,keys:{}};
 function reset(){if(WO!=(S.w?1:0))setWorld(S.w);
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,tb:0,kmh:0,spd:0,heat:0,warp:false,thick:0};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,cans:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{x:null,p:rnd(0,6.3),q:rnd(0,6.3)}};pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;hyStart();fill();ui()}
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,cans:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{x:null,p:rnd(0,6.3),q:rnd(0,6.3)}};pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;slKoll();hyStart();fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
@@ -750,7 +752,7 @@ let toy=null;const TOYG=9.8;
 function toyShot(len,mp,q){inc('toy');const h=(H/PX-12)*len/mp*(.5+.5*q),v=Math.sqrt(2*TOYG*h);toy={x:SX+pull.x,y:REST+pull.y,vx:-pull.x/len*v,vy:-pull.y/len*v,a:0,w:calm?0:rnd(3,6),t:0};snap=1;puff(SX,REST,12,'#ffc933',7);beep(180,620,.18,'triangle',.25);pull={x:0,y:0};charge=0}
 function toyStep(dt){const t=toy;if(t.still)return;t.vy-=TOYG*dt;t.x+=t.vx*dt;t.y+=t.vy*dt;t.a+=t.w*dt;const k=W/PX/2-.7;if(Math.abs(t.x)>k){t.x=Math.sign(t.x)*k;t.vx*=-.7}
  if(t.y<.7&&t.vy<0){t.y=.7;const v=-t.vy;puff(t.x,.3,Math.min(14,v|0),'#d5d3dc',2+v*.2);beep(150+v*8,70,.09,'sine',.12);t.vx*=.6;t.w=-t.vx*1.4;if(v<2.5)t.still=1;else t.vy=v*.42}}
-function launch(){if(dpull.y>0)return mineLaunch();const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp){pull={x:pull.x*mp/len,y:pull.y*mp/len};len=mp}if(len<mp*.25||WO&&toy){pull={x:0,y:0},dpull={x:0,y:0};charge=0;return}
+function launch(){if(slTrasig()&&(!WO||dpull.y>0)){pull={x:0,y:0};dpull={x:0,y:0};charge=0;return}if(dpull.y>0)return mineLaunch();const mp=maxPull();let len=Math.hypot(pull.x,pull.y);if(len>mp){pull={x:pull.x*mp/len,y:pull.y*mp/len};len=mp}if(len<mp*.25||WO&&toy){pull={x:0,y:0},dpull={x:0,y:0};charge=0;return}
  const n=needle(),q=charge?aim(n):0,good=q>=METER.perfect,exact=q>=1-1/METER.h,pct=exact?100:Math.min(99,Math.floor(q*100)),v=STAT.launch(S.lv.band)*len/mp*power(q);
  shot=charge?{n,at:time}:null;if(WO)return toyShot(len,mp,q);
  P.vx=-pull.x/len*v;P.vy=-pull.y/len*v;P.x=SX+pull.x;P.y=REST+pull.y;P.spin=rnd(-4,4);
@@ -773,7 +775,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  for(const b of bits){b.t+=dt;if(b.s){b.a+=b.w*dt;if(b.s=='feather'){const q=Math.exp(-dt*1.8);b.vx=b.vx*q+Math.sin(b.t*7+b.h*9)*dt*14;b.vy*=q}if(b.smoke&&Math.random()<dt*22)bits.push({x:b.x,y:b.y,vx:rnd(-.6,.6),vy:b.vy*.5,t:0,l:rnd(.4,.8),r:rnd(.2,.45),col:'#6f6376'})}if(b.g){b.vy-=b.g*dt;if(b.y<(b.fl||0)+.2&&b.vy<0)b.vy*=-.35}b.x+=b.vx*dt;b.y+=b.vy*dt}bits=bits.filter(b=>b.t<b.l);
  for(const t of texts){t.t+=dt*(t.f?.55:1);if(t.f){t.x=P.x;t.y=P.y+t.f}else t.y+=dt*2.5}texts=texts.filter(t=>t.t<1.1);
  const K=inp.keys;if(toy)toyStep(dt);
- if(mode=='ready'){if(K.up&&!toy)pull={x:0,y:-maxPull()};else if(K.down&&WO)dpull={x:0,y:digPull()};
+ if(mode=='ready'){if(K.up&&!toy&&(WO||!slTrasig()))pull={x:0,y:-maxPull()};else if(K.down&&WO&&!slTrasig())dpull={x:0,y:digPull()};
   if(inp.down||K.up||K.down){idle=0;if(prat?.själv)prat.t=Math.min(prat.t,time-4)}else hi(WO?'mzen':'zen',Math.min(60,Math.floor(idle+=dt)));if(idle>1.3&&!run.sagt&&!toy&&!window.FAST)tomtPrat();
   if(Math.hypot(pull.x,pull.y)>maxPull()*.85||dpull.y>digPull()*.85)charge=(charge||rnd(.01,2))+dt/METER.sweep;else charge=0;
   // Liv medan man väntar: allt rör sig kring sin egen plats, så att banan inte ändras hur länge man än siktar
@@ -1017,13 +1019,13 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
  else if(b.id=='rebirth'){if(!sure){sure=1;ui()}else{sure=0;nyttLiv()}}
  else if(b.id=='restart'){if(!sureR){sureR=1;ui();$('restart').focus({preventScroll:true})}else{sureR=0;const go=()=>{if(restart()){audio();beep(900,300,.35,'triangle',.2);reset();workshop();openPage('rb');reborn='This life starts over. '+(S.last?`All your ${SD()} ${WO?'are':'is'} back, spend ${WO?'them':'it'} any way you like.`:'Good luck!');ui();below()}};if(S.noAds)go();else Ads.show('Watch to restart this life',()=>{inc('ads');go()})}}
  else if(b.id=='same'){same();audio();[0,1,2].forEach(i=>setTimeout(()=>beep(500+i*150,540+i*150,.12,'triangle',.18),i*70));ui()}
- else if(b.id=='noads'){S.noAds=true;save();ui()}
+ else if(b.id=='noads'){S.noAds=true;S.trasig=0;save();ui()}
  else if(b.id=='dbl')Ads.show('Watch to double your coins',()=>{S.money+=run.sum;countFrom=run.sum;countTo=run.sum*2;countT=0;payT=0;moneyGap=run.sum;dropPay();inc('ads');$('dbl').hidden=true;save();ui()});
- else if(b.id=='go'){audio();b.blur();Ads.due()?Ads.show('',utVerk):utVerk()}};
+ else if(b.id=='go'){audio();b.blur();utVerk()}};
 /* Reklam: platshållare. Byt ut show() mot en riktig annonstjänst i appen. Glest i början, tätare efter några timmar. */
-const Ads={gap:()=>clamp(420-S.time/60*3,150,420),due:()=>!S.noAds&&S.runs>=12&&S.time-S.adAt>Ads.gap(),
+const Ads={
  show(why,done){let n=5;const e=$('ad'),x=$('adx');e.hidden=false;$('adwhy').textContent=why||'Ad break';x.disabled=true;x.textContent=n;const t=setInterval(()=>{if(--n>0)x.textContent=n;else{clearInterval(t);x.disabled=false;x.textContent='Close'}},1000);
-  x.onclick=()=>{e.hidden=true;S.adAt=S.time;save();done()}}};
+  x.onclick=()=>{e.hidden=true;S.lagad=Math.max(S.lagad,S.played-slGap()+300);save();done()}}};
 /* Utvecklarläge: öppna inställningarna och tryck tre gånger snabbt högst upp till vänster på skärmen. Sätt DEV till false före släpp. */
 const DEV=true,devSpot=e=>DEV&&e.clientX<140&&e.clientY<140&&!e.target.closest('button');let taps=[];
 $('set').addEventListener('pointerdown',e=>{if(!devSpot(e))return;taps=[...taps.filter(t=>e.timeStamp-t<1200),e.timeStamp];if(taps.length>=3){taps=[];settings(false);dev(true)}});
@@ -1078,7 +1080,7 @@ function dev(held){const e=$('dev'),txt=(k,t)=>e.querySelector(`[data-dev=${k}]`
   if(k=='klätt'){e.hidden=true;return marsTill()}if(k=='msak'){S.ma??=nyMars();for(const k in S.ma.s)S.ma.s[k]+=500;S.ma.rub=(S.ma.rub||0)+100;S.ma.open=BÄL;S.ma.reb=S.ma.reb||1}
   if(k=='fram'){e.hidden=true;reset();mode='fly';run.boosted=true;P.x=0;P.y=NEAR-1;P.vy=50;cam=P.y-H/PX*.4;items=[];nextY=nextCan=1e6;ui();return}
   if(k=='when'){const w=$('when');w.hidden=!w.hidden;if(!w.hidden)w.innerHTML=whenHTML();return}
-  if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='j')S.jewels+=500;if(k=='perks'){const g=undoPerks();point(g?`Rebirth purchases undone. You got ${num(g)} ${SD()} back.`:'No rebirth purchases to undo.');e.scrollTop=0}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sackH=SACKMAX;S.sack=SACKMAX*gnomeHour(S.pk.gnome);e.hidden=true}if(k=='max'){for(const u of UPS)S.lv[u.id]=u.max;if(WO)S.st.mdeep=S.openD=MINEND}if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
+  if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='j')S.jewels+=500;if(k=='perks'){const g=undoPerks();point(g?`Rebirth purchases undone. You got ${num(g)} ${SD()} back.`:'No rebirth purchases to undo.');e.scrollTop=0}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sackH=SACKMAX;S.sack=SACKMAX*gnomeHour(S.pk.gnome);e.hidden=true}if(k=='max'){for(const u of UPS)S.lv[u.id]=u.max;if(WO)S.st.mdeep=S.openD=MINEND}if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='brott'){e.hidden=true;S.noAds=false;slGå();if(mode=='mars')marsMark();else reset();save();return}if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
   // Reset and start on the Moon: allt rensas, även jorden, och man börjar sitt allra första liv på månen (ägarens önskemål)
   if(k=='wipe'||k=='wipem'){if(wipe!=k){wipe=k;txt('wipe','Reset all progress');txt('wipem','Reset and start on the Moon');x.target.textContent='Tap again to wipe everything';return}const {mute,nomus}=S;S=structuredClone(fresh);if(k=='wipem')Object.assign(S,{w:1,mute,nomus,st:{end:1}});startW=null;devU=0;e.hidden=true;save();reset();return}
   if(k=='close')e.hidden=true;save();ui()}}
@@ -1103,7 +1105,7 @@ function gnomeWalk(dt){const on=sackReady();if(calm){gn.x=-4.6;gn.w=0;return}if(
  gn.w=0;gn.wait-=dt;gn.look=on?0:lerp(gn.look,Math.sin(time*1.7)>.3?1:Math.sin(time*1.7)<-.3?-1:0,.12);if(!on&&gn.wait<=0){if(!S.pk.gnome&&gn.kvar<=0){if(gn.kvar==0){gn.kvar=-1;gn.to=hemX()}else{gn.ute=0;gn.hem=rnd(4,9)}return}if(mode=='ready'&&!inp.down&&Math.random()<.65)return nyttHyss();do gn.to=rnd(...GNOMEW);while(Math.abs(gn.to-gn.x)<2||Math.abs(gn.to)<1.8)}}
 const sackReady=()=>S.sackH>=SACKMIN&&S.pk.gnome>0&&gnomePay()>0;
 let loot=[],lootAt=0;
-function gnomeSpot(){const b=$('gnome'),on=mode=='ready'&&sackReady()&&!introOn()&&Math.abs(gn.x)>=3.4;if(b.hidden==on)b.hidden=!on;if(on){b.style.left=(W/2+(gn.x-camX)*PX)*scale+'px';b.style.top=(H-(GNOMEY-cam)*PX)*scale+'px'}}
+function gnomeSpot(){const b=$('gnome'),on=mode=='ready'&&!slTrasig()&&sackReady()&&!introOn()&&Math.abs(gn.x)>=3.4;if(b.hidden==on)b.hidden=!on;if(on){b.style.left=(W/2+(gn.x-camX)*PX)*scale+'px';b.style.top=(H-(GNOMEY-cam)*PX)*scale+'px'}}
 /* Tomtens hyss (ägarens idé): han knatar runt och hittar på saker på alla planeter. Bara på skoj, inga pengar.
    v = vilka världar det gäller (tomt = alla), x = var i världen, T = sekunder, p(q, t) = [i sidled, uppåt, vridning, blick] i px, för = bakom honom, rita = framför honom. Origo är hans fötter, uppåt är negativt.
    En ny planet får egna hyss genom nya rader här */
@@ -1136,7 +1138,7 @@ const HYSS=[
  {k:'slang',v:[0],x:()=>rnd(4,4.8)*(Math.random()<.5?-1:1),T:8,säg:[7,['The hose won. This time.','I only wanted to water the tulips.']],p:(q,t)=>{if(t<1.4)return [0,0,0,.7];if(t<6){const u=Math.min(1,(t-1.4)*1.5);return [Math.sin(t*3.1)*24*u,Math.abs(Math.sin(t*4.3))*30*u,Math.sin(t*6)*.55*u,0]}return [Math.sin(18.6)*24*(1-smooth((t-6)/.4)),0,Math.sin(t*26)*.12*(t<6.9?1:0),0]},
   för:(q,t)=>{const [x,h]=HYSS.find(h=>h.k=='slang').p(q,t),n=t<6?[x+11,-h-16]:[34,1];c.strokeStyle='#2f8f5b';c.lineWidth=4.4;c.lineCap='round';c.beginPath();c.moveTo(-70,3);c.bezierCurveTo(-34,8+Math.sin(t*7)*6,-26+Math.sin(t*5)*22,-34*(t<6?1:.1),n[0],n[1]);c.stroke()},rita:(q,t)=>{if(t<6){const a=t<1.4?-.5:-1.2+Math.sin(t*5.2)*1.9;c.save();c.translate(11,-16);c.rotate(a);B('#ffc933',0,-3,9,6,2);for(let i=0;i<14;i++){const f=(t*2.7+i/14)%1;c.globalAlpha=1-f*.7;E(10+f*54,(hash(i)-.5)*22*f+f*f*13,2.3,2.3,'#8fe8ff')}c.globalAlpha=1;c.restore()}else for(let i=0;i<8;i++){const f=(t*1.8+i/8)%1;c.globalAlpha=1-f;E((i-3.5)*5*(1+f*(t<6.9?1.6:0)),-32+f*34,1.7,2.5,'#8fe8ff')}c.globalAlpha=1}}];
 // gn.hy = hysset som pågår, gn.ute = han är ute på gården (har han samlarjobbet är han alltid ute), gn.kvar = steg innan han går hem, gn.y och gn.s = plats och storlek
-const hyDir=h=>h.dir?h.dir():gn.x<0?1:-1,hemX=()=>HEMX()+tomtX()*HEMS()/PX,hemY=()=>(WO?.45:-.35)-tomtY()*HEMS()/PX,utom=()=>!!(S.pk.gnome||gn.ute),hyLista=()=>HYSS.filter(h=>(!h.v||h.v.includes(S.w))&&h.k!=gn.sist),
+const hyDir=h=>h.dir?h.dir():gn.x<0?1:-1,hemX=()=>HEMX()+tomtX()*HEMS()/PX,hemY=()=>(WO?.45:-.35)-tomtY()*HEMS()/PX,utom=()=>!!(S.pk.gnome||gn.ute||slTrasig()),hyLista=()=>HYSS.filter(h=>(!h.v||h.v.includes(S.w))&&h.k!=gn.sist),
  nyttHyss=()=>{const l=hyLista().filter(h=>!h.r||Math.random()<h.r),h=l[Math.random()*l.length|0];gn.sist=h.k;gn.hy={h,t:-1,x:h.x()};gn.to=gn.hy.x},hyP=()=>{const y=gn.hy;return y&&y.t>=0?y.h.p(y.t/y.h.T,y.t):[0,0,0,0]};
 // Avbryt: han ramlar ner därifrån han är
 function hyStopp(){const y=gn.hy;if(!y)return;if(y.t>=0){const [x,h]=hyP(),d=y.h.vänd?1:gn.dir;gn.x=clamp(gn.x+x*d/PX,...GNOMEW);gn.fall=Math.max(0,h);gn.fv=0}gn.hy=null;gn.to=gn.x;gn.wait=.4}
@@ -1149,7 +1151,7 @@ function hyssa(dt){const on=sackReady(),drar=mode=='ready'&&(inp.down||pull.y||d
  const y=gn.hy;if(!y)return;if(y.t<0){if(Math.abs(gn.to-gn.x)<=.06){y.t=0;gn.dir=hyDir(y.h)}return}
  if(y.h.säg&&!y.sagt&&y.t>=y.h.säg[0]){y.sagt=1;if(!prat&&!window.FAST&&mode=='ready'&&idle>.5&&!introOn()&&Math.random()<.65){const l=y.h.säg[1].filter(s=>s!=sistSagt);säg(l[Math.random()*l.length|0],1)}}
  if((y.t+=dt)>=y.h.T){hyStopp();gn.fall=0;gn.kvar--;gn.wait=rnd(.6,1.6)}}
-function drawGnome(){const nu=clamp(time-gn.at,0,.05);gn.at=time;if(!calm)hyssa(nu);if(!utom())return;gnomeWalk(nu);
+function drawGnome(){if(slTrasig()){gn.at=time;return slGubbe(slX(),GNOMEY)}const nu=clamp(time-gn.at,0,.05);gn.at=time;if(!calm)hyssa(nu);if(!utom())return;gnomeWalk(nu);
  const on=sackReady(),går=gn.w>0,hop=on&&!går,h=hop&&!calm?Math.abs(Math.sin(time*5.5)):0,hy=gn.hy?.t>=0?gn.hy:null,[hx,hu,hr,hb]=hyP(),q0=hy?hy.t/hy.h.T:0,v=hy?.h.vänd?.(hy.t)??gn.dir,hemåt=!S.pk.gnome&&!gn.hy&&gn.kvar<0;
  const nära=!S.pk.gnome&&(hemåt||gn.hy?.t<0)&&Math.abs(gn.x-hemX())<1.6?1-Math.abs(gn.x-hemX())/1.6:0;gn.y=lerp(GNOMEY,hemY(),nära);gn.s=lerp(1.15,HEMS(),nära);
  at(gn.x,gn.y,()=>{const lyft=gn.fall||hu;c.save();c.scale(hy&&!hy.h.vänd?gn.dir:1,1);if(hy?.h.för)hy.h.för(q0,hy.t);c.translate(hx,0);E(-6*gn.dir*(hy?0:1),2,Math.max(9,22-h*6-lyft*.06),Math.max(2,4-h),'#23233f33');c.translate(0,-lyft-h*17-(går?Math.abs(Math.sin(gn.w*(WO?.5:1)))*(WO?11:2):0));if(hy?.h.vänd)c.scale(v,1);const q=hop&&!calm?1+.09*(h-.5):1+(går||calm?0:.012*Math.sin(time*3));c.scale(1/q,q);
@@ -1167,7 +1169,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=206,BUILT='24 Dec 2026, 17:00';
+const VERSION=207,BUILT='24 Dec 2026, 17:17';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1180,7 +1182,7 @@ $('rocket').onclick=e=>{if(!e.detail)fire()};
 // Farkosten siktar mot tummens läge i sidled
 const wx=e=>(e.clientX/scale-W/2)/PX,wy=e=>(H-e.clientY/scale)/PX;
 cv.onpointerdown=e=>{audio();if(mode=='mars'){try{cv.setPointerCapture(e.pointerId)}catch{}return marsNed(e)}if(mode=='dig')digT=1;else if(mode=='moon'&&run.moon.land?.t>2.2&&!run.moon.land.g)moonDone();else if(mode=='done'&&sceneOn()&&time-run.ct>CUT+.5)toShop();try{cv.setPointerCapture(e.pointerId)}catch{}inp.down=true;inp.x=wx(e);inp.y=wy(e);inp.sx=e.clientX;inp.sy=e.clientY};
-cv.onpointermove=e=>{if(mode=='mars')return marsDra(e);if(!inp.down)return;inp.x=wx(e);inp.y=wy(e);if(mode=='ready'){const upp=(inp.sy-e.clientY)/scale/PX*.6;dpull={x:0,y:0};if(WO&&upp>0){const y=Math.min(upp,digPull());dpull={x:clamp((e.clientX-inp.sx)/scale/PX*.6,-y*.5,y*.5),y};pull={x:0,y:0};return}if(toy)return;let x=(e.clientX-inp.sx)/scale/PX*.6,y=-Math.max(0,(e.clientY-inp.sy)/scale/PX*.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),mp=maxPull(),k=l>mp?mp/l:1;pull={x:x*k,y:y*k}}};
+cv.onpointermove=e=>{if(mode=='mars')return marsDra(e);if(!inp.down)return;inp.x=wx(e);inp.y=wy(e);if(mode=='ready'){const upp=(inp.sy-e.clientY)/scale/PX*.6;dpull={x:0,y:0};if(slTrasig()&&(!WO||upp>0)){pull={x:0,y:0};if(Math.abs(upp)>1)slNej();return}if(WO&&upp>0){const y=Math.min(upp,digPull());dpull={x:clamp((e.clientX-inp.sx)/scale/PX*.6,-y*.5,y*.5),y};pull={x:0,y:0};return}if(toy)return;let x=(e.clientX-inp.sx)/scale/PX*.6,y=-Math.max(0,(e.clientY-inp.sy)/scale/PX*.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),mp=maxPull(),k=l>mp?mp/l:1;pull={x:x*k,y:y*k}}};
 // Räkna in tiden sedan senaste bildrutan, så att träffen avgörs när man släpper och inte av bilduppdateringen
 const release=()=>{if(charge&&!window.FAST)charge+=clamp((performance.now()-last)/1000,0,.05)*devSpeed/METER.sweep;launch()};
 cv.onpointerup=e=>{if(mode=='mars')return marsUpp();if(!inp.down)return;inp.down=false;if(mode=='ready'&&Math.hypot(e.clientX-inp.sx,e.clientY-inp.sy)<10&&knacka(wx(e),wy(e))){pull={x:0,y:0};dpull={x:0,y:0};charge=0;return}if(mode=='ready')release()};
@@ -1320,7 +1322,7 @@ const REPLIK={
    Viktigast är att tjata om Rebirth: tyst i fem rundor, sedan oftare och otåligare. Samma sorts påminnelse kommer inte två gånger i rad, utom tjatet */
 let sistSort='';
 const tjatNivå=()=>!canReb()?0:S.tjat>=20?3:S.tjat>=10?2:S.tjat>=5?1:0;
-function tomtPrat(){const n=tjatNivå();if(run.sagt||S.runs+S.mdigs<6||S.tyst<[4,4,3,2][n]||paused()||introOn()||prat)return false;run.sagt=1;S.tyst=n?0:-(Math.random()*2|0);
+function tomtPrat(){if(slTrasig()&&!run.sagt&&!prat&&!introOn()&&!paused()){run.sagt=1;säg(SLREPLIK[0][Math.random()*3|0],1);return true}const n=tjatNivå();if(run.sagt||S.runs+S.mdigs<6||S.tyst<[4,4,3,2][n]||paused()||introOn()||prat)return false;run.sagt=1;S.tyst=n?0:-(Math.random()*2|0);
  const sort=n&&(sistSort!='reb'||Math.random()<.7)?'reb':[['hämta',claims()+questsReady()+milesReady().length],['hus',HEM[S.hus+1]&&S.jewels>=HEM[S.hus+1][1]],[hände,hände]].find(([k,q])=>q&&k!=sistSort)?.[0]||'';sistSort=sort;hände='';
  const l=(REPLIK[sort=='reb'?'reb'+n:sort]||[]).filter(x=>x!=sistSagt);säg(l[Math.random()*l.length|0],1);return true}
 function säg(s,själv){prat={s,t:time,själv};if(!s){const l=[...(WO?REPLIK['måne']:REPLIK.alltid),...REPLIK[['pinn','tält','koja','stuga','stor','slott'][S.hus]],...(S.pk.gnome&&!WO?REPLIK.jobb:[])].filter(x=>x!=sistSagt);prat.s=l[Math.random()*l.length|0]}sistSagt=prat.s;if(!själv)audio();if(!själv||ac)for(let i=0;i<4;i++)setTimeout(()=>beep(330+(prat?.s.charCodeAt(i*3)||0)%9*40,300+i*30,.07,'triangle',.12),i*75)}
@@ -1328,11 +1330,11 @@ function säg(s,själv){prat={s,t:time,själv};if(!s){const l=[...(WO?REPLIK['m�
 function bubbla(X,Y,a,b){if(!prat)return;const t=time-prat.t;if(t<0||t>4.2){prat=null;return}c.save();c.font='700 16px Nunito,sans-serif';c.textAlign='center';c.textBaseline='middle';const rad=[''];for(const w of prat.s.split(' ')){const n=rad.at(-1)+(rad.at(-1)?' ':'')+w;c.measureText(n).width>190?rad.push(w):rad[rad.length-1]=n}
  const w=Math.max(...rad.map(r=>c.measureText(r).width))+26,h=rad.length*20+16,x=clamp(X,a+w/2+8,b-w/2-8),y=Y-14-h/2,z=calm?1:Math.min(1,t*9)*(t>4?(4.2-t)*5:1);c.translate(X,Y);c.scale(z,z);c.translate(-X,-Y);B('#23233f',x-w/2-3,y-h/2-3,w+6,h+6,17);Q('#23233f',[X-11,y+h/2],[X+11,y+h/2],[X,Y+3]);B('#fffdf6',x-w/2,y-h/2,w,h,14);Q('#fffdf6',[X-7,y+h/2-1],[X+7,y+h/2-1],[X,Y-3]);c.fillStyle='#23233f';rad.forEach((r,i)=>c.fillText(r,x,y+(i-(rad.length-1)/2)*20+1));c.restore()}
 // Var tomten står i världen just nu: [x, y, storlek]
-const tomtPos=()=>utom()?[gn.x+hyP()[0]*(gn.hy?.h.vänd?1:gn.dir)*gn.s/PX,gn.y+(gn.fall||hyP()[1])*gn.s/PX,gn.s/1.15]:[HEMX()+tomtX()*HEMS()/PX,(WO?.45:-.35)-tomtY()*HEMS()/PX,HEMS()];
+const tomtPos=()=>slTrasig()?[slX(),GNOMEY,1]:utom()?[gn.x+hyP()[0]*(gn.hy?.h.vänd?1:gn.dir)*gn.s/PX,gn.y+(gn.fall||hyP()[1])*gn.s/PX,gn.s/1.15]:[HEMX()+tomtX()*HEMS()/PX,(WO?.45:-.35)-tomtY()*HEMS()/PX,HEMS()];
 function drawPrat(){if(mode!='ready'||!prat)return;const [x,y,s]=tomtPos();bubbla(W/2+(x-camX)*PX,H-(y-cam)*PX-52*s,0,W)}
 const hemÖppet=()=>S.reb>1||S.jewels>0||S.hus>0;
 // Ett kort tryck på startplatsen, utan att dra: på tomten pratar han, på huset öppnas hans hem
-function knacka(x,y){if(introOn())return false;const X=x+camX,Y=y+cam,[tx,ty,s]=tomtPos();if(Math.abs(X-tx)<1.3&&Y>ty-.5&&Y<ty+2.9*Math.max(.8,s)){säg();return true}
+function knacka(x,y){if(introOn())return false;const X=x+camX,Y=y+cam,[tx,ty,s]=tomtPos();if(Math.abs(X-tx)<1.3&&Y>ty-.5&&Y<ty+2.9*Math.max(.8,s)){if(slTrasig()){slHjälp();return true}säg();return true}
  if(Math.abs(X-HEMX())<3.7*HEMS()&&Y>-.8&&Y<HEM[S.hus][2]*HEMS()/PX){if(hemÖppet()){workshop();openPage('ho')}else säg();return true}return false}
 /* Hemvyn i verkstaden: bilden överst (ute eller inne), listan med saker under. Man provar en sak innan man köper den */
 const nyckel=(k,id)=>k+'_'+id;
@@ -1406,7 +1408,8 @@ function sling(front){const p=mode=='ready'&&!(toy&&snap)?pull:{x:0,y:snap?Math.
  const [a,b]=[['#7a4a2b','#a86f42'],['#c08a55','#e2bd8a'],['#a85f2c','#e39a62'],['#6f7d94','#c3ccd8'],['#d18a10','#ffe08a'],['#23233f','#5d6f9c']][f],w=11+f*.6;
  // En hård träff nära slangbellan slungar iväg den. Vid nästa skott står den där igen
  let sx=0,sy=0,sa=0;if(run.slam&&mode!='fly'&&mode!='ready'&&Math.abs(P.x-SX)*PX<bowlW()){const t=time-run.it,d=P.x>SX?-1:1,q=run.slam;if(t>2.5||calm)return;sx=d*t*(3+q*7);sy=t*(12+q*16)-13*t*t;sa=d*t*(3+q*5)}
- at(sx+SX,sy,()=>{if(!front){L(band(38),t+2,[20,-60],[bx+7,by+4]);L(a,w-1,[0,-30],[21,-62]);L(a,w+2,[0,14],[0,-28],[-21,-62]);L(b,4,[-3,10],[-3,-27],[-22,-58]);L(a,w-2,[0,-28],[8,-42]);
+ const tr=slTrasig()&&!WO;if(tr){if(front)return;sa=.13+slSkak()*.05}
+ at(sx+SX,sy,()=>{if(!front){if(!tr)L(band(38),t+2,[20,-60],[bx+7,by+4]);else for(const d of [-1,1]){const g=calm?0:Math.sin(time*2.3+d)*3;L(band(d>0?38:58),t+2,[d*20,-60],[d*26+g*.4,-44],[d*25+g,-24-d*5])}L(a,w-1,[0,-30],[21,-62]);L(a,w+2,[0,14],[0,-28],[-21,-62]);L(b,4,[-3,10],[-3,-27],[-22,-58]);L(a,w-2,[0,-28],[8,-42]);
    if(f==0)Q('#57a35a',[5,-22],[17,-29],[14,-19]);if(f==1||f==2)for(const d of [-1,1])E(d*21,-62,7,7,a);
    if(f==3)for(const [x,y] of [[-21,-62],[21,-62],[0,-28]]){E(x,y,8,8,a);E(x,y,3.4,3.4,'#23233f')}
    if(f==4)for(const [x,y,q] of [[0,-28,11],[-21,-62,7],[21,-62,7]]){for(let i=0;i<8;i++){const e=i*.785+time*(q>9?.6:-.9);E(x+Math.cos(e)*q,y+Math.sin(e)*q,2.6,2.6,'#d18a10')}E(x,y,q,q,'#ffc933');E(x,y,q*.4,q*.4,'#7a4a2b')}
@@ -1502,7 +1505,7 @@ function ride(v){const m=v.motor,[,,fin,top,bw,wy,noz,art]=SHIPS[m];
  const z=1+m*.007;c.scale(z,z);wings(v.wing,fin,bw-3,3);tanks(v.tank,bw);for(const x of noz){Q('#23233f',[x-2.6,14],[x+2.6,14],[x+3.8,20.5],[x-3.8,20.5]);E(x,20.3,3.4,1.2,'#5a6478')}
  art();magnet(v.magnet,9);sleek(v.aero,bw);floats(v.light,bw);extras(v,bw,noz);nose(v.ram,top);face(wy,m>25)}
 function player(){if(P.boom)return;if(WO&&mode=='ready')return toy||at(SX+pull.x,REST+pull.y,ballArt,Math.atan2(-pull.x,Math.max(.1,-pull.y)));if(WO&&run.moon)return P.safe>0&&(time*14|0)%2?0:at(P.x,P.y,marsShip,P.a);if(run.blast||run.mine)return at(P.x,P.y,ballArt,P.a);const wait=mode=='ready',r=wait?Math.atan2(-pull.x,Math.max(.1,-pull.y)):P.a;if(P.safe>0&&!P.boost&&(time*14|0)%2)return;
- at(wait?SX+pull.x:P.x,wait?REST+pull.y:P.y,()=>{if(mode=='ready'?boostNow():run.rocket||P.boost&&!devU){c.save();c.translate(0,S.lv.motor?25:16);PART.booster();c.restore()}ride(S.lv);if(P.boost){c.globalAlpha=.5;E(0,-4,30,38,'#ffb3f0');c.globalAlpha=1;ride(S.lv)}const sh=wait?pk('shield'):mode=='fly'?run.shield:0;if(sh){c.globalAlpha=.16;E(0,-4,40,44,'#8fe8ff');c.globalAlpha=.9;c.strokeStyle='#c9f4ff';c.lineWidth=1.5+sh*.8;c.beginPath();c.ellipse(0,-4,40,44,0,0,7);c.stroke();E(-20,-28,6,4,'#ffffffcc');c.globalAlpha=1}},r);}
+ at(wait?SX+slP().x:P.x,wait?REST+slP().y:P.y,()=>{if(mode=='ready'?boostNow():run.rocket||P.boost&&!devU){c.save();c.translate(0,S.lv.motor?25:16);PART.booster();c.restore()}ride(S.lv);if(P.boost){c.globalAlpha=.5;E(0,-4,30,38,'#ffb3f0');c.globalAlpha=1;ride(S.lv)}const sh=wait?pk('shield'):mode=='fly'?run.shield:0;if(sh){c.globalAlpha=.16;E(0,-4,40,44,'#8fe8ff');c.globalAlpha=.9;c.strokeStyle='#c9f4ff';c.lineWidth=1.5+sh*.8;c.beginPath();c.ellipse(0,-4,40,44,0,0,7);c.stroke();E(-20,-28,6,4,'#ffffffcc');c.globalAlpha=1}},r);}
 // Skatan flyger runt farkosten i en oregelbunden bana: framför, bakom och ibland ett varv ut. Läget räknas från farkosten
 // med tröghet, så att den släpar efter när man svänger och gasar och sedan kommer ikapp.
 function petFly(dt){if(!pk('pet'))return;const f=mode=='fly',X=f?P.x:SX+pull.x,vy=f?P.vy:0,vx=f?P.vx:0,g=pet.go,fart=clamp(vy/50,-1,1.4);pet.f+=dt*(.75+.35*Math.sin(time*.43)+(f?.25:0));
@@ -1514,7 +1517,7 @@ function petFly(dt){if(!pk('pet'))return;const f=mode=='fly',X=f?P.x:SX+pull.x,v
  // Flaxar när den stiger eller har bråttom, och glider däremellan
  pet.w+=dt*(g?1.9:clamp(.55+pet.vy*.09+Math.max(0,fart)*.7+(Math.sin(time*.9)>.55?-.5:0),.08,1.7))}
 const petFront=()=>Math.cos(pet.f)>0||!!pet.go;
-function petDraw(front){if(!pk('pet')||P.boom||mode!='ready'&&mode!='fly'||petFront()!=front)return;const wait=mode=='ready';at((wait?SX+pull.x:P.x)+pet.x,(wait?REST+pull.y:P.y)+pet.y,()=>{const z=.72*(petFront()?1:.86),d=Math.abs(pet.d)<.25?(pet.d<0?-.25:.25):pet.d;c.scale(d*z,z);c.rotate(-pet.r);ART.bird({t:pet.w});B('#e8473d',3,3,6,3.4,1)})}
+function petDraw(front){if(!pk('pet')||P.boom||mode!='ready'&&mode!='fly'||petFront()!=front)return;const wait=mode=='ready';at((wait?SX+slP().x:P.x)+pet.x,(wait?REST+slP().y:P.y)+pet.y,()=>{const z=.72*(petFront()?1:.86),d=Math.abs(pet.d)<.25?(pet.d<0?-.25:.25):pet.d;c.scale(d*z,z);c.rotate(-pet.r);ART.bird({t:pet.w});B('#e8473d',3,3,6,3.4,1)})}
 // Fallet: ju fortare, desto mer. Vindstrimmor, eld, vitglödgat, blå plasma och till sist stjärntunneln vid ljusets hastighet.
 // Allt räknas fram ur tiden, så att det inte blir fler partiklar att hålla reda på
 const HEAT=[[0,[255,255,255]],[.1,[255,190,110]],[.2,[255,106,32]],[.38,[255,170,40]],[.52,[255,240,190]],[.66,[110,205,255]],[.84,[88,110,255]],[1,[226,160,255]],[1.2,[255,225,255]]];
@@ -1929,10 +1932,35 @@ let dpr=1,safeT=0,safeB=0;function size(){dpr=Math.min(2,devicePixelRatio||1);co
  // Plats för kamerahål och hemstreck när spelet ligger som app
  safeT=Math.max(0,(parseFloat(getComputedStyle($('hud')).top)||12)-12)/scale;safeB=Math.max(0,(parseFloat(getComputedStyle($('start')).paddingBottom)||20)-20)/scale}
 
+/* ---------- Slangbellan går sönder (ägarens idé, i stället för reklam som avbryter) ----------
+   Var tjugonde minut i början går slangbellan sönder efter en runda, och tomten snickrar i LAGT ms. Trycker man på honom hjälper man till med en reklam, och den är hel direkt.
+   Från SLHÖGT meter på jorden blir det tätare, ner till var tionde minut när man har nått månen. Verkstaden och tomtens hem går att använda under tiden. Aldrig med Remove ads.
+   S.trasig = klockslaget den är hel igen (0 = hel), även när spelet är stängt. S.lagad = speltiden (S.played) när den lagades senast */
+const LAGT=3e5,SLGLES=1200,SLTÄT=600,SLHÖGT=1e4,slX=()=>WO?RIG+3.1:SX+1.75,slTrasig=()=>S.trasig>0;
+const slGap=()=>moonOpen()||S.ma?SLTÄT:lerp(SLGLES,SLTÄT,clamp(Math.log(Math.max(1,metres(S.best))/SLHÖGT)/Math.log(3.84e8/SLHÖGT),0,1));
+const SLREPLIK=[['SNAP! It was like that when I got here.','It broke! Five minutes. Maybe less if you help.','Do not worry. I have a hammer.'],['Tap me if you want to help!','Measure twice, hit it a lot.','Almost done. I think this is the right way up.','Who needs instructions?','I found the problem. It is broken.'],['Not yet! It is in two pieces!','Patience! Or help me.','Pull what? There is no band!'],['Good as new! Better, even.','Fixed! Only two parts left over.','There! Try not to break it again.']];
+const slSkak=()=>{if(calm)return 0;const t=time%4.6,f=t%.8;return t>.8&&t<3.2&&f<.25?Math.sin(f*50)*(1-f*4):0};
+const slP=()=>slTrasig()&&mode=='ready'&&!WO?{x:-2.2,y:1.55-REST}:pull;
+function slGå(){S.trasig=Date.now()+LAGT;run.brast=1}
+function slKoll(){if(window.FAST||slTrasig()||S.noAds||S.runs+S.mdigs<6||S.played-S.lagad<slGap())return;slGå();save()}
+function slHel(hjälp){const på=mode=='ready'||mode=='mars'&&MA.f=='mark',x=mode=='mars'?MA.gx:slX();S.trasig=0;S.lagad=S.played;if(mode!='mars'){hyStopp();gn.x=gn.to=slX();gn.y=GNOMEY;gn.s=1.15;gn.dir=-1;gn.fall=0;gn.wait=2;gn.kvar=0;gn.ute=calm?0:1}
+ if(på){puff(x-1.6,2,26,'#ffc933',9);puff(x-1.6,2,16,'#fff',7);fanfar();buzz(40);säg(SLREPLIK[3][Math.random()*3|0],1)}if(hjälp)inc('lagat');save();ui()}
+function slHjälp(){if(!slTrasig()||!$('ad').hidden)return;Ads.show('Watch to help the gnome fix the slingshot',()=>{inc('ads');if(slTrasig())slHel(1)})}
+let slNejAt=-9,slHit=0,slPrat=0;function slNej(){if(time-slNejAt<3)return;slNejAt=time;säg(SLREPLIK[2][Math.random()*3|0],1);beep(200,120,.12,'square',.06)}
+function slTick(dt){if(!slTrasig())return;const kvar=S.trasig-Date.now();if(kvar>LAGT)S.trasig=Date.now()+LAGT;if(S.noAds||kvar<=0&&$('ad').hidden)return slHel();
+ const ready=mode=='ready';if(run.brast&&(ready||mode=='mars')&&!introOn()){run.brast=0;const x=ready?slX()-1.7:0;beep(700,90,.28,'sawtooth',.14);beep(160,60,.2,'square',.1);puff(x,2.6,20,'#e8473d',8);say('SNAP!',x,5,'#ffc933');if(!calm)shake=.5;buzz(50)}
+ if(ready&&(slPrat+=dt)>13){slPrat=0;if(!prat&&!introOn())säg(SLREPLIK[1][Math.random()*SLREPLIK[1].length|0],1)}
+ const n=Math.floor(time/4.6)*9+Math.floor(time%4.6/.8);if(n!=slHit){slHit=n;const i=Math.floor(time%4.6/.8);if((ready||mode=='mars')&&!calm&&i>0&&i<4)beep(rnd(900,1050),420,.05,'triangle',.06)}}
+// Tomten med hammaren: tre slag, sedan tittar han på vad han har gjort
+function slGubbe(x,y){const t=calm?4:time%4.6,f=t%.8/.8,slår=t<2.4,s=slår?f<.7?lerp(.35,-1.35,smooth(f/.7)):lerp(-1.35,.35,((f-.7)/.3)**2):t<3?lerp(.35,-1.1,smooth((t-2.4)/.6)):-1.1;
+ at(x,y,()=>{c.scale(-1,1);E(4,2,22,4,'#23233f33');c.save();c.rotate(slår?.05+.1*Math.max(0,s):0);gnome(0,0,slår?1:Math.sin(t*4)*.7);c.restore();c.save();c.translate(10,-15);c.rotate(s);L('#a86f42',3.6,[0,0],[20,0]);B('#8794a8',16,-8,8,15,2);B('#c3ccd8',16,-8,8,4,2);E(0,0,3.4,3.4,'#f3c7a0');c.restore();
+  if(!calm&&t>.8&&t<3.2&&t%.8<.25){const q=t%.8/.25;c.globalAlpha=1-q;for(let i=0;i<5;i++){const a=-.3-i*.6;L('#ffc933',2.4,[31+Math.cos(a)*(5+q*9),-7+Math.sin(a)*(5+q*9)],[31+Math.cos(a)*(9+q*13),-7+Math.sin(a)*(9+q*13)])}c.globalAlpha=1}},0,1.15)}
+function lagaUI(){const på=slTrasig()&&(mode=='ready'||mode=='mars'&&MA.f=='mark')&&!introOn(),b=$('laga');document.body.classList.toggle('lagar',på);if(b.hidden==på)b.hidden=!på;if(!på)return;const s=Math.max(0,Math.ceil((S.trasig-Date.now())/1000)),k='Fixed in '+(s/60|0)+':'+String(s%60).padStart(2,'0'),n=mode=='mars'?'The slingshots broke!':'The slingshot broke!';if($('lagak').textContent!=k)$('lagak').textContent=k;if($('lagat').textContent!=n)$('lagat').textContent=n}
+$('hjalp').onclick=()=>{audio();slHjälp()};
 // Speltiden: verkstaden räknas med, men inte inställningarna eller när telefonen ligger orörd på startplatsen i mer än en minut
 function clock(t){if(t>1||paused()||introOn()||mode=='ready'&&idle>60||mode=='mars'&&MA.f=='mark'&&MA.t>60)return;S.played+=t;S.lifeT+=t}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;const verk=mode=='shop'&&run.verk;if(verk)mode='ready';for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();if(verk){mode='shop';idle=0;$('gnome').hidden=true}hemVy(dt);
+let last=0;function frame(n){const gap=(n-last)/1000,dt=Math.min(.05,gap);last=n;if(!window.FAST){away();clock(gap)}if(!window.FAST){const stop=paused();if(mode!='shop'&&!stop)S.time+=dt;const verk=mode=='shop'&&run.verk;if(verk)mode='ready';for(let r=stop?0:dt*devSpeed;r>0;r-=1/60)step(Math.min(r,1/60));draw();if(verk){mode='shop';idle=0;$('gnome').hidden=true}if(!stop)slTick(dt);lagaUI();hemVy(dt);
   // På månen står siffran kvar på grävdjupet när man slungas upp och har landat (ägarens önskemål). Bara Mars har höjdmätare
   if(mode=='mars')marsHud();else $('height').textContent=run.mine?.deep&&run.mine.f!='dig'&&(mode!='moon'||run.moon.land)&&!(mode=='moon'&&run.moon.inv)?'-'+digTxt(run.mine.deep):run.mine&&!run.blast&&P.y<REST?(mineDepth()>=.05?'-':'')+digTxt(mineDepth()):mode=='dig'&&!run.blast?'-'+metresTxt(pitMetres(Math.max(0,.6-P.y))):mode=='moon'&&run.moon.inv?invNamn(run.moon.inv):mode=='moon'&&!run.moon.land?metresTxt(Math.max(0,P.y-FOOT)*50)+' up':fmt(mode=='ready'?0:mode=='fly'?P.y-REST:run.peak);
   wind(!stop&&mode=='fly'&&!P.burn&&!P.boost&&P.vy<-14?clamp((-P.vy-14)/350,.12,1):!stop&&mode=='fly'&&P.thick>.08?P.thick*.7:!stop&&mode=='mine'&&run.mine.f=='dig'&&run.mine.vind>.04?run.mine.vind*.6:0);if(stop&&mode=='mine')roar(false);if(mode=='fly'||mode=='moon'){roar(!stop&&(P.burn||P.boost>0))}music();
@@ -2224,7 +2252,7 @@ function klBomber(dt,K,hu,hw){if(K.y>60&&(K.f=='luft'||K.f=='häng')&&(K.bt-=dt)
   if(Math.hypot(b.x-K.x,b.y-K.y)<1.35&&(K.f=='luft'||K.f=='häng')){b.bort=1;marsFynd(2);puff(b.x,b.y,24,'#ff7b2e',8);shake=.7;buzz(50);beep(150,50,.3,'sawtooth',.14);say('Hot!',K.x,K.y+2,'#ff8a7a');if(K.f=='häng')K.ledge.t+=1.2;else{K.vx+=Math.sign(K.x-b.x||1)*6;K.vy=Math.min(K.vy*.3,2);K.drag=null}}}
  K.bomb=K.bomb.filter(b=>!b.bort&&b.y>cam-3)}
 // En klyka med band till bollen. z = storlek, bx, by = bollens plats i px från klykans mitt
-function klKlyka(z,bx,by,fram){const band=mode=='mars'?2.6+ml('band')*.09:2.6,w=11*z,h=15*z;if(!fram){L('#6b4630',5*z,[0,h],[0,2*z]);L('#8b5a35',5*z,[-w,-h*.7],[0,2*z],[w,-h*.7]);L('#e8473d',band*z,[w,-h*.62],[bx,by])}else L('#e8473d',band*z,[-w,-h*.62],[bx,by])}
+function klKlyka(z,bx,by,fram){const band=mode=='mars'?2.6+ml('band')*.09:2.6,w=11*z,h=15*z;if(mode=='mars'&&MA.scen=='mark'&&slTrasig()){if(fram)return;L('#6b4630',5*z,[0,h],[0,2*z]);L('#8b5a35',5*z,[-w,-h*.7],[0,2*z],[w,-h*.7]);for(const d of [-1,1])L('#e8473d',band*z,[d*w,-h*.62],[d*(w+3*z),h*.1],[d*(w+2*z),h*.5]);return}if(!fram){L('#6b4630',5*z,[0,h],[0,2*z]);L('#8b5a35',5*z,[-w,-h*.7],[0,2*z],[w,-h*.7]);L('#e8473d',band*z,[w,-h*.62],[bx,by])}else L('#e8473d',band*z,[-w,-h*.62],[bx,by])}
 const KLF=[[0,[181,80,43]],[70,[140,58,40]],[130,[92,48,58]],[190,[70,62,92]],[KLTOPP,[88,82,112]]];
 function klDraw(){const K=KL,hu=H/PX,hw=klHW(),k=clamp(cam/KLTOPP,0,1),gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix([214,140,96],[12,8,30],smooth(k)));gr.addColorStop(1,mix([246,196,146],[74,36,58],smooth(k)));c.fillStyle=gr;c.fillRect(-9,-9,W+18,H+18);
  c.fillStyle='#fff';for(let i=0;i<60;i++){c.globalAlpha=clamp(k*1.6-.7,0,1)*(.3+hash(i+9)*.6);c.fillRect(hash(i)*W,wrap(hash(i+31)*H+cam*.6,H),1.6,1.6)}c.globalAlpha=1;
@@ -2325,7 +2353,7 @@ function mRad(l,y){let x=28;for(const [k,n] of l)for(let i=0;i<n;i++,x+=26){c.sa
 // Bergsgeten: rymdhjälm, horn och ett surt ansikte. k = hur mycket den sparkar
 function mGet(k=0){for(const x of [-9,-4,6,11])L('#d8d2c4',3.6,[x,6],[x+(x>0?k*10:0),17-(x>0?k*6:0)]);E(1,1,14,9,'#fffdf6');E(14,-2,3,2.4,'#fffdf6');E(-13,-8,7,6.4,'#fffdf6');Q('#fffdf6',[-19,-6],[-13,-3],[-17,3]);L('#8f7f6a',3,[-11,-13],[-7,-19],[-2,-18]);L('#8f7f6a',3,[-14,-13],[-11,-20],[-6,-21]);E(-15,-9,1.4,1.6,'#23233f');L('#23233f',1.4,[-18,-12],[-14,-11]);c.globalAlpha=.3;E(-12,-10,13,13,'#8fe8ff');c.globalAlpha=1}
 function marsTill(){const m=S.ma||nyMars();reset();S.ma=m;m.on=1;m.best={...nyMars().best,...m.best};m.nu??={...m.best};for(const [k,v] of Object.entries(nyMars()))m[k]??=v;mode='mars';MA={f:'mark',t:0,tag:null,gx:3,gto:3,gw:0,gd:1,wait:1,h:null,säg:5,dröj:0};marsMark();save()}
-function marsMark(){MA.f=MA.scen='mark';MA.t=0;MA.k=MA.tag=MA.inv=MA.hän=null;MA.född=null;MA.säker=0;MA.fynd=0;KL=null;BE=null;items=[];bits=[];texts=[];prat=null;P.x=P.y=P.a=P.safe=0;inp.down=false;cam=-8.6;camX=0;shake=0;$('kl').hidden=true;ui()}
+function marsMark(){MA.f=MA.scen='mark';MA.t=0;MA.k=MA.tag=MA.inv=MA.hän=null;MA.född=null;MA.säker=0;MA.fynd=0;KL=null;BE=null;items=[];bits=[];texts=[];prat=null;P.x=P.y=P.a=P.safe=0;inp.down=false;slKoll();cam=-8.6;camX=0;shake=0;$('kl').hidden=true;ui()}
 const marsUt=()=>{S.ma.on=0;reset();save()};
 // HUD: på marken alla tre sakerna, i ett spel bara det man har hittat i rundan
 let mHud='';function marsUI(){const på=mode=='mars';document.body.classList.toggle('mars',på);$('mnav').hidden=!(på&&MA.f=='mark');$('tab-ma').hidden=!S.ma||på;if(!på){if(S.ma?.on)S.ma.on=0;$('kl').hidden=true;mHud='';return}
@@ -2336,7 +2364,7 @@ const marsFynd=n=>{const g=mp('mynt')&&Math.random()<.02*mp('mynt');if(g)say('Go
 /* Marken: tre slangbellor, tomten och vulkanen i bakgrunden */
 const mSpänn=()=>Math.hypot(MA.tag.x,MA.tag.y)/KLR.drag;
 function marsNed(e){if(MA.f=='v')return klNed(e);if(MA.f=='u'){inp.down=true;inp.x=wx(e);return}if(MA.f=='b')return bältNed(e);if(MA.f!='mark')return;
- const x=wx(e),y=wy(e)+cam;if(Math.abs(x-MA.gx)<1.1&&y>-1&&y<3.2&&!MA.h){marsSäg();return}
+ const x=wx(e),y=wy(e)+cam;if(slTrasig()){if(Math.abs(x-MA.gx)<1.4&&y>-1&&y<3.2)slHjälp();else slNej();return}if(Math.abs(x-MA.gx)<1.1&&y>-1&&y<3.2&&!MA.h){marsSäg();return}
  const k=Object.keys(MSORT).sort((a,b)=>Math.abs(MSORT[a].x-x)-Math.abs(MSORT[b].x-x))[0];MA.tag={k,sx:e.clientX,sy:e.clientY,x:0,y:0};beep(300,360,.06,'triangle',.1)}
 function marsDra(e){if(MA.f=='v')return klDra(e);if(MA.f=='u'){if(inp.down)inp.x=wx(e);return}if(MA.f=='b')return bältDra(e);const D=MA.tag;if(!D||MA.f!='mark')return;let x=(e.clientX-D.sx)/scale/PX*.6,y=Math.min(0,(e.clientY-D.sy)/scale/PX*-.6);x=clamp(x,y*.8,-y*.8);const l=Math.hypot(x,y),k=l>KLR.drag?KLR.drag/l:1;D.x=x*k;D.y=y*k}
 function marsUpp(){if(MA.f=='v')return klUpp();if(MA.f=='u'){inp.down=false;return}if(MA.f=='b')return bältUpp();const D=MA.tag;if(!D||MA.f!='mark')return;if(mSpänn()<.3){MA.tag=null;return}marsSkjut(D.k,mSpänn(),clamp(Math.atan2(-D.x,-D.y),-.35,.35))}
@@ -2345,6 +2373,7 @@ function marsSkjut(k,p,a){MA.f='iväg';MA.t=0;MA.k=k;MA.p=p;MA.a=a;MA.tag=null;p
 function marsStart(k,p=1,a=0){MA.f=MA.scen=MA.k=k;MA.t=0;MA.fynd=0;MA.hän=S.ma.hän[k]||null;S.ma.hän[k]=null;items=[];bits=[];texts=[];if(k=='v')klStart(p,a);else if(k=='u')ufoStart();else bältStart(p,a);ui()}
 function marsStep(dt){MA.t+=dt;const f=MA.f;if(f=='v'||f=='panel'&&MA.scen=='v')return klStep(dt);if(f=='u')return invStep(dt,MA.M,MA.inv);if(f=='b')return bältStep(dt);if(f=='iväg'){if(MA.t>.6)marsStart(MA.k,MA.p,MA.a);return}if(f!='mark')return;
  // Tomten strosar mellan slangbellorna och hittar på hyss
+ if(slTrasig()){MA.h=null;MA.gw=0;MA.gx=MA.gto=1.75;if((MA.säg-=dt)<=0){MA.säg=16;if(!prat)säg(SLREPLIK[1][Math.random()*SLREPLIK[1].length|0],1)}return}
  if(calm)return;const h=MA.h;if(h){if((h.t+=dt)>=h.h.T){MA.h=null;MA.wait=rnd(1,2.5)}return}
  const d=MA.gto-MA.gx;if(Math.abs(d)>.05){MA.gd=Math.sign(d);MA.gx+=MA.gd*Math.min(Math.abs(d),1.7*dt);MA.gw+=dt*9}else{MA.gw=0;if((MA.wait-=dt)<=0){if(Math.random()<.55){const l=HYSS.filter(h=>MHYSS.includes(h.k)&&h.k!=MA.sist),h=l[Math.random()*l.length|0];MA.sist=h.k;MA.h={h,t:0};MA.gd=1}else{MA.wait=rnd(1,3);MA.gto=[-3.1,3.1][Math.random()*2|0]+rnd(-.5,.5)}}}
  if((MA.säg-=dt)<=0){MA.säg=rnd(12,20);if(!MA.tag)marsSäg()}}
@@ -2369,10 +2398,10 @@ function marsDraw(){const s=MA.scen;if(s=='v')return klDraw();if(s=='u')return i
  // Kedjan i marken: vad varje spel ger till nästa
  const X=k=>W/2+MSORT[k].x*PX,yk=G+40;L('#8f3a22',4,[X('v')+22,yk],[X('u')-24,yk]);L('#8f3a22',4,[X('u')+22,yk],[X('b')-24,yk]);for(const k of ['u','b'])Q('#8f3a22',[X(k)-20,yk],[X(k)-31,yk-7],[X(k)-31,yk+7]);L('#8f3a22',4,[X('b'),yk+38],[X('b'),yk+50],[X('v'),yk+50],[X('v'),yk+40]);Q('#8f3a22',[X('v'),yk+33],[X('v')-7,yk+44],[X('v')+7,yk+44]);
  for(const k in MSORT){const m=MSORT[k],D=MA.tag?.k==k?MA.tag:null,b=S.ma.best[k];c.save();c.translate(X(k),yk);mIkon(k,1.15);c.restore();mText(m.till,X(k),yk+24,13,'#fff',112);
-  const uppe=iv&&MA.k==k,bx=D?D.x*.8:0,by=D?D.y*.7:0,z=2.5;at(m.x,0,()=>{c.translate(0,-42);klKlyka(z,uppe?0:bx*PX,uppe?16:-by*PX,0)});at(m.x+bx+(uppe?Math.sin(MA.a)*26*iv*iv:0),2.1+by+(uppe?34*iv*iv:0),()=>{if(k=='u'){c.scale(.8,.8);marsShip()}else if(k=='b'){c.scale(.74,.74);bältShip()}else ballArt()},uppe?MA.a:D?Math.atan2(-D.x,Math.max(.1,-D.y)):0);at(m.x,0,()=>{c.translate(0,-42);klKlyka(z,uppe?0:bx*PX,uppe?16:-by*PX,1)});
+  const uppe=iv&&MA.k==k,bx=D?D.x*.8:0,by=D?D.y*.7:0,z=2.5;at(m.x,0,()=>{c.translate(0,-42);klKlyka(z,uppe?0:bx*PX,uppe?16:-by*PX,0)});at(m.x+bx+(uppe?Math.sin(MA.a)*26*iv*iv:0),(slTrasig()?1:2.1)+by+(uppe?34*iv*iv:0),()=>{if(k=='u'){c.scale(.8,.8);marsShip()}else if(k=='b'){c.scale(.74,.74);bältShip()}else ballArt()},uppe?MA.a:D?Math.atan2(-D.x,Math.max(.1,-D.y)):0);at(m.x,0,()=>{c.translate(0,-42);klKlyka(z,uppe?0:bx*PX,uppe?16:-by*PX,1)});
   if(!MA.tag&&!iv){const y=G-132+(calm?0:Math.sin(T*2.2+m.x)*2.5);mText(m.namn,X(k),y,22,'#ffc933',122);mText(b?k=='v'?klTxt(b):k=='u'?'Wave '+b:bältTxt(b):'New!',X(k),y+21,14,b?'#fff':'#7ed862',118);const h=S.ma.hän[k];if(h&&MA.f=='mark')mText(MHÄN[k][h],X(k),y-24,16,'#ff9db5',106)}}
  // Tomten
- if(!iv){const h=MA.h,q=h?h.t/h.h.T:0,[hx,hu,hr,hb]=h?h.h.p(q,h.t):[0,0,0,0];at(MA.gx,-.5,()=>{c.save();if(h?.h.för)h.h.för(q,h.t);c.translate(hx,0);E(0,2,17,4,'#23233f33');c.translate(0,-hu-(MA.gw?Math.abs(Math.sin(MA.gw))*3:0));if(h?.h.vänd)c.scale(h.h.vänd(h.t),1);c.save();if(!h)c.scale(MA.gd,1);const m=h?.h.k=='hopp'?24:0;c.translate(0,-m);c.rotate(hr);c.translate(0,m);hjälm=1;gnome(0,h?.h.går?T*17:MA.gw,h?hb:0);hjälm=0;c.restore();if(h)h.h.rita?.(q,h.t);c.restore()});c.globalAlpha=1;
+ if(!iv){const h=MA.h,q=h?h.t/h.h.T:0,[hx,hu,hr,hb]=h?h.h.p(q,h.t):[0,0,0,0];if(slTrasig()){hjälm=1;slGubbe(MA.gx,-.5);hjälm=0}else at(MA.gx,-.5,()=>{c.save();if(h?.h.för)h.h.för(q,h.t);c.translate(hx,0);E(0,2,17,4,'#23233f33');c.translate(0,-hu-(MA.gw?Math.abs(Math.sin(MA.gw))*3:0));if(h?.h.vänd)c.scale(h.h.vänd(h.t),1);c.save();if(!h)c.scale(MA.gd,1);const m=h?.h.k=='hopp'?24:0;c.translate(0,-m);c.rotate(hr);c.translate(0,m);hjälm=1;gnome(0,h?.h.går?T*17:MA.gw,h?hb:0);hjälm=0;c.restore();if(h)h.h.rita?.(q,h.t);c.restore()});c.globalAlpha=1;
   bubbla(W/2+MA.gx*PX,H-(3.2+hu/PX-cam)*PX,0,W)}
  mBitar();if(!iv){if(MA.tag){const m=MSORT[MA.tag.k];mText(m.namn,W/2,H*.2+safeT,42,'#ffc933');mText(mSpänn()<.3?'Pull back':'Let go!',W/2,H*.2+safeT+38,20,'#fff')}else if(!S.ma.n.v&&!S.ma.n.u&&!S.ma.n.b){mText('Welcome to Mars!',W/2,H*.16+safeT,38,'#ffc933');mText('Pull any slingshot to play',W/2,H*.16+safeT+36,19,'#fff')}}
  if(iv>.5){c.globalAlpha=(iv-.5)*2;c.fillStyle='#23101f';c.fillRect(-9,-9,W+18,H+18);c.globalAlpha=1}mTexter()}
@@ -2779,7 +2808,7 @@ const toolName=()=>TOOLS[toolAt(S.lv.bit)][1];let picKeyT='',picUrlT='';
 function toolPic(){const key=[S.lv.bit,S.lv.lamp].join();if(key==picKeyT)return picUrlT;const o=document.createElement('canvas'),was=c;o.width=o.height=176;c=o.getContext('2d',{willReadFrequently:true});c.save();c.translate(88,66);c.scale(2,2);drillArt();c.restore();c=was;picKeyT=key;return picUrlT=o.toDataURL()}
 // Ställningen på gården: en slangbella åt andra hållet. Verktyget hänger i bandet mellan stolparna och dras uppåt
 function rigBand(front,x,y){const t=2.4+S.lv.spring*.1,k=`hsl(${4+S.lv.spring*11.4},82%,${front?58:42}%)`;L(k,t,[(front?-22:22),-RIGH*PX],[x,y])}
-function rig(){const t=-RIGH*PX,hem=!run.mine;at(RIG,0,()=>{E(0,3,25,7,'#1d1420');for(const d of [-1,1]){L('#6f7d94',8,[d*34,5],[d*24,t]);L('#8794a8',4,[d*40,4],[d*29,-46]);E(d*24,t,6.5,6.5,'#ffc933');E(d*24,t,2.8,2.8,'#23233f')}const upp=!hem&&mode=='mine'&&run.mine.f=='dig'&&!run.mine.top&&P.y>RIGR;if(hem||upp){const x=(hem?dpull.x:P.x-RIG)*PX,y=-(hem?RIGR+dpull.y:P.y)*PX;rigBand(0,x+8,y);if(hem){c.save();c.translate(x,y);c.rotate(dpull.y?Math.atan2(dpull.x,RIGR+dpull.y):calm?0:Math.sin(time*1.6)*.05);drillArt();c.restore()}rigBand(1,x-8,y)}else{const v=calm?0:Math.sin((1-snap)*22)*snap*24;rigBand(0,0,t+v);rigBand(1,0,t+v)}})}
+function rig(){const t=-RIGH*PX,hem=!run.mine;at(RIG,0,()=>{E(0,3,25,7,'#1d1420');for(const d of [-1,1]){L('#6f7d94',8,[d*34,5],[d*24,t]);L('#8794a8',4,[d*40,4],[d*29,-46]);E(d*24,t,6.5,6.5,'#ffc933');E(d*24,t,2.8,2.8,'#23233f')}const upp=!hem&&mode=='mine'&&run.mine.f=='dig'&&!run.mine.top&&P.y>RIGR;if(hem&&slTrasig()){for(const d of [-1,1]){const g=calm?0:Math.sin(time*2.1+d)*3;L(`hsl(${4+S.lv.spring*11.4},82%,${d>0?58:42}%)`,2.4+S.lv.spring*.1,[d*22,t],[d*17+g*.4,t+20],[d*18+g,t+44+d*6])}c.save();c.translate(-66,-15);c.rotate(-.5);drillArt();c.restore()}else if(hem||upp){const x=(hem?dpull.x:P.x-RIG)*PX,y=-(hem?RIGR+dpull.y:P.y)*PX;rigBand(0,x+8,y);if(hem){c.save();c.translate(x,y);c.rotate(dpull.y?Math.atan2(dpull.x,RIGR+dpull.y):calm?0:Math.sin(time*1.6)*.05);drillArt();c.restore()}rigBand(1,x-8,y)}else{const v=calm?0:Math.sin((1-snap)*22)*snap*24;rigBand(0,0,t+v);rigBand(1,0,t+v)}})}
 // Hur långt skenet når i mörkret (u): där är det nere på en dryg tredjedel, och svansen läcker fyra gånger så långt. Första nivån dubblar det nästan.
 // Skenet krymper ju djupare man är, så att man vill ha bättre och bättre lampa (ägarens önskemål)
 // Räknas i u, alltså hur långt man gräver på skärmen. Räknat i meter kom mörkret alldeles för tvärt
