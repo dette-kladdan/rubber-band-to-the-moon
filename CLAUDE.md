@@ -113,6 +113,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Milstolpar ger inga mynt. Belöningar hämtas med Claim.
 - Tummen är det enda reglaget i luften. Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
 - **Slangbellan är det som hela spelet kretsar runt och ska alltid vara med**, på varje planet (ägarens beslut).
+- **Samma upplägg på varje planet** (ägarens beslut): korta, snabba rundor. Man kör en runda, köper uppgraderingar och kommer lite längre varje gång. Bara mekaniken i rundan är ny.
 - Spelets namn, repots namn och nyckeln `snodden-v1`.
 
 **Bortvalt, föreslå det inte igen**
@@ -205,7 +206,8 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 Ägarens krav: **varje planet får en ny mekanik** (jorden är att flyga, månen att gräva), och den måste fungera i porträttläge på telefon.
 - Grundidén: man hoppar uppför vulkanen mellan avsatser. Uppgraderingarna ger högre hopp, bättre grepp och jetpack. När man når toppen skjuter utbrottet iväg en mot nästa planet.
 - **Slangbellan är med hela vägen** (ägarens beslut), så riktningen är dra och släpp: man hänger på en avsats, drar bakåt, siktar och släpper. Inte en gubbe som studsar av sig själv.
-- Assistentens förslag, inte bestämt: man börjar glida om man siktar för länge, så att greppet betyder något, och missar man ramlar man en bit och försöker igen.
+- Korta, snabba rundor där man alltid kommer lite längre (ägarens beslut), inte en lång klättring.
+- Assistentens förslag, inte bestämt: varje runda börjar vid foten med den stora slangbellan, som tar en högre ju mer man har uppgraderat den. Sedan har man ett fåtal skott från avsats till avsats, och rundan är slut när de är slut (cirka 30 till 45 sekunder). En miss kostar ett skott och en bit höjd. Bästa höjden räknas. Man glider om man siktar för länge.
 - Att lösa: det ska kännas annorlunda än att flyga. Akta så att det inte blir det bortvalda "lager med öppningar som man studsar mot".
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
