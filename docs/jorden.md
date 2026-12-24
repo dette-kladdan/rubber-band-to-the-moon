@@ -169,3 +169,6 @@ Senaste botmätningen, i speltid:
 Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth när den kört fast. Människor lär behöva längre tid.
 
 - **Version 201, nästa mål på Rebirth-sidan** (ägarens önskemål): under "Your next rebirth unlocks" står alltid en ruta med nästa djup eller höjd som ger något mer (`nextGoal()`). Den säger bara hur långt man ska, inte vad det är. Den syns från första Rebirth, även när inget väntar. På Mars är det `mål` i `marsRebRuta()`. Det är bara text och påverkar inte balansen.
+- **Version 202, Rebirth räknas för sig på varje planet** (ägarens önskemål): `rebHere()` visar jordens eller månens antal på startplatsen, på Rebirth-sidan och i firandet, och Mars har sitt eget. En ny planet börjar på 0. Den Rebirth som tar en till en ny planet räknas till den man lämnar. `S.reb` räknar fortfarande alla på jorden och månen och styr upplåsningarna, och summan står i inställningarna.
+- **Version 202, utropstecken på Rebirth-knappen i verkstaden** (ägarens önskemål): ett vanligt när man har råd med något på Rebirth-sidan (`rebShop()`), ett större som pulserar när man kan göra en Rebirth. Likadant på Mars.
+- Månens räknare (`S.st.mreb`) finns först från version 170. Rebirth som gjordes på månen före det räknas till jorden i äldre sparfiler, det går inte att se i efterhand.
