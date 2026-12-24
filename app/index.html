@@ -433,7 +433,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:15,jewels:0,hus:0,dek:{},val:{},rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0};
+ fresh={v:15,jewels:0,hus:0,dek:{},val:{},rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,adAt:0,noAds:false,mute:false,nomus:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0,tjat:0,tyst:0};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -441,7 +441,9 @@ let gain={};
 const count=(k,v,max)=>{gain[k]=max?Math.max(gain[k]||0,v):(gain[k]||0)+v;for(const t of ['d','w'])for(const q of S.q[t]?.l||[])if(q.s==k&&q.p<q.g){q.p=max?Math.max(q.p,v):q.p+v;if(q.p>=q.g&&!q.c&&run){say('Quest done!',P.x,P.y+4,'#7ee06a');[0,1,2].forEach(i=>setTimeout(()=>beep(660+i*220,700+i*220,.14,'triangle',.18),i*80))}}};
 const inc=(k,n=1)=>{S.st[k]=(S.st[k]||0)+n;count(k,n)},hi=(k,v)=>{S.st[k]=Math.max(S.st[k]||0,v);count(k,v,1)};
 const QKEEP=['coins','balloons','cans','hits','combo','kmh','deep',...[...KINDS,'cow','ufo','jelly','truck','mother'].flatMap(k=>['k_'+k,'r_'+k]),'ore','o_rock','o_cheese'];
-const flown=()=>{for(const k of QKEEP)S.avg[k]=lerp(S.avg[k]??((S.st[k]||0)/(/^(r_|combo|kmh|deep)/.test(k)?2:Math.max(1,S.runs))),gain[k]||0,.15);gain={}};
+const flown=()=>{for(const k of QKEEP)S.avg[k]=lerp(S.avg[k]??((S.st[k]||0)/(/^(r_|combo|kmh|deep)/.test(k)?2:Math.max(1,S.runs))),gain[k]||0,.15);gain={};
+ S.tjat=canReb()?(S.tjat||0)+1:0;S.tyst=(S.tyst||0)+1;hände=run.mine?run.hit>.7?'krater':run.mine.deep<2?'sked':'':run.slam>.35?'krasch':S.best>run.top&&S.runs>5?'rekord':''};
+let hände=''; // det senaste som tomten kan kommentera
 const tidy=n=>{n=Math.max(1,n);const e=n<20?1:n<100?5:10**(Math.floor(Math.log10(n))-1);return Math.round(n/e)*e};
 // Varje mall: [id, räknare, mål, text, enhet i meter]. Mål 0 = passar inte just nu. w = veckouppdrag, F = så många flygningar det ska räcka till
 function questPool(w){if(WO)return moonQuests(w);const F=w?200:35,a=k=>S.avg[k]??(S.st[k]||0)/Math.max(1,S.runs),n=v=>num(v),x=(d,v)=>w?v:d,up=Math.max(S.life,14),mt=v=>metresTxt(v),lots=(k,min=.12)=>a(k)>=min?tidy(Math.max(2,a(k)*F*rnd(.8,1.2))):0,
@@ -759,7 +761,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  for(const t of texts){t.t+=dt*(t.f?.55:1);if(t.f){t.x=P.x;t.y=P.y+t.f}else t.y+=dt*2.5}texts=texts.filter(t=>t.t<1.1);
  const K=inp.keys;if(toy)toyStep(dt);
  if(mode=='ready'){if(K.up&&!toy)pull={x:0,y:-maxPull()};else if(K.down&&WO)dpull={x:0,y:digPull()};
-  if(inp.down||K.up||K.down)idle=0;else hi(WO?'mzen':'zen',Math.min(60,Math.floor(idle+=dt)));
+  if(inp.down||K.up||K.down){idle=0;if(prat?.själv)prat.t=Math.min(prat.t,time-4)}else hi(WO?'mzen':'zen',Math.min(60,Math.floor(idle+=dt)));if(idle>1.3&&!run.sagt&&!toy&&!window.FAST)tomtPrat();
   if(Math.hypot(pull.x,pull.y)>maxPull()*.85||dpull.y>digPull()*.85)charge=(charge||rnd(.01,2))+dt/METER.sweep;else charge=0;
   // Liv medan man väntar: allt rör sig kring sin egen plats, så att banan inte ändras hur länge man än siktar
   if(!calm)for(const i of items){i.t+=dt;if(i.vx){i.x+=i.vx*dt;if((i.x-i.x0)*i.vx>0&&Math.abs(i.x-i.x0)>5)i.vx*=-1}}
@@ -982,7 +984,7 @@ function buy(id){const own=id in S.lv,u=(own?UPS:PERKS).find(x=>x.id==id),lv=own
  if(own){S.money-=p;inc('buys')}else S.dust-=p;lv[id]++;if(!own)perkNow(id);save();audio();beep(400,800,.15,'triangle',.2);if(mode=='shop'){popped=own;ui();popped=false;$('up-'+id)?.focus({preventScroll:true})}return true}
 // Namnen på det som är upplåst, minus det som var det förut
 const news=(had=[],ok=opened)=>[...PERKS,...UPS].filter(u=>(u.at||u.dep)&&ok(u)&&!(u.kind&&!seen(u.kind))&&!(ok==waits&&(S.lv[u.id]||S.pk[u.id]))).map(u=>u.name).filter(n=>!had.includes(n));
-function rebirth(){const g=rebGain(),dit=startAt();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.last,...Object.fromEntries(PERKS.map(u=>[u.id,S.pk[u.id]]))};undoPerks()}S.rebU=Math.max(S.rebU,S.life);if(S.w){S.rebD=Math.max(S.rebD||0,S.ml||0);S.openD=Math.max(S.openD||0,S.st.mdeep||0)}if(!S.w)S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=Object.fromEntries(['deep','mdeep','mdm','end','mars'].filter(k=>S.st[k]).map(k=>[k,S.st[k]]));inc(S.w?'mreb':'reb');S.life=0;S.lifeT=S.ml=S.mbest=0;S.lv=zero(ALLU);S.money=S.sack=S.sackH=0;const w=S.w;goTo(dit);startW=null;marks=0;if(S.reb>1&&w==S.w)freshQuests();save();return true}
+function rebirth(){const g=rebGain(),dit=startAt();if(!g)return false;S.dust+=g;if(spent()){S.last={...S.last,...Object.fromEntries(PERKS.map(u=>[u.id,S.pk[u.id]]))};undoPerks()}S.rebU=Math.max(S.rebU,S.life);if(S.w){S.rebD=Math.max(S.rebD||0,S.ml||0);S.openD=Math.max(S.openD||0,S.st.mdeep||0)}if(!S.w)S.openU=Math.max(S.openU,S.best);S.reb++;if(S.reb==1)S.st=Object.fromEntries(['deep','mdeep','mdm','end','mars'].filter(k=>S.st[k]).map(k=>[k,S.st[k]]));inc(S.w?'mreb':'reb');S.life=0;S.lifeT=S.ml=S.mbest=0;S.tjat=0;hände='';S.lv=zero(ALLU);S.money=S.sack=S.sackH=0;const w=S.w;goTo(dit);startW=null;marks=0;if(S.reb>1&&w==S.w)freshQuests();save();return true}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id!='restart')sureR=0;if(hemKlick(b))return;
  if(b.dataset.start){startW=+b.dataset.start;sure=0;audio();beep(500,640,.08,'triangle',.15);ui();document.querySelector(`[data-start="${startW}"]`)?.focus({preventScroll:true});return}
  if(b.dataset.buy)buy(b.dataset.buy);
@@ -1093,7 +1095,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=190,BUILT='24 Dec 2026, 03:56';
+const VERSION=191,BUILT='24 Dec 2026, 04:46';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1229,8 +1231,25 @@ const REPLIK={
  pinn:["It's not a pile of sticks. It's a villa.",'Three stars. You can see them through the roof.','The rain comes in, but so does the sun.','No door. No problem. No bears, please.'],
  tält:['A real tent! It even has a zip. Somewhere.','I sleep like a log now. Next to a log.'],koja:['A door! With a handle and everything!','The roof is moss. If I get hungry, I just look up.'],stuga:["Windows! I can see myself being cosy.",'I have a chimney. I am basically Santa.'],stor:['I have stairs now. I hate stairs.','Seven windows. One gnome. Perfect.'],slott:["It's a castle shaped like my hat. Finally.",'You may call me Your Gnomeness.','From the balcony I can almost touch the moon.'],
  måne:["I'm in space! I'm actually in space!",'The cheese is fine. I checked. Twice.',"It's quiet here. I like it.",'I jumped once. Came down on Tuesday.','No porridge up here. I checked everywhere.','The Earth looks so small. Like me!'],
+ // Det han säger självmant (tomtPrat). reb1 till reb3 = mer och mer otålig ju längre en Rebirth har legat redo
+ reb1:['Psst. Your rebirth is ready. No rush.','You could start all over again. On purpose!','I see a rebirth with your name on it.'],
+ reb2:['Still no rebirth? I ironed my hat for this.','The rebirth is getting cold.','You know what goes well with today? A rebirth.',"I'm not nagging. I'm reminding. Loudly. Rebirth!"],
+ reb3:["I'm 312 years old. I don't have time for this. REBIRTH!",'I wrote you a letter. It says: rebirth.','I dreamt you pressed Rebirth. I cried a little.','REBIRTH! Sorry. It just came out.','I taught the birds to say rebirth. Listen.'],
+ hämta:["You have unclaimed stuff. It's starting to smell.",'There are rewards waiting for you. I only licked one.',"Claim your things, please. I'm tripping over them."],
+ hus:["I'm not saying I need a new house. But I do.",'You can afford a better home. For me, I mean.','My house and your jewels. Think about it.'],
+ krasch:['I felt that in my beard.','Nice landing. The ground disagrees.','You missed the lawn. Barely.'],
+ rekord:['I could barely see you! It was lovely and quiet.','New record! I waved. Did you see me wave?'],
+ krater:["Who's going to fill that hole? Not me.",'My porridge bowl jumped off the table.','Was that you, or did the Moon sneeze?'],
+ sked:['That was not a hole. That was a scratch.',"I've dug deeper with a spoon. For soup."],
  jobb:['Found a coin! And another one! And a worm.','I collect, you spend. Deal.',"My sack isn't heavy. I'm just strong."]};
-function säg(s,stil){prat={s,t:time};if(!s){const l=[...(WO?REPLIK['måne']:REPLIK.alltid),...REPLIK[['pinn','tält','koja','stuga','stor','slott'][S.hus]],...(S.pk.gnome&&!WO?REPLIK.jobb:[])].filter(x=>x!=sistSagt);prat.s=l[Math.random()*l.length|0]}sistSagt=prat.s;audio();for(let i=0;i<4;i++)setTimeout(()=>beep(330+(prat?.s.charCodeAt(i*3)||0)%9*40,300+i*30,.07,'triangle',.12),i*75)}
+/* Tomten pratar självmant ibland på hemskärmen (ägarens idé), när man har varit stilla en liten stund. S.tyst = rundor sedan sist, S.tjat = rundor med en Rebirth redo.
+   Viktigast är att tjata om Rebirth: tyst i fem rundor, sedan oftare och otåligare. Samma sorts påminnelse kommer inte två gånger i rad, utom tjatet */
+let sistSort='';
+const tjatNivå=()=>!canReb()?0:S.tjat>=20?3:S.tjat>=10?2:S.tjat>=5?1:0;
+function tomtPrat(){const n=tjatNivå();if(run.sagt||S.runs+S.mdigs<6||S.tyst<[4,4,3,2][n]||paused()||introOn()||prat)return false;run.sagt=1;S.tyst=n?0:-(Math.random()*2|0);
+ const sort=n&&(sistSort!='reb'||Math.random()<.7)?'reb':[['hämta',claims()+questsReady()+milesReady().length],['hus',HEM[S.hus+1]&&S.jewels>=HEM[S.hus+1][1]],[hände,hände]].find(([k,q])=>q&&k!=sistSort)?.[0]||'';sistSort=sort;hände='';
+ const l=(REPLIK[sort=='reb'?'reb'+n:sort]||[]).filter(x=>x!=sistSagt);säg(l[Math.random()*l.length|0],1);return true}
+function säg(s,själv){prat={s,t:time,själv};if(!s){const l=[...(WO?REPLIK['måne']:REPLIK.alltid),...REPLIK[['pinn','tält','koja','stuga','stor','slott'][S.hus]],...(S.pk.gnome&&!WO?REPLIK.jobb:[])].filter(x=>x!=sistSagt);prat.s=l[Math.random()*l.length|0]}sistSagt=prat.s;if(!själv)audio();if(!själv||ac)for(let i=0;i<4;i++)setTimeout(()=>beep(330+(prat?.s.charCodeAt(i*3)||0)%9*40,300+i*30,.07,'triangle',.12),i*75)}
 // Pratbubblan: X, Y = hattens topp, inom kanterna a till b
 function bubbla(X,Y,a,b){if(!prat)return;const t=time-prat.t;if(t<0||t>4.2){prat=null;return}c.save();c.font='700 16px Nunito,sans-serif';c.textAlign='center';c.textBaseline='middle';const rad=[''];for(const w of prat.s.split(' ')){const n=rad.at(-1)+(rad.at(-1)?' ':'')+w;c.measureText(n).width>190?rad.push(w):rad[rad.length-1]=n}
  const w=Math.max(...rad.map(r=>c.measureText(r).width))+26,h=rad.length*20+16,x=clamp(X,a+w/2+8,b-w/2-8),y=Y-14-h/2,z=calm?1:Math.min(1,t*9)*(t>4?(4.2-t)*5:1);c.translate(X,Y);c.scale(z,z);c.translate(-X,-Y);B('#23233f',x-w/2-3,y-h/2-3,w+6,h+6,17);Q('#23233f',[X-11,y+h/2],[X+11,y+h/2],[X,Y+3]);B('#fffdf6',x-w/2,y-h/2,w,h,14);Q('#fffdf6',[X-7,y+h/2-1],[X+7,y+h/2-1],[X,Y-3]);c.fillStyle='#23233f';rad.forEach((r,i)=>c.fillText(r,x,y+(i-(rad.length-1)/2)*20+1));c.restore()}
