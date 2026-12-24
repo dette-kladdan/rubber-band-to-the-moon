@@ -282,6 +282,7 @@ Sidoväggarna är beslutade: de finns alltid. Ett prov utan väggar (version 142
 - **Version 180, Mine lift**: hissen lämnar en riktig gång (`M.trail`), förut täcktes schaktet igen när han började gräva.
 - **Version 181, avstånd mellan grottorna** (ägarens beslut): alltid minst en hel skärm berg (`GROTTMELLAN`) mellan två grottor, annars fick man för mycket fart av två i rad. I gengäld kommer nästa snabbare när avståndet är nått. Bottarna når kärnan på 11 till 12 timmar.
 - **Version 182, dyrare från nivå 15** (`mdyr`, ägarens önskemål på Rebirth 7, som hade råd med en av varje varje runda): Slingshot, Digging tool och Battery blir 15 % dyrare per nivå utöver det vanliga. Bottarna når kärnan på drygt 15 timmar (förut 11 till 12). Ägaren tjänar klart mer per runda än bottarna, så lita på den känslan före deras tider långt fram.
+- **Version 189, uppskjutningen på månen är som på jorden** (ägarens beskrivning, ersätter att fallet tar högst två sekunder): en riktig smäll upp genom ytan (`slam(k)`, större ju djupare), lika fort upp som förut men längre inbromsning (`ts` i `mineUp`), sedan accelererar man neråt fortare och fortare (`ned` i `blast`, 1,5 till 5 s) med eld (`P.heat`, blir blå från de högsta höjderna men stannar före LIGHT SPEED). Smällen när man landar (`mineLand`, `run.hit` 0,1 till 1) följer nedslagsfarten, spräcker upp hålet och lyser upp mörkret. **Den går inte att hoppa över** (ägarens beslut). Höjd, djup och pengar är oförändrade, och färden till Mars tar lika lång tid.
 - **Version 188:** milstolpsmenyn visar bara den egna världens milstolpar (`myMarks()`), som bedrifterna. Förut låg jordens kvar på månen. Ohämtade ligger kvar i sin värld.
 - **Version 187, mynt och kross följer höjden på jorden** (ägarens önskemål): `myntVal`, `krossVal` och `astroVal` är en andel av `heightPay` på höjden där saken finns, men aldrig mindre än de gamla värdena. Mynt och kross blir cirka 20 % av höjdens pengar i stället för 2 %. Skatan (`pet`) plockar bara mynt, aldrig dunkar, och är dubbelt så snabb (`petGap`). Den vanliga boten når månen efter knappt 6 h i stället för 7, första Rebirth är oförändrad. Månen rörs inte.
 - **Version 186, tomtens hem** (ägarens idé): det Galaxy Jewels går till. Gemensamt för alla planeter, rörs aldrig av Rebirth och påverkar inte balansen. Koden ligger samlad under "Tomtens hem" i `app/index.html`.
@@ -343,12 +344,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Månen: uppskjutningen ska vara som på jorden** (ägarens beskrivning, ersätter det gamla beslutet att fallet tar högst två sekunder):
-  1. En **riktig smäll** nere i berget som skjuter upp en i himlen, olika långt beroende på hur djupt man kom. Från kärnan är smällen så stor att den skjutsar en till Mars.
-  2. Uppe i luften ska **inbromsningen vara långsammare**, så att han stannar kvar ett tag där uppe.
-  3. Sedan **accelererar han neråt, fortare och fortare**. Ju högre upp, desto hårdare nedslag (vindstrimmor och eld som på jorden, `P.heat`, `blaze`).
-  4. **Smällen vid landningen beror på hur hårt nedslaget är** (`mineLand`), från en liten puff till en rejäl explosion.
-  Höjden, djupet och pengarna ändras inte, man landar i sitt eget hål, det går att trycka bort, och jorden rörs inte. Falltid cirka 1,5 s från låg höjd till högst cirka 5 s (jordens egen fart rakt av gav upp till 10 s). Inga ostgejsrar.
+(tom just nu)
 
 ## Idélistan: kanske senare
 

@@ -810,7 +810,7 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(P.vy>0&&!P.burn&&!P.fling&&!P.boost)P.spd=Math.min(P.spd*(was>0?Math.min(1,P.kmh/was):1),P.kmh);else P.spd+=(P.kmh-P.spd)*(1-Math.exp(-dt/(P.kmh<P.spd?.3:P.fling||P.boost?.15:plunge?1.2:3)));if(!run.blast&&(!run.boosted||!P.boost))hi('kmh',Math.round(P.spd));
  // Hettan i fallet: farten bestämmer hur het smällen blir (0 vid 400 km/h, 1 vid ljusets hastighet),
  // men hettan smyger alltid igång från noll och byggs upp hela vägen från där fallet började till marken
- {if(P.fall<=dt)run.fs=P.y;const q=plunge?clamp(1-(P.y-REST)/Math.max(1,run.fs-REST),0,1)**.7*clamp((Math.log10(Math.max(1,P.kmh))-2.6)/(Math.log10(LIGHT)-2.6),0,1.2):0;P.heat=lerp(P.heat,q,1-Math.exp(-dt*(q>P.heat?5:9)));if(!calm)shake=Math.max(shake,P.heat*.3);
+ {if(P.fall<=dt)run.fs=P.y;let q=plunge?clamp(1-(P.y-REST)/Math.max(1,run.fs-REST),0,1)**.7*clamp((Math.log10(Math.max(1,P.kmh))-2.6)/(Math.log10(LIGHT)-2.6),0,1.2):0;if(run.blast&&plunge)q=clamp(1-(P.y-REST)/Math.max(1,run.fs-REST),0,1)**.5*.68*clamp(-P.vy/2200,0,1)**.55;P.heat=lerp(P.heat,q,1-Math.exp(-dt*(q>P.heat?5:9)));if(!calm)shake=Math.max(shake,P.heat*.3);
   if(P.heat>=1&&!P.warp){P.warp=true;run.warpAt=time;say('LIGHT SPEED!',P.x,P.y+5,'#ffffff');beep(180,2400,.7,'sine',.16);beep(90,1200,.7,'triangle',.12)}}
  while(marks<MARKS.length&&run.peak>=MARKS[marks].u){const m=MARKS[marks++];if(!S.hit[m.k]){S.hit[m.k]=1;run.dust+=m.d;run.news.push(m.k);toasts.push(m)}else if(!P.boost)toasts.push(m);if(toasts.length>4)toasts.splice(1,1);beep(520,1040,.35,'triangle',.2)}
 if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5)pet.go=null}
@@ -860,7 +860,7 @@ let digT=0,digN=0,digS=0;
 const bowlW=()=>(1.6+run.slam*5)*PX,digWait=()=>.12+run.slam*.5;
 function gravel(n,k){for(let i=0;i<n;i++){const a=Math.PI/2+rnd(-1,1)*rnd(.15,.95),v=rnd(.3,1)*(11+k*25),q=Math.random(),b={x:P.x+rnd(-1,1)*(.6+k*2.5),y:.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:26,fl:.1,t:0,l:rnd(1,1.7)+k*.5};
   bits.push(q<.16+k*.1?{...b,s:'stone',a:rnd(0,6),w:rnd(-9,9),h:Math.random(),z:rnd(.5,.9)+k*.7}:{...b,r:rnd(.1,.3)+k*rnd(0,.22),col:jord(['#7d5538','#69452c','#a07a52','#57a35a','#8c7f8f'][q*5|0])})}}
-function slam(){const k=run.slam,n=calm?.4:1;gravel((22+k*120)*n,k);
+function slam(k=run.slam){const n=calm?.4:1;gravel((22+k*120)*n,k);
  for(let i=0;i<(8+k*26)*n;i++){const d=i%2?1:-1;bits.push({x:P.x+d*rnd(0,1.5),y:rnd(.3,1.2),vx:d*rnd(3,8+k*17),vy:rnd(.3,2+k*4),t:0,l:rnd(.5,.9)+k*.5,r:rnd(.4,.8)+k*rnd(.2,1),col:jord(i%3?'#b99b72':'#d9c48f')})}
  shake=Math.max(shake,.5+k*1.3);if(!ac||S.mute)return;to('sine',[120,26],.45+k*.6,.2+k*.2);to('triangle',[210,60],.16,.16);sus('lowpass',900+k*500,70,.35+k*.6,.3+k*.2);for(let i=0;i<4+k*12;i++)sus('lowpass',rnd(500,1300),220,rnd(.04,.1),.05+k*.09,.18+rnd(0,.4+k*.9))}
 function dig(dt){digS+=dt;if(digS<.12+run.slam*.4)gravel(run.slam*(calm?1:3),run.slam*.85);P.heat*=Math.exp(-dt*2.5);const D=run.pit,T=(.7+D/115+digWait()*.8);digT=Math.min(1,digT+dt/T);P.y=.6-D*(1-(1-digT)**2);
@@ -1093,7 +1093,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=188,BUILT='24 Dec 2026, 03:35';
+const VERSION=189,BUILT='24 Dec 2026, 03:45';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2097,22 +2097,25 @@ while(M.row<Math.min(MINEND-8,-cam+6)){mineRow(M.row);M.row+=3}
 /* Smällen slungar pappersbollen rakt upp genom berget och ut i himlen, i en enda rörelse (ägarens beslut: ingen gång att följa, inget hopp vid ytan). Ju djupare smäll, desto högre, och från kärnan ända till Mars.
    Genom marken går det med jämn fart på tg sekunder, och i himlen tar kurvan vid med samma fart och planar ut på toppen efter ts sekunder. Kameran släpar mjukt efter hela vägen.
    Farten dör ut mjukt mot toppen (både fart och broms är noll där), man hänger en liten stund, och fallet börjar lika mjukt: dragningen växer från noll (run.bg * tiden).
-   Fallet är mode 'fly' med run.blast satt (ingen styrning, inga hinder), högst två sekunder. Gruvan är kvar, och man ramlar rakt ner i sitt eget schakt och landar i botten på hålet efter smällen (M.golv, ägarens önskemål) */
+   Fallet är mode 'fly' med run.blast satt (ingen styrning, inga hinder), 1,5 till 5 sekunder (ägarens beslut: som på jorden, fortare och fortare, och det går inte att hoppa över). Gruvan är kvar, och man ramlar rakt ner i sitt eget schakt och landar i botten på hålet efter smällen (M.golv, ägarens önskemål) */
 const blastU=d=>Math.min(GOAL*.9,10+1.2*d+GOAL*(d/MINEND)**1.7),blastH=M=>M.core?GOAL+60:blastU(M.deep);
-function mineUp(M,dt){const H1=H/PX,y0=P.y,h=REST+blastH(M),D=-M.y0,tg=.16+.4*Math.min(1,D/400)**.6,ts=.8+.7*(h/GOAL)**.4,v=D/tg,s=Math.min(4*h,v*ts);M.t+=dt;
+function mineUp(M,dt){const H1=H/PX,y0=P.y,h=REST+blastH(M),D=-M.y0,tg=.16+.4*Math.min(1,D/400)**.6,ts=M.core?1.5:1.1+1.2*(h/GOAL)**.4,v=D/tg,s=Math.min(4*h,v*ts);M.t+=dt;
  if(M.t<tg)P.y=M.y0+v*M.t;else{const q=Math.min(1,(M.t-tg)/ts);P.y=h*(1-(1-q)**3)+(s-3*h)*q*(1-q)**3}M.yt=Math.max(M.yt,P.y);
  P.a+=dt*(calm?0:14);P.vy=(P.y-y0)/dt;
  if(y0<0){for(const i of items)if(i.k=='berg'&&!i.dead&&Math.abs(i.x-P.x)<i.r+1&&i.y>y0-1&&i.y<P.y+1){i.dead=1;hål(M,i);flis(i,8,12)}items=items.filter(i=>!i.dead)}
  // Eld, rök och sten längs hela sträckan sedan förra bilden, så att svansen aldrig får luckor
  const n=Math.min(12,2+Math.ceil((P.y-y0)/2));for(let i=0;i<n;i++){const y=lerp(y0,P.y,i/n),l=y<0?LAYERS[mineLayer(-y)]:null;bits.push({x:P.x+rnd(-.6,.6),y:y-.6,vx:l?rnd(-8,8):rnd(-1.5,1.5),vy:l?rnd(-2,8):0,g:l?12:0,t:0,l:rnd(.3,.75),r:rnd(.2,.5),col:i%3==0&&l?l[1+(i&1)]:Math.random()<.5?'#ffc933':'#ff7b2e'})}
  if(!calm)shake=Math.max(shake,y0<0?.55:.15);
- if(y0<0&&P.y>=0){puff(P.x,.6,30,'#d5d3dc',12);gravel(calm?10:36,.35+.6*Math.min(1,D/400));beep(420,70,.3,'triangle',.18);buzz(60);if(M.core)say('To Mars!',P.x,12,'#ffc933')}
+ if(y0<0&&P.y>=0){const k=clamp((h/GOAL)**.45,.12,1);puff(P.x,.6,30,'#d5d3dc',12);puff(P.x,.8,Math.round(10+k*30),'#ff7b2e',6+k*12);puff(P.x,.8,Math.round(8+k*20),'#ffc933',5+k*9);slam(k);buzz(60+k*80|0);if(M.core)say('To Mars!',P.x,12,'#ffc933')}
  cam=clamp(lerp(cam,P.y-H1*.62,1-Math.exp(-dt*7)),P.y-H1*.76,P.y-H1*.3);
  if(M.core?P.y-REST>=NEAR-40:M.t>=tg+ts)blast(M,h)}
-function blast(M,h){const ned=.75+1.05*(h/GOAL)**.4;M.f='klar';mode='fly';run.blast=1;run.boosted=true;run.peak=P.y-REST;P.vx=0;P.spin=calm?0:9;P.fuel=P.fall=P.fling=0;P.burn=false;P.boost=M.core?h:0;run.bv=M.core?Math.max(600,P.vy):0;P.vy=M.core?run.bv:-.01;run.bg=6*h/ned**3;M.yt=Math.max(M.yt,P.y);ui()}
-function mineLand(){const M=run.mine,k=clamp(-P.vy/150,.25,1);P.y=M.golv;P.vy=P.heat=run.pit=run.slam=0;P.burn=false;if(!calm)shake=.3+k*.9;puff(P.x,P.y,Math.round(12+k*22),'#8f8ca0',5+k*8);puff(P.x,P.y,8,'#d5d3dc',4+k*4);
- for(let i=0;i<(calm?4:6+k*14);i++)bits.push({x:P.x+rnd(-1,1),y:P.y+.2,vx:rnd(-7,7)*(.6+k),vy:rnd(4,12)*(.5+k*.6),g:24,fl:P.y-.5,t:0,l:rnd(.6,1.3),s:'stone',a:rnd(0,6),w:rnd(-9,9),h:Math.random(),z:rnd(.3,.6)});
- beep(150-k*60,34,.18+k*.4,'sine',.3);roar(false);buzz(40+k*50|0);end()}
+function blast(M,h){const ned=1.4+3.5*(h/GOAL)**.5;M.f='klar';mode='fly';run.blast=1;run.boosted=true;run.peak=P.y-REST;P.vx=0;P.spin=calm?0:9;P.fuel=P.fall=P.fling=0;P.burn=false;P.boost=M.core?h:0;run.bv=M.core?Math.max(600,P.vy):0;P.vy=M.core?run.bv:-.01;run.bg=6*h/ned**3;M.yt=Math.max(M.yt,P.y);ui()}
+function mineLand(){const M=run.mine,k=clamp((-P.vy/2400)**.5,.1,1),x=P.x,g=M.golv;P.y=g;run.hit=k;run.hitAt=time; // k = hur hårt nedslaget är, avgör allt i smällen
+ if(k>.3){const r=1.8+k*5,h={k:'cave',x,y:g,r,ry:r*.85,q:.5,t:0,p:tagg()};h.y+=g-.65-botten(h);items.unshift(h)} // hålet spräcks upp åt sidorna, botten är kvar
+ for(const [col,n,v] of [['#6f6376',10,5],['#ff7b2e',34,13],['#ffc933',26,10],['#fff',10,6]])for(let i=0;i<n*(.1+k*1.5)*(calm?.4:1);i++){const a=rnd(-.35,3.5),f=rnd(.25,1)*v*(.35+k*1.3);bits.push({x,y:g+.4,vx:Math.cos(a)*f,vy:Math.sin(a)*f,g:5,t:0,l:rnd(.4,.9)+k*.5,r:rnd(.2,.45)+k*rnd(.2,.75),col})}
+ P.vy=P.heat=run.pit=run.slam=0;P.burn=false;if(!calm)shake=.2+k*1.5;puff(P.x,P.y,Math.round(8+k*30),'#8f8ca0',4+k*10);puff(P.x,P.y,8,'#d5d3dc',4+k*4);
+ for(let i=0;i<(calm?4:4+k*34);i++)bits.push({x:P.x+rnd(-1,1),y:P.y+.2,vx:rnd(-7,7)*(.5+k*1.3),vy:rnd(4,12)*(.4+k*1.2),g:24,fl:P.y-.5,t:0,l:rnd(.6,1.3),s:'stone',a:rnd(0,6),w:rnd(-9,9),h:Math.random(),z:rnd(.3,.6)});
+ beep(150-k*60,34,.15+k*.7,'sine',.3);if(k>.3)beep(320,45,.15+k*.4,'sawtooth',.06+k*.12);roar(false);buzz(30+k*130|0);end()}
 // Var pengarna kom ifrån: [namn, antal, belopp]. Tomma rader visas inte, och avrundningen hamnar på den största raden så att det alltid går ihop med summan
 function payRows(M,sum,d){const j=M.tj,n=(k,o)=>j.n[k]+' '+o+(j.n[k]==1?'':'s'),l=[['Depth',digTxt(d),j.djup],['Cheese',n('ost','block'),j.ost],['Rocks',j.n.sten,j.sten],['Pet mole',n('mole','block'),j.mole],['Cow at the core','',j.ko]];
  l.push(['Landing','',run.coins+run.bonus-l.reduce((a,x)=>a+x[2],0)]);for(const x of l)x[2]=Math.max(0,Math.round(x[2]));const st=l.reduce((a,x)=>x[2]>a[2]?x:a);st[2]+=sum-l.reduce((a,x)=>a+x[2],0);return l.filter(x=>x[2]>0)}
@@ -2122,7 +2125,7 @@ function mineEnd(edge){const M=run.mine,was=S.ml||0,ever=S.st.mdeep||0,d=Math.fl
  $('sub').textContent=mars?edge?(mars.land?landTxt(mars.land)+' ':'')+(mars.first?moonStats():'Rebirth for more crystals, or do it all again.'):'You crashed on Mars. Brake down to a gentle speed to make it count.':(ny.length?'Unlocks at your next rebirth: '+ny.join(', ')+'!':d<25?'Dig deeper to fly higher.':nästa&&nästa!=DEEP.at(-1)?`Something else waits at ${digTxt(nästa.v)}.`:'The core is close. It could blast you all the way to Mars.')+`\nBlasted ${fmt(u)} up!`;
  $('earn').hidden=false;$('dbl').hidden=!run.sum;$('sheet').scrollTop=0;for(const p of PANES)$(p).scrollTop=0;countFrom=0;countTo=run.sum;countT=0;payT=0;moneyGap=run.sum-(run.coins+run.bonus-djupPay());
  $('parts').innerHTML=payRows(M,run.sum,d).map(([n,q,v])=>`<div><span>${n}${q?` <small>${q}</small>`:''}</span><b>+${v<1e5?num(v):short(v)}</b></div>`).join('')+(run.dust?`<div><span>To claim</span><b>${tag(run.dust,1)}</b></div>`:'');
- roar(false);if(edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?1300:650)}
+ roar(false);if(edge)[0,1,2].forEach(i=>setTimeout(()=>beep(440+i*170,460+i*170,.2,'triangle',.2),i*110));clearTimeout(endT);endT=setTimeout(toShop,window.FAST?0:P.boom?1300:650+(run.hit||0)*1100)}
 /* Uppdragen på månen: mest gruvan */
 function moonQuests(w){const F=w?90:16,x=(d,v)=>w?v:d,n=v=>num(v),a=k=>S.avg[k]??0,D=S.ml||0,lots=k=>a(k)>=.15?tidy(Math.max(3,a(k)*F*rnd(.8,1.2))):0,up=Math.max(S.life,14),left=UPS.reduce((q,u)=>q+(lockTxt(u)?0:u.max-S.lv[u.id]),0);return [
  ['mdig','digs',x(12,70),g=>`Dig down ${n(g)} times`],['more','ore',S.mbest>20?tidy(S.mbest*x(5,30)):0,g=>`Dig up ${n(g)} worth of cheese`],
@@ -2227,7 +2230,7 @@ function mineDraw(bara){ // bara = det som ligger i marken: bollen och skräpet 
  for(const i of items){if(i.k=='cave'||i.y-i.r>topp||i.y+i.r<cam)continue;if(i.k=='bit')at(i.x,i.y,()=>{c.scale(.55,.55);ART.cheese({})},i.q*6);else at(i.x,i.y,()=>bergArt(i))}
  if(cam<-MINEND+6){const p=calm?0:Math.sin(time*3)*.25;at(0,-MINEND-15,()=>{for(const [q,f] of [[18.5,'#ff7b2e55'],[17.3,'#ff7b2e88'],[16,'#ff7b2e'],[14.6,'#ffc933'],[12.6,'#fff1b8']])E(0,0,(q+p*(q>16?2:1))*PX,(q+p*(q>16?2:1))*PX,f)});at(clamp(P.x,-6,6)+2.4,-MINEND+1.9,()=>{c.scale(1.5,1.5);ART.cow({t:time})})}
  // Mörkret (ägarens beslut): fullt ljust ner till 50 m, smyger på jämnt till 250 m och är sedan kolsvart utanför lampans ljus. Där öppnas Headlamp vid första Rebirth. Kärnan lyser själv
- const dark=clamp((mineDepth()-MÖRK[0])/(MÖRK[1]-MÖRK[0]),0,1)*(1-smooth((mineDepth()-MINEND+45)/30)),ljus=lerp(Math.max(13,lampR()),lampR(mineDepth()),dark);
+ const dark=clamp((mineDepth()-MÖRK[0])/(MÖRK[1]-MÖRK[0]),0,1)*(1-smooth((mineDepth()-MINEND+45)/30)),ljus=lerp(Math.max(13,lampR()),lampR(mineDepth()),dark)+P.heat*9*(run.blast?1:0)+(run.hit?(3+run.hit*15)*clamp(1-(time-run.hitAt)/(.7+run.hit),0,1):0);
  if(!bara)for(const q of bits){c.globalAlpha=1-q.t/q.l;if(q.s){c.globalAlpha=Math.min(1,(q.l-q.t)*3);at(q.x,q.y,()=>PART[q.s](q),q.a,q.z);continue}at(q.x,q.y,()=>E(0,0,q.r*PX,q.r*PX,q.col))}c.globalAlpha=1;
  if(!bara){const sk=M.tug&&!calm&&M.f=='dig',b=M.f=='blink',q=mineBody(M);at(q[0]+(sk||b&&!calm?Math.sin(time*97)*.07:0),q[1]+(sk?Math.cos(time*79)*.07:0),()=>{if(M.ball)return ballArt();drillArt(P.burn?time*(M.tug?7:4):0);if(b&&Math.sin((BLINK-M.w)**1.6*80)>0){c.globalAlpha=.6;E(0,2,21,30,'#ff3b2e');c.globalAlpha=1}},M.ball?-P.a:-q[2])}
  // Mörkret: lampan avgör hur långt man ser. Det som glittrar syns ändå som små blänk
