@@ -207,7 +207,9 @@ Att bestämma innan bygget:
 Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Ägaren har spelat på riktigt till ungefär 5 000 m, resten är mest sett med fusk. Känn in mellanbitarna på riktigt innan balansen ändras.
 
 **Mars, nästa steg** (första versionen är byggd i version 199, se `docs/manen.md`)
-- **Rebirth på Mars.** Ägarens tanke är att det är hur långt man har kommit i asteroidbältet som styr när det är dags. Vad man får och vad som nollas är inte bestämt. Månens och jordens stoft får inte påverkas utan att ägaren har sagt ja.
+- **Rebirth på Mars ska fungera likadant som på jorden och månen** (ägarens beslut): en egen valuta som man bara får genom Rebirth på Mars och som bara gäller där, och den låser upp nya uppgraderingar och saker. Hur långt man har kommit i asteroidbältet styr när det är dags (ägarens tanke).
+  - Följer av att det är likadant: magma, skrot, järn och vanliga köp nollas, det permanenta köps för valutan, man får tillbaka den vid nästa Rebirth och kan lägga om den, varje sträcka betalar en enda gång, och nya saker blir klara på en viss sträcka och öppnas vid nästa Rebirth (??? innan dess).
+  - Assistentens förslag, inte bestämt: valutan heter Rubies. Första köpen är krok (hugger tag i avsatsen när man precis missar), ostlaser mot ufona och studs från sten till sten i bältet.
 - **Från ungefär 1 till 8 timmar.** Den vanliga boten nådde Jupiter på 51 minuter i version 199, utan Rebirth. Assistentens förslag, inte bestämt: gör det inte med bara högre priser, för då blir det 500 likadana rundor. Låt Rebirth bära längden: ungefär 8 till 10 liv, det första på 30 till 45 minuter, med permanenta köp som ändrar hur spelen spelas. Bältet blir längre och svårare med egna sträckor mellan Vesta, Ceres och Hygiea, och varje sträcka har något nytt. Nytt även i vulkanen och bland ufona längs vägen.
 - Milstolpar, bedrifter och quests för Mars.
 - **Jupiter** med eget minispel vid framkomsten.
