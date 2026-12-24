@@ -21,7 +21,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
-- `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
+- `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
 
 ## Köra och testa
@@ -152,15 +152,6 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Bombastisk månlandning** (från jorden till månen): ägaren tycker att landningen känns fattig och tråkig, det ska vara något stort när man väl kommer fram. Godkänd riktning: kameran zoomar in, jorden syns i bakgrunden, dammet sprutar vid nedslaget och en fet fanfar drar igång. I dag finns redan en liten jord på himlen, lite damm, konfetti, flagga och fyra toner, så allt det behöver bli mycket större. Rör inte belöningarna.
-- **Skylten efter månlandningen ska vara kvar längre**: man hinner knappt läsa statistiken (flygningar, Rebirths, speltid). Den kommer efter 2,5 s och allt försvinner efter 6 s (`moonStep()`, `moonDraw()`), alltså 3,5 s. **Beslut:** den ska stå kvar tills man väljer, med två val: fortsätta på månen eller fortsätta sin runda på jorden (ägarens idé). Samma sak på kommande planeter.
-  - **Månen = Rebirth direkt med månen som startplats** (ägarens beslut, `rebirth()`, `startAt()`), inget följer med från jorden utöver det vanliga. Jorden = vidare till resultatet och verkstaden som i dag, med mynt och uppgraderingar kvar. Månvalet måste säga att det är en Rebirth. Landningens pengar och milstolpen ska räknas in först (`end()`), och tummen från landningen får inte råka välja.
-- **Tomten dyker upp när man har landat**, på olika sätt varje gång man kommer till en ny planet (ägarens idé). Ägarens exempel: han svävar ner med ett paraply, dimper ner från himlen så att det blir en liten krater efter honom, eller kommer bara gående. Det ska vara kul, fler sätt är välkomna. Hör ihop med den bombastiska landningen.
-- **Fler hyss för tomten** (ägarens önskemål): mer han kan hålla på och krångla med när han strosar runt på ytan. Läggs till i `HYSS`. **Ägaren gillade alla förslagen nedan och ger assistenten fria händer att hitta på fler hyss.**
-  - Månen: rider på en kossa som kastar av honom, mejslar en ostaty av sig själv och äter upp näsan, spelar golf och får tillbaka bollen i skallen, lagar parabolen med hammare så att det gnistrar.
-  - Jorden: gräsklipparen drar iväg med honom, korven på grillen tar eld och han springer runt och viftar, slåss med en trädgårdsslang.
-  - Överallt: skruvar på farkosten, får en del över och gömmer den bakom ryggen, skjuter iväg sig själv med slangbellan av misstag och dalar ner i en liten fallskärm.
-- **Fler repliker för tomten** (ägarens önskemål): fler saker han kastar ur sig ibland, i `REPLIK` och `tomtPrat()`, på engelska. Gärna även till de nya hyssen och till entrén efter landningen.
 - **Eget minispel för varje planet man kommer till** (ägarens beslut): framkomsten till Mars ska inte vara en likadan landning som på månen. **Mars blir ett litet Space Invaders**: ufon kommer och man skjuter ner dem. I dag delar Mars månens landning (`moonStart()`, `moonStep()`, `WO`). Störst på listan, bygg den som en egen version efter månlandningen.
   - Assistenten får bestämma reglerna, ägaren justerar efter att ha provat: tummen styr i sidled och farkosten skjuter av sig själv, tre korta vågor och ett moderskepp sist, tre träffar tål man. Alla ufon behöver inte skjutas ner, men ett som når ner till farkosten kostar en träff. Moderskeppet måste skjutas ner. Klarar man det landar man och får skylten, tomten och valen. Annars räknas Mars inte, precis som en krasch på månen.
 
