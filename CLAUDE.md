@@ -342,6 +342,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
 - **Jorden: fågeln (Rebirth-uppgraderingen `pet`) ska bara plocka mynt, aldrig bensindunkar.** Ändra urvalet av `pet.go` och texten på kortet. I gengäld ska den plocka fler mynt än nu (ägarens önskemål): förslag dubbelt så ofta, `petGap` halverad, alltså 1,1 s på nivå 1 till 0,4 s på nivå 5. Påverkar balansen på jorden lite: den som har fågeln får mindre bränsle men fler mynt. Ägaren ska ha fått varningen innan det byggs.
+- **Jorden: mer pengar för mynt och krossade saker högre upp** (ägarens önskemål: 277 000 av höjden mot 3 700 av mynt och kross på en runda känns för lite). Förslag: värdet följer höjden och tar över när det blir mer än i dag. Mynt `max(1+(y/250|0), heightPay(y)*.0008)`, kross `max(4+P.y/120, heightPay(P.y)*.01/3)*q[4]`, astronauter `max((4+P.y/120)*5, heightPay(P.y)*.015)`. Mätt tillsammans med nya skatan, vanliga boten, fyra spel: mynt och kross blir cirka 20 % av höjdens pengar i stället för 2 %, första Rebirth oförändrad, månen efter 5 h 53 i stället för 7 h. Halva beloppen gav ungefär samma tid och 10 %. Gör om jordens botsparfiler efteråt.
 
 ## Idélistan: kanske senare
 
