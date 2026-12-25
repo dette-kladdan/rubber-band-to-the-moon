@@ -185,11 +185,13 @@ const brake=f=>l=>f(l)*1.38**Math.min(l,12)*1.12**clamp(l-12,0,10);
 // Engine och Fuel tank ökar bara med en miljon per nivå efter nivå 15, och Rubber band med en halv (ägarens beslut, version 225): så mycket behövs för månen, resten är för den som vill
 const plan15=(f,d=1e6)=>l=>l<=15?f(l):f(15)+d*(l-15);
 const upTo=(l,max,f)=>l?f(l)+(l<max?' → '+f(l+1):''):f(1),slip=l=>.55*(1-.83**l),airy=l=>.6*(1-.85**l);
+// Motor och tank är billigare på nivå 8 till 13 (ägaren tyckte att det blev segt vid tredje Rebirth, version 243) och tar igen det på 14 och 15. Första talet är steget från nivå 7 till 8
+const MJUK=[.8,.58,.48,.5,.65,.9,1.2,1.25],mjuk=f=>l=>f(l)*(MJUK[l-7]??1);
 const UPS=[
  {id:'band',name:'Rubber band',txt:l=>(l<30?'Perfect shot: '+fmt(slingH(l))+' → '+fmt(slingH(l+1)):'Perfect shot: '+fmt(slingH(l))),max:30,cost:plan15(brake(steps(2.2,1.62,5,1.12,11)),5e5)},
  {id:'wing',name:'Wings',txt:'Steer better',max:16,cost:brake(steps(5.7,1.45,10,1.12))},
- {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:plan15(brake(steps(35,1.55,5,1.12,11)))},
- {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:plan15(brake(steps(19,1.61,5,1.12,11))),need:['motor',1,'an engine']},
+ {id:'motor',name:'Engine',txt:'More thrust and top speed',max:30,cost:mjuk(plan15(brake(steps(35,1.55,5,1.12,11))))},
+ {id:'tank',name:'Fuel tank',txt:'Burn for longer',max:30,cost:mjuk(plan15(brake(steps(19,1.61,5,1.12,11)))),need:['motor',1,'an engine']},
  {id:'magnet',name:'Magnet',txt:'Pulls in coins',max:16,cost:brake(steps(12,1.52,10,1.12))},
  {id:'ram',name:'Ram nose',txt:l=>{const k=l<18&&KINDS[l/RAMSTEP|0],q=l%RAMSTEP;return k&&!seen(k)?(l?'Smashes everything so far':'Next: ???'):k?(q<1?'Hitting '+FOE[k][0]+' slows you less':q<2?'Hitting '+FOE[k][0]+' barely slows you':'Smash straight through '+FOE[k][0]):'Smashes everything'},max:18,cost:l=>RAMCOST[l/RAMSTEP|0]*[2.4,4.1,6.3][l%RAMSTEP]},
  // at = höjden i meter (högsta någonsin) som låser upp uppgraderingen. Kräver också en första Rebirth
@@ -209,7 +211,7 @@ const PERKS=[
  {id:'mBalloon',at:300,name:'Balloons',txt:perkTxt('mBalloon',4,'Bouncy balloons throw you up.',l=>l<2?'a few':12*(l-1)+'% more'),max:4,cost:l=>20*1.6**l},
  {id:'sweet',at:300,name:'Wider sweet spot',txt:perkTxt('sweet',4,'Easier to hit a perfect launch.',l=>'+'+Math.round(100*SWEET*l)+'%'),max:4,cost:l=>20*1.6**l},
  {id:'vind',at:1500,name:'Updrafts',txt:perkTxt('vind',5,'Follow the wind and it lifts you for free.',l=>'+'+Math.round(vindV(l)*3.6)+' km/h'),max:5,cost:l=>25*1.8**l},
- {id:'hand',at:3500,name:'Steady hand',txt:perkTxt('hand',5,'Slows down the aiming arrow.',l=>'-'+Math.round(100-100/HAND**l)+'%'),max:5,cost:l=>12*1.7**l},
+ {id:'hand',at:1800,name:'Steady hand',txt:perkTxt('hand',5,'Slows down the aiming arrow.',l=>'-'+Math.round(100-100/HAND**l)+'%'),max:5,cost:l=>12*1.7**l},
  {id:'deal',at:5000,name:'Haggler',txt:perkTxt('deal',6,'Every upgrade costs less.',l=>'-'+(100-100*DEAL**l).toFixed(0)+'%'),max:6,cost:l=>35*1.75**l},
  {id:'coinx',at:7000,name:'Coin printer',txt:perkTxt('coinx',8,'More coins from everything.',l=>'+'+15*l+'%'),max:8,cost:l=>25*1.55**l},
  {id:'steg',at:9000,name:'Rocket stage',txt:perkTxt('steg',5,'Burns first. Release at the ring for a kick.',l=>'+'+Math.round(100*stegK(l))+'%'),max:5,cost:l=>30*1.85**l},
@@ -221,7 +223,7 @@ const PERKS=[
  {id:'ion',at:3e6,name:'Ion drive',txt:perkTxt('ion',5,'Takes over in space.',l=>'+'+Math.round(100*IONV*l/(24+.65*S.lv.motor))+'% top speed'),max:5,cost:l=>40*1.85**l},
  {id:'komet',at:2e7,name:'Comets',txt:perkTxt('komet',4,'Hop on, steer, and smash everything for coins.',l=>komT(l).toFixed(1)+' s'),max:4,cost:l=>45*2**l},
  {id:'flame',at:3e7,name:'Flame colours',txt:perkTxt('flame',6,'Just for show. Switch as you like.',l=>GLOW[l-1][0]),max:6,cost:l=>8*1.5**l},
- {id:'wind',at:6e7,name:'Second wind',txt:perkTxt('wind',4,'The engine roars back once when you fall.',l=>Math.round(100*windF(l))+'% fuel'),max:4,cost:l=>50*1.9**l},
+ {id:'wind',at:3500,name:'Second wind',txt:perkTxt('wind',4,'The engine roars back once when you fall.',l=>Math.round(100*windF(l))+'% fuel'),max:4,cost:l=>50*1.9**l},
  {id:'plog',at:1.3e8,name:'Junk plow',txt:()=>'Shoves the junkyard before the Moon aside, so you do not get stuck in it.',max:1,cost:()=>100},
  {id:'spare',at:2e8,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets.',l=>'+'+l),max:2,cost:l=>180*3**l},
  ...KINDS.map((k,i)=>({id:'m_'+k,at:[1.5e9,8e9,54.6e9,1.5e11,628e9,1.3e12,2.9e12,4.5e12][i],kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones to smash.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.at-b.at);
@@ -1396,7 +1398,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=242,BUILT='25 Dec 2026, 08:29';
+const VERSION=243,BUILT='25 Dec 2026, 08:45';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};

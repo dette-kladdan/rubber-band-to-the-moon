@@ -16,7 +16,7 @@ Det här stycket gäller före allt äldre i filen. Hela jorden från första Re
 - **Solar panels** (`sol`, 1 000 km): laddar 13 till 37 % av vad motorn drar, och högst `solE()` per flygning. Taket finns för att man annars kunde pulsa gasen och flyga för evigt.
 - **Ion drive** (`ion`, 3 000 km): egen fart och kraft bara ovanför atmosfären (`rymd()`), lila låga.
 - **Comets** (`komet`, 20 000 km): `komPå()`. Styrs med tummen, krossar allt och släpper av sig själv. Slutar före skrotfältet.
-- **Second wind** (`wind`, 60 000 km): tom tank, man börjar falla, motorn hostar två gånger och tänder. Cirka en sekund.
+- **Second wind** (`wind`, 3 500 m sedan version 243, förut 60 000 km): tom tank, man börjar falla, motorn hostar två gånger och tänder. Cirka en sekund.
 - **Turbocharger**: smäller till när mätaren är full och börjar om, i stället för att ge jämn kraft. 5 nivåer. Version 241 (ägaren tyckte att smällen var mesig): laddar 4,8 sekunder i stället för 3,2 och knuffar en halv gång hårdare, så att summan är densamma (samma höjd inom 1 %, och boten når månen efter 540 till 542 minuter mot 525 till 582 med samma slump i version 240). Eldkula ur avgasröret, eldkvast, rökringar, tryckvåg, dån och ryck, och ett tjut som stiger när den är på väg (`tbSmäll()`, `tbLåga()`). Ägaren gillar smällen. Version 242 (ägarens idé): den bygger upp, från 75 % ryker det ur avgasröret, från 85 % gnistrar och hostar det, och sist skakar raketen och röret glöder. Släpper man gasen pyser det ut (`tbLadda()`, `tbGlöd()`). Bara bild och ljud. **Afterburner**: 1,6 till 4 sekunders rusch med blå låga när tanken nästan är tom. 5 nivåer.
 - **Dunkar**: färre men 3,4 i stället för 2 sekunder var, ännu glesare i rymden (ägaren: tjatigt att bara jaga dunkar).
 - **Vändningen med tom tank** (`vändTid()`): ingen snabbspolning under 10 km, full från 100 km.
@@ -25,9 +25,11 @@ Det här stycket gäller före allt äldre i filen. Hela jorden från första Re
 
 Botarna (`tools/bot-flyg.js` är det de gör i luften), minuter: vanlig spelare gör Rebirth efter 26, 53, 103, 181, 236, 349 och 415 och når månen efter 467. En annan körning tog 519. Proffset cirka 290, nybörjaren cirka 870. Rebirth så fort det går: 526.
 
-Ägarens egna tider från noll, version 237 till 240: första Rebirth efter 12 minuter, den andra tog 17 och den tredje 18 (cirka 47 minuter totalt, på ungefär 2 600 m). Ägaren satsar bara på gummiband, tank och motor, och har kört starten många gånger. Tycker att 12 minuter är okej, starten rörs inte.
+Ägarens egna tider från noll, version 237 till 240: första Rebirth efter 12 minuter, den andra tog 17 och den tredje 18 (cirka 47 minuter totalt, på ungefär 2 600 m). Den fjärde tog 32 minuter, till 3 500 m, och den kändes seg. Ägaren satsar bara på gummiband, tank och motor, och har kört starten många gånger. Tycker att 12 minuter är okej, starten rörs inte.
 
 Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmosfären och ringen är. Ljuden är inte avlyssnade.
+
+**Version 243, mjukare priser på motor och tank.** Ägaren tyckte att det blev segt vid Rebirth 3: motorn kostade 21 500 och en flygning gav 3 500. `MJUK` gör steg 8 till 13 på Engine och Fuel tank 10 till 52 % billigare och steg 14 och 15 20 till 25 % dyrare. Botten som gör Rebirth direkt når månen på 491 och 537 minuter (förut 602 och 604), den vanliga på cirka 450 (förut cirka 541), och på cirka 420 med Second wind. Allt fram till andra Rebirth är oförändrat. Ägaren tycker att Steady hand (3 500 m) och Haggler (5 000 m) är tråkiga att låsa upp. Raketsteget dit valdes bort, för det kommer precis efter turbon och blir samma sak två gånger. I stället flyttade **Second wind** från 60 000 km till 3 500 m och **Steady hand** till 1 800 m, strax efter uppvindarna (ägarens ja. Inte samma höjd, för bara en sak låses upp åt gången). Med det når botten som gör Rebirth direkt månen på 416 och 495 minuter.
 
 ## Reglerna
 
