@@ -14,7 +14,7 @@ const kör=async(b,fil,frö)=>{const p=await b.newPage({viewport:{width:390,heig
    if(n%65==64&&(typeof rebVärt=='function'?rebVärt:canReb)()){rebirth();for(let k=0;k<20;k++){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}}
    liv.push([n,S.reb,Math.round(S.money),S.dust,S.best.toFixed(3)].join(' '))}
   return {ut,liv}},frö);await p.close();if(fel.length)throw Error(fel[0]);return r};
-(async()=>{const b=await chromium.launch(),nu=path.join(rot,'app','index.html');let fel=0,sist='';
+(async()=>{const b=await chromium.launch(),nu=process.env.NU||path.join(rot,'app','index.html');let fel=0,sist='';
  const par=await Promise.all([1,2].map(f=>Promise.all([kör(b,old,f),kör(b,nu,f)])));await b.close();fs.rmSync(tmp,{recursive:true});
  const [A,B]=par[0];for(const k of new Set([...Object.keys(A.ut),...Object.keys(B.ut)]))if(A.ut[k]!==B.ut[k]){fel++;console.log('ÄNDRAT',k,'\n  förut',String(A.ut[k]).slice(0,160),'\n  nu   ',String(B.ut[k]).slice(0,160))}
  par.forEach(([a,b],f)=>{const i=a.liv.findIndex((x,i)=>x!==b.liv[i]);if(i>=0){fel++;console.log(`ÄNDRAT spelet, frö ${f+1}, från flygning ${i} (nr, Rebirths, mynt, stoft, rekord)\n  förut ${a.liv[i]}\n  nu    ${b.liv[i]}`)}sist+=' | '+b.liv.at(-1)});

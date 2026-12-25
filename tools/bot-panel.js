@@ -17,6 +17,7 @@ const WHO=[
 module.exports=WHO;
 if(require.main===module)(async()=>{const [,,i,seed=1,max=600]=process.argv,w={...WHO[i],...(process.env.OM?{om:+process.env.OM}:{}),...(process.env.VINST?{vinst:+process.env.VINST}:{})},b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:760}});p.on('pageerror',e=>console.error('ERR',e.stack));
 await p.goto(require('url').pathToFileURL(process.env.GAME||require('path').join(__dirname,'..','app','index.html')).href);await p.waitForTimeout(300);
+await p.evaluate(require('./bot-flyg.js'));
 console.log(JSON.stringify(await p.evaluate(([w,seed,max,spara])=>{
  let r=seed*7919+w.id.length*104729;Math.random=()=>{r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  window.FAST=1;S=structuredClone(fresh);S.mute=true;for(const f of ['beep','smack','cry','roar'])try{eval(f+'=()=>{}')}catch{}
@@ -29,10 +30,9 @@ console.log(JSON.stringify(await p.evaluate(([w,seed,max,spara])=>{
   while(mode=='fly'&&run.t<900){inp.down=true;let tx=P.x;
    if(w.sk>0){let best=1e9;for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1||dy<0||dy>16||Math.abs(i.x-camX)>V+1)continue;const s=dy+Math.abs(i.x-P.x)*1.5-(i.k=='can'?12:0);if(s<best){best=s;tx=i.x}}
     {const s=items.filter(i=>i.k=='can'&&i.y>P.y&&i.y<cam+H/PX&&Math.abs(i.x-P.x)<1.5+reach((i.y-P.y)/Math.max(20,P.vy))),q=s.sort((a,b)=>a.y-b.y)[0]||canTips()[0];if(q&&Math.random()<w.sk*.8)tx=q.x} // dunkar man ser och hinner nå, annars pilarna som varnar för dem
-    if(P.y>AIR0-5&&P.y<AIR1&&P.vy>0&&Math.random()<.4+w.sk*.6)tx=airX(P.y+P.vy*.2); // följ gången genom atmosfären
     if(Math.random()<w.sk)for(const i of items){const dy=i.y-P.y;if(FOES.has(i.k)&&ram(i.k)<1&&dy>-1&&dy<12){const fx=i.x+i.vx*dy/Math.max(8,P.vy);if(Math.abs(fx-P.x)<i.rx+1.6)tx=P.x+(P.x>fx?1:-1)*5*(Math.abs(P.x)>R-1?-1:1)}}}
    else{if((kant-=D)<0){kant=.4+Math.random();drift=rnd(-R,R)}tx=drift;inp.down=Math.random()<.9}
-   inp.x=clamp(tx-camX,-V,V);if(run.rocket&&(w.boost=='direkt'?run.t>.8:w.boost=='slump'?run.t>skjut||P.vy<-4:P.vy<3))fire();bits.length=0;step(D)}
+   tx=botFlyg(tx,w.sk);inp.x=clamp(tx-camX,-V,V);if(run.rocket&&(w.boost=='direkt'?run.t>.8:w.boost=='slump'?run.t>skjut||P.vy<-4:P.vy<3))fire();bits.length=0;step(D)}
   inp.down=false;const t=run.t+w.paus;sek+=t;dagSek+=t;flyg.push(run.t);
   if(S.life>före*1.02+.5)k('rekord');const nytt=Object.keys(S.hit).length-hit;if(nytt>0)k('plats',nytt);
   const d0=S.dust;claimMile('all');for(const a of AWARDS)if(ready(a)){S.ach[a.id]=1;S.dust+=a.d;k('bedrift')}stoft.annat+=S.dust-d0;

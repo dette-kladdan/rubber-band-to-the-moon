@@ -2,6 +2,30 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Den nya jorden (version 237)
+
+Det här stycket gäller före allt äldre i filen. Hela jorden från första Rebirth och uppåt gjordes om på ägarens begäran. **Vägen till första Rebirth är oförändrad** (kontrollerat: samma slump ger samma spel i version 236 och 237). Gå tillbaka: version 236 är commit `5722d61`, och sparfilen från före bytet ligger under `snodden-v1-fore-237` på varje enhet.
+
+**Tanken** (ägarens ord: "ganska basic", saker som gör att man kommer längre, inga nya knappar): Rebirth-köpen ska ge mer i själva flygningen, inte mest pengar. Få nivåer som märks var för sig, och första nivån av något nytt är billig så att man kan prova det direkt. Den gamla regeln att permanenta köp ska vara dyra och ge lite gäller inte längre.
+
+- **`P.ex`** är extra fart uppåt som ebbar ut av sig själv (`EXK`). Alla smällar och knuffar läggs dit, så att var och en ger en bestämd sträcka. Skrotfältet utan plog kapar den, annars kom man igenom på turbon.
+- **Updrafts** (`vind`, 1,5 km): slingrande vindpelare upp till atmosfären. `nyVind()`, `vindX()`, `iVind()`. Bär en utan bränsle.
+- **Rocket stage** (`steg`, 9 km): `run.steg` är stegets tank i sekunder, brinner först. Ringen syns de sista `RINGT` sekunderna och är framme vid `RINGM`. Släpp ger `stegAv(q)`. Gör man inget ramlar det av utan straff. Släppet kostar varken fart, varv eller turbotryck.
+- **Atmosfären** (70 till 100 km, `brott()`, `utbrott()`): ersätter diset med gången. Luften drar raketen snett (`P.lut`), tummen håller emot, och hur rakt man höll den (`run.brQ`) avgör smällen vid 100 km. Inga hinder eller dunkar där inne. Musiken tystnar tre sekunder efter smällen.
+- **Solar panels** (`sol`, 1 000 km): laddar 13 till 37 % av vad motorn drar, och högst `solE()` per flygning. Taket finns för att man annars kunde pulsa gasen och flyga för evigt.
+- **Ion drive** (`ion`, 3 000 km): egen fart och kraft bara ovanför atmosfären (`rymd()`), lila låga.
+- **Comets** (`komet`, 20 000 km): `komPå()`. Styrs med tummen, krossar allt och släpper av sig själv. Slutar före skrotfältet.
+- **Second wind** (`wind`, 60 000 km): tom tank, man börjar falla, motorn hostar två gånger och tänder. Cirka en sekund.
+- **Turbocharger**: smäller till när mätaren är full och börjar om, i stället för att ge jämn kraft. 5 nivåer. **Afterburner**: 1,6 till 4 sekunders rusch med blå låga när tanken nästan är tom. 5 nivåer.
+- **Dunkar**: färre men 3,4 i stället för 2 sekunder var, ännu glesare i rymden (ägaren: tjatigt att bara jaga dunkar).
+- **Vändningen med tom tank** (`vändTid()`): ingen snabbspolning under 10 km, full från 100 km.
+- **Borttaget:** Lucky coins, More coins, Coin polish, Wrecking crew, Piggy bank, Fuel saver och Shield bubble. `load()` betalar tillbaka allt stoft.
+- **Balansen:** `PAYE` sänkt från 2,8 till 2,5, och från rymdgränsen (`PAYR`) ökar höjdens pengar långsammare (`PAYS2`), så att rymden tar ungefär tre omgångar i stället för en. Nivå 15 och uppåt kostar som förut.
+
+Botarna (`tools/bot-flyg.js` är det de gör i luften), minuter: vanlig spelare gör Rebirth efter 26, 53, 103, 181, 236, 349 och 415 och når månen efter 467. En annan körning tog 519. Proffset cirka 290, nybörjaren cirka 870. Rebirth så fort det går: 526.
+
+Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmosfären och ringen är. Ljuden är inte avlyssnade.
+
 ## Reglerna
 
 **Avfyrning:** dra ner och släpp. En nål far upp och ner i en mätare. Kraften ändras steglöst med avståndet till mitten (`aim()`, `power()`): ×0,8 längst ut, ×1,15 vid 90 % och ×1,3 vid 100 %, som bara är en pixel hög. Från 95 % räknas skottet som perfekt i bedrifterna (ägarens gräns). Mätaren är ritad som en trästolpe för att passa miljön, och färgskalan ska vara en mjuk gradient. Startläget är slumpat. Rubber band styr hur långt man kan dra (`maxPull()`): utan uppgraderingar går bandet knappt att töja och man kommer nästan ingenstans, cirka 0,4 m eller 1,1 m vid perfekt avfyrning. Det är ägarens önskemål, så gör inte starten snällare.
@@ -60,7 +84,7 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 
 **Rebirth:** möjlig från 300 meter. Nollar mynt och uppgraderingar och ger stjärnstoft efter livets bästa höjd. Stjärnstoft, milstolpar och bedrifter behålls. Köpen för stjärnstoft nollas och stoftet kommer tillbaka (se **Nya val vid varje Rebirth**).
 
-**Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp ska vara dyra och ge lite. Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Booster rocket når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
+**Stjärnstoft:** kommer också från milstolpar och bedrifter som hämtas med Claim. En Rebirth ska kännas värd det (`dustFor()`). Permanenta köp har få nivåer som märks (version 237, förut skulle de vara dyra och ge lite). Varje kort visar vad den valda nivån ger nu och vad nästa köp ger (`perkTxt()`). Nivån kan sänkas till Off och höjas igen gratis. Booster rocket når aldrig längre än 70 % av rekordet i u, och kortet visar höjden man faktiskt får. Köp för hinder man inte har nått är dolda.
 
 **Butiken:** en uppgradering per rad i en enda kolumn, med priset till höger (ägarens önskemål). Håll texterna korta så att raderna blir låga. Grön prisknapp betyder att man har råd. Farkosten ligger kvar överst när man scrollar bland uppgraderingarna.
 

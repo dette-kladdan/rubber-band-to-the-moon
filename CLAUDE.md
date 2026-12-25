@@ -21,6 +21,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/vagg-bot.js`: spelar hela Mars (frö, skicklighet, sekunder, bilder per sekund, kod som ändrar balansen) och mäter tiden i varje zon. `2 .5 100 24` tar cirka 15 sekunder.
+- `tools/bot-flyg.js`: det bottarna gör i luften (vindar, kometer, raketsteget, atmosfären).
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -128,13 +129,14 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - På jorden räcker det inte med priser, för swishandet beror på fart och avstånd. Fråga ägaren om starten på jorden ska låsas. Sparfilen behöver räknas om.
 
 **Bortvalt, föreslå det inte igen**
+- Från version 237 borttaget på jorden: Lucky coins, More coins, Coin polish, Wrecking crew, Piggy bank, Fuel saver och Shield bubble. Vingar som fälls in.
 - Slangbellor som hänger i himlen och skjuter en vidare.
 - Joystick, Shell, belöning för att flyga nära hinder, bränsle från krossade hinder, lager med öppningar som man studsar mot.
 - Mynt i procent per Rebirth, belöning per Rebirth för quests, avgifter i stoft som straff, texter som ursäktar priser ("cheaper after a rebirth").
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
-- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är en hel planet sedan version 235 (rakt uppför Olympus Mons, från planka till toppen, med Rebirth och rubiner). Ägaren ska prova balansen. Fler världar är inte byggda.
+- Jorden gjordes om i version 237 (uppvindar, raketsteg, utbrytning genom atmosfären, solpaneler, kometer) och ägaren ska prova den. Målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är en hel planet sedan version 235 (rakt uppför Olympus Mons, från planka till toppen, med Rebirth och rubiner). Ägaren ska prova balansen. Fler världar är inte byggda.
 - **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
 - En ny värld får en rad i `WORLDS`, egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
@@ -154,9 +156,9 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 ## Sparfilen: gör inte sönder den
 
-- **Undantag för ombyggnaden av jorden** (ägarens beslut): ägarens sparade spel får skrivas över helt, inget behöver räknas om eller anpassas. Reglerna nedan gäller igen när ombyggnaden är klar.
+- Ägarens sparade spel behövde inte anpassas vid ombyggnaden av jorden (version 237), men köpen betalas tillbaka. Reglerna nedan gäller igen.
 - Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 2).
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 16). Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 17). Läget före den nya jorden finns under `snodden-v1-fore-237`. Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
@@ -184,42 +186,16 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget härifrån förrän ägaren säger till, och stäm av hur det ska fungera först. "Bygg listan" gäller bara bygglistan ovanför.
 
-**Den stora ombyggnaden: spika allt först, bygg sedan allt på en gång** (ägarens beslut). Bygg inget av det här förrän ägaren säger till. Detaljerna står i styckena nedanför.
-- **Ägaren har sagt ja till:** jorden först, enkla saker som tar en längre, rymden på ungefär tre Rebirth, månens kärna som bränsle till raketen, gamla sparfiler behöver inte anpassas, och bottarna balanserar allt innan ägaren provar. **Stryks på jorden:** Lucky coins, More coins, Coin polish, Wrecking crew, Piggy bank, Fuel saver och Shield bubble (ägaren: "värdelös").
-- **Regel för Rebirth-köpen** (ägarens beslut): de ska ge mer boost i själva spelet, med nya mekaniker, inte mest pengar. Mekanikerna ska vara enkla, utan nya knappar. Den gamla regeln i `docs/jorden.md` att permanenta köp ska "vara dyra och ge lite" behöver ses över i ombyggnaden. Assistentens förslag, inte beslutat: färre nivåer som var och en märks direkt.
-- **På rätt väg:** uppvindar, raketsteg, solpaneler.
-- **Jorden är spikad på pappret.** Starten fram till första Rebirth rörs inte, ägaren tycker att det är kul att den går sakta. Bara `vändTid()` ändras där: sedan version 218 vänder man för snabbt även lågt ner (ägaren tyckte att det kändes dumt). Ingen snabbspolning under 10 km, mjukt till full från 100 km. Kvar att välja under bygget: var Old blueprints hamnar, antal nivåer och priser.
-- **Inte spikat, resten:** resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
+**Den stora ombyggnaden: en planet i taget** (ägarens beslut): spika en planet, bygg hela, balansera med bottarna, låt ägaren prova. **Jorden är byggd i version 237**, se **Den nya jorden** i `docs/jorden.md`. Ägaren ska prova den. Gå tillbaka till det gamla: version 236 är commit `5722d61`.
+- **Regel för Rebirth-köpen** (ägarens beslut): de ska ge mer boost i själva spelet, med nya enkla mekaniker utan nya knappar, inte mest pengar.
+- **Inte spikat, bygg inget där:** månen, Mars, resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
+- Ägaren har sagt ja till: månens kärna som bränsle till raketen, och att gamla sparfiler inte behöver anpassas.
 
 **Rymdskeppet är den röda tråden genom alla planeter** (ägarens idé, diskuteras, inget är godkänt att bygga). Skälet: det känns meningslöst att bli klar med en planet och sedan börja om från noll, det blir ingen progress.
 - Raketen man byggde på jorden tar en till månen och står parkerad där. **Man stannar till på månen för att gräva sig ner och hämta något i kärnan, som blir bränsle till raketen och gör den mycket bättre** (ägarens idé). Sedan flyger man vidare med samma raket.
 - Ägaren vill spåna och planera i lugn och ro först, det är en stor ombyggnad. Ägaren funderar också på återspel och på om hela spelet ska tänkas om från början.
 - Assistentens förslag, inte beslutat: varje planet har sitt eget bränsle (Mars: på vulkanens topp), raketen nollas aldrig efter månlandningen, och jordens balans rörs inte.
 - Att bestämma: hur resan mellan planeterna spelas, vad som lockar en tillbaka till gamla planeter, och vad som händer med gamla sparfiler.
-
-**Jorden, vad den vanliga boten visar** (underlag för samtalet om roligare Rebirth, inget är godkänt att bygga)
-- Rebirth efter 36, 90, 139, 236, 327 och 366 minuter, månen efter 399. Höjd: 484 m, 6,9 km, 16 km, 84 km, 63 000 km, 156 000 km.
-- Mellan första Rebirth (dunkar och ballonger) och den fjärde (extraraketen) låses det mest upp procent. Femte öppnar sju saker på en gång, och sedan är det cirka 70 rundor kvar.
-- Rymden rusar förbi: från 84 km till 63 000 km i ett enda liv.
-- **Riktningen** (ägaren): ganska enkla saker som gör att man kommer längre, inte nya moment att lära sig. Jorden ska kännas bra hela vägen innan man går vidare till nästa planet.
-- **På rätt väg enligt ägaren, inte godkänt att bygga:** uppvindar (vindpelare som lyfter en utan bränsle, tänkt till Rebirth 2), raketsteg (extra steg med egen tank som brinner först och ramlar av, Rebirth 3) och solpaneler (laddar tanken sakta i rymden).
-- **Rymden ska ta ungefär tre Rebirth-omgångar i stället för en** (ägaren håller med), med zonerna som redan finns. Då blir jorden cirka 8 timmar.
-- **Ordning och höjder** (ägaren tycker att det känns ganska bra, bottarna får finjustera). Höjden styr, inte vilken Rebirth i ordningen man är på: första är låst till 300 m, sedan får man göra en så fort man slagit sitt bästa. Vägen till första Rebirth rörs inte.
-  - **Stora saker:** 300 m dunkar och ballonger, 1,5 km uppvindar, 9 km raketsteg, 40 km Booster rocket, 1 000 km solpaneler, 20 000 km kometer (en komet far uppåt, man hakar fast och dras en bit, ägaren gillar den), 60 000 km Second wind, 130 000 km Junk plow.
-  - **Små saker, utkast:** 300 m Wider sweet spot och Feather weight, 2,5 km Turbocharger, 3,5 km Steady hand, 5 km Haggler, 7 km Coin printer, 8,8 km Afterburner, 10 km Garden gnome, 200 km Old blueprints, 400 km Tame magpie, 3 000 km Ion drive, 8 000 km Aerodynamics, 30 000 km Flame colours, 200 000 km Spare booster.
-  - **Efterbrännaren görs om så att den verkligen märks** (ägarens beslut): när tanken är nästan tom tänds den med en smäll, lång blå låga och en rejäl rusch de sista sekunderna. Färre nivåer, varje nivå ger längre rusch. Förut: 6 % mer kraft per nivå på sista fjärdedelen av tanken, tio nivåer.
-  - **Turbocharger** (ägarens ja): när mätaren är full smäller den till och ger en tydlig knuff. En krock tömmer trycket som förut.
-  - **Ion drive** (ägarens ja): en egen motor som tar över i rymden, med lila låga och klart högre fart där.
-  - **Aerodynamics** är kvar som den är. Vingar som fälls in är bortvalt, ägaren tyckte att det var onödigt.
-  - **Bort från dunkjakten** (ägaren: det var tjatigt att det enda som tog en högt på jorden var att sikta på bensindunkar). Dunkarna är kvar men blir färre och ger mer var. Långt ner är det dunkar och vindar, i mitten raketsteget och atmosfären, i rymden paneler och kometer med nästan inga dunkar. Högt upp är en dunk en bonus, inget man är beroende av. Glesare dunkar gav förut 100 minuter längre resa, så bottarna måste räkna om allt.
-  - **Uppvindar** (ägaren gillar det): slingrande pelare av vind med vita strimmor och löv som virvlar uppåt. Man lyfts så länge man håller sig kvar, så man får följa med med tummen.
-  - **Raketsteg med tajming** (ägaren: "jättebra"): steget brinner först. När det nästan är tomt krymper en ring in mot raketen, som på en siktmätare. Släpper man gasen när ringen är framme smäller steget av och ger en rejäl knuff, närmare mitten ger mer. Missar man eller gör ingenting ramlar det av själv, utan straff. Släppet får inte kosta fart eller turbotryck. En gång per flygning.
-  - **Solpaneler** (ägaren: "jättebra"): två stora paneler fälls ut när man har brutit sig ut genom atmosfären och laddar tanken sakta i rymden, helt av sig själva. De måste alltid ladda klart långsammare än motorn drar, annars kan man flyga hur länge som helst. Bottarna ska kontrollera det.
-  - **Kometen styrs med tummen** (ägarens ja): när man har hakat fast plöjer man genom allt i vägen och får mynt för det man krossar. En kort, galen rusch, sedan släpper den.
-  - **Second wind blir en comeback** (ägaren gillar det): tanken är tom, motorn dör, det blir tyst och man börjar falla. Sedan hostar motorn till, tänder med ett vrål och skjuter en uppåt en gång till. Förut: 8 % av tanken per nivå.
-  - **Bryta sig ut genom atmosfären** (ägarens idé, ägaren: "skitbra"), ersätter diset med gången mellan 60 och 100 km. Några sekunder mitt i flygningen, inget minispel som avbryter: det tar emot mer och mer, raketen skakar, nosen glöder, det dånar, och raketen dras åt sidorna medan man håller emot med tummen så att den pekar rakt upp. Sedan PANG: tryckvåg, man skjuts ut i rymden, och det blir tyst och svart med stjärnor. Klarar man det bra blir smällen stor och man kommer långt, slarvar man kommer man igenom ändå med mindre fart. Starkare raket går fortare igenom, till slut spränger man sig rakt ut.
-  - Assistentens förslag, inte beslutat: Old blueprints flyttas ner till 70 km.
-  - **Rymden i tre omgångar:** Low orbit och Junk belt, sedan Solar storm och Satellite ring, sedan Meteor shower. Sist skrotfältet.
 
 **Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** i `docs/jorden.md` och **Månen som startplats** i `docs/manen.md`. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
 
@@ -278,7 +254,7 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 
 Läs hur spelet funkar innan du föreslår något (ägaren har fått säga till två gånger). I luften finns bara tummen: håll för att gasa, farkosten flyger mot tummen i sidled, plus raketknappen om man har köpt den. Gummibandet sitter på slangbellan på marken.
 Bortvalt av ägaren, så föreslå det inte: belöning för att flyga tätt förbi hinder, bränsle från krossade hinder, joystick och Shell.
-Finns redan, så föreslå inte igen: magnet, sköld, extraraket och reservraketer, efterbrännare, Second wind, tam skata, tomte, ballonger, dunkar, ramnos, mindre luftmotstånd och gravitation.
+Finns redan, så föreslå inte igen: uppvindar, raketsteg, solpaneler, kometer, magnet, extraraket och reservraketer, efterbrännare, Second wind, tam skata, tomte, ballonger, dunkar, ramnos, mindre luftmotstånd och gravitation.
 Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför allt bortom månen. Där låses det bara upp "More ..." (fler hinder), fast det är mer än halva resan. Förslag, inget är bestämt:
 
 - **Hook band** (cirka 20 km): slungas förbi ett hinder med ett band. Måste gå av sig själv när man flyger nära, för tummen är upptagen med att gasa och styra.
