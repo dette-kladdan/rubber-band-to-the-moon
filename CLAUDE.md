@@ -80,7 +80,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `wreck()`, `WRECK`, `PART` | Fjädrar och vrakdelar: vad som lossnar och hur bitarna ritas. |
 | `music()`, `tick()`, `MEL`, `CHORDS` | Musiken, en sextondel i taget. |
 | `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
-| `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan går sönder ibland och tomten lagar den, se version 207 i `docs/jorden.md`. |
+| `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan slits, snärtar av ibland och lagas av tomten, se version 207 och 238 i `docs/jorden.md`. |
 | `dev()`, `DEV` | Utvecklarläget. |
 | `SHIPS`, `ride()` | De 30 raketerna (namn, färger, mått och bild), en per nivå på Engine. |
 | `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |
@@ -180,18 +180,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-- **Tomten går bakom explosionen** när man har kraschat, det ser konstigt ut (ägaren). Orsak: `draw()` ritar `drawGnome()` före `hole()` och `crater()`. Rita honom efter, och kolla att det ser rätt ut även när han går förbi hålet. Rör bara bilden, inte balansen.
-- **Slangbellan slits och snärtar av** (ägarens idé, vänta tills ägaren säger till): i stället för att den bara är trasig efter en runda.
-  - Den är säker ungefär en kvart. Sedan finns en liten risk varje gång man drar i den, och risken växer med tiden.
-  - Den ser risigare ut efter hand. Ingen mätare, och man kan inte låta laga den i förväg (ägaren).
-  - Tomten är varningen: han kommer förbi och klagar på att den ser risig ut.
-  - Finns i dag: `slKoll()`, `slGap()` (20 minuter i början, ner till 10 vid månen). Lagningen, reklamen och undantaget för Remove ads är kvar.
-  - Mindre risk i början av spelet, så att nya spelare inte jagas bort (ägaren). Tiden den är säker blir alltså kortare och risken större ju längre man har kommit, som `slGap()` gör i dag.
-  - Delad kod mellan planeterna. Bottarna (`FAST`) får inte använda extra slump.
-- **Mindre jobbigt ljud på fåglarna** när man flyger genom dem (ägaren).
-  - I dag, `cry()` och `CRY.bird`: ett raspigt sågtandsskrik, ljust (cirka 1 250 Hz), 0,75 sekunder och starkast när fågeln krossas. Fåglar i rad staplas på varandra, till skillnad från andra krockar (`ut`, `förra`).
-  - Förslag: kortare, mörkare, mjukare och lägre, och att fåglar i rad tonar ner varandra.
-  - Lätet används även på månen (korna).
+(tom just nu)
 
 ## Idélistan: kanske senare
 
