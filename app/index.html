@@ -620,7 +620,11 @@ const CRASH={
  // Planet: en mörk, kort smäll. Inga gälla toner, ägaren tyckte att det förra tjutet var jobbigt
  plane:(d,p)=>{if(!d){sus('lowpass',700,140,.2,.4);return to('triangle',[190*p,75*p],.24,.22)}sus('lowpass',1500,90,.34,.42);to('sine',[125*p,36],.38,.3);to('triangle',[340*p,110*p],.2,.24);sus('lowpass',620,150,.26,.14,.13);klang(2,240,420,.035,.1)},
  probe:(d,p)=>{if(!d)return to('sine',[210*p,560*p,240*p,420*p],.38,.22);sus('highpass',900,500,.07,.36);to('sine',[320,60],.12,.3);to('sawtooth',[950*p,620*p,210*p],.75,.06,.07,17,90);sus('bandpass',4200,1100,.7,.13,.06,2)},
- sat:(d,p)=>{if(!d){for(const [q,v] of [[1,.14],[1.52,.08],[2.41,.05]])to('triangle',[610*p*q],.4,v);return}sus('bandpass',3200,900,.25,.24);klang(8,520,2600,.07,.5);for(let i=0;i<6;i++)to('square',[[523,784,1047,659,1319,392][Math.random()*6|0]*p],.06,.05,.12+i*.085)},
+ // Satelliter och allt skrot i rymden: plåt som bucklas, skrapar och knakar, och solpaneler som krossas (ägarens önskemål, version 223: förut klonkade det som en klocka)
+ sat:(d,p)=>{const k=Math.random()*3|0;if(!d){sus('lowpass',1200*p,150,.17,.42);to('sine',[150*p,58],.17,.26);
+   if(k==0)sus('bandpass',2500*p,1200*p,.26,.2,.03,4);else if(k==1){to('sawtooth',[165*p,84*p,120*p],.26,.06,.03);sus('bandpass',700*p,420*p,.2,.2,.03,3)}else for(let i=0;i<4;i++)sus('highpass',rnd(2200,3800),1900,.04,.2,.05+i*.05);return}
+  sus('lowpass',1900,110,.36,.42);to('sine',[130*p,38],.34,.3);sus('bandpass',2700*p,600,.42,.26,.02,2);for(let i=0;i<7;i++)sus('highpass',rnd(4200,6800),3600,rnd(.03,.08),.17,.04+i*.045+rnd(0,.03));
+  if(k==0)to('sawtooth',[260*p,120*p,170*p,70*p],.5,.055,.08);else if(k==1)to('square',[1500*p,1450*p,260*p],.42,.022,.16,31,160);else sus('bandpass',900*p,2300*p,.4,.2,.12,6)},
  rock:(d,p)=>{sus('lowpass',d?1300:560,85,d?.55:.24,d?.5:.36);to('sine',[(d?115:95)*p,38],d?.45:.22,.32);if(d)for(let i=0;i<9;i++)sus('lowpass',rnd(500,1500),180,rnd(.05,.13),.24,.1+i*.07+rnd(0,.05))},
  comet:(d,p)=>{sus('bandpass',d?7000:5000,d?700:1500,d?1.1:.35,d?.3:.18,0,1.4);if(d)for(let i=0;i<9;i++)to('sine',[rnd(1900,4800)*p],rnd(.25,.6),.05,i*.055)},
  ice:(d,p)=>{if(!d){for(let i=0;i<3;i++)sus('highpass',2600,2200,.035,.24,i*.045);return}sus('highpass',2200,4200,.2,.34);for(let i=0;i<13;i++)to('sine',[rnd(2300,6200)*p],rnd(.08,.3),.055,rnd(0,.45))}};
@@ -1254,7 +1258,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=222,BUILT='25 Dec 2026, 01:09';
+const VERSION=223,BUILT='25 Dec 2026, 01:15';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};

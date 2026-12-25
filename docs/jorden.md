@@ -196,3 +196,4 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
   - **Inbromsningen** tar längre tid: taket `skTak` sjunker jämnt med höjden, vilket ger från 42 till 15 u/s på 4 sekunder och till 6 på 10 (motor 14). Djupt inne går det i ryck, det tar stopp och lossnar. Det tar slut vid ungefär 290 000 km.
   - **Mer skrot:** bakgrunden fylls tätare och tätare (`skBak`, färdigritade små bilder så att det går fort), och utan plog växer en hög av skrot framför nosen (`skHög`). Båda är bara utseende.
   - **Ljud** (`skLjud`): skrap, gnissel, knak, skrammel, ihålig plåt, rassel och muttrar, aldrig samma två gånger i rad. Med plogen också.
+- **Version 223:** satelliter och allt annat skrot i rymden (`CRASH.sat`) klonkar inte längre som en klocka (ägarens önskemål). De bucklas, skrapar och knakar i tre varianter, och när man krossar dem går solpanelerna sönder.
