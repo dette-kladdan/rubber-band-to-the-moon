@@ -128,6 +128,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - På jorden räcker det inte med priser, för swishandet beror på fart och avstånd. Fråga ägaren om starten på jorden ska låsas. Sparfilen behöver räknas om.
 
 **Bortvalt, föreslå det inte igen**
+- Slangbellor som hänger i himlen och skjuter en vidare.
 - Joystick, Shell, belöning för att flyga nära hinder, bränsle från krossade hinder, lager med öppningar som man studsar mot.
 - Mynt i procent per Rebirth, belöning per Rebirth för quests, avgifter i stoft som straff, texter som ursäktar priser ("cheaper after a rebirth").
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
@@ -187,6 +188,11 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 - Ägaren vill spåna och planera i lugn och ro först, det är en stor ombyggnad. Ägaren funderar också på återspel och på om hela spelet ska tänkas om från början.
 - Assistentens förslag, inte beslutat: varje planet har sitt eget bränsle (Mars: på vulkanens topp), raketen nollas aldrig efter månlandningen, och jordens balans rörs inte.
 - Att bestämma: hur resan mellan planeterna spelas, vad som lockar en tillbaka till gamla planeter, och vad som händer med gamla sparfiler.
+
+**Jorden, vad den vanliga boten visar** (underlag för samtalet om roligare Rebirth, inget är godkänt att bygga)
+- Rebirth efter 36, 90, 139, 236, 327 och 366 minuter, månen efter 399. Höjd: 484 m, 6,9 km, 16 km, 84 km, 63 000 km, 156 000 km.
+- Mellan första Rebirth (dunkar och ballonger) och den fjärde (extraraketen) låses det mest upp procent. Femte öppnar sju saker på en gång, och sedan är det cirka 70 rundor kvar.
+- Rymden rusar förbi: från 84 km till 63 000 km i ett enda liv.
 
 **Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** i `docs/jorden.md` och **Månen som startplats** i `docs/manen.md`. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
 
