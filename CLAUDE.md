@@ -195,6 +195,8 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 - Rymden rusar förbi: från 84 km till 63 000 km i ett enda liv.
 - **Riktningen** (ägaren): ganska enkla saker som gör att man kommer längre, inte nya moment att lära sig. Jorden ska kännas bra hela vägen innan man går vidare till nästa planet.
 - **På rätt väg enligt ägaren, inte godkänt att bygga:** uppvindar (vindpelare som lyfter en utan bränsle, tänkt till Rebirth 2), raketsteg (extra steg med egen tank som brinner först och ramlar av, Rebirth 3) och solpaneler (laddar tanken sakta i rymden).
+- **Rymden ska ta ungefär tre Rebirth-omgångar i stället för en** (ägaren håller med), med zonerna som redan finns. Då blir jorden cirka 8 timmar.
+- **Utkast till ordning** (assistentens, inte beslutat), en stor sak per Rebirth: 1 dunkar och ballonger som nu, 2 uppvindar, 3 raketsteg, 4 extraraketen, 5 solpaneler, 6 jonmotorn, 7 Second wind, 8 skrotplogen och sedan månen. De små sakerna sprids ut mellan dem. Vägen till första Rebirth rörs inte.
 
 **Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** i `docs/jorden.md` och **Månen som startplats** i `docs/manen.md`. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
 
