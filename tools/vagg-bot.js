@@ -1,0 +1,13 @@
+// Bot för demon där man klättrar uppför Olympus Mons: node tools/vagg-bot.js <frö> <skicklighet 0-1>. Skriver ut rundor och minuter per zon
+const {chromium}=require('playwright'),path=require('path');(async()=>{const frö=+process.argv[2]||1,sk=+(process.argv[3]??.5),b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));await p.addInitScript(f=>{window.NOINTRO=1;window.FAST=1;let a=f*7919;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},frö);
+await p.goto('file://'+path.join(__dirname,'..','app','index.html'));console.log('frö',frö,'skicklighet',sk,await p.evaluate(sk=>{S.mute=true;localStorage.removeItem(WNYCK);nyTill(2);const t0=performance.now(),rad=[];let runs=0,sist,träff=0,ramp=0,lava=0,bäst=[];
+ while(!N.klar&&runs<150&&performance.now()-t0<55000){nyMark();pull={x:0,y:-nSom('ready',maxPull)};charge=.5+(1-sk)*(Math.random()-.5)*.5;N.t+=2;wSkjut();runs++;let mål=0,n=0;
+  while(NR.f!='panel'&&n++<60*400){const r=NR;inp.down=r.f=='flyg';
+   if(n%Math.round(6+(1-sk)*14)==0){let bästa=-1e9;const R=r.saker.find(s=>s.k=='ramp'&&s.y>P.y-.5&&s.y<P.y+20),spr=r.saker.filter(s=>s.k=='ramp'&&R&&Math.abs(s.y-R.y)<1);
+    for(let x=wKant(P.y+4,-1)+1.6;x<wKant(P.y+4,1)-1.4;x+=.8){let v=-Math.abs(x-P.x)*.12;if(spr.length)v-=Math.min(...spr.map(s=>Math.abs(s.x-x)))*(R.y-P.y<12?6:1.5);
+     for(const s of r.saker){const dy=s.y-P.y;if(s.k=='ström'){if(s.y1>P.y&&dy<9&&Math.abs(s.x-x)<s.w+1.2)v-=8;continue}if(dy<-1||dy>15)continue;const f=WF[s.k];if(f){const d=Math.abs(s.x-x);if(d<f[0]+1.5)v-=14*(1-dy/20)}else if(Math.abs(s.x-x)<1.5)v+=s.k=='dunk'?5:s.k=='mynt'?.6:s.k=='turbo'?2:s.k=='gejser'?-1:0}
+     v+=(1-sk)*(Math.random()-.5)*9;if(v>bästa){bästa=v;mål=x}}}
+   inp.x=mål-camX;step(1/60);texts=[]}
+  träff+=NR.krossat;ramp+=NR.hopp;sist=NR.zt.map(x=>+x.toFixed(0));rad.push((NR.topp/WL).toFixed(2));N.t+=4;
+  for(let k=0;k<40;k++){const c=WKÖP.filter(u=>N.lv[u[0]]<NMAX&&nPris(u,N.lv[u[0]])<=N.money).sort((a,b)=>nPris(a,N.lv[a[0]])-nPris(b,N.lv[b[0]]))[0];if(!c||!nyKöp(WKÖP.indexOf(c)))break;N.t+=1}}
+ const m=N.zt.map((t,i)=>t?+((t-(N.zt[i-1]||0))/60).toFixed(1):'-');const ut=`${N.klar?'KLAR':'INTE KLAR'} rundor ${runs} | minuter per zon ${m.join(' ')} | totalt ${(N.t/60).toFixed(0)} | sista rundan s per zon ${sist.join(' ')} | krockar per runda ${(träff/runs).toFixed(1)}, ramper ${(ramp/runs).toFixed(1)}\n  höjd per runda: ${rad.join(' ')}\n  nivåer ${JSON.stringify(N.lv)}`;localStorage.removeItem(WNYCK);return ut},sk));await b.close()})()

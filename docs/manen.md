@@ -150,3 +150,13 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 - **Balans: grov, och ska vara det tills vidare** (ägaren: lägg inte mycket tid på den nu, mycket kommer att ändras). `tools/moon-bot.js` börjar helt från noll på månen, gör sin första Rebirth efter 35 till 41 minuter vid cirka 300 m (version 161, ägaren tyckte att uppgraderingarna kom för fort i början). Hur lång tid kärnan tar är inte mätt sedan version 154. Rattarna är `MINEX` (hur fort osten blir värd mer på djupet) och `MHARD`.
 - **Skillnader mot jorden:** ingen atmosfär (`inAir`), egna zoner (`moonZone`), månbas med tomtens stuga under en kupol, jorden på himlen, färre hinder. Mars hade samma landning som månen fram till version 196, nu är det ett eget minispel.
 - **Fuskmenyn:** "Move to the Moon / Earth" byter värld direkt. På månen följer menyn månen: ost och kristaller i knapparna, hopplistan väljer vilket djup man börjar gräva på, What unlocks when visar djupen (`whenMoon`), och det som bara gäller jorden är dolt. **Reset and start on the Moon** rensar allt, även jorden, och börjar det allra första livet på månen.
+
+**Version 231: demo, rakt uppför Olympus Mons** (ägarens val efter skisserna, "Climb Olympus Mons (new demo)" i fuskmenyn)
+- **Samma spel som på jorden:** slangbella, håll för gas, bilen följer tummen i sidled, köp uppgraderingar och kom lite högre. Pappersbollen kör lådbilen rakt uppför bergväggen.
+- **Mycket saktare än jorden, mer skicklighet** (ägarens önskemål): cirka 80 till 110 km/h. Man väjer, siktar på ramper och flyger över lavan.
+- **Fem zoner:** Red foothills (stenar och klipphyllor), Dust storm (vind och virvlar), Blue cliffs (smal, slingrig vägg och skivor som åker fram och tillbaka), Saucer nests (tefat som drar i bilen, kan studsas på från luften), The summit (lavaströmmar, gejsrar, brinnande stenar).
+- **Missar man rampen** spottar lavan upp bilen på andra sidan, men det kostar bränsle. När bränslet är slut rullar man ner igen.
+- **Regel för ögat:** det som sticker ut ur väggen med skugga är i vägen, det som ligger inne i väggen är pynt.
+- **Fusk åt ägaren:** knappen Cheat ger mynt till ungefär fyra köp, både vid slangbellan och i butiken. Ska bort när det blir riktiga Mars.
+- **Teknik:** `VU=2`, funktioner och tabeller som börjar på `w`/`W`, egen sparfil `snodden-vagg-demo`. Lånar delar av de två äldre demorna (`nPris`, `nyRuta`, `VZ`, `vHimmel`, `vPyn`, `vDjup`, `VART`), så de kan inte raderas rakt av.
+- **Mätt med `tools/vagg-bot.js`:** 45 till 69 minuter till toppen, 17 till 20 sekunder per zon på sista rundan. Minuterna per zon är ojämna och jämnas ut när känslan är godkänd.

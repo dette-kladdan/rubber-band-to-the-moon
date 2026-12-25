@@ -23,6 +23,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
 - `tools/mars-kedja.js`: tre bottar kör Mars tre spel i tur och ordning, köper, gör Rebirth och skriver ut hur det går (760 rundor för hela resan, en mapp som andra argument ger bilder).
 - `tools/nymars-bot.js`: spelar demon av nya Mars och mäter tiden i varje zon.
+- `tools/vagg-bot.js`: spelar demon rakt uppför Olympus Mons (frö, skicklighet) och mäter tiden i varje zon.
 - `tools/vulkan-bot.js`: samma sak för demon Olympus Mons.
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
@@ -149,7 +150,8 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - **Nytt Mars** (version 227): ägaren var inte nöjd med de tre spelen från 199 och 200. En demo av ett nytt upplägg ligger i fuskmenyn (flyga som på jorden och skjuta marsianer). Ägaren ska prova den och välja sikte. Balansera från början så att alla zoner tar ungefär lika lång tid (ägarens önskemål). Ta inte bort gamla Mars utan att fråga.
 - **Nytt Mars, lådbil sedd uppifrån** (ägaren valde sidovyn i stället): pappersbollen kör en lådbil över Mars, sedd **uppifrån** men med planetens krökning längst fram (ägarens idé). Pappersbollen kör, aldrig tomten. Stilen ska vara exakt som i resten av spelet. Skisser i `docs/skisser/mars-ladbil.png`, ägaren ville ha det ännu mer uppifrån än första försöket och ska välja vy. Resten av rundan (slangbella, gas och styrning med tummen, ramper över kratrar) är assistentens förslag.
 - **Nytt Mars, Olympus Mons från sidan** (version 228 till 230, demo i fuskmenyn, se `docs/manen.md`): ägaren gillade vyn på skisserna men inte att spela den. Första styrningen funkade inte alls, och när bilen gasade själv fanns det inget att göra.
-- **Nytt Mars, rakt uppför vulkanens vägg** (förslag, inget är byggt, vänta på ett tydligt "bygg"): Mars **ska vara samma typ av spel som på jorden** (ägarens krav). Därför samma styrning som på jorden (håll för gas, bilen följer tummen i sidled), men man kör uppför bergväggen, väjer för stenar som rasar och siktar på ramper över lavan. Skisser: `docs/skisser/mars-vagg.png`. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings).
+- **Nytt Mars, rakt uppför vulkanens vägg** (version 231, demo i fuskmenyn, se `docs/manen.md`): ägarens val. Mars **ska vara samma typ av spel som på jorden** (ägarens krav), med samma styrning, men mycket saktare och med mer skicklighet. Ägaren ska prova känslan. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings).
+- **Ta bort gammalt Mars?** Ägaren funderar på det. Inget tas bort utan ett tydligt ja. Riktiga Mars (version 199 och 200) är det man kommer till efter månen, så det behöver ersättas, inte bara raderas.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
