@@ -197,3 +197,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
   - **Mer skrot:** bakgrunden fylls tätare och tätare (`skBak`, färdigritade små bilder så att det går fort), och utan plog växer en hög av skrot framför nosen (`skHög`). Båda är bara utseende.
   - **Ljud** (`skLjud`): skrap, gnissel, knak, skrammel, ihålig plåt, rassel och muttrar, aldrig samma två gånger i rad. Med plogen också.
 - **Version 223:** satelliter och allt annat skrot i rymden (`CRASH.sat`) klonkar inte längre som en klocka (ägarens önskemål). De bucklas, skrapar och knakar i tre varianter, och när man krossar dem går solpanelerna sönder.
+- **Version 224, skrotfältet är en massiv vägg** (ägarens önskemål: "som en vägg som man plöjer sig igenom", inte enstaka saker som flyger runt).
+  - `skMassa` ritar en vall av packat skrot över hela skärmen och stansar ut en tunnel där man har flugit (`run.tr`), med uppknuffade bitar längs kanterna. Med plogen är tunneln bredare. Lösa bitar finns bara i kanten av fältet (`skBak`), och inne i vallen sitter mynt och enstaka stora vrak (`skSpawn`).
+  - Bitar sprutar åt sidorna medan man plöjer, och det mullrar dovt. Högen framför nosen och den långa inbromsningen från 222 är kvar.
+  - **Mjukare ljud i rymden:** alla krockljud ovanför 100 km går genom ett filter som tar bort det vassa (`utgång`).
