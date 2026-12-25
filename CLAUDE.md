@@ -117,9 +117,16 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Tummen är det enda reglaget i luften. Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
 - **Slangbellan är det som hela spelet kretsar runt och ska alltid vara med**, på varje planet (ägarens beslut).
 - **Samma upplägg på varje planet** (ägarens beslut): korta, snabba rundor. Man kör en runda, köper uppgraderingar och kommer lite längre varje gång. Bara mekaniken i rundan är ny.
-- **En planet ska ta runt 8 timmar att klara** (ägarens riktmärke, "kanske"). Det gäller nya planeter. Jorden är färdigbalanserad och ändras inte för den sakens skull.
+- **Alla planeter ska vara ungefär lika långa, 6 till 10 timmar** (ägarens mål, ersätter "runt 8 timmar"). Det gäller även jorden och månen, men de görs om först när ägaren säger till. Se **Målen för balansen** nedanför.
 - Slangbellan som skjuter uppåt på månen gör ingen nytta och ska vara så, den är bara en kul grej (ägarens beslut).
 - Spelets namn, repots namn och nyckeln `snodden-v1`.
+
+**Målen för balansen** (ägarens beslut, gäller varje planet: nya Mars från början, jorden och månen när de görs om)
+- Hela planeten tar 6 till 10 timmar, ungefär lika länge på alla planeter.
+- Man är ungefär lika länge i varje zon, både i en enskild runda och i hur lång tid zonen tar att klara. På jorden swishar man i dag genom rymden, så ska det inte vara.
+- Rebirth och upplåsningar ska också komma jämnt fördelade över resan.
+- **Räkna baklänges:** bestäm först vilka uppgraderingar som finns, sedan tiderna, och låt bottar räkna fram priserna. Ägaren provspelar och avgör känslan. Demon av nya Mars är gjord så (`NPRIS`, `tools/nymars-bot.js`).
+- På jorden räcker det inte med priser, för swishandet beror på fart och avstånd. Fråga ägaren om starten på jorden ska låsas. Sparfilen behöver räknas om.
 
 **Bortvalt, föreslå det inte igen**
 - Joystick, Shell, belöning för att flyga nära hinder, bränsle från krossade hinder, lager med öppningar som man studsar mot.
@@ -246,7 +253,7 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 - **Fler achievements** (ägarens idé): många, men med små belöningar, för att det är kul att samla. De ska inte rubba balansen. Exempel från samtalet: knäck skalet runt kärnan utan att batteriet tar slut, gör tio Rebirth.
 - **Tomten ger buffar** (ägarens idé): Galaxy Jewels ska räcka till mer än kosmetiska saker. Man får juveler som belöning när man klarar en planet (landar på månen, landar på Mars och så vidare). Sakerna man köper till tomtens hem gör att han mår bättre, och ju bättre han mår desto bättre buffar ger han. Vilka buffar och hur starka är inte bestämt.
 - **Något gemensamt för alla planeter, med tomten** (ägarens idé, inte färdigspånad): man går in i hans hus, och där finns ett eget litet spel som man blir bättre på när man lyckas på planeterna. Det ska ge en anledning att besöka gamla planeter igen, till exempel genom att samla tusen fåglar på jorden. Hänger ihop med tomtens buffar ovanför.
-- **Balansera om jorden och månen från grunden** (ägaren är inte helt nöjd, men har bara frågat om det går. **Gör det inte utan ett tydligt ja**): bestäm först hur lång tid varje sträcka ska ta och räkna baklänges till priserna med bottar, som i demon av nya Mars (`NPRIS`).
+- **Balansera om jorden och månen från grunden** (ägaren tror att det behövs, men **senare. Gör det inte utan ett tydligt ja**). Se **Målen för balansen**.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 
