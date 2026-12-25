@@ -5,7 +5,7 @@ await p.goto('file://'+path.join(__dirname,'..','app','index.html'));console.log
   while(NR.f!='panel'&&n++<60*400){const r=NR;inp.down=r.f=='flyg';
    if(n%Math.round(6+(1-sk)*14)==0){let bästa=-1e9;const R=r.saker.find(s=>s.k=='ramp'&&s.y>P.y-.5&&s.y<P.y+20),spr=r.saker.filter(s=>s.k=='ramp'&&R&&Math.abs(s.y-R.y)<1);
     for(let x=wKant(P.y+4,-1)+1.6;x<wKant(P.y+4,1)-1.4;x+=.8){let v=-Math.abs(x-P.x)*.12;if(spr.length)v-=Math.min(...spr.map(s=>Math.abs(s.x-x)))*(R.y-P.y<12?6:1.5);
-     for(const s of r.saker){const dy=s.y-P.y;if(s.k=='ström'){if(s.y1>P.y&&dy<9&&Math.abs(s.x-x)<s.w+1.2)v-=8;continue}if(dy<-1||dy>15)continue;const f=WF[s.k];if(f){const d=Math.abs(s.x-x);if(d<f[0]+1.5)v-=14*(1-dy/20)}else if(Math.abs(s.x-x)<1.5)v+=s.k=='dunk'?5:s.k=='mynt'?.6:s.k=='turbo'?2:s.k=='gejser'?-1:0}
+     for(const s of r.saker){const dy=s.y-P.y;if(s.k=='ström'){if(s.y1>P.y&&dy<9&&Math.abs(s.x-x)<s.w+1.2)v-=8;continue}if(dy<-1||dy>15)continue;if(s.k=='djur'){if(!s.ut&&dy<9&&Math.abs(s.x+(dy<s.vänta?s.vx*Math.min(.8,dy/14):0)-x)<2)v-=7;continue}const f=WF[s.k];if(f){const d=Math.abs(s.x-x);if(d<f[0]+1.5)v-=14*(1-dy/20)}else if(Math.abs(s.x-x)<1.5)v+=s.k=='dunk'?5:s.k=='mynt'?.6:s.k=='turbo'?2:s.k=='gejser'?-1:0}
      v+=(1-sk)*(Math.random()-.5)*9;if(v>bästa){bästa=v;mål=x}}}
    inp.x=mål-camX;step(1/60);texts=[]}
   träff+=NR.krossat;ramp+=NR.hopp;sist=NR.zt.map(x=>+x.toFixed(0));rad.push((NR.topp/WL).toFixed(2));N.t+=4;

@@ -129,3 +129,10 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 - **Fusk åt ägaren:** knappen Cheat ger mynt till ungefär fyra köp, både vid slangbellan och i butiken. Ska bort när det blir riktiga Mars.
 - **Teknik:** allt ligger under "Nya Mars, DEMO" i koden, `mode` är `'ny'`, egen sparfil `snodden-vagg-demo`. Zonerna finns i `VZ`, köpen i `WKÖP`, priserna styrs av `WPRIS`. Jordens ritkod lånas genom `nSom`.
 - **Mätt med `tools/vagg-bot.js`:** 45 till 69 minuter till toppen, 17 till 20 sekunder per zon på sista rundan. Minuterna per zon är ojämna och jämnas ut när känslan är godkänd.
+
+**Version 233: nya Mars känns mer som jorden** (ägarens önskemål efter första provet: "det är så här vi ska ha det", men körkänslan var på eller av, slangbellan gav ett hopp och träden stod på fula plattformar)
+- **Fysiken:** motorn varvar upp (`P.thr`, `thrustAt()` som på jorden), motståndet är .027 i stället för .066 och tyngden `WG` drar hela tiden. Släpper man gasen rullar bilen vidare drygt en sekund, stannar och rullar sedan bakåt. Gasar man igen tar den sig upp.
+- **Slangbellan ger fart längs marken**, inget hopp. Skottet ger utgångsfart och ett tryck i ryggen (`r.sl`) som klingar av. Drag, slangbellans nivå och träffen avgör hur mycket. Första hindret kommer längre upp ju bättre slangbella man har (`r.nästa`).
+- **Allt ses snett uppifrån.** Klipphyllorna är borta, växter och städer står på marken med skugga (`WART.växt`). En stig (`wStig`) slingrar sig uppför berget, bara för ögat.
+- **Djur springer över vägen** i stället för jordens fåglar (`DJUR`, `WDJUR`): rymdhöns, marsianer, kossor, skalbaggar, pingviner, robotar och krabbor, olika i varje zon. En krock kostar mindre fart än en sten.
+- **Reset** i butiken (två tryck) börjar om från noll. Ska bort tillsammans med Cheat när det blir riktiga Mars.
