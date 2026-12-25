@@ -610,16 +610,20 @@ function wind(k){if(!ac||!noise||!air&&!k)return;const n=ac.currentTime;if(!air)
  air.f.frequency.setTargetAtTime(500+k*700,n,.3);air.g.gain.setTargetAtTime(k&&!S.mute?.02+k*.035:0,n,k?.35:.08)}
 
 // Djurläten. ont: 0 = pep, .75 = argt skrik, 2 = dör. Fler djur behöver bara en rad här (och bitar i WRECK)
-const CRY={bird:{f:520,rasp:24,kort:1}};
+const CRY={bird:{f:300,rasp:62,kort:1}};
 let cried=0;
-// Fåglarna: ett kort, dovt kvack och ett fjäderpuff, och fåglar i rad tonar ner varandra (ägaren: det gamla skriket var jobbigt). Månens kossor råmar som förut
+// Fåglarna: ett kort, hest kra som en kråka och ett fjäderpuff. Ägaren valde det bland fyra, efter att skriket var jobbigt och kvacket lät som en ballong. Fåglar i rad tonar ner varandra. Månens kossor råmar som förut (råm)
 function råm(k,ont){if(!ac||S.mute||ac.currentTime-cried<.07)return;const n=cried=ac.currentTime,q=CRY[k],dead=ont>1,f=q.f*rnd(.88,1.14)*(1+Math.min(ont,1)*.2),t=dead?.75:.1+ont*.28,v=dead?.22:.1+ont*.16;
  const o=ac.createOscillator(),o2=ac.createOscillator(),m=ac.createOscillator(),d=ac.createGain(),b=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o2.type='square';b.type='bandpass';b.frequency.value=f*1.7;b.Q.value=1.1;m.frequency.value=q.rasp*(dead?.8:1);d.gain.value=f*(.03+Math.min(ont,1)*.14);m.connect(d);
  for(const [x,z] of [[o,1],[o2,1.51]]){d.connect(x.frequency);x.frequency.setValueAtTime(f*z*.75,n);x.frequency.exponentialRampToValueAtTime(f*z*(dead?1.55:1.3),n+t*.22);x.frequency.exponentialRampToValueAtTime(f*z*(dead?.42:.8),n+t);x.connect(b);x.start(n);x.stop(n+t)}
  g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.setValueAtTime(v,n+t*.5);g.gain.exponentialRampToValueAtTime(.001,n+t);b.connect(g).connect(ac.destination);m.start(n);m.stop(n+t)}
-function cry(k,ont){if(!CRY[k].kort)return råm(k,ont);if(!ac||S.mute||ac.currentTime-cried<.1)return;const n=cried=ac.currentTime,q=CRY[k],dead=ont>1,p=rnd(.9,1.12);förra?.gain.setTargetAtTime(0,n,.03);förra=ut=ac.createGain();ut.connect(utgång());
- const kvack=(at,f,t,v)=>{to('triangle',[f*.8,f*1.12,f*.62],t,v,at,q.rasp,f*.05);to('sine',[f*1.6,f*2.1,f*1.2],t*.8,v*.3,at)};
- if(dead){kvack(0,q.f*p,.13,.15);sus('lowpass',1500,350,.22,.13,.02)}else kvack(0,q.f*p*1.15,.07+.05*Math.min(ont,1),.09+.05*Math.min(ont,1));ut=null}
+function cry(k,ont){if(!CRY[k].kort)return råm(k,ont);if(!ac||S.mute||!noise||ac.currentTime-cried<.1)return;const n=cried=ac.currentTime,q=CRY[k],dead=ont>1,p=rnd(.92,1.08)*(dead?1:1.12);förra?.gain.setTargetAtTime(0,n,.03);förra=ut=ac.createGain();ut.connect(utgång());
+ kra(q.f*p,dead?.17:.09+.05*Math.min(ont,1),dead?.6:.3+.2*Math.min(ont,1),n,p,q.rasp);if(dead)sus('lowpass',1200,350,.16,.16,.05);ut=null}
+// Hes röst: sågtand och brus som hackas av en snabb volymvåg och går genom två filter som formar näbben
+function kra(f,t,v,n,p,hack){const N=()=>ac.createGain(),g=N(),am=N(),l=ac.createOscillator(),lg=N(),o=ac.createOscillator(),s=ac.createBufferSource(),sg=N();am.gain.value=.55;l.type='square';l.frequency.value=hack;lg.gain.value=.45;l.connect(lg).connect(am.gain);
+ g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0008,n+t);am.connect(g).connect(ut||ac.destination);o.type='sawtooth';o.frequency.setValueAtTime(f*1.05,n);o.frequency.linearRampToValueAtTime(f*.86,n+t);s.buffer=noise;s.loop=true;sg.gain.value=.5;s.connect(sg);
+ for(const [hz,Q,k] of [[850*p,3,1],[1500*p,4,.6]]){const b=ac.createBiquadFilter(),bg=N();b.type='bandpass';b.frequency.value=hz;b.Q.value=Q;bg.gain.value=k;o.connect(b);sg.connect(b);b.connect(bg).connect(am)}
+ o.start(n);l.start(n);s.start(n,Math.random()*.8);for(const x of [o,l,s])x.stop(n+t+.02)}
 
 // Varje krock spelas genom en egen volym (ut), så att nästa krock kan tona ner den förra i stället för att ljuden staplas
 let ut=null,förra=null;
@@ -1375,7 +1379,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=239,BUILT='25 Dec 2026, 08:03';
+const VERSION=240,BUILT='25 Dec 2026, 08:10';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
