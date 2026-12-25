@@ -20,11 +20,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
-- `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
-- `tools/mars-kedja.js`: tre bottar kör Mars tre spel i tur och ordning, köper, gör Rebirth och skriver ut hur det går (760 rundor för hela resan, en mapp som andra argument ger bilder).
-- `tools/nymars-bot.js`: spelar demon av nya Mars och mäter tiden i varje zon.
 - `tools/vagg-bot.js`: spelar demon rakt uppför Olympus Mons (frö, skicklighet) och mäter tiden i varje zon.
-- `tools/vulkan-bot.js`: samma sak för demon Olympus Mons.
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -127,7 +123,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Hela planeten tar 6 till 10 timmar, ungefär lika länge på alla planeter.
 - Man är ungefär lika länge i varje zon, både i en enskild runda och i hur lång tid zonen tar att klara. På jorden swishar man i dag genom rymden, så ska det inte vara.
 - Rebirth och upplåsningar ska också komma jämnt fördelade över resan.
-- **Räkna baklänges:** bestäm först vilka uppgraderingar som finns, sedan tiderna, och låt bottar räkna fram priserna. Ägaren provspelar och avgör känslan. Demon av nya Mars är gjord så (`NPRIS`, `tools/nymars-bot.js`).
+- **Räkna baklänges:** bestäm först vilka uppgraderingar som finns, sedan tiderna, och låt bottar räkna fram priserna. Ägaren provspelar och avgör känslan. Demon av nya Mars är gjord så (`WPRIS`, `tools/vagg-bot.js`).
 - På jorden räcker det inte med priser, för swishandet beror på fart och avstånd. Fråga ägaren om starten på jorden ska låsas. Sparfilen behöver räknas om.
 
 **Bortvalt, föreslå det inte igen**
@@ -136,9 +132,9 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
-- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är tre spel i en kedja: vulkanen, ufona och asteroidbältet (version 199), med egen Rebirth och rubiner (version 200). Fler världar är inte byggda.
+- Jorden är klar, målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Där slutar spelet tills vidare: nya Mars finns bara som demo i fuskmenyn (version 231). Fler världar är inte byggda.
 - **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
-- En ny värld får en rad i `WORLDS` (Mars är undantaget, den är fristående), egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
+- En ny värld får en rad i `WORLDS`, egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
 
 **Lösa trådar, väntar på ägaren**
@@ -147,11 +143,8 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
-- **Nytt Mars** (version 227): ägaren var inte nöjd med de tre spelen från 199 och 200. En demo av ett nytt upplägg ligger i fuskmenyn (flyga som på jorden och skjuta marsianer). Ägaren ska prova den och välja sikte. Balansera från början så att alla zoner tar ungefär lika lång tid (ägarens önskemål). Ta inte bort gamla Mars utan att fråga.
-- **Nytt Mars, lådbil sedd uppifrån** (ägaren valde sidovyn i stället): pappersbollen kör en lådbil över Mars, sedd **uppifrån** men med planetens krökning längst fram (ägarens idé). Pappersbollen kör, aldrig tomten. Stilen ska vara exakt som i resten av spelet. Skisser i `docs/skisser/mars-ladbil.png`, ägaren ville ha det ännu mer uppifrån än första försöket och ska välja vy. Resten av rundan (slangbella, gas och styrning med tummen, ramper över kratrar) är assistentens förslag.
-- **Nytt Mars, Olympus Mons från sidan** (version 228 till 230, demo i fuskmenyn, se `docs/manen.md`): ägaren gillade vyn på skisserna men inte att spela den. Första styrningen funkade inte alls, och när bilen gasade själv fanns det inget att göra.
 - **Nytt Mars, rakt uppför vulkanens vägg** (version 231, demo i fuskmenyn, se `docs/manen.md`): ägarens val. Mars **ska vara samma typ av spel som på jorden** (ägarens krav), med samma styrning, men mycket saktare och med mer skicklighet. Ägaren ska prova känslan. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings).
-- **Ta bort gammalt Mars?** Ägaren funderar på det. Inget tas bort utan ett tydligt ja. Riktiga Mars (version 199 och 200) är det man kommer till efter månen, så det behöver ersättas, inte bara raderas.
+- **Gamla Mars är borttaget** (version 232, ägarens beslut). Spelet slutar tills vidare efter månen, tills nya Mars är klart.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
@@ -160,7 +153,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 ## Sparfilen: gör inte sönder den
 
 - Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 16). Byt inte nyckel.
-- Mars har en egen del, `S.ma`, som inte rör resten. Läget före Mars finns kvar under `snodden-v1-mars`.
+- Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
 - Version 1 och 2 sparas orörda under `snodden-v1-backup` vid omräkningen, version 3 under `snodden-v1-backup3` och version 4 under `snodden-v1-backup4`. Version 5 dubblade antalet nivåer med samma styrka och sparas under `snodden-v1-backup5`. Version 6 gjorde dunkar och ballonger till upplåsningar, och den som redan hade köpt fler av dem behåller sina.
@@ -229,7 +222,8 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - **Portals**: hål som skickar en längre ner, svåra att träffa.
 - **Fler kristaller från 67 km** (ungefär dubbelt vid botten): avvaktar, ägaren har inte kommit dit än och vill känna efter.
 
-**Mars, nästa steg** (spelen är byggda i version 199 och Rebirth i version 200, se `docs/manen.md`)
+**Mars, nästa steg** (när demon är godkänd)
+- Byta ut demon mot riktiga Mars: Rebirth, egen valuta, jämn tid per zon, och ta bort fuskknappen.
 - Milstolpar, bedrifter och quests för Mars.
 - **Jupiter** med eget minispel vid framkomsten.
 

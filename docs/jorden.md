@@ -176,7 +176,7 @@ Boten köper alltid billigast först, tittar aldrig på reklam och gör Rebirth 
 - **Version 207, slangbellan går sönder** (ägarens idé, ersätter den automatiska reklamen mellan rundorna; gäller alla planeter): efter en runda smäller bandet av, och tomten snickrar på den i 5 minuter (`LAGT`, ägarens siffra). Trycker man på honom eller på "Help him" ser man en reklam och den är hel direkt. Verkstaden och tomtens hem går att använda under tiden, och tiden går även när spelet är stängt (`S.trasig` = klockslag).
   - **Hur ofta** (`slGap()`): var 20:e minut tills man har nått 10 km på jorden (`SLHÖGT`), sedan jämnt tätare till var 10:e minut när man har nått månen. I början ska det hända sällan, så att man hinner fastna (ägarens beslut). Tiden är `S.played`, så verkstaden räknas men inte när telefonen ligger orörd. Aldrig mitt i en runda och aldrig före sjätte rundan.
   - Med **Remove ads** går den aldrig sönder. En reklam man valt själv ("Double it", "Restart this life") ger minst 5 minuter till nästa gång.
-  - På månen är det grävbandet som går av, den lilla slangbellan uppåt fungerar. På Mars går alla tre av.
+  - På månen är det grävbandet som går av, den lilla slangbellan uppåt fungerar.
   - Utvecklarläget har "Break the slingshot" för att prova direkt.
   - **Version 208:** hammaren låter `klonk()` (duns, knäck och metall) i stället för ett pip (ägarens önskemål). Det tredje slaget är tyngst.
 - **Skrotfältet före månen** (version 214, ägarens idé, jordens motsvarighet till bossen vid månens kärna). Ligger mellan `SK0` (strax under 130 000 km) och `SK1` (strax före månen) och blir tätare och tätare.
