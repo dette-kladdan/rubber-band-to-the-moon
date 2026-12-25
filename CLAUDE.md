@@ -185,9 +185,9 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget härifrån förrän ägaren säger till, och stäm av hur det ska fungera först. "Bygg listan" gäller bara bygglistan ovanför.
 
 **Den stora ombyggnaden: spika allt först, bygg sedan allt på en gång** (ägarens beslut). Bygg inget av det här förrän ägaren säger till. Detaljerna står i styckena nedanför.
-- **Ägaren har sagt ja till:** jorden först, enkla saker som tar en längre, rymden på ungefär tre Rebirth, månens kärna som bränsle till raketen, gamla sparfiler behöver inte anpassas.
+- **Ägaren har sagt ja till:** jorden först, enkla saker som tar en längre, rymden på ungefär tre Rebirth, månens kärna som bränsle till raketen, gamla sparfiler behöver inte anpassas, och bottarna balanserar allt innan ägaren provar. **Stryks på jorden:** Lucky coins, More coins, Coin polish, Wrecking crew och Piggy bank.
 - **På rätt väg:** uppvindar, raketsteg, solpaneler.
-- **Inte spikat, jorden:** ordningen på upplåsningarna, vilka procentköp som ska bort, och `vändTid()`, som sedan version 218 vänder för snabbt även lågt ner (ägaren tyckte att det kändes dumt). Förslag: ingen snabbspolning under 10 km, mjukt till full från 100 km.
+- **Inte spikat, jorden:** ordningen på upplåsningarna, och `vändTid()`, som sedan version 218 vänder för snabbt även lågt ner (ägaren tyckte att det kändes dumt). Förslag: ingen snabbspolning under 10 km, mjukt till full från 100 km.
 - **Inte spikat, resten:** resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
 
 **Rymdskeppet är den röda tråden genom alla planeter** (ägarens idé, diskuteras, inget är godkänt att bygga). Skälet: det känns meningslöst att bli klar med en planet och sedan börja om från noll, det blir ingen progress.
@@ -203,7 +203,15 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 - **Riktningen** (ägaren): ganska enkla saker som gör att man kommer längre, inte nya moment att lära sig. Jorden ska kännas bra hela vägen innan man går vidare till nästa planet.
 - **På rätt väg enligt ägaren, inte godkänt att bygga:** uppvindar (vindpelare som lyfter en utan bränsle, tänkt till Rebirth 2), raketsteg (extra steg med egen tank som brinner först och ramlar av, Rebirth 3) och solpaneler (laddar tanken sakta i rymden).
 - **Rymden ska ta ungefär tre Rebirth-omgångar i stället för en** (ägaren håller med), med zonerna som redan finns. Då blir jorden cirka 8 timmar.
-- **Utkast till ordning** (assistentens, inte beslutat), en stor sak per Rebirth: 1 dunkar och ballonger som nu, 2 uppvindar, 3 raketsteg, 4 extraraketen, 5 solpaneler, 6 jonmotorn, 7 Second wind, 8 skrotplogen och sedan månen. De små sakerna sprids ut mellan dem. Vägen till första Rebirth rörs inte.
+- **Utkast till ordning** (assistentens, inte beslutat), en stor sak per Rebirth och de små bredvid. Vägen till första Rebirth rörs inte:
+  1. Dunkar och ballonger (Wider sweet spot, Feather weight)
+  2. Uppvindar (Haggler, Turbocharger)
+  3. Raketsteg (Garden gnome, Steady hand)
+  4. Booster rocket (Coin printer, Afterburner)
+  5. Solpaneler (Shield bubble, Old blueprints)
+  6. Ion drive (Tame magpie, Aerodynamics)
+  7. Second wind (Fuel saver, Flame colours)
+  8. Junk plow (Spare booster), sedan månen
 
 **Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** i `docs/jorden.md` och **Månen som startplats** i `docs/manen.md`. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
 
