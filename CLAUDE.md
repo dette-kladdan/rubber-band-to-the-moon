@@ -186,6 +186,7 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Den stora ombyggnaden: spika allt först, bygg sedan allt på en gång** (ägarens beslut). Bygg inget av det här förrän ägaren säger till. Detaljerna står i styckena nedanför.
 - **Ägaren har sagt ja till:** jorden först, enkla saker som tar en längre, rymden på ungefär tre Rebirth, månens kärna som bränsle till raketen, gamla sparfiler behöver inte anpassas, och bottarna balanserar allt innan ägaren provar. **Stryks på jorden:** Lucky coins, More coins, Coin polish, Wrecking crew och Piggy bank.
+- **Regel för Rebirth-köpen** (ägarens beslut): de ska ge mer boost i själva spelet, inte mest pengar. Den gamla regeln i `docs/jorden.md` att permanenta köp ska "vara dyra och ge lite" behöver ses över i ombyggnaden. Assistentens förslag, inte beslutat: färre nivåer som var och en märks direkt.
 - **På rätt väg:** uppvindar, raketsteg, solpaneler.
 - **Inte spikat, jorden:** ordningen på upplåsningarna, och `vändTid()`, som sedan version 218 vänder för snabbt även lågt ner (ägaren tyckte att det kändes dumt). Förslag: ingen snabbspolning under 10 km, mjukt till full från 100 km.
 - **Inte spikat, resten:** resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
