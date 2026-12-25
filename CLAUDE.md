@@ -184,6 +184,12 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget härifrån förrän ägaren säger till, och stäm av hur det ska fungera först. "Bygg listan" gäller bara bygglistan ovanför.
 
+**Den stora ombyggnaden: spika allt först, bygg sedan allt på en gång** (ägarens beslut). Bygg inget av det här förrän ägaren säger till. Detaljerna står i styckena nedanför.
+- **Ägaren har sagt ja till:** jorden först, enkla saker som tar en längre, rymden på ungefär tre Rebirth, månens kärna som bränsle till raketen, gamla sparfiler behöver inte anpassas.
+- **På rätt väg:** uppvindar, raketsteg, solpaneler.
+- **Inte spikat, jorden:** ordningen på upplåsningarna, vilka procentköp som ska bort, och `vändTid()`, som sedan version 218 vänder för snabbt även lågt ner (ägaren tyckte att det kändes dumt). Förslag: ingen snabbspolning under 10 km, mjukt till full från 100 km.
+- **Inte spikat, resten:** resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
+
 **Rymdskeppet är den röda tråden genom alla planeter** (ägarens idé, diskuteras, inget är godkänt att bygga). Skälet: det känns meningslöst att bli klar med en planet och sedan börja om från noll, det blir ingen progress.
 - Raketen man byggde på jorden tar en till månen och står parkerad där. **Man stannar till på månen för att gräva sig ner och hämta något i kärnan, som blir bränsle till raketen och gör den mycket bättre** (ägarens idé). Sedan flyger man vidare med samma raket.
 - Ägaren vill spåna och planera i lugn och ro först, det är en stor ombyggnad. Ägaren funderar också på återspel och på om hela spelet ska tänkas om från början.
