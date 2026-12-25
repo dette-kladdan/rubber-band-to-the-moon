@@ -154,6 +154,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 ## Sparfilen: gör inte sönder den
 
+- **Undantag för ombyggnaden av jorden** (ägarens beslut): ägarens sparade spel får skrivas över helt, inget behöver räknas om eller anpassas. Reglerna nedan gäller igen när ombyggnaden är klar.
 - Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 2).
 - Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 16). Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
