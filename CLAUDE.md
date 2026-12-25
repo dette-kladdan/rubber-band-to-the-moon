@@ -188,6 +188,7 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Den stora ombyggnaden: en planet i taget** (ägarens beslut): spika en planet, bygg hela, balansera med bottarna, låt ägaren prova. **Jorden är byggd i version 237**, se **Den nya jorden** i `docs/jorden.md`. Ägaren ska prova den. Gå tillbaka till det gamla: version 236 är commit `5722d61`.
 - **Regel för Rebirth-köpen** (ägarens beslut): de ska ge mer boost i själva spelet, med nya enkla mekaniker utan nya knappar, inte mest pengar.
+- **Jorden först** (ägarens beslut): månen och Mars ska byggas om ändå. Testa och felsök dem inte nu, det äter ägarens användning. Röktestet hoppar över dem, `ALLA=1 bash tools/test.sh` kör även dem.
 - **Inte spikat, bygg inget där:** månen, Mars, resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
 - Ägaren har sagt ja till: månens kärna som bränsle till raketen, och att gamla sparfiler inte behöver anpassas.
 

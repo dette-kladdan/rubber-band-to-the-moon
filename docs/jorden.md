@@ -10,6 +10,7 @@ Det här stycket gäller före allt äldre i filen. Hela jorden från första Re
 
 - **`P.ex`** är extra fart uppåt som ebbar ut av sig själv (`EXK`). Alla smällar och knuffar läggs dit, så att var och en ger en bestämd sträcka. Skrotfältet utan plog kapar den, annars kom man igenom på turbon.
 - **Updrafts** (`vind`, 1,5 km): slingrande vindpelare upp till atmosfären. `nyVind()`, `vindX()`, `iVind()`. Bär en utan bränsle.
+  - Version 239 (ägaren hittade felet): med tom tank kunde vinden vända fallet, och raketen flög uppåt med nosen neråt. Nu tar en knuff uppåt (`P.ex`) först ut fallet, så att `P.vy` alltid visar riktningen, och vinden fångar inte upp en som redan faller med tom tank. Den som fortfarande stiger bärs som förut.
 - **Rocket stage** (`steg`, 9 km): `run.steg` är stegets tank i sekunder, brinner först. Ringen syns de sista `RINGT` sekunderna och är framme vid `RINGM`. Släpp ger `stegAv(q)`. Gör man inget ramlar det av utan straff. Släppet kostar varken fart, varv eller turbotryck.
 - **Atmosfären** (70 till 100 km, `brott()`, `utbrott()`): ersätter diset med gången. Luften drar raketen snett (`P.lut`), tummen håller emot, och hur rakt man höll den (`run.brQ`) avgör smällen vid 100 km. Inga hinder eller dunkar där inne. Musiken tystnar tre sekunder efter smällen.
 - **Solar panels** (`sol`, 1 000 km): laddar 13 till 37 % av vad motorn drar, och högst `solE()` per flygning. Taket finns för att man annars kunde pulsa gasen och flyga för evigt.
@@ -23,6 +24,8 @@ Det här stycket gäller före allt äldre i filen. Hela jorden från första Re
 - **Balansen:** `PAYE` sänkt från 2,8 till 2,5, och från rymdgränsen (`PAYR`) ökar höjdens pengar långsammare (`PAYS2`), så att rymden tar ungefär tre omgångar i stället för en. Nivå 15 och uppåt kostar som förut.
 
 Botarna (`tools/bot-flyg.js` är det de gör i luften), minuter: vanlig spelare gör Rebirth efter 26, 53, 103, 181, 236, 349 och 415 och når månen efter 467. En annan körning tog 519. Proffset cirka 290, nybörjaren cirka 870. Rebirth så fort det går: 526.
+
+Ägarens egna tider från noll, version 237: första Rebirth efter 12 minuter, den andra tog 17. Ägaren satsar bara på gummiband, tank och motor, och har kört starten många gånger. Tycker att 12 minuter är okej, starten rörs inte.
 
 Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmosfären och ringen är. Ljuden är inte avlyssnade.
 
