@@ -181,6 +181,13 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
 - **Tomten går bakom explosionen** när man har kraschat, det ser konstigt ut (ägaren). Orsak: `draw()` ritar `drawGnome()` före `hole()` och `crater()`. Rita honom efter, och kolla att det ser rätt ut även när han går förbi hålet. Rör bara bilden, inte balansen.
+- **Slangbellan slits och snärtar av** (ägarens idé, vänta tills ägaren säger till): i stället för att den bara är trasig efter en runda.
+  - Den är säker ungefär en kvart. Sedan finns en liten risk varje gång man drar i den, och risken växer med tiden.
+  - Den ser risigare ut efter hand. Ingen mätare, och man kan inte låta laga den i förväg (ägaren).
+  - Tomten är varningen: han kommer förbi och klagar på att den ser risig ut.
+  - Finns i dag: `slKoll()`, `slGap()` (20 minuter i början, ner till 10 vid månen). Lagningen, reklamen och undantaget för Remove ads är kvar.
+  - Att stämma av före bygget: om kvarten ska gälla överallt eller bli kortare ju längre man har kommit, som i dag.
+  - Delad kod mellan planeterna. Bottarna (`FAST`) får inte använda extra slump.
 
 ## Idélistan: kanske senare
 
