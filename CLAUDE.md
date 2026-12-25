@@ -177,6 +177,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 **Nya Mars** (ägaren har godkänt upplägget i demon från version 231: "det är så här vi ska ha det". Bygg inte detta förrän ägaren säger till)
 - **Bort med klipphyllorna som träden står på.** Ägaren tycker att de är fula och ser konstiga ut. Gäller både hyllorna man väjer för (`WART.hylla`) och de utanför kanten (`wDraw`). Förslag: låt sakerna stå direkt på sluttningen, så att allt ses från samma håll.
 - **Gör om miljön så att den mer liknar jorden**, men med Mars egna saker. I början, där jorden har fåglar, ska till exempel något springa över vägen (ägarens idé).
+- **Körkänslan ska vara som fysiken på jorden** (ägaren: det känns av och på, man ska känna gravitationen dra en neråt, och släpper man gasen ska man börja tappa fart och rulla bakåt). Orsaken i `nyStep`: gasen har full kraft direkt (jorden använder `P.thr`, `spool()` och `thrustAt()`), motståndet är .066 mot jordens .012 så att farten låser sig på nästan samma siffra inom en halv sekund, och under 7 u/s finns extra drag. Gör: mjuk gas, mycket mindre motstånd, tydlig tyngd neråt, och låt motorn, slangbellan och krockar synas i farten. Farten ska fortfarande vara mycket lägre än på jorden.
 - **Slangbellan ska ge fart, inte ett hopp.** Ju hårdare man drar, ju bättre slangbella och ju bättre träff, desto mer fart uppför har bilen från början (ägarens beskrivning). I dag flyger bilen i luften en stund efter skottet (`wSkjut`, `r.vh`).
 - Uppgraderingarna och priserna justeras när ägaren har kört längre.
 
