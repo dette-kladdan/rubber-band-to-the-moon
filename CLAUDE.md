@@ -211,7 +211,8 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
   - **Turbocharger** (ägarens ja): när mätaren är full smäller den till och ger en tydlig knuff. En krock tömmer trycket som förut.
   - **Ion drive** (ägarens ja): en egen motor som tar över i rymden, med lila låga och klart högre fart där.
   - **Aerodynamics** är kvar som den är. Vingar som fälls in är bortvalt, ägaren tyckte att det var onödigt.
-  - **Mellan 40 och 100 km är det tunt.** Assistentens förslag, inte beslutat: gången genom diset drar med en och ökar farten så länge man håller sig i den, med strimmor och sus, och Old blueprints flyttas ner till 70 km.
+  - **Bryta sig ut genom atmosfären** (ägarens idé, ägaren: "skitbra"), ersätter diset med gången mellan 60 och 100 km. Några sekunder mitt i flygningen, inget minispel som avbryter: det tar emot mer och mer, raketen skakar, nosen glöder, det dånar, och raketen dras åt sidorna medan man håller emot med tummen så att den pekar rakt upp. Sedan PANG: tryckvåg, man skjuts ut i rymden, och det blir tyst och svart med stjärnor. Klarar man det bra blir smällen stor och man kommer långt, slarvar man kommer man igenom ändå med mindre fart. Starkare raket går fortare igenom, till slut spränger man sig rakt ut.
+  - Assistentens förslag, inte beslutat: Old blueprints flyttas ner till 70 km.
   - **Rymden i tre omgångar:** Low orbit och Junk belt, sedan Solar storm och Satellite ring, sedan Meteor shower. Sist skrotfältet.
 
 **Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** i `docs/jorden.md` och **Månen som startplats** i `docs/manen.md`. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
