@@ -211,6 +211,7 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
   - **Turbocharger** (ägarens ja): när mätaren är full smäller den till och ger en tydlig knuff. En krock tömmer trycket som förut.
   - **Ion drive** (ägarens ja): en egen motor som tar över i rymden, med lila låga och klart högre fart där.
   - **Aerodynamics** är kvar som den är. Vingar som fälls in är bortvalt, ägaren tyckte att det var onödigt.
+  - **Uppvindar** (ägaren gillar det): slingrande pelare av vind med vita strimmor och löv som virvlar uppåt. Man lyfts så länge man håller sig kvar, så man får följa med med tummen.
   - **Bryta sig ut genom atmosfären** (ägarens idé, ägaren: "skitbra"), ersätter diset med gången mellan 60 och 100 km. Några sekunder mitt i flygningen, inget minispel som avbryter: det tar emot mer och mer, raketen skakar, nosen glöder, det dånar, och raketen dras åt sidorna medan man håller emot med tummen så att den pekar rakt upp. Sedan PANG: tryckvåg, man skjuts ut i rymden, och det blir tyst och svart med stjärnor. Klarar man det bra blir smällen stor och man kommer långt, slarvar man kommer man igenom ändå med mindre fart. Starkare raket går fortare igenom, till slut spränger man sig rakt ut.
   - Assistentens förslag, inte beslutat: Old blueprints flyttas ner till 70 km.
   - **Rymden i tre omgångar:** Low orbit och Junk belt, sedan Solar storm och Satellite ring, sedan Meteor shower. Sist skrotfältet.
