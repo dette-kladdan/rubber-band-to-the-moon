@@ -146,6 +146,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - **Nytt Mars** (version 227): ägaren var inte nöjd med de tre spelen från 199 och 200. En demo av ett nytt upplägg ligger i fuskmenyn (flyga som på jorden och skjuta marsianer). Ägaren ska prova den och välja sikte. Balansera från början så att alla zoner tar ungefär lika lång tid (ägarens önskemål). Ta inte bort gamla Mars utan att fråga.
+- **Nytt Mars, idén som spånas nu** (inget är byggt, vänta på ett tydligt "bygg"): pappersbollen kör en lådbil över Mars, sedd **uppifrån** men med planetens krökning längst fram (ägarens idé). Pappersbollen kör, aldrig tomten. Stilen ska vara exakt som i resten av spelet. Skisser i `docs/skisser/mars-ladbil.png`, ägaren ville ha det ännu mer uppifrån än första försöket och ska välja vy. Resten av rundan (slangbella, gas och styrning med tummen, ramper över kratrar) är assistentens förslag.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
