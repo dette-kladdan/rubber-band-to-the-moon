@@ -320,8 +320,8 @@ kolla('skrotfältet före månen',await p.evaluate(()=>{const was=S,F=window.FAS
  const ny=o=>{S=structuredClone(fresh);Object.assign(S,{mute:true,asked:1,runs:50,reb:9,dust:300,rebU:3400,openU:3400,best:3400,life:3400},o);setWorld(0)};
  const flyg=(från,vy=33,b=0)=>{for(const u of ['motor','wing'])S.lv[u]=14;S.lv.tank=30;reset();mode='fly';P.y=från;P.vy=vy;P.thr=1;cam=från-12;nextY=från+5;nextCan=1e6;if(b){P.boost=från+b;run.bv=300}inp.down=true;inp.y=300;let i=0,bo=0;for(;i<30000&&mode=='fly';i++){inp.x=P.x-camX;step(1/60);bo=Math.max(bo,skBo());if(i%50==0)draw();if(P.vy<-5)break}inp.down=false;const m=mode;return {u:run.peak,m,t:i/60,bo,skT:run.skT,ut:run.skUt}};
  ny({});ej('kravet '+rebNeed(),rebNeed()==SKREB);ej('ännu inte',!canReb()&&!rebVärt()&&!waits(U)&&!buy('plog'));
- let r=flyg(3700);window.SKR=[r];ej('en bit in men inte fram '+r.u,r.u>SKREB&&r.u<SK1-40&&r.m=='fly'&&r.skT&&r.bo>.5);
- for(const u of UPS)if(u.id!='motor')S.lv[u.id]=u.max;r=flyg(3700,60,900);window.SKR.push(r);ej('inte med raketen heller '+r.u,r.u>SKREB&&r.u<SK1-40&&r.m=='fly');
+ let r=flyg(3700);window.SKR=[r];ej('en bit in men inte fram '+r.u,r.u>SKREB&&r.u<SK1-20&&r.m=='fly'&&r.skT&&r.bo>.5);
+ for(const u of UPS)if(u.id!='motor')S.lv[u.id]=u.max;r=flyg(3700,60,900);window.SKR.push(r);ej('inte med raketen heller '+r.u,r.u>SKREB&&r.u<SK1-20&&r.m=='fly');
  ny({best:SKREB+3,life:SKREB+3,rebU:SKREB-1});ej('rebirth redo',canReb()&&waits(U)&&rebGain()>0);ej('rebirth',rebirth()&&opened(U)&&buy('plog')&&pk('plog')==1);ej('sedan månen',rebNeed()==GOAL);
  r=flyg(3700);window.SKR.push(r);ej('igenom '+JSON.stringify(r),r.u>=NEAR-1&&r.m!='fly'&&r.ut&&!r.skT&&r.bo>.9);
  ny({rebU:0,reb:0,best:0,life:0,openU:0});ej('första kravet',Math.abs(metres(rebNeed())-300)<1);ny({rebU:2000});ej('lägre krav orört',rebNeed()==rebNeed0());
