@@ -180,7 +180,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Vibration i inställningarna** (ägaren): en egen knapp för att stänga av vibrationen, bredvid Sound effects och Music. I dag styrs den av Sound effects (`buzz()`). Ny inställning i sparfilen, på från början. Visa den bara där telefonen kan vibrera (inte iPhone).
 
 ## Idélistan: kanske senare
 
