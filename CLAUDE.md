@@ -188,6 +188,10 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
   - Finns i dag: `slKoll()`, `slGap()` (20 minuter i början, ner till 10 vid månen). Lagningen, reklamen och undantaget för Remove ads är kvar.
   - Mindre risk i början av spelet, så att nya spelare inte jagas bort (ägaren). Tiden den är säker blir alltså kortare och risken större ju längre man har kommit, som `slGap()` gör i dag.
   - Delad kod mellan planeterna. Bottarna (`FAST`) får inte använda extra slump.
+- **Mindre jobbigt ljud på fåglarna** när man flyger genom dem (ägaren).
+  - I dag, `cry()` och `CRY.bird`: ett raspigt sågtandsskrik, ljust (cirka 1 250 Hz), 0,75 sekunder och starkast när fågeln krossas. Fåglar i rad staplas på varandra, till skillnad från andra krockar (`ut`, `förra`).
+  - Förslag: kortare, mörkare, mjukare och lägre, och att fåglar i rad tonar ner varandra.
+  - Lätet används även på månen (korna).
 
 ## Idélistan: kanske senare
 
