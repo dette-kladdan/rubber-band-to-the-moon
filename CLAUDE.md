@@ -23,6 +23,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
 - `tools/mars-kedja.js`: tre bottar kör Mars tre spel i tur och ordning, köper, gör Rebirth och skriver ut hur det går (760 rundor för hela resan, en mapp som andra argument ger bilder).
 - `tools/nymars-bot.js`: spelar demon av nya Mars och mäter tiden i varje zon.
+- `tools/vulkan-bot.js`: samma sak för demon Olympus Mons.
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -146,8 +147,8 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
 - **Nytt Mars** (version 227): ägaren var inte nöjd med de tre spelen från 199 och 200. En demo av ett nytt upplägg ligger i fuskmenyn (flyga som på jorden och skjuta marsianer). Ägaren ska prova den och välja sikte. Balansera från början så att alla zoner tar ungefär lika lång tid (ägarens önskemål). Ta inte bort gamla Mars utan att fråga.
-- **Nytt Mars, idén som spånas nu** (inget är byggt, vänta på ett tydligt "bygg"): pappersbollen kör en lådbil över Mars, sedd **uppifrån** men med planetens krökning längst fram (ägarens idé). Pappersbollen kör, aldrig tomten. Stilen ska vara exakt som i resten av spelet. Skisser i `docs/skisser/mars-ladbil.png`, ägaren ville ha det ännu mer uppifrån än första försöket och ska välja vy. Resten av rundan (slangbella, gas och styrning med tummen, ramper över kratrar) är assistentens förslag.
-- **Nytt Mars, andra förslaget** (inget är byggt): samma sidovy som på jorden, men lådbilen kör uppför jättevulkanen Olympus Mons. Slangbellan skjuter iväg bilen, som uppgraderas från lådbil till rover. Ägaren bad om skisser på det: `docs/skisser/mars-vulkan.png` (`tools/bilder/mars-vulkan.js`). Att välja: en brant sluttning rakt upp eller serpentinväg fram och tillbaka.
+- **Nytt Mars, lådbil sedd uppifrån** (ägaren valde sidovyn i stället): pappersbollen kör en lådbil över Mars, sedd **uppifrån** men med planetens krökning längst fram (ägarens idé). Pappersbollen kör, aldrig tomten. Stilen ska vara exakt som i resten av spelet. Skisser i `docs/skisser/mars-ladbil.png`, ägaren ville ha det ännu mer uppifrån än första försöket och ska välja vy. Resten av rundan (slangbella, gas och styrning med tummen, ramper över kratrar) är assistentens förslag.
+- **Nytt Mars, Olympus Mons** (version 228): ägaren valde sidovyn där pappersbollen kör bil uppför vulkanen. En demo ligger i fuskmenyn, se **Version 228** i `docs/manen.md`. Ägaren ska prova känslan. Skisser: `docs/skisser/mars-vulkan.png`.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
