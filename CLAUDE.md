@@ -245,6 +245,8 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 
 - **Fler achievements** (ägarens idé): många, men med små belöningar, för att det är kul att samla. De ska inte rubba balansen. Exempel från samtalet: knäck skalet runt kärnan utan att batteriet tar slut, gör tio Rebirth.
 - **Tomten ger buffar** (ägarens idé): Galaxy Jewels ska räcka till mer än kosmetiska saker. Man får juveler som belöning när man klarar en planet (landar på månen, landar på Mars och så vidare). Sakerna man köper till tomtens hem gör att han mår bättre, och ju bättre han mår desto bättre buffar ger han. Vilka buffar och hur starka är inte bestämt.
+- **Något gemensamt för alla planeter, med tomten** (ägarens idé, inte färdigspånad): man går in i hans hus, och där finns ett eget litet spel som man blir bättre på när man lyckas på planeterna. Det ska ge en anledning att besöka gamla planeter igen, till exempel genom att samla tusen fåglar på jorden. Hänger ihop med tomtens buffar ovanför.
+- **Balansera om jorden och månen från grunden** (ägaren är inte helt nöjd, men har bara frågat om det går. **Gör det inte utan ett tydligt ja**): bestäm först hur lång tid varje sträcka ska ta och räkna baklänges till priserna med bottar, som i demon av nya Mars (`NPRIS`).
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 
