@@ -340,6 +340,8 @@ kolla('Olympus Mons, demon',await p.evaluate(()=>{const fel=[],ej=(n,x)=>{if(!x)
  // Snärt uppåt = hopp, sidled i luften = lutar åt det håll man drar även när vägen är vikt
  const start=x=>{skjut();Object.assign(NR,{x,y:vH(x),v:15,luft:0,a:vTan(x),topp:x,nästa:1e9,nästaM:1e9,nästaB:1e9,nästaS:99,fy:300,ref:300});P.fuel=5;inp.down=true;inp.cx=inp.cy=300;step(1/60)};start(30);inp.cy=250;step(1/60);ej('snärten',NR.luft==1);
  for(const [x,d] of [[30,-1],[VA+VLW*1.5,1]]){start(x);vHopp();inp.cx=360;const r0=NR.rot;for(let i=0;i<14;i++)step(1/60);ej('lutar '+d+' '+NR.rot,Math.sign(NR.rot-r0)==d)}
+ // Man kan inte studsa sig fram för evigt
+ for(const tom of [0,1]){start(30);if(tom)P.fuel=0;let i=0;for(;i<3600&&NR.f=='flyg';i++){NR.fy=inp.cy;vHopp();step(1/60)}ej('studsar för evigt '+tom,NR.f!='flyg')}
  // Sprickorna går alltid att ta sig ur
  for(const s of vSpr){start(s[0]-7);NR.v=6;for(let i=0;i<600&&NR.x<s[1]+1;i++){P.fuel=5;NR.fy=inp.cy;step(1/60)}ej('sprickan '+s[0],NR.x>=s[1])}
  N.money=1e9;nyRuta();const m=N.lv.fjäd;ej('köp',nyKöp(4)&&N.lv.fjäd==m+1&&JSON.parse(localStorage.getItem(VNYCK)).lv.fjäd==m+1);start(VE+2);for(let i=0;i<200&&NR.f=='flyg';i++)step(1/60);ej('toppen',N.klar&&NR.mål&&NR.f=='panel');draw();nyUt();localStorage.removeItem(VNYCK);
