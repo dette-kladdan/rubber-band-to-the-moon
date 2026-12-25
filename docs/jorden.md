@@ -25,7 +25,7 @@ Det här stycket gäller före allt äldre i filen. Hela jorden från första Re
 
 Botarna (`tools/bot-flyg.js` är det de gör i luften), minuter: vanlig spelare gör Rebirth efter 26, 53, 103, 181, 236, 349 och 415 och når månen efter 467. En annan körning tog 519. Proffset cirka 290, nybörjaren cirka 870. Rebirth så fort det går: 526.
 
-Ägarens egna tider från noll, version 237: första Rebirth efter 12 minuter, den andra tog 17. Ägaren satsar bara på gummiband, tank och motor, och har kört starten många gånger. Tycker att 12 minuter är okej, starten rörs inte.
+Ägarens egna tider från noll, version 237 till 240: första Rebirth efter 12 minuter, den andra tog 17 och den tredje 18 (cirka 47 minuter totalt). Ägaren satsar bara på gummiband, tank och motor, och har kört starten många gånger. Tycker att 12 minuter är okej, starten rörs inte.
 
 Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmosfären och ringen är. Ljuden är inte avlyssnade.
 
