@@ -22,6 +22,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/mars-bot.js`: tre påhittade spelare kör Mars minispel, skriver ut hur ofta de klarar det (`BILD=mapp` tar bilder).
 - `tools/mars-kedja.js`: tre bottar kör Mars tre spel i tur och ordning, köper, gör Rebirth och skriver ut hur det går (760 rundor för hela resan, en mapp som andra argument ger bilder).
+- `tools/nymars-bot.js`: spelar demon av nya Mars och mäter tiden i varje zon.
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -137,7 +138,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
-- Mars (version 199 och 200) är en första version. Ägaren ska prova och justera, särskilt asteroidbältet, som hen inte hade känt på innan.
+- **Nytt Mars** (version 227): ägaren var inte nöjd med de tre spelen från 199 och 200. En demo av ett nytt upplägg ligger i fuskmenyn (flyga som på jorden och skjuta marsianer). Ägaren ska prova den och välja sikte. Balansera från början så att alla zoner tar ungefär lika lång tid (ägarens önskemål). Ta inte bort gamla Mars utan att fråga.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.

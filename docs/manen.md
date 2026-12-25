@@ -86,6 +86,13 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 - **Version 226, fler nivåer** (ägarens önskemål: tråkigt om allt är köpt till max innan man är klar). Digging tool, Battery och Slingshot går till 40 i stället för 30 (ägaren valde 40, assistenten tog med Slingshot).
   - Tre nya verktyg: **Sonic drill** (30), **Meteor drill** (33) och **Time drill** (36). **Black hole drill** flyttades till sista nivån, 40.
   - Nivåerna efter 30 ger mindre var (`sent`), så att månen inte blir lättare. Priserna fortsätter öka som förut. Bottarna har 32 till 35 när de når kärnan, efter 11 h 13 min och 12 h 33 min.
+- **Version 227, demo av ett nytt Mars** (ägaren var inte nöjd med de tre spelen från 199 och 200). Flyga uppåt som på jorden, men man skjuter på marsianer och det är färgglatt. Första versionen, ägaren ska prova. Gamla Mars ligger kvar tills ägaren säger till.
+  - **Fristående:** "Try the new Mars (demo)" i fuskmenyn, `mode` är `'ny'`, all kod börjar vid "Nya Mars, DEMO". Egen sparfil `snodden-mars-demo`, `S` rörs aldrig. Jordens ritkod lånas genom `nSom`. Ingen Rebirth i demon.
+  - **Fem zoner:** Dome city, Dust storm (vind i sidled), Blue sunset, Saucer swarm (moderskepp) och The two moons. Målet är Deimos.
+  - **Lika mycket tid i varje zon** (ägarens önskemål, på jorden swishar man genom rymden): zonerna är lika långa i u (`NZL`) och farten ökar bara lite med motorn, så att varje zon tar 13 till 17 sekunder i en flygning. `NPRIS` styr hur många minuter det tar att klara dem.
+  - **Kanonen skjuter själv.** "Automatic" siktar på närmaste marsian, "You aim" skjuter rakt fram men slår 60 % hårdare. Knappen Aim byter, ägaren ska välja vilken som känns bäst.
+  - Marsianerna flyger med en stund (`rel` i `nyStep`), annars hinner man inte skjuta. Mynt för höjden, för nedskjutna marsianer och i luften.
+  - `node tools/nymars-bot.js <frö> <skicklighet> <auto|själv>` mäter båda tiderna. "Demo stats" i rutan visar ägarens egna minuter per zon.
 - **Version 200, Rebirth på Mars** (ägarens beslut: likadant som på jorden och månen, egen valuta som bara gäller där, nya mekaniker i alla tre spelen och något nytt vid varje Rebirth). Namn, siffror och själva köpen är assistentens förslag.
   - **Rubies** (`S.ma.rub`) kommer bara från Rebirth. `mRub(u)` ger den sammanlagda mängden för en sträcka i bältet, och varje sträcka betalar en gång (`betalt`). Första kravet är `MREB` = 900 u, sedan 20 % längre än det som är betalt (`MSTEG`). `nu` är det längsta i det här livet, `best` det längsta någonsin.
   - **Nollas:** magma, skrot, järn, vanliga köp och livets sträckor. Rubinerna man har lagt ut kommer tillbaka, och "Buy the same as last life" finns. "Restart this life" finns inte på Mars.
