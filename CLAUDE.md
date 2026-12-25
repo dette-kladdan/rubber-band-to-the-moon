@@ -204,15 +204,10 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 - **Riktningen** (ägaren): ganska enkla saker som gör att man kommer längre, inte nya moment att lära sig. Jorden ska kännas bra hela vägen innan man går vidare till nästa planet.
 - **På rätt väg enligt ägaren, inte godkänt att bygga:** uppvindar (vindpelare som lyfter en utan bränsle, tänkt till Rebirth 2), raketsteg (extra steg med egen tank som brinner först och ramlar av, Rebirth 3) och solpaneler (laddar tanken sakta i rymden).
 - **Rymden ska ta ungefär tre Rebirth-omgångar i stället för en** (ägaren håller med), med zonerna som redan finns. Då blir jorden cirka 8 timmar.
-- **Utkast till ordning** (assistentens, inte beslutat), en stor sak per Rebirth och de små bredvid. Vägen till första Rebirth rörs inte:
-  1. Dunkar och ballonger (Wider sweet spot, Feather weight)
-  2. Uppvindar (Haggler, Turbocharger)
-  3. Raketsteg (Garden gnome, Steady hand)
-  4. Booster rocket (Coin printer, Afterburner)
-  5. Solpaneler (Shield bubble, Old blueprints)
-  6. Kometer att åka på: en komet far uppåt, man flyger in i den, hakar fast och dras en bra bit innan den släpper (Ion drive, Tame magpie, Aerodynamics). Ägaren gillar den
-  7. Second wind (Fuel saver, Flame colours)
-  8. Junk plow (Spare booster), sedan månen
+- **Ordning och höjder** (ägaren tycker att det känns ganska bra, bottarna får finjustera). Höjden styr, inte vilken Rebirth i ordningen man är på: första är låst till 300 m, sedan får man göra en så fort man slagit sitt bästa. Vägen till första Rebirth rörs inte.
+  - **Stora saker:** 300 m dunkar och ballonger, 1,5 km uppvindar, 9 km raketsteg, 40 km Booster rocket, 1 000 km solpaneler, 20 000 km kometer (en komet far uppåt, man hakar fast och dras en bit, ägaren gillar den), 60 000 km Second wind, 130 000 km Junk plow.
+  - **Små saker, utkast:** 300 m Wider sweet spot och Feather weight, 2,5 km Turbocharger, 3,5 km Steady hand, 5 km Haggler, 7 km Coin printer, 8,8 km Afterburner, 10 km Garden gnome, 20 km Fuel saver, 100 km Shield bubble, 200 km Old blueprints, 400 km Tame magpie, 3 000 km Ion drive, 8 000 km Aerodynamics, 30 000 km Flame colours, 200 000 km Spare booster.
+  - **Rymden i tre omgångar:** Low orbit och Junk belt, sedan Solar storm och Satellite ring, sedan Meteor shower. Sist skrotfältet.
 
 **Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** i `docs/jorden.md` och **Månen som startplats** i `docs/manen.md`. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
 
