@@ -193,6 +193,8 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 - Rebirth efter 36, 90, 139, 236, 327 och 366 minuter, månen efter 399. Höjd: 484 m, 6,9 km, 16 km, 84 km, 63 000 km, 156 000 km.
 - Mellan första Rebirth (dunkar och ballonger) och den fjärde (extraraketen) låses det mest upp procent. Femte öppnar sju saker på en gång, och sedan är det cirka 70 rundor kvar.
 - Rymden rusar förbi: från 84 km till 63 000 km i ett enda liv.
+- **Riktningen** (ägaren): ganska enkla saker som gör att man kommer längre, inte nya moment att lära sig. Jorden ska kännas bra hela vägen innan man går vidare till nästa planet.
+- **På rätt väg enligt ägaren, inte godkänt att bygga:** uppvindar (vindpelare som lyfter en utan bränsle, tänkt till Rebirth 2), raketsteg (extra steg med egen tank som brinner först och ramlar av, Rebirth 3) och solpaneler (laddar tanken sakta i rymden).
 
 **Nytt upplägg: månen är målet, sedan börjar man om på månen** (ägarens plan). Första delen är byggd i version 147 och en första version av månvärlden i version 149, se **Månen är målet** i `docs/jorden.md` och **Månen som startplats** i `docs/manen.md`. Ägaren vill ändra i den efter hand. Resten av planen (vapen, fiender, fler planeter) byggs när ägaren säger till
 
