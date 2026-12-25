@@ -180,7 +180,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+- **Tomten går bakom explosionen** när man har kraschat, det ser konstigt ut (ägaren). Orsak: `draw()` ritar `drawGnome()` före `hole()` och `crater()`. Rita honom efter, och kolla att det ser rätt ut även när han går förbi hålet. Rör bara bilden, inte balansen.
 
 ## Idélistan: kanske senare
 
