@@ -136,3 +136,13 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 - **Allt ses snett uppifrån.** Klipphyllorna är borta, växter och städer står på marken med skugga (`WART.växt`). En stig (`wStig`) slingrar sig uppför berget, bara för ögat.
 - **Djur springer över vägen** i stället för jordens fåglar (`DJUR`, `WDJUR`): rymdhöns, marsianer, kossor, skalbaggar, pingviner, robotar och krabbor, olika i varje zon. En krock kostar mindre fart än en sten.
 - **Reset** i butiken (två tryck) börjar om från noll. Ska bort tillsammans med Cheat när det blir riktiga Mars.
+
+**Version 235: hela Mars** (ägarens önskemål: samma typ av spel som jorden, trög start på en planka, små marsianer man kör på i början, en plog i fronten som till slut spränger dem, och så hela vägen upp)
+- **Starten:** en planka utan motor. Bara slangbellan ger fart, ungefär 50 till 165 m första gången beroende på träffen. Motorn är ett köp, och tanken kräver motor.
+- **Plogen** (`plog`, `WHIND`, `wMjukt()`): tre steg per hinder som Ram nose på jorden, i den ordning man möter dem: marsianer och djur, växter, stenar, klot, virvelvindar, valsar, tefat. Tredje steget spränger hindret utan att man tappar fart. Hinder man inte har nått står som ???. Varje sort dyker upp först på sin höjd.
+- **Rebirth med rubiner** (`wRebirth()`, `WPK`): från 1 250 m, sedan när man kommer högre än förra livet. Varje höjd betalar en gång. Mynt och uppgraderingar nollas. Nio permanenta köp öppnas jämnt upp till toppen: Rich mountain, Bubble shield, Head start, Fuel drop, Turbo pads, Pea cannon (skjuter själv), Spare tank, Golden ramps, Lava tyres.
+- **Slut på bränsle** (ägarens önskemål): bilen stannar av, börjar glida och accelererar hela vägen ner till backen. Ett tryck hoppar över.
+- **Brantare uppåt** (`wTyngd()`, `WBAL.brant`), annars rusade man genom de sista zonerna.
+- **Balans:** `tools/vagg-bot.js` med skicklighet .5 tar 5,9 till 6,7 timmar, .9 tar 4,8 och .1 (siktar knappt) 12. Rebirth kommer var 25 till 60 minut. Zonerna tar 1 till 2,5 timmar mitt på, men den första bara 25 till 50 minuter och de två sista ibland under en timme.
+- **Vägen dit:** Start on Mars på skylten vid framkomsten, sedan Go to Mars i inställningarna. Stänger man spelet på Mars börjar man där igen (`N.på`). Egen sparfil `snodden-mars`. Demons sparfil används inte.
+- **Kvar:** milstolpar, bedrifter och quests för Mars, ta bort Cheat och Reset, och vad som händer efter toppen (Jupiter).
