@@ -143,7 +143,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
-- **Nytt Mars, rakt uppför vulkanens vägg** (version 231, demo i fuskmenyn, se `docs/manen.md`): ägarens val. Mars **ska vara samma typ av spel som på jorden** (ägarens krav), med samma styrning, men mycket saktare och med mer skicklighet. Ägaren ska prova känslan. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings).
+- **Nytt Mars, rakt uppför vulkanens vägg** (version 231, demo i fuskmenyn, se `docs/manen.md`): ägarens val. Mars **ska vara samma typ av spel som på jorden** (ägarens krav), med samma styrning, men mycket saktare och med mer skicklighet. Ägaren har provat och godkänt upplägget, det som ska ändras står på bygglistan. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings).
 - **Gamla Mars är borttaget** (version 232, ägarens beslut). Spelet slutar tills vidare efter månen, tills nya Mars är klart.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
@@ -174,7 +174,11 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-(tom just nu)
+**Nya Mars** (ägaren har godkänt upplägget i demon från version 231: "det är så här vi ska ha det". Bygg inte detta förrän ägaren säger till)
+- **Bort med klipphyllorna som träden står på.** Ägaren tycker att de är fula och ser konstiga ut. Gäller både hyllorna man väjer för (`WART.hylla`) och de utanför kanten (`wDraw`). Förslag: låt sakerna stå direkt på sluttningen, så att allt ses från samma håll.
+- **Gör om miljön så att den mer liknar jorden**, men med Mars egna saker. I början, där jorden har fåglar, ska till exempel något springa över vägen (ägarens idé).
+- **Slangbellan ska ge fart, inte ett hopp.** Ju hårdare man drar, ju bättre slangbella och ju bättre träff, desto mer fart uppför har bilen från början (ägarens beskrivning). I dag flyger bilen i luften en stund efter skottet (`wSkjut`, `r.vh`).
+- Uppgraderingarna och priserna justeras när ägaren har kört längre.
 
 ## Idélistan: kanske senare
 
