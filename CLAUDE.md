@@ -186,7 +186,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
   - Den ser risigare ut efter hand. Ingen mätare, och man kan inte låta laga den i förväg (ägaren).
   - Tomten är varningen: han kommer förbi och klagar på att den ser risig ut.
   - Finns i dag: `slKoll()`, `slGap()` (20 minuter i början, ner till 10 vid månen). Lagningen, reklamen och undantaget för Remove ads är kvar.
-  - Att stämma av före bygget: om kvarten ska gälla överallt eller bli kortare ju längre man har kommit, som i dag.
+  - Mindre risk i början av spelet, så att nya spelare inte jagas bort (ägaren). Tiden den är säker blir alltså kortare och risken större ju längre man har kommit, som `slGap()` gör i dag.
   - Delad kod mellan planeterna. Bottarna (`FAST`) får inte använda extra slump.
 
 ## Idélistan: kanske senare
