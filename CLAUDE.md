@@ -113,6 +113,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Sidoväggarna finns alltid. Smällen på månen går inte att hoppa över.
 - Milstolpar ger inga mynt. Belöningar hämtas med Claim.
 - Tummen är det enda reglaget i luften. Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
+- **Menyerna ser likadana ut på alla planeter** (ägarens krav): samma ruta, knappar och sidor, och tomten har sitt hus överallt.
 - **Slangbellan är det som hela spelet kretsar runt och ska alltid vara med**, på varje planet (ägarens beslut).
 - **Samma upplägg på varje planet** (ägarens beslut): korta, snabba rundor. Man kör en runda, köper uppgraderingar och kommer lite längre varje gång. Bara mekaniken i rundan är ny.
 - **Alla planeter ska vara ungefär lika långa, 6 till 10 timmar** (ägarens mål, ersätter "runt 8 timmar"). Det gäller även jorden och månen, men de görs om först när ägaren säger till. Se **Målen för balansen** nedanför.
@@ -225,7 +226,6 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 
 **Mars, nästa steg** (när ägaren har provat version 235)
 - Ta bort Cheat och Reset på Mars.
-- Milstolpar, bedrifter och quests för Mars.
 - **Jupiter** med eget minispel vid framkomsten.
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs

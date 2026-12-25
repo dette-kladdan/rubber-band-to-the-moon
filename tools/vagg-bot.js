@@ -10,6 +10,7 @@ await p.goto('file://'+path.join(__dirname,'..','app','index.html'));console.log
    inp.x=mål-camX;step(DT);texts=[];bits=[]}
   träff+=NR.krossat;ramp+=NR.hopp;if(!N.lv.motor&&!N.reb)plank=runs;sist=NR.zt.map(x=>+x.toFixed(0));rad.push((NR.topp/WL).toFixed(2));N.t+=4;
   // Rebirth när vinsten är stor nog (eller när det har stått still länge), sedan köp: billigast först
+  for(const m of wMilKlar()){N.paid[m.k]=1;N.rub+=m.d}for(const a of WACH)if(wAchKlar(a)){N.ach[a.id]=1;N.rub+=a.d}
   const g=wVinst();if(NR.ny2)still=0;else still++;if(g&&(N.life>=Math.max(WREB,N.open)+.3&&still>5||still>18)){wRebirth();reb.push((N.t/60).toFixed(0)+':'+N.open.toFixed(2));still=0;N.t+=20}
   for(let k=0;k<40;k++){const u=WPK.filter(wpKan).sort((a,b)=>wpPris(a)-wpPris(b))[0];if(!u||!wpKöp(WPK.indexOf(u)))break}
   for(let k=0;k<60;k++){const c=WKÖP.filter(nKan).sort((a,b)=>nPris(a,N.lv[a[0]])-nPris(b,N.lv[b[0]]))[0];if(!c||!nyKöp(WKÖP.indexOf(c)))break;N.t+=.7}}

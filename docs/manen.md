@@ -138,11 +138,18 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 - **Reset** i butiken (två tryck) börjar om från noll. Ska bort tillsammans med Cheat när det blir riktiga Mars.
 
 **Version 235: hela Mars** (ägarens önskemål: samma typ av spel som jorden, trög start på en planka, små marsianer man kör på i början, en plog i fronten som till slut spränger dem, och så hela vägen upp)
-- **Starten:** en planka utan motor. Bara slangbellan ger fart, ungefär 50 till 165 m första gången beroende på träffen. Motorn är ett köp, och tanken kräver motor.
+- **Starten:** en planka utan motor. Bara slangbellan ger fart, ungefär 90 till 200 m första gången beroende på träffen. Motorn är ett köp, och tanken kräver motor.
 - **Plogen** (`plog`, `WHIND`, `wMjukt()`): tre steg per hinder som Ram nose på jorden, i den ordning man möter dem: marsianer och djur, växter, stenar, klot, virvelvindar, valsar, tefat. Tredje steget spränger hindret utan att man tappar fart. Hinder man inte har nått står som ???. Varje sort dyker upp först på sin höjd.
 - **Rebirth med rubiner** (`wRebirth()`, `WPK`): från 1 250 m, sedan när man kommer högre än förra livet. Varje höjd betalar en gång. Mynt och uppgraderingar nollas. Nio permanenta köp öppnas jämnt upp till toppen: Rich mountain, Bubble shield, Head start, Fuel drop, Turbo pads, Pea cannon (skjuter själv), Spare tank, Golden ramps, Lava tyres.
 - **Slut på bränsle** (ägarens önskemål): bilen stannar av, börjar glida och accelererar hela vägen ner till backen. Ett tryck hoppar över.
 - **Brantare uppåt** (`wTyngd()`, `WBAL.brant`), annars rusade man genom de sista zonerna.
 - **Balans:** `tools/vagg-bot.js` med skicklighet .5 tar 5,9 till 6,7 timmar, .9 tar 4,8 och .1 (siktar knappt) 12. Rebirth kommer var 25 till 60 minut. Zonerna tar 1 till 2,5 timmar mitt på, men den första bara 25 till 50 minuter och de två sista ibland under en timme.
 - **Vägen dit:** Start on Mars på skylten vid framkomsten, sedan Go to Mars i inställningarna. Stänger man spelet på Mars börjar man där igen (`N.på`). Egen sparfil `snodden-mars`. Demons sparfil används inte.
-- **Kvar:** milstolpar, bedrifter och quests för Mars, ta bort Cheat och Reset, och vad som händer efter toppen (Jupiter).
+- **Kvar:** ta bort Cheat och Reset, och vad som händer efter toppen (Jupiter).
+
+**Version 236: Mars har samma menyer som de andra planeterna** (ägarens önskemål: menyerna såg helt fel ut, tomten ska ha sitt hus, och gummibandet kändes som en jämn fart)
+- **Menyerna** använder jordens ruta (`#sheet`), knappar och sidor: `marsUI()` ritar och `marsKlick()` tar trycken. Bygg aldrig egna rutor för en planet. Cheat och Reset ligger längst ner i Upgrades, Back to the Moon i inställningarna.
+- **Milstolpar** (`WMIL`, jordens egna höjder upp till toppen), **bedrifter** (`WACH`) och **uppdrag** (`WUPP`, `N.q`). Milstolpar och bedrifter betalar rubiner, uppdragen Galaxy Jewels med samma belöning som på jorden. Uppdragen på Mars är egna, så den som spelar på två planeter samma dag kan få jewels på båda.
+- **Tomtens hem** är detsamma som på jorden och månen (`S.hus`) och står i en kupol till vänster om slangbellan (`drawHem(1,-5.7,.72)`).
+- **Slangbellan är en riktig gummisnodd:** all fart kommer på en gång (`WBAL.skott`) och ebbar ut snabbt (`r.skott`, `WBAL.sug`). Kameran hänger efter i början så att man ser bilen fara iväg. Inget tryck i ryggen som klingar av, det kändes som en motor.
+- **Balans efter ändringen:** skicklighet .5 tar 5,9 till 7,9 timmar, .9 tar 5,1.
