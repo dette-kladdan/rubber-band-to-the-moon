@@ -252,6 +252,11 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
 
+**Ny fartkänsla och översyn av alla uppgraderingar på jorden** (ägarens idé efter version 251, **diskuteras, bygg inte utan ett tydligt ja**).
+- Det går så fort att man inte hinner se något. Man ska känna att det går snabbt men ändå hinna med hinder och prylar.
+- Varje uppgradering ska vara värd sitt pris, på sitt eget sätt. Man kommer sällan längre än nivå 14 till 15 på Engine innan det blir för dyrt, fast den har 30 nivåer.
+- Uppmätt: två nivåer Engine ger cirka 10 % högre höjd, två nivåer Fuel tank 60 till 230 % och två nivåer Rubber band cirka 20 %, trots att Engine är dyrast.
+
 **Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
 
 Läs hur spelet funkar innan du föreslår något (ägaren har fått säga till två gånger). I luften finns bara tummen: håll för att gasa, farkosten flyger mot tummen i sidled, plus raketknappen om man har köpt den. Gummibandet sitter på slangbellan på marken.
