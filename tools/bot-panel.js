@@ -45,12 +45,12 @@ console.log(JSON.stringify(await p.evaluate(([w,seed,max,spara])=>{
   
   // Upplevelsen av flygningen, före en eventuell Rebirth
   leda+=t/60;for(const x in kul)leda-=FUN[x]*(x=='upp'?Math.min(2,kul[x]):1);
-  const m=sek/60;for(const x of ['eiffel','burj','everest','space','moon','mars','jupiter','pluto','edge'])if(S.hit[x]&&!(x in först)){först[x]={min:m,flyg:n,reb:S.reb,dag};if(x=='moon'&&spara){spar.push(innan);return {id:w.id,seed,min:m,först,reb,spar}}}
+  const m=sek/60;for(const x of ['eiffel','burj','everest','space','moon','mars','jupiter','pluto','edge'])if(S.hit[x]&&!(x in först)){först[x]={min:m,flyg:n,reb:S.reb,dag};if(x=='moon'&&spara){spar.push(innan);return {id:w.id,seed,min:m,först,reb,spar,linje}}}
   if(torr>=w.om&&g>=w.vinst||g>0&&waits(plogP)){ // skrotfältet: plogen väntar på en Rebirth
    const h=metres(S.life);if(spara)spar.push({...fil(S.reb,sek-livAt),e:1});rebirth();livAt=sek;if(spara)spar.push(fil(S.reb,0));buy('plog');for(;;){const o=PERKS.filter(u=>S.pk[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>price(a)-price(b))[0];if(!o||!buy(o.id))break}torr=0;k('omstart');leda-=FUN.omstart;reb.push({min:m,h,g});stoft.omstart+=g}
   leda=Math.max(0,leda);
   if(leda>w.tål){if(!tr)tr={från:m-leda,h:metres(S.life),reb:S.reb,torr,lv:Object.values(S.lv).join('/'),n};tr.till=m;tr.max=Math.max(tr.max||0,leda);tr.flyg=n-tr.n}else if(tr){tråk.push(tr);tr=null}
-  if(m-sidst>max/240){sidst=m;linje.push([+m.toFixed(1),Math.round(metres(S.life)),Math.round(metres(S.best)),+(leda/w.tål).toFixed(2)])}
+  if(m-sidst>(spara?4:max/240)){sidst=m;linje.push([+m.toFixed(1),Math.round(metres(S.life)),Math.round(metres(S.best)),+(leda/w.tål).toFixed(2)])}
   // Slut för dagen: tiden är ute, eller så tråkigt att man lägger bort telefonen
   const trött=leda>w.tål*2;if(trött||dagSek/60>=w.dag){if(tr){tråk.push(tr);tr=null}if(trött){trötta++;tidigt++}else tidigt=0;if(tidigt>=3&&!slut)slut={min:m,dag,h:metres(S.best),reb:S.reb};nyDag()}}
  if(tr)tråk.push(tr);flyg.sort((a,b)=>a-b);

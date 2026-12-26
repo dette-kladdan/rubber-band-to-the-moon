@@ -71,7 +71,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `step()` | Fysik och krockar, ett tidssteg. |
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
-| `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `hand` (Steady hand) för stjärnstoft saktar ner den, och `sweet` (Wider sweet spot) breddar den perfekta zonen lite grann (`SWEET`, ägaren vill att den bara ska vara marginellt bättre), men 100 % är fortfarande bara mitten. |
+| `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `sweet` (Wider sweet spot) för stjärnstoft breddar den perfekta zonen lite grann (`SWEET`, ägaren vill att den bara ska vara marginellt bättre), men 100 % är fortfarande bara mitten. |
 | `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
@@ -83,7 +83,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan slits, snärtar av ibland och lagas av tomten, se version 207 och 238 i `docs/jorden.md`. |
 | `dev()`, `DEV` | Utvecklarläget. |
 | `tempo()`, `medfart()`, `takt()` | Höjden går i raketens riktiga fart, men hinder, mynt, fynd och milstolpar kommer emot en i ett lugnare tempo (version 252). |
-| `SHIPS`, `ride()`, `skepp()` | De 30 raketerna (namn, färger, mått och bild). Engine har 20 nivåer, `skepp()` väljer raketen. |
+| `SHIPS`, `ride()`, `skepp()` | De 30 raketerna (namn, färger, mått och bild). Engine har 14 nivåer (`NIV`), `skepp()` väljer raketen. |
 | `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |
 | `draw()`, `peaks()`, `clouds()`, `limb()` | Rendering och parallaxlager. |
 
@@ -125,12 +125,13 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 **Målen för balansen** (ägarens beslut, gäller varje planet: nya Mars från början, jorden och månen när de görs om)
 - Hela planeten tar 6 till 10 timmar, ungefär lika länge på alla planeter.
 - Man är ungefär lika länge i varje zon, både i en enskild runda och i hur lång tid zonen tar att klara. På jorden swishar man i dag genom rymden, så ska det inte vara.
-- Rebirth och upplåsningar ska också komma jämnt fördelade över resan.
+- Rebirth och upplåsningar ska också komma jämnt fördelade över resan. **Ett varv tar 20 till 40 minuter innan man känner att man måste göra Rebirth** (ägarens mål).
 - **Räkna baklänges:** bestäm först vilka uppgraderingar som finns, sedan tiderna, och låt bottar räkna fram priserna. Ägaren provspelar och avgör känslan. Mars är gjord så (`WBAL`, `WKÖP`, `tools/vagg-bot.js`).
 - På jorden räcker det inte med priser, för swishandet beror på fart och avstånd. Fråga ägaren om starten på jorden ska låsas. Sparfilen behöver räknas om.
 
 **Bortvalt, föreslå det inte igen**
 - Bensindunkar på jorden (version 251, ersatta av fynd och myntkedjor).
+- Steady hand och Haggler (version 253, märktes inte i flygningen).
 - Från version 237 borttaget på jorden: Lucky coins, More coins, Coin polish, Wrecking crew, Piggy bank, Fuel saver och Shield bubble. Vingar som fälls in.
 - Slangbellor som hänger i himlen och skjuter en vidare.
 - Joystick, Shell, belöning för att flyga nära hinder, bränsle från krossade hinder, lager med öppningar som man studsar mot.
@@ -138,7 +139,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
-- Fart, uppgraderingar och priser på jorden räknades om från grunden i version 252, se `docs/jorden.md`. Ägaren ska prova.
+- Fart, uppgraderingar och priser på jorden räknades om från grunden i version 252 och 253 (varje varv tar stopp efter 20 till 40 minuter), se `docs/jorden.md`. Ägaren ska prova.
 - Jorden gjordes om i version 237 (uppvindar, raketsteg, utbrytning genom atmosfären, solpaneler, kometer) och ägaren ska prova den. Målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är en hel planet sedan version 235 (rakt uppför Olympus Mons, från planka till toppen, med Rebirth och rubiner). Ägaren ska prova balansen. Fler världar är inte byggda.
 - **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
 - En ny värld får en rad i `WORLDS`, egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
@@ -161,7 +162,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 - Ägarens sparade spel behövde inte anpassas vid ombyggnaden av jorden (version 237), men köpen betalas tillbaka. Reglerna nedan gäller igen.
 - Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 2).
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 19). Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`. Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 20). Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`, och före version 253 under `snodden-v1-fore-253`. Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.

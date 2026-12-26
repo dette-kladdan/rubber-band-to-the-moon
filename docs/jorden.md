@@ -97,6 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Varje varv tar stopp efter 20 till 40 minuter** (version 253, ägarens mål, helt fria händer). Skälet: i version 252 kom Average player från 21 km till nästan månen på ett enda varv. Gäller före äldre siffror i den här filen.
+- **Väggen**: priserna ökar ungefär 2,5 gånger per nivå till nivå 6 och sedan ungefär 5 gånger (`prisK()`, `PRISG`, `PRISL`). Man kommer fort till sin gräns, sedan behövs en Rebirth. Feather weight, Turbo, Afterburner och Aerodynamics har egna priser (`pris2()`).
+- **Permanenta köp som bär en vidare**: Tuned engine (från 300 m, +9 % fart per nivå, `TRIM`) och Rocket fuel (från 1 800 m, +13 % brinntid per nivå, `MIX`). De ersatte Steady hand och Haggler, som inte märktes i flygningen. Föreslå inte dem igen.
+- **Old blueprints** kommer redan vid första Rebirth, så att man slipper harva om starten. Wider sweet spot flyttades till 700 m och Balloons till 1 200 m.
+- **Rymden** är längre (`RYMDG`, `RYMDL`), så att den tar flera varv.
+- **Högsta nivån** på de fem grunduppgraderingarna är `NIV` (14). Bottarna når nivå 10 till 11 till månen. Varje nivå byter raket.
+- Uppmätt, minuter per varv. Average player: 27, 27, 54, 29, 33, 39, 34, 75, 43, totalt 6,0 timmar. Snabba botten: 20, 14, 35, 29, 22, 32 och sedan mest korta varv, totalt 5,2 timmar. Andra frön ger 5 till 7 timmar. Det längsta varvet ligger strax före månen.
+- `S.v` 20: stoftet för Steady hand och Haggler kommer tillbaka och nivåerna kapas vid `NIV`. Läget före ligger under `snodden-v1-fore-253`.
+
 **Fart, uppgraderingar och priser från grunden** (version 252, ägaren: "du kan göra om hela alltihopa"). Skälet: det gick så fort att man inte hann se något, motorn var dyrast men gav minst, och priserna blev för höga vid nivå 14 till 15. Gäller före äldre siffror i den här filen.
 - **Tempot**: höjden, molnen, fartstrecken och mätaren går i raketens riktiga fart. Hinder, mynt, fynd, vindar, milstolpar och rekordlinjer kommer emot en i `tempo()`, högst ungefär 20 u/s plus en liten bit för smällarna. Man ser dem 1,4 till 2 sekunder i förväg i stället för runt en halv. `medfart()` lyfter med sakerna uppåt, `takt()` ritar linjerna. I atmosfären och skrotfältet ligger sakerna fast, där är tempot redan styrt.
 - Raketen ligger lite lägre på skärmen.
