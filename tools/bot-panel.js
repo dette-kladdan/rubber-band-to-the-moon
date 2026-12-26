@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
 // köp = billigast | slump | motor, om = flygningar utan rekord före Rebirth, vinst = minsta stjärnstoft, paus = sekunder mellan flygningar
 const WHO=[
  {id:'proffs',namn:'Proffset',sikt:.02,sk:1,dag:60,tål:12,köp:'billigast',om:9,vinst:35,paus:6,boost:'fall'},
- {id:'vanlig',namn:'Vanliga spelaren',sikt:.12,sk:.5,dag:30,tål:8,köp:'billigast',om:12,vinst:30,paus:9,boost:'fall'},
+ {id:'vanlig',namn:'Vanliga spelaren',sikt:.12,sk:.5,dag:30,tål:8,köp:'billigast',om:4,vinst:30,paus:9,boost:'fall'},
  {id:'nybörjare',namn:'Nybörjaren',sikt:.25,sk:.12,dag:20,tål:8,köp:'billigast',om:20,vinst:20,paus:12,boost:'slump'},
  {id:'nötare',namn:'Nötaren',sikt:.08,sk:.6,dag:150,tål:25,köp:'billigast',om:40,vinst:50,paus:6,boost:'fall'},
  {id:'omstart',namn:'Rebirth-fantasten',sikt:.1,sk:.5,dag:45,tål:10,köp:'billigast',om:0,vinst:32,paus:8,boost:'fall'},

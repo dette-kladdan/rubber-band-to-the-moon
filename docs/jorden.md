@@ -97,6 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Fasta Rebirth-punkter** (version 261, ägarens beslut). Ersätter "Rebirth så fort man har slagit sitt rekord" från version 216, på jorden. Månen är orörd.
+- **Punkterna** (`REBP`): 300 m, 1,5, 3,5, 7, 12, 22 och 70 km, 1 000, 6 000, 16 000, 33 000, 70 000 och 130 000 km (skrotfältet), sedan månen. Man kan inte göra Rebirth mellan dem. Når man förbi flera i ett liv räknas alla.
+- **Varje punkt låser upp något som gör en bättre** (`at:RP(i)`): 300 Tuned engine, Old blueprints, Coin chains, Feather weight. 1,5 km Balloons, Wider sweet spot, Rocket fuel. 3,5 Updrafts, Turbocharger. 7 Second wind, Coin printer. 12 Afterburner, tomten. 22 raketsteget. 70 Booster, solpaneler. 1 000 skatan, jonmotorn. 6 000 kometer. 16 000 Aero och Flame. 33 000 Spare rocket. 70 000 **Moon pull** (ny). 130 000 Junk plow. Inget låses upp mellan punkterna, röktestet kollar det.
+- **Moon pull** (`dra`, `DRAV`): månen drar i farkosten från cirka 40 000 km och uppåt, 8 % mer fart per nivå, högst 5 nivåer.
+- **Punkten syns i luften** som ett rosa band, REBIRTH POINT (`rebStreck()`), och "Rebirth ready!" när man far igenom (`rebPass()`). Menyn säger nästa punkt.
+- **Mål** (ägarens): 20 till 40 minuter per varv, 7 till 8 timmar till månen. Därför går färden fortare längst ut (`RYMDK`), där varven förut tog upp till en timme.
+- Uppmätt med bottarna, fyra frön: vanlig spelare 6,7 till 7,4 timmar, snabb 6,2 till 7,4. De flesta varven 20 till 44 minuter. Det sista före skrotfältet tar 33 till 52, och det till 1 000 km bara 16 till 26.
+- Gamla sparfiler (`S.v` 23): det som redan var öppet ligger kvar (`S.had`). Läget före ligger under `snodden-v1-fore-261`.
+
 **Mynten läggs ut snyggare** (version 260, ägarens beslut).
 - **Kedjor överlappar aldrig.** `coins()` letar en ledig plats i sitt spår, annars hoppas kedjan över (`myntNära()`).
 - **Stora mynt ligger aldrig inne i en kedja.** Skulle ett hamna där flyttas det till slutet av kedjan, som en belöning (`fynd()`).
