@@ -97,6 +97,12 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Bubblorna fyller tanken, och solvindar i rymden** (version 268). Ägaren: man har aldrig bränsle kvar när man kommer till rymden, och det behövs något som gör att man kommer fram. Uppmätt: tanken var tom vid sörjan i ungefär 8 av 10 flygningar.
+- **Varje bubbla** i sörjan fyller en fjärdedel av tanken. Alla fyra ger FULL TANK, som en nystart (ägaren gillade det).
+- **Solvindar** (`nySol()`, `solvV()`, ligger i `run.vindar` med `sol:1`): lysande strömmar i rymden från början, inget köp. I strömmen bränns inget bränsle och man bärs även med tom tank. Varje i rad är starkare (`run.sr`), men avståndet ökar för varje (`SOLG`), så att ingen åker gratis för evigt. Inga hinder ligger i dem.
+- Rymden är ungefär 40 % längre som motvikt (`RYMDL` .121, `RYMDK` .018). Farten på skärmen påverkas inte.
+- **Bortvalt av ägaren:** små månar som slungar en vidare, och astronauter på rep.
+
 **Atmosfären är en seg sörja, och rymden har fartkänsla** (version 267). Ägaren: atmosfären var kass, rymden saknade fartkänsla och något att göra. Ägarens idé: man åker in i en seg sörja men pressas igenom, och sedan ska det gå skitfort. Ersätter eldringarna.
 - **Sörjan** ligger från 92,5 till 100 km (`AIR0`, förut från 70) och tar cirka 4 sekunder i stället för 10. SPLAT, tvärstopp, trögt (`LUFTV`), och hinnan högst upp töjs ut av nosen tills den spricker (`luftRit()`).
 - **Fyra luftbubblor** (`eldar()`, `eldTag()`, `eldRit()`, namnen är kvar från eldringarna) ger var sin skjuts och lite bränsle. Andelen man tar avgör hur hård smällen ut blir.
@@ -104,7 +110,7 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 - **Fartkänslan i rymden:** tempot är högre (`RYMDV`, ungefär 28 till 33 mot 19 till 24 i luften), stjärnorna blir streck, fler fartstreck, färgade dimslöjor sveper förbi (`slöjor()`) och vinden hörs. Bakgrunden rullar efter `run.fy`, alltså farten man ser, inte höjden.
 - `RYMDL` och `RYMDK` är nu bara balans: hur lång rymden är. De märks inte i farten på skärmen.
 - Bottarna når månen efter cirka 6,7 till 7,5 timmar.
-- **Kvar, väntar på ägaren:** saker att göra i rymden. Förslag: små månar som slungar en vidare, astronauter på rep som lämnas vid rymdstationer, stjärnfall och kometer direkt när man når rymden, färre satelliter.
+- Saker att göra i rymden kom i version 268.
 
 **Rymden går fort igen, och solpanelerna fungerar** (version 266). Ägaren på Rebirth 8: allt gick sakta i rymden och det var svårt att ta sig vidare, och solpanelerna funkade inte som tänkt.
 - **Orsaken** var version 265: rymden blev längre genom att farkosten gick långsammare (`RYMDL`). Då rullade även hinder och mynt långsamt, och med tom tank kröp man i nästan 20 sekunder.

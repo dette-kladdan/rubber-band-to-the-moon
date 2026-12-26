@@ -8,5 +8,5 @@ module.exports=`void(window.botFlyg=(tx,sk)=>{
  if(run.kom||sk<=0)return tx;
  const s=items.find(i=>i.k=='star'&&i.y>P.y&&i.y<cam+H/PX);if(s&&(s.b??=Math.random()<.3+.6*sk))return s.x+s.vx*(s.y-P.y)/(pilV()-s.vy)+(s.j??=g()*(1.2-sk));
  const k=items.find(i=>i.k=='kom'&&i.y>P.y&&i.y<cam+H/PX);if(k&&(k.b??=Math.random()<.35+.6*sk))return k.x+k.vx*.3;
- const w=run.vindar.find(w=>P.y>w.y-14&&P.y<w.y+w.h);if(w&&(w.b??=Math.random()<.4+.6*sk))return vindX(w,Math.max(w.y,P.y+run.vs*.2))+(w.j??=g()*(1.2-sk));
+ const w=run.vindar.find(w=>P.y>w.y-(w.sol?40:14)&&P.y<w.y+w.h);if(w&&(w.b??=Math.random()<.4+.6*sk))return vindX(w,Math.max(w.y,P.y+run.vs*.2))+(w.j??=g()*(1.2-sk));
  return tx})`;
