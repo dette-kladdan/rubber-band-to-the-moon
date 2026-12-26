@@ -251,7 +251,10 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
 
-**Bensindunkarna avgör för mycket** (ägaren, efter version 249, diskuteras, inget är godkänt att bygga): spelet handlar mest om att hålla full gas och träffa dunkarna. Missar man några är det kört, träffar man alla kommer man hela vägen till atmosfären.
+**Slopa bensindunkarna, gör mynten till det man siktar på** (ägarens idé efter version 249, **diskuteras, bygg inte utan ett tydligt ja**). Skälet: spelet handlar mest om att hålla full gas och träffa dunkar, missar man några är det kört.
+- Ägaren vill: myntkedjor, mynt som blir värda mer och mer ju högre man kommer, och att man hittar bättre och bättre saker högre upp. Pengarna gör att man uppgraderar snabbare.
+- Uppmätt: ett mynt är värt cirka 0,08 % av vad höjden betalar (11 mynt mot 13 600 vid 10 km), så de gör ingen skillnad i dag.
+- Assistentens förslag: hel kedja ger bonus och kedjor i rad ger mer, finare fynd per höjd (silver, guld, ädelstenar, rymdfynd), ungefär en tredjedel till hälften av pengarna från fynden och resten från höjden, större tank i stället för dunkar. Något nytt måste låsas upp vid 300 m i stället för Fuel cans. Första Rebirth rörs inte. Hela jorden balanseras om.
 
 **Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
 
