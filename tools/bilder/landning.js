@@ -1,7 +1,7 @@
 // node tools/bilder/landning.js <mapp>: vägen ner mot månen, bra landning (a), bredvid plattan (b) och krasch (c)
 const UT=process.argv[2]||require('os').tmpdir(),APP='file://'+require('path').resolve(__dirname,'../../app/index.html');
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all(['a','b','c'].map(async e=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERR',e.stack));await p.addInitScript(()=>{window.NOINTRO=1;window.requestAnimationFrame=()=>0});await p.goto(APP);
-await p.evaluate(()=>{S=structuredClone(fresh);Object.assign(S,{asked:1,mute:true,reb:4,runs:812,played:19000});S.lv.motor=20;S.lv.tank=14;setWorld(0);reset();mode='fly';P.x=-2;P.y=NEAR-1;P.vy=50;cam=P.y-11;nextY=nextFynd=1e6;while(mode=='fly')step(1/60);while(run.moon.t<2.4)step(1/60)});
+await p.evaluate(()=>{S=structuredClone(fresh);Object.assign(S,{asked:1,mute:true,reb:4,runs:812,played:19000});S.lv.motor=delMax(20);S.lv.tank=delMax(14);setWorld(0);reset();mode='fly';P.x=-2;P.y=NEAR-1;P.vy=50;cam=P.y-11;nextY=nextFynd=1e6;while(mode=='fly')step(1/60);while(run.moon.t<2.4)step(1/60)});
 let n=0;const ta=async()=>{await p.evaluate(()=>{ui();draw()});await p.waitForTimeout(40);await p.screenshot({path:`${UT}/${e}${n++}.png`})};await ta();
 for(const y of [150,40,13,0]){await p.evaluate(([y,e])=>{let i=0;const M=run.moon;while(!M.land&&P.y>y&&i++<6000){items=[];const v=-P.vy;inp.down=e=='c'?P.y>60&&v>15:v>(P.y>40?14:P.y>14?8:3);inp.x=M.pad-camX+(e=='b'?(M.pad>0?-9:9):0);P.fuel=9;step(1/60)}if(!y)for(let i=0;i<30;i++)step(1/60)},[y,e]);await ta()}
 console.log(e,await p.evaluate(()=>[run.moon.land.g,run.moon.land.on].join()))}));await b.close()})()

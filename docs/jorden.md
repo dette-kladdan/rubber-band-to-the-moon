@@ -97,6 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Fler och mindre nivåer** (version 255, ägarens idé). Skälet: priserna ökade nästan 5 gånger per nivå från nivå 6 till 7, och man fick köpa något för sällan.
+- Varje stor nivå på Rubber band, Wings, Engine, Fuel tank, Magnet, Feather weight, Turbo och Afterburner är delad i tre små (`DEL`, `DELAD`). Tre små ger tillsammans lika mycket som en stor gjorde, och kostar i stort sett lika mycket. Första nivån är hel. De fem grunderna har 40 nivåer i stället för 14 (hemligt i spelet).
+- **`S.lv` räknar små nivåer, `EL` samma sak i stora.** Formler och grafik läser alltid `EL`, aldrig `S.lv`. `dela()` och `delMax()` räknar om. Tester skriver `S.lv.motor=delMax(9)`.
+- Priset ökar nu högst 75 % per köp (`delPris()`), och prisökningen blir brantare mjukt i stället för tvärt (`knä()`, `PRISM`). Röktestet larmar över 1,9 gånger.
+- De 30 raketerna räcker inte till 40 nivåer. Där raketen är densamma får skrovet gula streck.
+- Questen "Buy upgrades" ber om ungefär 2,5 gånger fler köp.
+- `S.v` 21 räknar om sparfilen till samma styrka, läget före ligger under `snodden-v1-fore-255`.
+- Uppmätt, minuter per varv. Average player: 40, 33, 33, 62, 59, 37, 59, 47, totalt 6,2 timmar (7,0 med ett annat frö). Snabba botten: 6,0 till 6,4 timmar.
+
 **Stora mynt i stället för guldtackor, inga pilar** (version 254, ägarens beslut). Guldtackorna och ädelstenarna var för fula. Fynden är nu stora mynt med en stjärna: Big coin (gult), Green coin (2,5 km), Purple coin (12 km), Red coin (100 km) och Star coin (blått, 2 000 km).
 - Pilarna mot fynden är borta. Föreslå dem inte igen. Fynden läggs i stället så att man hinner styra dit från det att de syns (`nåX()`, `LÄGGT`).
 - Milstolpar som man har klarat ritas inte längre i luften, bara de som är kvar och de man klarar just då.
