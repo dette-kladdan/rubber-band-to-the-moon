@@ -97,6 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Tungt skrotfält med plogen, och svagare stjärnfall** (version 273). Ägaren: man dunkade igenom hela skrotfältet på en sekund och var på månen. Det ska kännas tungt även med Junk plow, man ska mölja och trycka sig igenom så att det smäller och gnistrar.
+- **Med plogen** (`skPlog`) bromsas man till `SKF` och fältet tar cirka 20 sekunder, förut cirka 2. Utan plog är allt som förut.
+- **Fem vallar** (`skV`, `skVall`) ligger tvärs över världen. Där tar det stopp: man håller gasen och trycker (`run.skK`, `SKTR` sekunder), plogen glöder, vallen spricker och brister (`skBrist`), och man skjuts iväg. Släpper man gasen går det, men tar mycket längre tid.
+- **Stora vrak** mellan vallarna ger tvärstopp ett ögonblick, med smäll och gnistor (`skDunk`).
+- Bränslet står still i fältet och plogen drar en framåt, så man kommer alltid igenom. Raketknappen spränger vallen man står vid.
+- **Stjärnfallen** var för starka, man kunde studsa på dem ända till atmosfären. Knuffen är .24 till .36 av toppfarten (`STJK`, förut .35 till .77) och de kommer ungefär hälften så ofta före atmosfären (`STJGAP`).
+- Uppmätt: vanlig spelare 5,4 till 5,9 timmar, snabb 5,0 till 5,2. De flesta varven 20 till 35 minuter.
+- **Öppen fråga:** ägaren tycker att stjärnfall är ologiska före atmosfären och funderar på något annat där. Inget är bestämt.
+
 **Vakt och flyglogg för solvindarna** (version 272). Ägaren ser fortfarande bara en solvind per flygning på telefonen, i version 271. Felet är **inte återskapat**: 48 provflygningar (två skärmstorlekar, 20 till 120 bilder per sekund, svag och stark motor, raket, väggen, släppt gas) gav nya vindar hela vägen, så länge man kom igenom sörjan.
 - **Vakten** (`solVakt`): syns ingen solvind på 3,5 sekunder (`SOLV`) läggs en ny ut strax ovanför skärmen, vad som än gick fel med planeringen (`run.nW`).
 - **Flygloggen**: fuskmenyn, Test, Space log. Visar den senaste rymdflygningen: när vindar lades ut, syntes och träffades, och om vakten fick rycka in (`GUARD`). Sparas i `snodden-flyglogg`, bara på telefonen.
