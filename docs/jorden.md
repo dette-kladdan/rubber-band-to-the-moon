@@ -97,6 +97,12 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Skrotfältet byggs på, och nivå 1 vid Rebirth** (version 274).
+- Ägaren: skärmen fylldes av skrot från ingenstans, det ska bli tätare och tätare. Tätheten är nu en enda kurva (`skTät`) från `SKL` (75 u före fältet) till 90 u in. Först enstaka små bitar, sedan fler och större (`skBak`), och den massiva väggen (`skMassa`) tonar in mellan 28 och 85 u in (`skVägg`). Röda skenet, ljuden och det som sprutar följer samma kurva.
+- Vallarna börjar längre in, den första är tunn och går fort, sedan blir de tjockare och tyngre (`SKTR(n)`). Farten sjunker från 34 till 15 (`skFart`). Fältet tar cirka 18 sekunder med plogen.
+- **Nivå 1 vid Rebirth** (`nivåEtt`, ägarens önskemål): varje nytt liv börjar med nivå 1 av alla upplåsta uppgraderingar, gratis. Det gäller även det som just öppnades. Gäller jorden. Första livet är som förut.
+- Uppmätt: vanlig spelare 4,8 till 5,2 timmar, snabb 4,1 till 4,3 (förut 5,4 till 5,9 och 5,0 till 5,2). Under målet på 6 till 10, men en människa tar längre tid än botten. Justeras efter ägarens tider.
+
 **Tungt skrotfält med plogen, och svagare stjärnfall** (version 273). Ägaren: man dunkade igenom hela skrotfältet på en sekund och var på månen. Det ska kännas tungt även med Junk plow, man ska mölja och trycka sig igenom så att det smäller och gnistrar.
 - **Med plogen** (`skPlog`) bromsas man till `SKF` och fältet tar cirka 20 sekunder, förut cirka 2. Utan plog är allt som förut.
 - **Fem vallar** (`skV`, `skVall`) ligger tvärs över världen. Där tar det stopp: man håller gasen och trycker (`run.skK`, `SKTR` sekunder), plogen glöder, vallen spricker och brister (`skBrist`), och man skjuts iväg. Släpper man gasen går det, men tar mycket längre tid.
