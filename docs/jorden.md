@@ -97,6 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Rymden: solvindarna syns, inget regn, och kometer från början** (version 271). Ägaren: det kom bara en solvind och sedan "regnade" det, inga kometer syntes, och med botens sparfil "Right before the Moon" kom hen bara 13 000 km.
+- **Regnet** var fartstrecken. Nu ligger de bara ute på sidorna, är färre och kortare.
+- **Solvindarna** är drygt hälften bredare (`SOLB`), har lysande kanter och pilar uppåt, och ligger närmare och tätare.
+- **Kometer och stjärnfall** finns i rymden från början. Köpet heter nu Comet rider och ger fler och längre åkturer.
+- **Bottarna styrde bättre än en människa** i rymden, så balansen blev för svår. `tools/bot-flyg.js` styr nu med reaktionstid och slarv i sörjan och rymden.
+- **Raketknappen** är värd mycket: samma sparfil gick från cirka 10 000 till 40 000 km. Boten trycker alltid när farten tar slut.
+- Sparfilen "Right before the Moon" får 5 nivåer extra (`tools/bot-saves.js`), så att den når månen.
+- Balans: `RYMDL` .095, `RYMDK` -.045, `SOLG` 6, `KOMR` 2. Bottarna når månen efter 4,2 till 5,3 timmar, medvetet kortare än målet, eftersom en människa tar längre tid. Justeras efter hur lång tid det tar för ägaren.
+
 **Varje träff gör nytta och känns** (version 270). Ägaren: det känns som samma fart när man tar stjärnor, åker genom vindar och får turborusch, och det ska kännas att det gör nytta att träffa saker. Uppmätt: en stjärna gav bara 7 % högre fart på skärmen och en uppvind 15 %, för `tempo()` hade ett tak.
 - **Farten stannar kvar** (`run.fart`, `träff()`): stjärnor, uppvindar, solvindar och ballonger gör raketen upp till 3 % snabbare resten av flygningen, mindre ju mer man har, högst 40 % (`FARTMAX`, `FARTQ`). En krock tar upp till en tredjedel (`fartTapp()`). Texten "+3% speed", en bricka över hastighetsmätaren (`fartRit()`) och en grönare låga visar det. Gäller först efter första Rebirth.
 - **Stjärnan** rycker till (`run.ry`): nästan dubbla farten på skärmen en stund, och en glittersvans som blir längre för varje i rad.
