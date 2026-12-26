@@ -97,6 +97,11 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Varje Rebirth ger något som gör en bättre** (version 256, ägarens beslut). Skälet: ägaren gjorde sin andra Rebirth vid 900 m och fick bara Wider sweet spot. Upplåsningarna ligger nu i klungor där man brukar göra Rebirth, i stället för en i taget. Gäller före äldre höjder i den här filen.
+- **300 m:** Tuned engine, Old blueprints, Coin chains, Feather weight. **700 m:** Wider sweet spot, Balloons. **1,5 km:** Updrafts, Rocket fuel. **2,5 km:** Turbo, Second wind. **4,5 km:** Coin printer. **7,5 km:** Afterburner. **10 km:** Garden gnome. **13 km:** Rocket stage. **22 km:** Booster rocket. **38 km:** Tame magpie. **60 km:** Solar panels. **200 km:** Ion drive. **1 500 km:** Comets. **8 000 km:** Aerodynamics. **30 000 km:** Flame colours. **130 000 och 200 000 km:** Junk plow och Spare booster.
+- Röktestet kollar höjderna där bottarna gör Rebirth: varje gång ska något nytt öppnas, och tomten och lågfärgerna räknas inte. Ändras balansen så att höjderna flyttas: uppdatera listan i testet och flytta klungorna.
+- Uppmätt, minuter per varv. Average player: 40, 33, 54, 51, 46, 39, 41, 41, 43, totalt 6,4 timmar (7,0 med ett annat frö, där två varv strax under rymden tog drygt 70). Snabba botten: 6,3 timmar.
+
 **Fler och mindre nivåer** (version 255, ägarens idé). Skälet: priserna ökade nästan 5 gånger per nivå från nivå 6 till 7, och man fick köpa något för sällan.
 - Varje stor nivå på Rubber band, Wings, Engine, Fuel tank, Magnet, Feather weight, Turbo och Afterburner är delad i tre små (`DEL`, `DELAD`). Tre små ger tillsammans lika mycket som en stor gjorde, och kostar i stort sett lika mycket. Första nivån är hel. De fem grunderna har 40 nivåer i stället för 14 (hemligt i spelet).
 - **`S.lv` räknar små nivåer, `EL` samma sak i stora.** Formler och grafik läser alltid `EL`, aldrig `S.lv`. `dela()` och `delMax()` räknar om. Tester skriver `S.lv.motor=delMax(9)`.
