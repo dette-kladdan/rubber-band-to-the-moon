@@ -131,6 +131,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Bortvalt, föreslå det inte igen**
 - Bensindunkar på jorden (version 251, ersatta av fynd och myntkedjor).
+- Guldtackor och ädelstenar som fynd, pilar mot fynd, och linjer för milstolpar man redan har klarat (version 254).
 - Steady hand och Haggler (version 253, märktes inte i flygningen).
 - Från version 237 borttaget på jorden: Lucky coins, More coins, Coin polish, Wrecking crew, Piggy bank, Fuel saver och Shield bubble. Vingar som fälls in.
 - Slangbellor som hänger i himlen och skjuter en vidare.

@@ -97,10 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Stora mynt i stället för guldtackor, inga pilar** (version 254, ägarens beslut). Guldtackorna och ädelstenarna var för fula. Fynden är nu stora mynt med en stjärna: Big coin (gult), Green coin (2,5 km), Purple coin (12 km), Red coin (100 km) och Star coin (blått, 2 000 km).
+- Pilarna mot fynden är borta. Föreslå dem inte igen. Fynden läggs i stället så att man hinner styra dit från det att de syns (`nåX()`, `LÄGGT`).
+- Milstolpar som man har klarat ritas inte längre i luften, bara de som är kvar och de man klarar just då.
+- Rymden kortades lite (`RYMDL` .47), eftersom Old blueprints inte längre ger de dyra uppgraderingarna. Uppmätt, minuter per varv för Average player: 27, 57, 48, 34, 56, 41, 50, 51, 36, 41, totalt 7,4 timmar. Snabba botten: 6,1 timmar.
+
 **Varje varv tar stopp efter 20 till 40 minuter** (version 253, ägarens mål, helt fria händer). Skälet: i version 252 kom Average player från 21 km till nästan månen på ett enda varv. Gäller före äldre siffror i den här filen.
 - **Väggen**: priserna ökar ungefär 2,5 gånger per nivå till nivå 6 och sedan ungefär 5 gånger (`prisK()`, `PRISG`, `PRISL`). Man kommer fort till sin gräns, sedan behövs en Rebirth. Feather weight, Turbo, Afterburner och Aerodynamics har egna priser (`pris2()`).
 - **Permanenta köp som bär en vidare**: Tuned engine (från 300 m, +9 % fart per nivå, `TRIM`) och Rocket fuel (från 1 800 m, +13 % brinntid per nivå, `MIX`). De ersatte Steady hand och Haggler, som inte märktes i flygningen. Föreslå inte dem igen.
-- **Old blueprints** kommer redan vid första Rebirth, så att man slipper harva om starten. Wider sweet spot flyttades till 700 m och Balloons till 1 200 m.
+- **Old blueprints** kommer redan vid första Rebirth, så att man slipper harva om starten. Sedan version 254 ger den bara Rubber band, Wings, Engine, Fuel tank och Magnet (ägarens beslut, `GRUNDUPS`), inte Feather weight, Turbo och de andra. Wider sweet spot flyttades till 700 m och Balloons till 1 200 m.
 - **Rymden** är längre (`RYMDG`, `RYMDL`), så att den tar flera varv.
 - **Högsta nivån** på de fem grunduppgraderingarna är `NIV` (14). Bottarna når nivå 10 till 11 till månen. Varje nivå byter raket.
 - Uppmätt, minuter per varv. Average player: 27, 27, 54, 29, 33, 39, 34, 75, 43, totalt 6,0 timmar. Snabba botten: 20, 14, 35, 29, 22, 32 och sedan mest korta varv, totalt 5,2 timmar. Andra frön ger 5 till 7 timmar. Det längsta varvet ligger strax före månen.
@@ -125,7 +130,7 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 - Boten når månen på 369 till 411 minuter (snitt 6,5 timmar). Bottarnas sparfiler i fuskmenyn är omkörda: Average player 6 h 40 min och 7 Rebirths, Fast rebirther 8 h och 14 Rebirths.
 
 
-**Pilar mot fynd** (förut mot dunkarna, `fyndPil()`, ägarens idé): i full fart hann man inte styra mot dunkarna. En liten dunk med pil i skärmkanten visar var den är. Version 249: en enda regel, för ägaren tyckte att de var inkonsekventa (de släcktes när man tappade fart eller svängde bort). Varje dunk får en pil 1,5 sekunder (`PILT`) innan den syns, i alla farter, och den ligger kvar tills dunken syns eller är passerad. Den glider längs kanten. Hinner man inte dit är den blek (`hinner()`). Boten når månen på 335 till 357 minuter (cirka 5,8 timmar) mot 332 till 389 (6,1) i version 248, för den hinner till fler dunkar. Det är strax under ägarens mål på 6 till 10.
+**Pilar mot fynd** (borttagna i version 254; förut mot dunkarna, `fyndPil()`, ägarens idé): i full fart hann man inte styra mot dunkarna. En liten dunk med pil i skärmkanten visar var den är. Version 249: en enda regel, för ägaren tyckte att de var inkonsekventa (de släcktes när man tappade fart eller svängde bort). Varje dunk får en pil 1,5 sekunder (`PILT`) innan den syns, i alla farter, och den ligger kvar tills dunken syns eller är passerad. Den glider längs kanten. Hinner man inte dit är den blek (`hinner()`). Boten når månen på 335 till 357 minuter (cirka 5,8 timmar) mot 332 till 389 (6,1) i version 248, för den hinner till fler dunkar. Det är strax under ägarens mål på 6 till 10.
 
 **Gasen:** motorn varvar upp medan man håller in gasen (`P.thr`, `spool()`, `thrustAt()`) och tappar varv när man släpper. Med bränsle kvar tappar man dessutom fart utan gas (`COAST`), men med tom tank glider man som vanligt. Det finns för att duttande annars gav över 500 gånger längre flygningar än att hålla in gasen. Kontrollera det om thrust, tyngdkraft eller bränsle ändras: att hålla in ska alltid vara bäst.
 
