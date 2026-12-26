@@ -97,6 +97,16 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Fart, uppgraderingar och priser från grunden** (version 252, ägaren: "du kan göra om hela alltihopa"). Skälet: det gick så fort att man inte hann se något, motorn var dyrast men gav minst, och priserna blev för höga vid nivå 14 till 15. Gäller före äldre siffror i den här filen.
+- **Tempot**: höjden, molnen, fartstrecken och mätaren går i raketens riktiga fart. Hinder, mynt, fynd, vindar, milstolpar och rekordlinjer kommer emot en i `tempo()`, högst ungefär 20 u/s plus en liten bit för smällarna. Man ser dem 1,4 till 2 sekunder i förväg i stället för runt en halv. `medfart()` lyfter med sakerna uppåt, `takt()` ritar linjerna. I atmosfären och skrotfältet ligger sakerna fast, där är tempot redan styrt.
+- Raketen ligger lite lägre på skärmen.
+- **Engine, Fuel tank och Rubber band har 20 nivåer** i stället för 30, och varje nivå är starkare: motorn ger 8,5 % mer fart (`MOTG`), tanken 12,5 % längre brinntid (`TANKG`). Alla 30 raketer är kvar (`skepp()`). Tanken är lika stor i första livet (`TANKX` är borta).
+- Uppvindar, ballonger, jonmotorn och eldringarnas bränsle följer motorn och tanken i procent. Turbon är starkare. Aerodynamics ger även lite högre fart.
+- **Priserna** är en enda formel, `pris()`: `PRISA` (starten), `PRISG` (hur lång tid resten tar) och `PRISP` (planar ut den sista biten). `plan15` och `MJUK` är borta.
+- Fynden kommer oftare (`FYNDGAP`), eftersom tempot är lugnare.
+- Uppmätt med bottarna: första Rebirth efter cirka 20 minuter, hela jorden 5,4 timmar (5 liv) till 8,2 timmar (Rebirth så fort det går, 14 liv).
+- Gamla sparfiler (`S.v` 19): motorn och tanken räknas om med 1,25 och högst 20, gummibandet högst 20. Läget före ligger under `snodden-v1-fore-252`.
+
 **Fynd och myntkedjor** (version 251, ägarens idé, ersätter bensindunkarna). Skälet: spelet handlade bara om att hålla full gas och träffa dunkar, och missade man några var det kört. Nu siktar man på pengar, så en miss är aldrig slutet.
 - **Fynd** (`FYND`, `fynd()`): Gold bar, Emerald (2,5 km), Amethyst (12 km), Golden record (100 km) och Star crystal (2 000 km). De finns från första Rebirth, läggs dit man hinner styra (`nåX()`) och har pilar. 40 % vaktas av ett hinder, skimrar och är värda 60 % mer (`VAKT`). Magneten tar dem inte.
 - **Kedjor** (`kedja` i `PERKS`, Coin chains, vid 300 m i stället för Fuel cans): en hel rad mynt ger en bonus, och varje hel kedja i rad ger mer, upp till tre gånger så mycket (`serieX`). Har man tagit minst två mynt i en kedja och missar resten börjar serien om. Ett strömynt från magneten bryter inget.

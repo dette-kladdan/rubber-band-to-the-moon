@@ -82,7 +82,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
 | `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan slits, snärtar av ibland och lagas av tomten, se version 207 och 238 i `docs/jorden.md`. |
 | `dev()`, `DEV` | Utvecklarläget. |
-| `SHIPS`, `ride()` | De 30 raketerna (namn, färger, mått och bild), en per nivå på Engine. |
+| `tempo()`, `medfart()`, `takt()` | Höjden går i raketens riktiga fart, men hinder, mynt, fynd och milstolpar kommer emot en i ett lugnare tempo (version 252). |
+| `SHIPS`, `ride()`, `skepp()` | De 30 raketerna (namn, färger, mått och bild). Engine har 20 nivåer, `skepp()` väljer raketen. |
 | `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |
 | `draw()`, `peaks()`, `clouds()`, `limb()` | Rendering och parallaxlager. |
 
@@ -106,7 +107,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnstoft, quests, balans) och **`docs/manen.md`** (gruvan, tomtens hem och hyss, Galaxy Jewels, versionerna från 150). **Slå alltid upp stycket där innan du ändrar något i ett område.** Skriv nya beslut där, inte här.
 
 **Får inte ändras utan att ägaren ber om det**
-- Vägen till första Rebirth på jorden är färdigbalanserad. Starten ska vara trög, man når nästan ingenstans på första skottet.
+- Vägen till första Rebirth på jorden (ungefär 20 minuter). Starten ska vara trög, man når nästan ingenstans på första skottet.
 - Stilen på grafiken. Varje uppgradering ska synas på farkosten.
 - Högsta nivån på en uppgradering är hemlig och skrivs aldrig ut.
 - Det man inte har nått än visas inte, bara ??? (`seen()`, `waits()`). Nya saker blir klara på en höjd eller ett djup och öppnas vid nästa Rebirth.
@@ -137,6 +138,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
+- Fart, uppgraderingar och priser på jorden räknades om från grunden i version 252, se `docs/jorden.md`. Ägaren ska prova.
 - Jorden gjordes om i version 237 (uppvindar, raketsteg, utbrytning genom atmosfären, solpaneler, kometer) och ägaren ska prova den. Målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är en hel planet sedan version 235 (rakt uppför Olympus Mons, från planka till toppen, med Rebirth och rubiner). Ägaren ska prova balansen. Fler världar är inte byggda.
 - **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
 - En ny värld får en rad i `WORLDS`, egna `HYSS` och milstolpar, ett eget avsnitt i `docs/` och helst egna mekaniker.
@@ -159,7 +161,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 - Ägarens sparade spel behövde inte anpassas vid ombyggnaden av jorden (version 237), men köpen betalas tillbaka. Reglerna nedan gäller igen.
 - Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 2).
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 18). Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`. Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 19). Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`. Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
@@ -251,11 +253,6 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - **Asteroidfält** att väja igenom (förslag).
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
-
-**Ny fartkänsla och översyn av alla uppgraderingar på jorden** (ägarens idé efter version 251, **diskuteras, bygg inte utan ett tydligt ja**).
-- Det går så fort att man inte hinner se något. Man ska känna att det går snabbt men ändå hinna med hinder och prylar.
-- Varje uppgradering ska vara värd sitt pris, på sitt eget sätt. Man kommer sällan längre än nivå 14 till 15 på Engine innan det blir för dyrt, fast den har 30 nivåer.
-- Uppmätt: två nivåer Engine ger cirka 10 % högre höjd, två nivåer Fuel tank 60 till 230 % och två nivåer Rubber band cirka 20 %, trots att Engine är dyrast.
 
 **Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
 
