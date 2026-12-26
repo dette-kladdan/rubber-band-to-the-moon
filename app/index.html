@@ -155,7 +155,7 @@ body.ost .coin,body.ost #total .coin{border-radius:0;box-shadow:none;background:
 <section data-sec="save"><button data-dev="keep">Save here</button><div id="slots"></div><h3>Bot saves</h3><p>Bots have already played this far. Your own game is saved before you load one.</p><div id="bots"></div></section>
 <section data-sec="give" hidden><button data-dev="x5" aria-pressed="false"></button><p>Every flight and the gnome give five times the coins. Stays on when you reset or load a save.</p><h3>Money</h3><div class="g2"><button data-dev="c4">+10,000 coins</button><button data-dev="c6">+1 million coins</button><button data-dev="d">+100 stardust</button><button data-dev="j">+500 Galaxy Jewels</button><button data-dev="sack">Fill the gnome's sack</button></div><h3>Upgrades</h3><div class="g2"><button data-dev="max">Max all upgrades</button><button data-dev="perks">Undo rebirth purchases</button><button data-dev="ach">Complete all achievements</button></div><h3>Try lower levels</h3><button data-dev="debug" aria-pressed="false"></button><p>Lower and raise your upgrades in the workshop, up to what you have bought. Turn it off to get everything back.</p></section>
 <section data-sec="fly" hidden><label for="devu" id="devl">Every launch jumps to</label><select id="devu"></select><label for="devs">Game speed</label><select id="devs"><option value="1">Normal</option><option value="2">2x</option><option value="4">4x</option></select><h3>Go to</h3><button data-dev="fram"></button><button data-dev="world"></button><button data-dev="vagg">Go to Mars</button></section>
-<section data-sec="show" hidden><button data-dev="when">What unlocks when</button><div id="when" hidden></div><h3>Try it out</h3><div class="g2"><button data-dev="brott">Break the slingshot</button><button data-dev="rate">Show the rating sign</button><button data-dev="ad">Show an ad</button><button data-dev="ads">Turn ads back on</button></div></section>
+<section data-sec="show" hidden><button data-dev="when">What unlocks when</button><div id="when" hidden></div><button data-dev="logg">Space log, last flight</button><pre id="logg" hidden style="margin:0;font:700 12px/1.45 Nunito,sans-serif;white-space:pre-wrap;user-select:text;-webkit-user-select:text"></pre><h3>Try it out</h3><div class="g2"><button data-dev="brott">Break the slingshot</button><button data-dev="rate">Show the rating sign</button><button data-dev="ad">Show an ad</button><button data-dev="ads">Turn ads back on</button></div></section>
 <section data-sec="reset" hidden><p>These ask once more before anything is deleted.</p><button data-dev="wipe">Reset all progress</button><button data-dev="wipem">Reset and start on the Moon</button><button data-dev="vaggom">Restart Mars from the plank</button></section>
 </div><button data-dev="close">Close</button></div>
 <script>
@@ -1091,7 +1091,14 @@ function nyVind(y,l){if(y>AIR0-60)return;const d=Math.random()<.5?-1:1,b=run.vin
    Nästa läggs ut från där farkosten är (eller där strömmen man åker i slutar), så att den alltid syns. Förut utgick den från förra strömmen, och missade man en hamnade resten utanför skärmen (version 269)
    run.sv = hur mycket fortare det rullar just nu (0 till 1) */
 const SOLB=4.2,vindB=w=>w.sol?SOLB:VINDB,SOLG=6,solvV=n=>topp()*(.45+.06*Math.min(n,6));
-function nySol(y){const b=run.vindar.find(w=>w.sol&&w.på&&P.y<w.y+w.h),x0=b?vindX(b,b.y+b.h):P.x,d=Math.random()<.5?-1:1,t=run.sn?rnd(2.5,5):rnd(0,2);let x=x0+d*t;if(Math.abs(x)>R-5)x=x0-d*t;run.vindar=run.vindar.filter(w=>w.y+w.h>cam-6);const w={sol:1,x:clamp(x,-R+5,R-5),y,h:rnd(52,66),a:rnd(1.5,3),p:rnd(0,6.3)};run.vindar.push(w);run.sn++;run.nW=y+w.h+rnd(18,26)+SOLG*run.sn}
+/* Vakten och flygloggen (version 272): ägaren såg bara en solvind per flygning fast testerna visade nya hela vägen. Vakten räknar tiden utan synlig ström och lägger ut en ny strax ovanför skärmen efter SOLV sekunder,
+   oavsett vad som gick fel med run.nW. Loggen (fuskmenyn, Test, Space log) visar vad som hände på telefonen under den senaste rymdflygningen */
+const SOLV=3.5,LOGK='snodden-flyglogg';
+function logg(x){if(!run.logg)return;if(run.logg.length<90)run.logg.push(`${run.t.toFixed(1)}s ${metresTxt(metres(P.y))}: ${x}`)}
+function solVakt(dt){if(WO||run.blast||P.y<AIR1+5||P.y>SK0-120||P.vy<=0||P.boost)return;run.logg??=[`v${VERSION} ${W|0}x${H|0} engine ${S.lv.motor} fuel ${S.lv.tank} reb ${S.reb} jump ${devU} speed ${devSpeed}${calm?' calm':''}`];
+ let ser=0;for(const w of run.vindar)if(w.sol){const a=Math.max(w.y+2,cam),b=Math.min(w.y+w.h-2,cam+H/PX);if(a<b&&(Math.abs(vindX(w,a)-camX)<V||Math.abs(vindX(w,b)-camX)<V)){ser=1;if(!w.sedd){w.sedd=1;logg('wind on screen')}}}
+ run.sG=ser?0:(run.sG||0)+dt;if(run.sG>SOLV){run.sG=0;logg(`GUARD next was ${Math.round(run.nW-P.y)} u away, out ${run.airOut||0}`);nySol(cam+H/PX+3)}}
+function nySol(y){const b=run.vindar.find(w=>w.sol&&w.på&&P.y<w.y+w.h),x0=b?vindX(b,b.y+b.h):P.x,d=Math.random()<.5?-1:1,t=run.sn?rnd(2.5,5):rnd(0,2);let x=x0+d*t;if(Math.abs(x)>R-5)x=x0-d*t;run.vindar=run.vindar.filter(w=>w.y+w.h>cam-6);const w={sol:1,x:clamp(x,-R+5,R-5),y,h:rnd(52,66),a:rnd(1.5,3),p:rnd(0,6.3)};run.vindar.push(w);run.sn++;run.nW=y+w.h+rnd(18,26)+SOLG*run.sn;logg(`wind ${run.sn} made, ${Math.round(y-P.y)} u ahead, ${Math.round(x-P.x)} u to the side`)}
 const iVind=()=>run.vindar.find(w=>P.y>w.y&&P.y<w.y+w.h&&Math.abs(P.x-vindX(w,P.y))<vindB(w));
 // Knuffar: ljud, ljus och extra fart i ett. v = extra fart i u/s
 function knuffa(v,col,n=22,sk=.5){P.ex=Math.max(P.ex,0)+v;P.fall=0;if(!calm)shake=Math.max(shake,sk);puff(P.x,P.y-1.6,n,col,9);puff(P.x,P.y-1.6,n>>1,'#fff',7)}
@@ -1163,7 +1170,7 @@ function prylar(dt,hold,stg,kast,g){
  // uppvinden
  // (har man tom tank och redan börjat falla fångar den inte upp en)
  const w=run.vindar.length&&!kast&&P.vy>(P.fuel<=0&&!stg&&P.y<AIR1?-1:-12)?iVind():0;vindKänsla(dt,w);run.sv+=((w?.sol?1:0)-run.sv)*(1-Math.exp(-dt*(w?6:1.6)));for(const o of run.vindar)if(o.sol&&!o.på&&!o.miss&&P.y>o.y+o.h){o.miss=1;run.sr=0}run.iV+=((w?1:0)-run.iV)*(1-Math.exp(-dt*7));
- if(w?.sol){if(!w.på){w.på=1;träff(FARTQ*.7);const n=++run.sr;inc('solv');say(n>1?n+' in a row!':'Solar wind!',P.x,P.y+4,n>3?'#fff':'#ffe08a',4);buzz(15);beep(330*2**(Math.min(n,8)*2/12),660*2**(Math.min(n,8)*2/12),.3,'triangle',.16);if(ac&&noise&&!S.mute)sus('bandpass',500,2600,.8,.26)}
+ if(w?.sol){if(!w.på){w.på=1;logg('CAUGHT IT');träff(FARTQ*.7);const n=++run.sr;inc('solv');say(n>1?n+' in a row!':'Solar wind!',P.x,P.y+4,n>3?'#fff':'#ffe08a',4);buzz(15);beep(330*2**(Math.min(n,8)*2/12),660*2**(Math.min(n,8)*2/12),.3,'triangle',.16);if(ac&&noise&&!S.mute)sus('bandpass',500,2600,.8,.26)}
   const v=solvV(run.sr);P.vy+=(g+RYMDG*(P.burn?1:RYMDS)*rymdT(P.y))*dt;P.vy=Math.max(P.vy,topp()*.35);P.fall=0;if(P.burn&&!stg)P.fuel+=dt;if(P.ex<v)P.ex+=(v-P.ex)*(1-Math.exp(-dt*4))}
  else if(w){const l=pk('vind'),v=vindV(l);P.vy+=g*.8*dt;P.fall=0;if(P.ex<v)P.ex+=(v-P.ex)*(1-Math.exp(-dt*4));if(!w.på){w.på=1;träff();inc('vind');say('Updraft!',P.x,P.y+3,'#d9f8ff');if(ac&&noise&&!S.mute)sus('bandpass',300,1300,.7,.22)}}
  if(!w||P.ex>(w.sol?solvV(run.sr):vindV(pk('vind'))))P.ex*=Math.exp(-dt*(P.vy<-12?6:EXK));if(P.ex<.05)P.ex=0;
@@ -1174,6 +1181,7 @@ function prylar(dt,hold,stg,kast,g){
  if(inAir(P.y)&&P.vy>0)brott(dt,kast);
  P.thick+=((P.vy>0?airD(P.y):0)-P.thick)*(1-Math.exp(-dt/run.lk*(P.y>AIR1?14:5)));
  if(P.vy>0&&!run.airOut&&P.y>=AIR1)utbrott();
+ solVakt(dt);
  // solpanelerna: laddar ett eget batteri (run.bat, sekunder) hela tiden i rymden, även med tom tank, högst solE per flygning.
  // Är tanken tom startar batteriet motorn, om och om igen: när det räcker till BATS sekunder, eller direkt om man håller på att tappa farten (version 266, ägaren: funkar inte som tänkt)
  if(pk('sol')){const ute=P.y>AIR1+45&&run.airOut&&P.vy>-6,F=STAT.fuel(EL.tank);if(ute&&!run.sol){say('Solar panels out!',P.x,P.y+4,'#ffe08a');beep(300,900,.35,'triangle',.12)}run.sol=clamp(run.sol+(ute?dt/.9:-dt/.5),0,1);
@@ -1244,7 +1252,7 @@ function touchdown(f){P.vy=0;run.ct=time;run.cr=(stage()?run.pit?36+run.pit*.36:
  if(stage()){const l=layerAt(P.y),k=run.cr/36;for(let i=0;i<26*k;i++){const a=rnd(.15,Math.PI-.15),v=rnd(5,17)*Math.sqrt(k);bits.push({x:P.x+rnd(-1,1),y:P.y,fl:P.y-run.cr/PX*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:22,t:0,l:rnd(.8,1.7),r:rnd(.14,.42),col:l?l[1+(i&1)]:i&1?jord('#7cc46a'):jord('#7d5538')})}}
  if(stage()){boom(f*(1+(run.hot||0)*1.1));shake=Math.min(2.2,.6+(run.hot||0)*2);if(run.hot>.1)doomSound(run.hot)}else{puff(P.x,P.y,14,'#d9c48f',7);if(f>.4)beep(90,30,.6,'sawtooth',.2)}end()}
 
-function end(edge){if(run.blast)return mineEnd(edge);mode='done';P.burn=false;run.rocket=0;$('rocket').hidden=true;const u=run.peak,m=metres(u),mult=STAT.mult(),base=WO?0:heightPay(u);run.sum=Math.round((base+run.coins+run.bonus)*mult);S.money+=run.sum;
+function end(edge){if(run.blast)return mineEnd(edge);mode='done';if(run.logg){logg('end of flight, best '+metresTxt(metres(run.peak)));if(!window.FAST)try{localStorage.setItem(LOGK,run.logg.join('\n'))}catch{}}P.burn=false;run.rocket=0;$('rocket').hidden=true;const u=run.peak,m=metres(u),mult=STAT.mult(),base=WO?0:heightPay(u);run.sum=Math.round((base+run.coins+run.bonus)*mult);S.money+=run.sum;
  const had=news([],waits);S.best=Math.max(S.best,u);S.life=Math.max(S.life,u);const ny=news(had,waits);
  if(!run.boosted){if(m<.2)inc('flop');if(!EL.motor)hi('paper',Math.floor(m));else if(!run.gas)hi('nogas',Math.floor(m));if(!run.touch)hi('clean',Math.floor(Math.min(m,1e7)))}
  for(const k of ['santa','moon'])if(u>=MARKS.find(x=>x.k==k)?.u)inc(k);if(edge)inc(WO?'mars':'end');hi('top',m);for(const x of MARKS)if(x.u<=u)count('past_'+x.k,1);flown();save();
@@ -1453,6 +1461,7 @@ function dev(held){const e=$('dev'),txt=(k,t)=>e.querySelector(`[data-dev=${k}]`
   if(k=='debug'){if(S.dbg){dbgHel();S.dbg=0}else S.dbg={};txt(k,(S.dbg?'☑':'☐')+' Debug mode');x.target.closest('button').setAttribute('aria-pressed',!!S.dbg);save();ui();return}
   if(k=='vagg'||k=='vaggom'){if(k=='vaggom'&&wipe!=k){lugn();wipe=k;x.target.textContent='Tap again to restart Mars';return}if(k=='vaggom')try{localStorage.removeItem(WNYCK)}catch{}e.hidden=true;return nyTill()}
   if(k=='fram'){e.hidden=true;reset();mode='fly';run.boosted=true;P.x=0;P.y=NEAR-1;P.vy=50;cam=P.y-H/PX*.4;items=[];nextY=nextFynd=1e6;ui();return}
+  if(k=='logg'){const e=$('logg');e.hidden=!e.hidden;let t='';try{t=localStorage.getItem(LOGK)}catch{}e.textContent=t||'No space flight yet.';return}
   if(k=='when'){const w=$('when');w.hidden=!w.hidden;if(!w.hidden)w.innerHTML=whenHTML();return}
   if(k=='c4')S.money+=1e4;if(k=='c6')S.money+=1e6;if(k=='d')S.dust+=100;if(k=='j')S.jewels+=500;if(k=='perks'){const g=undoPerks();point(g?`Rebirth purchases undone. You got ${num(g)} ${SD()} back.`:'No rebirth purchases to undo.')}if(k=='sack'){S.pk.gnome=Math.max(1,S.pk.gnome);S.sackH=SACKMAX;S.sack=SACKMAX*gnomeHour(S.pk.gnome);e.hidden=true}if(k=='max'){dbgHel();for(const u of UPS)S.lv[u.id]=u.max;if(WO)S.st.mdeep=S.openD=MINEND}if(k=='ach')for(const a of AWARDS)hi(a.s,a.goal);if(k=='ad')Ads.show('Test ad',()=>{});if(k=='brott'){e.hidden=true;S.noAds=false;slGå();reset();save();return}if(k=='ads')S.noAds=false;if(k=='rate'){e.hidden=true;askRate();return}
   // Reset and start on the Moon: allt rensas, även jorden, och man börjar sitt allra första liv på månen (ägarens önskemål)
@@ -1548,7 +1557,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=271,BUILT='26 Dec 2026, 22:36';
+const VERSION=272,BUILT='26 Dec 2026, 22:48';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};

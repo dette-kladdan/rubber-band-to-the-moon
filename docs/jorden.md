@@ -97,6 +97,10 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Vakt och flyglogg för solvindarna** (version 272). Ägaren ser fortfarande bara en solvind per flygning på telefonen, i version 271. Felet är **inte återskapat**: 48 provflygningar (två skärmstorlekar, 20 till 120 bilder per sekund, svag och stark motor, raket, väggen, släppt gas) gav nya vindar hela vägen, så länge man kom igenom sörjan.
+- **Vakten** (`solVakt`): syns ingen solvind på 3,5 sekunder (`SOLV`) läggs en ny ut strax ovanför skärmen, vad som än gick fel med planeringen (`run.nW`).
+- **Flygloggen**: fuskmenyn, Test, Space log. Visar den senaste rymdflygningen: när vindar lades ut, syntes och träffades, och om vakten fick rycka in (`GUARD`). Sparas i `snodden-flyglogg`, bara på telefonen.
+
 **Rymden: solvindarna syns, inget regn, och kometer från början** (version 271). Ägaren: det kom bara en solvind och sedan "regnade" det, inga kometer syntes, och med botens sparfil "Right before the Moon" kom hen bara 13 000 km.
 - **Regnet** var fartstrecken. Nu ligger de bara ute på sidorna, är färre och kortare.
 - **Solvindarna** är drygt hälften bredare (`SOLB`), har lysande kanter och pilar uppåt, och ligger närmare och tätare.
