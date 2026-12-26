@@ -97,6 +97,10 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Fyrverkerier under atmosfären** (version 275, godkänt av ägaren). Stjärnfall var ologiska där, så de finns nu bara i rymden.
+- Från 8 km till atmosfären är fyrverkeriraketer på väg upp (`fyrverk`). De smäller när man är jämsides. Inom `FYRR` (3,6 u) får man en knuff av smällen: full styrka i mitten (BULLSEYE!), ner till knappt hälften i kanten (BOOM!). En miss kostar inget, men smällen syns ändå.
+- Styrkan i rad och avståndet mellan dem är desamma som för stjärnorna (`STJK`, `STJGAP`). Uppmätt: vanlig spelare 4,9 till 6 timmar, snabb 4,1, alltså ungefär som i version 274.
+
 **Skrotfältet byggs på, och nivå 1 vid Rebirth** (version 274).
 - Ägaren: skärmen fylldes av skrot från ingenstans, det ska bli tätare och tätare. Tätheten är nu en enda kurva (`skTät`) från `SKL` (75 u före fältet) till 90 u in. Först enstaka små bitar, sedan fler och större (`skBak`), och den massiva väggen (`skMassa`) tonar in mellan 28 och 85 u in (`skVägg`). Röda skenet, ljuden och det som sprutar följer samma kurva.
 - Vallarna börjar längre in, den första är tunn och går fort, sedan blir de tjockare och tyngre (`SKTR(n)`). Farten sjunker från 34 till 15 (`skFart`). Fältet tar cirka 18 sekunder med plogen.
