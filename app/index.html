@@ -327,8 +327,8 @@ const VÄGG=digU(1.5e6),SKAL=MINEND-14;
    och styr utropstecknen och tjatet, så att man ser när det är värt det */
 const rebVärt=()=>canReb()&&(atEdge(S.life)||!WO&&metres(S.life)>=metres(rebNeed())*.999||WO&&deepOK(S.ml,moonNeed())||PERKS.some(u=>u.id=='kross'&&waits(u)));
 const canReb=()=>WO&&deepOK(S.ml,REBM)&&moonGain()>0||atEdge(S.life)||!WO&&metres(S.life)>=REBIRTH_M*.999&&(dustFor(S.life)>dustFor(S.rebU)||S.life>=SKREB&&waits(plogP)),rebGain=()=>canReb()?WO?moonGain()||edgeDust():dustFor(S.life)-dustFor(S.rebU)||edgeDust()||+waits(plogP):0;
-// Atmosfären (ägarens idé, version 237): mellan 70 och 100 km tar det emot mer och mer, och raketen dras åt sidorna. Man håller emot med tummen så att den pekar rakt upp,
-// och vid AIR1 smäller den ut i rymden. Ju rakare man höll den, desto större smäll. Starkare motor kommer lättare igenom (airPow). P.lut = hur snett raketen står, se brott()
+// Atmosfären (version 237, ringarna i version 247): mellan 70 och 100 km tar luften emot mer och mer. Man flyger genom ringar av eld som knuffar på en,
+// och vid AIR1 smäller den ut i rymden. Ju fler ringar man tog, desto större smäll. Starkare motor kommer lättare igenom (airPow). Se brott()
 const AIR0=units(7e4),AIR1=units(1e5),AIRK=36,airPow=()=>Math.min(1.25,(36/Math.max(1,STAT.thrust(S.lv.motor)))**2.6),smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v)};
 // kant() håller saker innanför sidoväggarna
 const kant=(x,m=0)=>clamp(x,-R+m,R-m);
@@ -693,8 +693,8 @@ document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidd
 let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,items=[],bits=[],texts=[],toasts=[],toastT=0,nextY,nextCan,run,pull={x:0,y:0},dpull={x:0,y:0},charge=0,snap=0;
 const inp={down:false,x:0,y:0,sx:0,sy:0,keys:{}};
 function reset(){if(WO!=(S.w?1:0))setWorld(S.w);
- P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,tb:0,kmh:0,spd:0,heat:0,warp:false,thick:0,ex:0,lut:0,lutV:0};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,cans:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{p:rnd(0,6.3),q:rnd(0,6.3)},vindar:[],nV:95,nK:ZONES[0][0]+70,steg:stegT(),stegF:0,nåd:0,sol:0,solE:solE(),kom:null,wT:0,iV:0,brS:0,brT:0};run.stegF=run.steg;pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;hyStart();slVarna();fill();ui()}
+ P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,tb:0,kmh:0,spd:0,heat:0,warp:false,thick:0,ex:0};
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,cans:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{p:rnd(0,6.3),q:rnd(0,6.3)},vindar:[],nV:95,nK:ZONES[0][0]+70,steg:stegT(),stegF:0,nåd:0,sol:0,solE:solE(),kom:null,wT:0,iV:0,eld:null,elR:0,elV:.4};run.stegF=run.steg;pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;hyStart();slVarna();fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
@@ -735,7 +735,7 @@ const reach=t=>{t=Math.max(0,t);return STAT.steer(S.lv.wing)/1.7*(t-(1-Math.exp(
 function canX(y){const p=run.can&&run.can[1]>P.y?run.can:[P.x,P.y],v=Math.max(P.vy,26),t=Math.min((y-p[1])/v,TIPS+Math.max(8,cam+H/PX-P.y)/v)-.3,d=Math.min(14,reach(t)*rnd(.4,.85)),e=Math.random()<.5?-1:1,L=R-1.5;return Math.abs(p[0]+e*d)<=L?p[0]+e*d:clamp(p[0]-e*d,-L,L)}
 // Inga nya dunkar ovanför det högsta sedan senaste Rebirth: nya rekord tar man på det man har i tanken. De första 500 metrarna är alltid fria (ägarens beslut)
 let DUNKFRI=0;const dunkTak=()=>{if(!DUNKFRI)while(metresE(DUNKFRI)<500)DUNKFRI++;return Math.max(DUNKFRI,S.life)};
-function fill(){if(WO)return; // på månen finns inget i luften (ägarens beslut)
+function fill(){if(WO)return;if(!run.eld&&mode=='fly'&&P.vy>0&&P.y<AIR0&&cam+H/PX>AIR0)eldar(); // på månen finns inget i luften (ägarens beslut)
  const lim=Math.min(cam+H/PX+8,GOAL-30),m=Object.fromEntries(PERKS.map(u=>[u.id,pk(u.id)]));
  if(!WO&&!run.iss&&nextY>ISS-20&&nextY<ISS+30)station();
  while(nextY<lim){for(const lane of [-2,0,2])spawn(nextY+(lane?rnd(-2,2):0),lane*V,m);const y=nextY;
@@ -820,7 +820,7 @@ function skArt(){const b=skBo();if(b)redPulse(b);if(run.skT&&time-run.skT<4.5&&m
 // Plogen på nosen: två röda skärblad med gula kanter, och magnetbågar när den jobbar
 function plogArt(top){c.save();c.translate(0,top);for(const d of [-1,1]){Q('#23233f',[0,-17],[d*30,9],[d*29,19],[d*20,14],[0,-4]);Q('#c9352c',[0,-14],[d*27,9],[d*26,15],[d*20,11],[0,-6]);Q('#ffc933',[0,-14],[d*27,9],[d*26.6,12],[0,-10]);E(d*12,1,1.8,1.8,'#ffd9a0')}
  if(mode=='fly'&&inSk(P.y)){c.lineCap='round';for(let i=0;i<3;i++){c.globalAlpha=.7-.2*i;c.strokeStyle='#8fe8ff';c.lineWidth=3-i*.6;c.beginPath();c.arc(0,14,36+i*9+(calm?0:Math.sin(time*18+i)*2.5),Math.PI*1.15,Math.PI*1.85);c.stroke()}c.globalAlpha=1}c.restore()}
-function spawn(y,cx,m){if(inAir(y))return Math.random()<.45?coins(y,cx):0; // i atmosfären har man fullt upp med att hålla raketen rak
+function spawn(y,cx,m){if(inAir(y))return Math.random()<.45?coins(y,cx):0; // i atmosfären ligger eldringarna
  if(inSk(y))return y<SK1-20?skSpawn(y,cx):0;const zon=zoneAt(y);if(zon>=0)return zoneSpawn(zon,y,cx);
  const q=Math.random(),danger=y<14?0:belt(y)?.85:clamp(.3+y/900,.3,.62),bal=y=>add('balloon',cx+rnd(-V,V)*.85,y,{rx:.9,ry:1.1,hue:Math.random()*4|0});
  if(q<danger){if(!WO||Math.random()<.5)foe(y,0,cx)}else if(y<450&&q<danger+.34){if(m.mBalloon)bal(y)}else coins(y,cx);
@@ -1022,18 +1022,22 @@ function stegAv(q){run.steg=0;bits.push({x:P.x,y:P.y-2,vx:rnd(-3,3),vy:P.vy*.45,
  run.nåd=.8;inc('steg');q=clamp(q,0,1);knuffa(topp()*(.3+q*q*(.7+.12*pk('steg'))),'#ffc933',14+q*24|0,.3+q*.5);pang(.2+q*.6);say(q>.88?'PERFECT KICK!':q>.6?'Great kick!':q>.3?'Nice kick':'Kick!',P.x,P.y+3,q>.88?'#fff':q>.6?'#7ee06a':'#ffc933');if(q>.6)chocka(P.x,P.y-1.5,q*.25);if(q>.88)[0,1,2].forEach(i=>setTimeout(()=>beep(700+i*250,740+i*250,.14,'triangle',.16),i*70))}
 // Kometen: man hakar fast, tummen styr, och allt i vägen krossas för mynt tills den släpper
 function komPå(){run.kom={t:komT(pk('komet')),v:komV()};P.boost=P.fling=0;P.ex=0;inc('komet');run.boosted=true;puff(P.x,P.y,34,'#8fe8ff',12);if(!calm)shake=.8;pang(.7);beep(200,1700,.5,'sawtooth',.1);say('COMET RIDE!',P.x,P.y+5,'#a9ecff',5)}
-/* Utbrytningen genom atmosfären: luften drar raketen snett (P.lut, i ungefär radianer) och tummen håller emot. Luften bromsar mer ju snedare man ligger.
-   run.brS/run.brT = hur rakt man har hållit den hittills, 0 till 1. Den avgör smällen vid AIR1 */
-const byLut=t=>(Math.sin(t*1.7+run.air.p)+.7*Math.sin(t*3.1+run.air.q))/1.7;
-function brott(dt,g){const k=airD(P.y),svag=Math.min(1.25,(36/STAT.thrust(Math.max(1,S.lv.motor)))**1.6),K=inp.keys,t=K.left||K.right?(K.right?1:0)-(K.left?1:0):inp.down?clamp((camX+inp.x-P.x)*.17,-1,1):0;
- if(!run.airIn){run.airIn=1;say(luftHjälp()?'Strong wind! Follow the arrows':'Hold it straight!',P.x,P.y+13,'#ffd9a0',7);beep(120,70,.8,'sawtooth',.08)}
- P.lutV+=(5.2*k*svag*byLut(run.t)+6*t-.3*P.lut-2.6*P.lutV)*dt;P.lut+=P.lutV*dt;if(Math.abs(P.lut)>1){P.lut=Math.sign(P.lut);P.lutV*=-.3}
- P.vx=lerp(P.vx,P.lut*11,1-Math.exp(-dt*9));const sned=Math.min(1,Math.abs(P.lut)/.55);run.brS+=(1-sned)*dt;run.brT+=dt;
- P.vy-=k*(.45+.55*sned)*AIRK*airPow()*Math.min(1,Math.max(0,P.vy)/18)*dt;P.ex*=Math.exp(-dt*2*k);
- if(P.vy<5&&P.burn)P.vy+=(5-P.vy)*Math.min(1,dt*6);if(!calm)shake=Math.max(shake,k*(.16+.3*sned));
+/* Utbrytningen genom atmosfären (ägaren: med vinden pressade man sig bara igenom skiten): åtta ringar av eld i en slingrande rad. Varje ring ger en knuff och en högre ton,
+   en miss gör luften tjockare en stund. run.eld = ringarna, k = 1 tagen, -1 missad. run.elR = hur många i rad, run.elV = hur bra det går just nu (0 till 1), och det styr luftmotståndet */
+const ELDN=8,ELDR=2.7;
+function eldar(){let x=clamp(P.x,-R+9,R-9),d=Math.random()<.5?-1:1;run.eld=[];for(let i=0;i<ELDN;i++){run.eld.push({x,y:AIR0+20+i*(AIR1-AIR0-36)/(ELDN-1),k:0,t:0});if(Math.random()<.7)d=-d;let n=x+d*rnd(2.5,6);if(Math.abs(n)>R-6)n=x-d*rnd(2.5,6);x=n}}
+function eldTag(o,med){o.k=med?1:-1;o.t=run.t;if(!med){run.elR=0;run.elV*=.45;if(ac&&!S.mute)sus('lowpass',500,140,.3,.16);return}
+ const n=++run.elR;run.elV=Math.min(1,run.elV+.3);inc('eld');knuffa(topp()*(.08+.02*Math.min(n,6)),'#ffc933',14,.35);chocka(o.x,o.y,.12+.02*n);buzz(12);
+ for(let i=0;i<(calm?6:18);i++){const a=i/9*Math.PI;bits.push({x:o.x+Math.cos(a)*ELDR,y:o.y+Math.sin(a)*.8,vx:Math.cos(a)*rnd(5,12),vy:P.vy*.6+rnd(-6,8),t:0,l:rnd(.3,.6),r:rnd(.2,.5),col:['#fff3cf','#ffd23f','#ff8a3c','#ff5a3c'][i&3]})}
+ if(ac&&!S.mute){sus('bandpass',500+n*120,1500+n*250,.25,.2);beep(330*2**([0,2,4,7,9,12,14,16][n-1]/12||2.5),340*2**([0,2,4,7,9,12,14,16][n-1]/12||2.5),.22,'triangle',.18)}
+ say(n==ELDN?'ALL OF THEM!':n>1?n+' in a row!':'Whoosh!',P.x,P.y+5,n>4?'#fff':'#ffd23f')}
+function brott(dt,g){const k=airD(P.y);if(!run.airIn){run.airIn=1;if(!run.eld)eldar();say('Fly through the rings of fire!',P.x,P.y+12,'#ffd9a0',7);beep(120,70,.8,'sawtooth',.08)}
+ for(const o of run.eld)if(!o.k&&P.y>=o.y)eldTag(o,Math.abs(P.x-o.x)<ELDR+.5);
+ P.vy-=k*(1-.25*run.elV)*AIRK*airPow()*Math.min(1,Math.max(0,P.vy)/18)*dt;P.ex*=Math.exp(-dt*2*k);
+ if(P.vy<5&&P.burn)P.vy+=(5-P.vy)*Math.min(1,dt*6);if(!calm)shake=Math.max(shake,k*(.34-.2*run.elV));
  if(Math.random()<k*dt*80)bits.push({x:P.x+rnd(-.9,.9),y:P.y+rnd(.6,1.5),vx:rnd(-6,6),vy:P.vy*.3-rnd(6,16),t:0,l:rnd(.25,.6),r:rnd(.1,.32),col:Math.random()<.5?'#ffd9a0':'#ff6a3c'})}
-function utbrott(){run.airOut=1;if(!run.airIn)return;const helt=run.brT>.4,q=helt?clamp(run.brS/run.brT,0,1):.25;run.brQ=q;inc('air');if(helt)hi('airq',Math.round(q*100));
- knuffa(topp()*(.4+1.9*q*q),'#ffd9a0',30+q*40|0,.7+q*.6);chocka(P.x,P.y-1,.3+.7*q);run.tystT=run.t+3;if(!window.FAST)dån(.25+.55*q);say(q>.85?'BOOM! PERFECT BREAKOUT!':q>.6?'BREAKOUT!':'Out in space!',P.x,P.y+7,q>.85?'#fff':'#8fe8ff',7)}
+function utbrott(){run.airOut=1;if(!run.airIn)return;const l=(run.eld||[]).filter(o=>o.k),helt=l.length>2,q=helt?l.filter(o=>o.k>0).length/l.length:.25;run.brQ=q;inc('air');if(helt)hi('airq',Math.round(q*100));
+ knuffa(topp()*(.3+1.1*q*q),'#ffd9a0',30+q*40|0,.7+q*.6);chocka(P.x,P.y-1,.3+.7*q);run.tystT=run.t+3;if(!window.FAST)dån(.25+.55*q);say(q>.99?'BOOM! PERFECT BREAKOUT!':q>.6?'BREAKOUT!':'Out in space!',P.x,P.y+7,q>.99?'#fff':'#8fe8ff',7)}
 function prylar(dt,hold,stg,kast,g){
  // raketsteget
  if(stg){if(run.steg<=0)stegAv(-1);else if(run.steg<RINGT&&run.höll&&!hold&&!kast)stegAv(ringQ())}run.höll=hold;
@@ -1046,7 +1050,7 @@ function prylar(dt,hold,stg,kast,g){
  if(run.kom){const o=run.kom;o.t-=dt;if(P.y>SK0-40)o.t=0;P.vy=o.v;P.safe=.5;P.fall=0;if(!calm)shake=Math.max(shake,.18);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-1,1),y:P.y-rnd(1,3),vx:rnd(-3,3),vy:o.v*.35,t:0,l:rnd(.3,.7),r:rnd(.15,.5),col:i?'#a9ecff':'#fff'});
   if(o.t<=0){run.kom=null;P.vy=topp();P.ex=o.v*.45;puff(P.x,P.y,30,'#a9ecff',11);pang(.4);chocka(P.x,P.y,.2)}}
  // atmosfären
- if(inAir(P.y)&&P.vy>0&&!kast)brott(dt,g);else{P.lut*=Math.exp(-dt*4);P.lutV=0}
+ if(inAir(P.y)&&P.vy>0&&!kast)brott(dt,g);
  P.thick+=((P.vy>0&&!kast?airD(P.y):0)-P.thick)*(1-Math.exp(-dt*(P.y>AIR1?14:5)));
  if(P.vy>0&&!run.airOut&&P.y>=AIR1)utbrott();
  // solpanelerna: laddar alltid långsammare än motorn drar, och högst solE per flygning, så att man aldrig kan flyga för evigt
@@ -1065,16 +1069,17 @@ function vindRit(){if(mode!='fly'||!run.vindar.length)return;for(const w of run.
 function luftRit(){if(WO||mode=='ready'||cam+H/PX<AIR0||cam>AIR1+4)return;const Y=y=>H-(y-cam)*PX,t=P.vy>0&&run.airIn&&!run.airOut?P.thick:0;
  {const y0=Y(AIR0),y1=Y(AIR1),g=c.createLinearGradient(0,y0,0,y1),a=run.airOut?.35:1;g.addColorStop(0,'rgba(255,140,60,0)');g.addColorStop(.6,`rgba(255,120,60,${.28*a})`);g.addColorStop(1,`rgba(255,90,50,${.62*a})`);c.fillStyle=g;c.fillRect(-9,Math.max(-9,y1),W+18,Math.min(H+9,y0)-Math.max(-9,y1))}
  for(let i=0;i<4;i++){const y=AIR1-i*2.2;if(y<cam-3||y>cam+H/PX+3)continue;c.globalAlpha=(run.airOut?.3:.9)-i*.2;if(c.globalAlpha<=0)continue;c.strokeStyle=['#fff3cf','#ffd23f','#ff8a3c','#ff5a3c'][i];c.lineWidth=[7,9,12,14][i];c.beginPath();for(let x=-10;x<=W+10;x+=14){const X=(x-W/2)/PX+camX,nära=run.airOut?Math.max(0,1-Math.abs(X-(run.utX??=P.x))/(3+i))*4:Math.max(0,1-Math.abs(X-P.x)/6)*Math.max(0,1-(AIR1-P.y)/7)*2.2;c.lineTo(x,Y(y+Math.sin(X*.5+i*1.3+(calm?0:time*3))*.35+nära))}c.stroke()}c.globalAlpha=1;
- if(t>.05){c.lineCap='round';for(let i=0;i<26*t;i++){const v=hash(i+5),l=60+170*v,y=calm?hash(i+9)*H:((hash(i+9)+time*(1.6+1.6*v))%1)*(H+l*2)-l,x=hash(i+13)*W;c.globalAlpha=t*(.12+.3*v);L(i%3?'#ffd9a0':'#ff8a5c',1.5+3*v,[x,y],[x-P.lut*l*.5,y-l])}c.globalAlpha=1}}
+ if(t>.05){c.lineCap='round';for(let i=0;i<26*t;i++){const v=hash(i+5),l=60+170*v,y=calm?hash(i+9)*H:((hash(i+9)+time*(1.6+1.6*v))%1)*(H+l*2)-l,x=hash(i+13)*W;c.globalAlpha=t*(.12+.3*v);L(i%3?'#ffd9a0':'#ff8a5c',1.5+3*v,[x,y],[x,y-l])}c.globalAlpha=1}}
 // Den glödande stötvågen framför nosen
-function nosGlöd(){if(mode!='fly'||WO||P.vy<=0||run.airOut||P.thick<.04)return;const t=P.thick;c.save();c.translate(W/2+(P.x-camX)*PX,H-(P.y-cam)*PX);c.rotate(P.a);c.lineCap='round';for(let i=0;i<4;i++){const r=30+i*9+(calm?0:Math.sin(time*23+i*2)*2.5);c.globalAlpha=t*(.95-i*.2);c.strokeStyle=['#fff3cf','#ffd23f','#ff8a3c','#ff4a2c'][i];c.lineWidth=(9-i*1.5)*(.5+.6*t);c.beginPath();c.arc(0,-8,r,Math.PI*(1.22-.04*i),Math.PI*(1.78+.04*i));c.stroke()}c.restore();
- // pilen som visar rakt upp: grön när man ligger rätt
- const q=Math.min(1,Math.abs(P.lut)/.55),X=W/2+(P.x-camX)*PX,Y=H-(P.y-cam)*PX;c.save();c.translate(X,Y);c.globalAlpha=.8*Math.min(1,t*3);c.setLineDash([5,8]);L('#ffffffaa',2.5,[0,-62],[0,-140]);c.setLineDash([]);c.rotate(P.lut*.66);Q(mix([126,224,106],[232,71,61],q),[0,-150],[11,-128],[0,-134],[-11,-128]);c.restore();c.globalAlpha=1}
-// Hjälpen i atmosfären (ägaren fattade inte vad man skulle göra): stora pilar på den sida dit tummen ska, de första gångerna man tar sig igenom
-const luftHjälp=()=>(S.st.air||0)<8;
-function luftPil(){if(mode!='fly'||WO||P.vy<=0||run.airOut||!run.airIn||P.thick<.04||!luftHjälp())return;const l=P.lut+.25*P.lutV;if(Math.abs(l)>.16)run.lpN=run.lpD=-Math.sign(l);else if(Math.abs(l)<.06)run.lpD=0;
- const d=run.lpD||0,X=clamp(W/2+(P.x-camX)*PX,130,W-130),Y=H-(P.y-cam)*PX;if(!d){if(!run.lpN)return;c.globalAlpha=.95;ord('Good! Keep it there',X,Y-172,21);c.globalAlpha=1;return}
- c.save();c.lineCap='round';c.lineJoin='round';for(let i=0;i<3;i++){const p=calm?1:.35+.65*Math.max(0,Math.sin(time*11-i*1.1)),x=X+d*(56+i*24);c.globalAlpha=p;for(const [w,f] of [[17,'#23233f'],[10,'#ffc933']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(x,Y-22);c.lineTo(x+d*16,Y);c.lineTo(x,Y+22);c.stroke()}}c.restore();c.globalAlpha=1;ord(d<0?'Thumb left!':'Thumb right!',X,Y-172,24)}
+function nosGlöd(){if(mode!='fly'||WO||P.vy<=0||run.airOut||P.thick<.04)return;const t=P.thick;c.save();c.translate(W/2+(P.x-camX)*PX,H-(P.y-cam)*PX);c.rotate(P.a);c.lineCap='round';for(let i=0;i<4;i++){const r=30+i*9+(calm?0:Math.sin(time*23+i*2)*2.5);c.globalAlpha=t*(.95-i*.2);c.strokeStyle=['#fff3cf','#ffd23f','#ff8a3c','#ff4a2c'][i];c.lineWidth=(9-i*1.5)*(.5+.6*t);c.beginPath();c.arc(0,-8,r,Math.PI*(1.22-.04*i),Math.PI*(1.78+.04*i));c.stroke()}c.restore();c.globalAlpha=1}
+// Eldringarna: bak ritas bakom raketen och fram framför den, så att man flyger igenom. Prickarna visar vägen till nästa
+function eldRit(fram){if(WO||!run.eld||mode!='fly'||cam>AIR1+4)return;const X=x=>W/2+(x-camX)*PX,Y=y=>H-(y-cam)*PX,nu=run.eld.findIndex(o=>!o.k);c.save();c.lineCap='round';
+ run.eld.forEach((o,i)=>{const y=Y(o.y);if(y<-60||y>H+60)return;const x=X(o.x),ta=o.k>0?Math.min(1,(run.t-o.t)/.35):0,a=o.k>0?1-ta:o.k<0?.25:1,rx=(ELDR+.5)*PX*(1+ta*.7),ry=17*(1+ta*.7);if(a<=0)return;
+  if(!fram&&i&&!o.k){const f=run.eld[i-1];c.fillStyle='#ffd23f';for(let j=1;j<8;j++){c.globalAlpha=.4+(calm?0:.45*Math.max(0,Math.sin(time*7-j*.8)));c.beginPath();c.arc(X(lerp(f.x,o.x,smooth(j/8))),Y(lerp(f.y,o.y,j/8)),4.6,0,7);c.fill()}}
+  const v0=fram?0:Math.PI,båge=(w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(x,y,rx,ry,0,v0,v0+Math.PI);c.stroke()};
+  c.globalAlpha=a;if(i==nu){c.globalAlpha=a*.35;båge(24+(calm?0:4*Math.sin(time*9)),'#ff8a3c');c.globalAlpha=a}
+  const col=o.k<0?['#6f6376','#8d8698']:['#ff5a3c','#ffc933'];if(!o.k)for(let j=0;j<=12;j++){const v=v0+j/12*Math.PI,q=calm?.6:.5+.5*Math.sin(time*13+j*2.3+i),fx=x+Math.cos(v)*rx,fy=y+Math.sin(v)*ry;c.fillStyle=j&1?'#ff8a3c':'#ff5a3c';c.beginPath();c.moveTo(fx-6,fy);c.quadraticCurveTo(fx-3,fy-9-7*q,fx+(calm?0:3*Math.sin(time*9+j)),fy-14-13*q);c.quadraticCurveTo(fx+5,fy-8,fx+6,fy);c.fill()}
+  båge(11,col[0]);båge(5,col[1]);if(!o.k)båge(1.8,'#fff3cf')});c.restore();c.globalAlpha=1}
 // Ringen runt raketen när det är dags att släppa steget
 function stegRing(){if(mode!='fly'||!(run.steg>0)||run.steg>RINGT||run.kom||P.boost||P.fling)return;const X=W/2+(P.x-camX)*PX,Y=H-(P.y-cam)*PX,m=44,r=m+(run.steg-RINGM)/(RINGT-RINGM)*92,q=clamp(ringQ(),0,1);c.save();c.translate(X,Y);c.lineCap='round';const ring=(r,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(0,0,Math.max(4,r),0,7);c.stroke()};
  c.globalAlpha=.9;ring(m,9,'#23233f');ring(m,5,'#7ee06a');ring(r,11,'#23233f');ring(r,6,mix([255,201,51],[190,255,170],q));c.restore();if((S.st.steg||0)<6)ord(run.steg>RINGM+.12?'Wait...':'LET GO!',X,Y-m-62,24)}
@@ -1403,7 +1408,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=246,BUILT='26 Dec 2026, 01:18';
+const VERSION=247,BUILT='26 Dec 2026, 01:30';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1876,7 +1881,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  if(cam<34){WO?moonYard():yard();
   at(0,0,()=>{const w=R*PX+W;const m=0;if(WO)return moonFloor(w,m);B('#57a35a',m-w,0,w*2,H);B('#7cc46a',m-w,0,w*2,16);B('#c79f63',-46,6,92,12,6)});under();drawHem();if(!tomtFram())drawGnome();hole();crater();sling(false)}
  const upp=run.mine&&mode!='ready'&&(run.blast||run.mine.f=='up');if(upp){if(cam<1)mineDraw(1)}else if(run.mine&&!run.blast&&mode!='ready'){sling(true);mineDraw();return efter()}
- luftRit();vindRit();
+ luftRit();vindRit();eldRit(false);
  if(!document.body.classList.contains('intro'))for(const m of MARKS)if(m.u>cam-7&&m.u<cam+H/PX+4){const y=H-(m.u+REST-cam)*PX,big=m.m>=12;c.setLineDash([3,11]);L('#ffffffaa',2.5,[0,y],[W,y]);c.setLineDash([]);c.font='400 15px "Lilita One",sans-serif';const w=c.measureText(m.n).width,x=big?W-44:W-8;
   if(big){c.save();c.translate(W-46,y);medal(m,36);c.restore()}
   const X=big?W-90-w:W-w-17;B(MARKS.indexOf(m)<marks?'#57a35a':'#23233f',X-9,y-13,w+18,26,13);c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.fillText(m.n,X,y+1)}
@@ -1885,7 +1890,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  for(const b of BIG){const p=.45,y=H/2-(b.m.u+REST+2-cam-H/PX/2)*PX*p,q=26*b.z;if(y<-q||y>H+q)continue;c.save();c.translate(W/2+b.x*W*(b.z>6?.5:.34)-camX*PX*p*.6,y);c.scale(b.z,b.z);ICON[b.m.k]();c.restore()}
  skBak();skMassa();for(const i of items)if(ART[i.v||i.k]&&i.k!='cave')at(i.x,i.y+(i.k=='balloon'&&!calm?Math.sin(i.t*1.7)*.18:0),()=>ART[i.v||i.k](i),i.w?i.t*i.w:i.v?0:i.k=='rock'?i.t:i.k=='ice'?i.t*.4:0,i.vx<0&&(i.k=='bird'||i.k=='plane')?-1:1);
  for(const p of bits){c.globalAlpha=1-p.t/p.l;if(p.s){c.globalAlpha=Math.min(1,(p.l-p.t)*3);at(p.x,p.y,()=>PART[p.s](p),p.a,p.z);continue}at(p.x,p.y,()=>E(0,0,p.r*PX,p.r*PX,p.col))}c.globalAlpha=1;if(tomtFram())drawGnome();
- meter();blaze(false);petDraw(false);player();skHög();petDraw(true);blaze(true);stegRing();nosGlöd();luftPil();if(cam<34)sling(true);
+ meter();blaze(false);petDraw(false);player();skHög();petDraw(true);blaze(true);stegRing();nosGlöd();eldRit(true);if(cam<34)sling(true);
  if(ca&&cam>25)clouds(34,2.1,.2,900,ca*clamp((cam-25)/40,0,1));dust();storm();skArt();hudmap();drawTips();
  doom();efter()}
 // Texter, skyltar och tomtens mynt: alltid överst
@@ -2240,7 +2245,7 @@ function moonAhead(){if(cam<2900||cam>4100||run.moon)return;const b=ballAt(cam);
 function madeIt(){run.peak=GOAL;while(marks<MARKS.length){const m=MARKS[marks++];if(!S.hit[m.k]){S.hit[m.k]=1;run.dust+=m.d;run.news.push(m.k);toasts=[m];toastT=0}}}
 // Vyn vrids ett halvt varv. s och rel = var farkosten är på skärmen just då
 function moonFlip(s,rel){mode='moon';P.x=clamp(-rel/(1-(R-V)/(R-SIDE)),SIDE-R,R-SIDE);camX=camAt(P.x);P.vx*=-.5;P.a=-Math.PI;P.y=MOONH;cam=P.y-(H/PX-s);P.fuel=landFuel();run.fuelAt=-9;items=[];bits=[];texts=[]}
-function moonStart(){const s=P.y-cam,hu=H/PX,rel=P.x-camX;run.peak=NEAR;run.rocket=0;P.boost=P.fling=P.heat=P.tb=P.fall=P.thick=P.spin=P.ex=P.lut=0;run.kom=null;run.steg=run.sol=0;P.burn=false;P.thr=0;
+function moonStart(){const s=P.y-cam,hu=H/PX,rel=P.x-camX;run.peak=NEAR;run.rocket=0;P.boost=P.fling=P.heat=P.tb=P.fall=P.thick=P.spin=P.ex=0;run.kom=null;run.steg=run.sol=0;P.burn=false;P.thr=0;
  run.moon={t:0,v:clamp(P.vy*.4,9,18),cam0:cam,fx:camX,b:ballAt(cam),pad:rnd(.25,1)*(R-7)*(Math.random()<.5?-1:1),land:null,hop:0,first:!(WO?S.st.mars:S.st.end)};
  if(window.FAST&&!window.MOONTEST){run.bonus+=Math.round(moonPay()*MOONPAY[1]);madeIt();return end(true)}
  if(WO)return invStart();
