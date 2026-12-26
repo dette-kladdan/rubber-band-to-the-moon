@@ -743,7 +743,7 @@ function fill(){if(WO)return;if(!run.eld&&mode=='fly'&&P.vy>0&&P.y<AIR0&&cam+H/P
  if(!run.mur&&cam+H/PX>SK1-16&&P.y<SK1)skMur();
  // Dunkarna fortsätter komma även med tom tank (ägarens beslut, version 219): dunkTak räcker som spärr
  // Dunkarna läggs ut längre fram i hög fart, så att pilarna hinner varna för dem
- const far=Math.min(lim+(mode=='fly'?Math.max(0,P.vy)*TIPS:0),GOAL-30);while(nextCan<far){if(S.lv.motor&&m.mCan&&nextCan<dunkTak()&&!inAir(nextCan)){const y=nextCan+rnd(-4,4),x=canX(y),d=(x>0)?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',kant(x+d*rnd(9,22),1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=m.mCan?(rnd(...CANGAP)+nextCan/6)*(nextCan>AIR1?2:1)/(1+.15*(m.mCan-1)):rnd(60,85)+nextCan/9}
+ const far=Math.min(lim+(mode=='fly'?m.mCan?Math.max(0,P.vy+P.ex)*PILT:Math.max(0,P.vy)*TIPS:0),GOAL-30);while(nextCan<far){if(S.lv.motor&&m.mCan&&nextCan<dunkTak()&&!inAir(nextCan)){const y=nextCan+rnd(-4,4),x=canX(y),d=(x>0)?-1:1;add('can',x,y,{rx:.8,ry:.9});run.can=[x,y];if(Math.random()<CANTWO)add('can',kant(x+d*rnd(9,22),1.5),y+rnd(8,20),{rx:.8,ry:.9})}nextCan+=m.mCan?(rnd(...CANGAP)+nextCan/6)*(nextCan>AIR1?2:1)/(1+.15*(m.mCan-1)):rnd(60,85)+nextCan/9}
  if(m.vind)while(run.nV<lim+12){nyVind(run.nV,m.vind);run.nV+=rnd(170,240)-14*m.vind}
  if(m.komet)while(run.nK<lim){if(run.nK<SK0-160)add('kom',canX(run.nK),run.nK,{vy:14,vx:rnd(-1.5,1.5),rx:1.5,ry:1.5});run.nK+=rnd(330,430)-35*m.komet}}
 /* ---------- Skrotfältet före månen (ägarens idé, version 214): jordens motsvarighet till bossen vid månens kärna ----------
@@ -827,15 +827,13 @@ function spawn(y,cx,m){if(inAir(y))return Math.random()<.45?coins(y,cx):0; // i 
  const ey=()=>y+rnd(1,8),more=(l,p,ok)=>ok&&Math.random()<l*p;
  if(more(m.mBalloon-1,.12,y<325+180*m.mBalloon))bal(ey());
  for(const k of KINDS)if(more(m['m_'+k],.08,ram(k)==1&&y>FOE[k][1]&&y<FOE[k][2]*1.3))foe(ey(),k,cx)}
-// Dunkar man hinner nå men inte ser än: högst två, närmast först. TIPS = sekunders förvarning innan dunken syns på skärmen
-const TIPS=1.2,TIPV=24,CANTWO=.12;
-function canTips(){if(mode!='fly'||P.vy<TIPV||P.fling||P.boost)return [];const top=cam+H/PX,l=[];
- for(const i of items){if(i.k!='can'||i.y<=top)continue;const t=(i.y-P.y)/P.vy;if(t>(top-P.y)/P.vy+TIPS)continue;
-  if(Math.abs(i.x-P.x)<1.5+reach(t-.1))l.push([t,i])}
- return l.sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>x[1])}
-// Dunkar åt sidan i samma höjd som skärmen visas av hudmap() med samma märke
+// Pilar mot dunkar man inte ser än. En enda regel (ägaren tyckte att de var inkonsekventa, version 249): varje dunk får en pil PILT sekunder innan den syns, och den ligger kvar tills dunken syns eller är passerad.
+// Pilen glider längs skärmkanten, från överkanten och ner längs sidan. Hinner man inte dit är den blek. TIPS styr bara hur dunkarna läggs ut (canX)
+const TIPS=1.2,PILT=1.5,CANTWO=.12,pilV=()=>Math.max((P.vy+P.ex)*run.lk,10),hinner=i=>Math.abs(i.x-P.x)<1.5+reach((i.y-P.y)/pilV()-.1);
+function canTips(){if(mode!='fly'||run.blast||P.fling||P.vy+P.ex<0)return [];const top=cam+H/PX;
+ return items.filter(i=>i.k=='can'&&!i.got&&i.y>P.y-4&&(i.tip!=null||i.y-top<pilV()*PILT)&&(i.y>top||Math.abs(i.x-camX)*PX>=W/2)).sort((a,b)=>a.y-b.y)}
 function tipIcon(i,X,Y,a){i.tip??=time;const z=calm?1:clamp((time-i.tip)*9,.3,1);c.save();c.translate(X,Y);c.scale(z,z);c.save();c.rotate(a);Q('#e8473d',[31,0],[17,-10],[17,10]);c.restore();E(0,0,20,20,'#e8473d');E(0,0,17,17,'#fffdf6');c.scale(.62,.62);ART.can(i);c.restore()}
-function drawTips(){for(const i of canTips()){const x=W/2+(i.x-camX)*PX,y=H-(i.y-cam)*PX,X=clamp(x,32,W-32),Y=90+safeT;tipIcon(i,X,Y,Math.atan2(y-Y,x-X))}}
+function drawTips(){for(const i of canTips().reverse()){const x=W/2+(i.x-camX)*PX,y=H-(i.y-cam)*PX,X=clamp(x,32,W-32),Y=Math.max(y,122+safeT);if(Y>H)continue;const m=hinner(i)?1:.5;i.tipA=i.tipA==null?m:lerp(i.tipA,m,.08);c.globalAlpha=i.tipA;tipIcon(i,X,Y,Math.atan2(y-Y,x-X))}c.globalAlpha=1}
 // Färre dunkar som ger mer var, och högt upp är en dunk bara en bonus (ägarens beslut, version 237: det var tjatigt att jaga dunkar hela tiden).
 // En dunk räcker i CANFUEL sekunder, men ger högst CANPART av tanken. Varje dunk i samma flygning ger 5 % mindre än den förra (CANLESS), så att man inte kan flyga för evigt
 const CANGAP=[100,140],CANFUEL=3.4,CANPART=.42,CANLESS=.95,canFuel=(f=STAT.fuel(S.lv.tank))=>Math.min(CANFUEL,CANPART*f);
@@ -1412,7 +1410,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=248,BUILT='26 Dec 2026, 01:46';
+const VERSION=249,BUILT='26 Dec 2026, 01:57';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1900,8 +1898,8 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
 // Texter, skyltar och tomtens mynt: alltid överst
 function efter(){swisch();chock();
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1);c.font='400 24px "Lilita One",sans-serif';const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;toast();gnomeSpot();drawPrat();drawLoot(clamp(time-lootAt,0,.05));lootAt=time}
-// Karta över sidled, och pilar mot bränsle utanför bild
-function hudmap(){if(mode!='fly')return;if(run.blast)return;for(const i of items)if(i.k=='can'&&i.y>P.y-4){const y=H-(i.y-cam)*PX,d=(i.x-camX)*PX;if(Math.abs(d)<W/2||y<130||y>H)continue;tipIcon(i,W/2+Math.sign(d)*(W/2-32),y,d>0?0:Math.PI)}
+// Karta över sidled
+function hudmap(){if(mode!='fly')return;if(run.blast)return;
  fuelGauge();const w=120,x=W/2-w/2,y=H-20-safeB;c.globalAlpha=.55;B('#23233f',x-4,y-7,w+8,14,7);c.globalAlpha=.5;B('#fff',x+(camX-V+R)/(2*R)*w,y-3,V/R*w,6,3);c.globalAlpha=1;E(x+(P.x+R)/(2*R)*w,y,5,5,'#ffc933');gauge()}
 // Siktmätaren: en halvmåne av trä över slangbellan, med steglös färgskala. Stannar kvar en stund efter skottet och visar träffen
 const AIMCOL=[[0,[190,45,38]],[.4,[240,112,44]],[.68,[255,201,51]],[.88,[126,216,98]],[1,[196,255,170]]];
