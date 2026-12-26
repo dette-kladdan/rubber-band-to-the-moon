@@ -97,6 +97,12 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Mynten läggs ut snyggare** (version 260, ägarens beslut).
+- **Kedjor överlappar aldrig.** `coins()` letar en ledig plats i sitt spår, annars hoppas kedjan över (`myntNära()`).
+- **Stora mynt ligger aldrig inne i en kedja.** Skulle ett hamna där flyttas det till slutet av kedjan, som en belöning (`fynd()`).
+- **Så långt som gummibandet slungar en finns bara mynt** (`slFri()`, `run.flU`): inga hinder, ballonger eller uppvindar, för de gör ändå ingenting där. Före skottet räknas ett fullt skott, efteråt det riktiga.
+- Uppmätt, minuter per varv för Average player: 37, 38, 52, 74, 42, 64, 59, 61, totalt 7,1 timmar (6,1 med ett annat frö). Snabba botten: 6,0 till 6,6 timmar. Första varvet är oförändrat för den snabba (18 minuter) och 28 till 37 för den vanliga.
+
 **Lägre tak på Rocket fuel** (version 259, `MIXN`, ägarens beslut). Skälet: den var OP om man lade allt stoft på den.
 - Högst nivå 8 i stället för 12, alltså +104 % brinntid i stället för +156 %. Från femte nivån är den 15 % dyrare per nivå utöver den vanliga ökningen.
 - `S.v` 22 betalar tillbaka mellanskillnaden till den som hade fler nivåer. Läget före ligger under `snodden-v1-fore-259`.
