@@ -129,6 +129,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - På jorden räcker det inte med priser, för swishandet beror på fart och avstånd. Fråga ägaren om starten på jorden ska låsas. Sparfilen behöver räknas om.
 
 **Bortvalt, föreslå det inte igen**
+- Bensindunkar på jorden (version 251, ersatta av fynd och myntkedjor).
 - Från version 237 borttaget på jorden: Lucky coins, More coins, Coin polish, Wrecking crew, Piggy bank, Fuel saver och Shield bubble. Vingar som fälls in.
 - Slangbellor som hänger i himlen och skjuter en vidare.
 - Joystick, Shell, belöning för att flyga nära hinder, bränsle från krossade hinder, lager med öppningar som man studsar mot.
@@ -158,7 +159,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 - Ägarens sparade spel behövde inte anpassas vid ombyggnaden av jorden (version 237), men köpen betalas tillbaka. Reglerna nedan gäller igen.
 - Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 2).
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 17). Läget före den nya jorden finns under `snodden-v1-fore-237`. Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 18). Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`. Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
@@ -251,16 +252,11 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
 
-**Slopa bensindunkarna, gör mynten till det man siktar på** (ägarens idé efter version 249, **diskuteras, bygg inte utan ett tydligt ja**). Skälet: spelet handlar mest om att hålla full gas och träffa dunkar, missar man några är det kört.
-- Ägaren vill: myntkedjor, mynt som blir värda mer och mer ju högre man kommer, och att man hittar bättre och bättre saker högre upp. Pengarna gör att man uppgraderar snabbare.
-- Uppmätt: ett mynt är värt cirka 0,08 % av vad höjden betalar (11 mynt mot 13 600 vid 10 km), så de gör ingen skillnad i dag.
-- Assistentens förslag: hel kedja ger bonus och kedjor i rad ger mer, finare fynd per höjd (silver, guld, ädelstenar, rymdfynd), ungefär en tredjedel till hälften av pengarna från fynden och resten från höjden, större tank i stället för dunkar. Något nytt måste låsas upp vid 300 m i stället för Fuel cans. Första Rebirth rörs inte. Hela jorden balanseras om.
-
 **Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
 
 Läs hur spelet funkar innan du föreslår något (ägaren har fått säga till två gånger). I luften finns bara tummen: håll för att gasa, farkosten flyger mot tummen i sidled, plus raketknappen om man har köpt den. Gummibandet sitter på slangbellan på marken.
 Bortvalt av ägaren, så föreslå det inte: belöning för att flyga tätt förbi hinder, bränsle från krossade hinder, joystick och Shell.
-Finns redan, så föreslå inte igen: uppvindar, raketsteg, solpaneler, kometer, magnet, extraraket och reservraketer, efterbrännare, Second wind, tam skata, tomte, ballonger, dunkar, ramnos, mindre luftmotstånd och gravitation.
+Finns redan, så föreslå inte igen: uppvindar, raketsteg, solpaneler, kometer, magnet, extraraket och reservraketer, efterbrännare, Second wind, tam skata, tomte, ballonger, fynd, myntkedjor, ramnos, mindre luftmotstånd och gravitation.
 Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför allt bortom månen. Där låses det bara upp "More ..." (fler hinder), fast det är mer än halva resan. Förslag, inget är bestämt:
 
 - **Hook band** (cirka 20 km): slungas förbi ett hinder med ett band. Måste gå av sig själv när man flyger nära, för tummen är upptagen med att gasa och styra.
