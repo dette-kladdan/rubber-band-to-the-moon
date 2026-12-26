@@ -97,6 +97,8 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Old blueprints ger även Ram nose** (version 263, ägarens beslut). Varje nivå ger ett helt hinder (`ramRit()`: fåglar, sedan drönare och så vidare), men bara hinder man redan har mött, så att inget hemligt avslöjas. Uppmätt med bottarna: månen efter 6,4 till 7,4 timmar, första Rebirth oförändrad.
+
 **Fuskmenyn har flikar** (version 262, ägaren blev förvirrad av alla knappar): Saves, Give, Travel, Test och Reset (`devTab`, `data-sec`). Nya knappar läggs i rätt flik. Close ligger alltid längst ner, och allt som raderar frågar en gång till.
 - **5x coins** (ägarens önskemål, för att snabbt kunna spela om): bocka i under Give. Flygningar och tomten ger fem gånger så mycket på jorden (`x5()` i `STAT.mult()`). Valet ligger i `snodden-v1-x5`, utanför sparfilen, så att det är kvar efter Reset. Tiderna blir då kortare än målen, så döm inte balansen med det på. Det ska bort tillsammans med fuskmenyn före släpp.
 
