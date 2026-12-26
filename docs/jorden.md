@@ -97,6 +97,12 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Ballongerna studsar på riktigt** (version 258, `studs()`, `STUDS`, `boing()`). Skälet: ägaren tyckte inte att de gjorde något, och de gav under 1 % höjd när man gasade. Farten lades på `P.vy`, som genast bromsas till raketens toppfart.
+- Nu är det en knuff på 70 % av toppfarten (`P.ex`), ungefär fem gånger mer höjd än förut, och ett fall vänds uppåt. **Allt som ska ge en skjuts måste läggas på `P.ex`, till exempel med `knuffa()`, annars märks det inte.**
+- Raketen trycks ihop som en boll, världen rusar förbi en kort stund (`run.bo` i `medfart()`), BOING! och ett fjädrande ljud.
+- `RYMDL` sänktes till .365, för annars tog jorden drygt 5 timmar. Dyrare priser provades och gav varv på 84 till 97 minuter.
+- Uppmätt, minuter per varv för Average player: 32, 41, 52, 39, 39, 25, 72, 39, totalt 5,7 timmar (6,0 med ett annat frö). Snabba botten: 5,0 till 5,4 timmar. Det längsta varvet ligger ute i rymden.
+
 **Stjärnfall** (version 257, `STJ0`, `stjärna()`, `stjTag()`). Skälet: strax under rymden (20 till 60 km) var varven för långa, och där fanns bara samma saker som längre ner. Ägaren bad om något roligare och fortare där.
 - Från 8 till 70 km faller glödande stjärnor snett över himlen, dit man hinner styra. Flyger man in i en får man en knuff uppåt och lite mynt. Varje stjärna i samma flygning ger mer (`STJK`). En miss kostar inget, och inget behöver köpas.
 - De ger lite pengar med flit: när de betalade mer blev varven längre, för man hade alltid råd med något nytt.
