@@ -97,6 +97,11 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Lägre tak på Rocket fuel** (version 259, `MIXN`, ägarens beslut). Skälet: den var OP om man lade allt stoft på den.
+- Högst nivå 8 i stället för 12, alltså +104 % brinntid i stället för +156 %. Från femte nivån är den 15 % dyrare per nivå utöver den vanliga ökningen.
+- `S.v` 22 betalar tillbaka mellanskillnaden till den som hade fler nivåer. Läget före ligger under `snodden-v1-fore-259`.
+- Uppmätt, minuter per varv för Average player: 32, 41, 52, 39, 43, 32, 66, 56, 44, totalt 6,7 timmar (5,9 med ett annat frö). Snabba botten: 5,9 till 6,1 timmar.
+
 **Ballongerna studsar på riktigt** (version 258, `studs()`, `STUDS`, `boing()`). Skälet: ägaren tyckte inte att de gjorde något, och de gav under 1 % höjd när man gasade. Farten lades på `P.vy`, som genast bromsas till raketens toppfart.
 - Nu är det en knuff på 70 % av toppfarten (`P.ex`), ungefär fem gånger mer höjd än förut, och ett fall vänds uppåt. **Allt som ska ge en skjuts måste läggas på `P.ex`, till exempel med `knuffa()`, annars märks det inte.**
 - Raketen trycks ihop som en boll, världen rusar förbi en kort stund (`run.bo` i `medfart()`), BOING! och ett fjädrande ljud.
