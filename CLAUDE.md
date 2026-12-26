@@ -251,6 +251,8 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - **Egen miljö vid varje planet**, med egna prylar och hinder (förslag).
 - **Bortom solsystemet:** Proxima Centauri, Vintergatan och andra galaxer. Verkliga platser så långt det går, sedan påhittat.
 
+**Bensindunkarna avgör för mycket** (ägaren, efter version 249, diskuteras, inget är godkänt att bygga): spelet handlar mest om att hålla full gas och träffa dunkarna. Missar man några är det kört, träffar man alla kommer man hela vägen till atmosfären.
+
 **Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
 
 Läs hur spelet funkar innan du föreslår något (ägaren har fått säga till två gånger). I luften finns bara tummen: håll för att gasa, farkosten flyger mot tummen i sidled, plus raketknappen om man har köpt den. Gummibandet sitter på slangbellan på marken.

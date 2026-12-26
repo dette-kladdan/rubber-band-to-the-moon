@@ -219,7 +219,7 @@ const PERKS=[
  {id:'boost',at:4e4,name:'Booster rocket',txt:l=>{const n=pk('boost'),h=boostNow(),b=Math.max(S.life,units(100));return 'A push in mid-air, by engine power. '+(l?`Now ${n?BOOST*n+'%':'off'}${l<6?`, next ${BOOST*(l+1)}%`:''}`:`First level: ${BOOST}%`)+(n?`<br>+${metresTxt(metres(b+h)-metres(b))} at ${fmt(b)}`:'')},max:6,cost:l=>40*1.8**l},
  {id:'plan',at:7e4,name:'Old blueprints',txt:perkTxt('plan',5,'Jump-starts your upgrades right away.',l=>'level '+3*l),max:5,cost:l=>25*1.9**l,fixed:1},
  {id:'pet',at:4e5,name:'Tame magpie',txt:perkTxt('pet',5,'Fetches coins for you.',l=>'every '+petGap(l).toFixed(1)+' s'),max:5,cost:l=>45*1.7**l},
- {id:'sol',at:1e6,name:'Solar panels',txt:perkTxt('sol',5,'Charge your tank in space.',l=>Math.round(100*solR(l))+'% of the burn'),max:5,cost:l=>40*1.85**l},
+ {id:'sol',at:1e6,name:'Solar panels',txt:perkTxt('sol',5,'Charge a battery in space.',l=>Math.round(100*solR(l))+'% of the burn'),max:5,cost:l=>40*1.85**l},
  {id:'ion',at:3e6,name:'Ion drive',txt:perkTxt('ion',5,'Takes over in space.',l=>'+'+Math.round(100*IONV*l/(24+.65*S.lv.motor))+'% top speed'),max:5,cost:l=>40*1.85**l},
  {id:'komet',at:2e7,name:'Comets',txt:perkTxt('komet',4,'Hop on, steer, and smash everything for coins.',l=>komT(l).toFixed(1)+' s'),max:4,cost:l=>45*2**l},
  {id:'flame',at:3e7,name:'Flame colours',txt:perkTxt('flame',6,'Just for show. Switch as you like.',l=>GLOW[l-1][0]),max:6,cost:l=>8*1.5**l},
@@ -694,7 +694,7 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,y:0,sx:0,sy:0,keys:{}};
 function reset(){if(WO!=(S.w?1:0))setWorld(S.w);
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(S.lv.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,tb:0,kmh:0,spd:0,heat:0,warp:false,thick:0,ex:0};
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,cans:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{p:rnd(0,6.3),q:rnd(0,6.3)},vindar:[],nV:95,nK:ZONES[0][0]+70,steg:stegT(),stegF:0,nåd:0,sol:0,solE:solE(),kom:null,wT:0,iV:0,eld:null,elR:0,elV:.4,elP:0,lk:1};run.stegF=run.steg;pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;hyStart();slVarna();fill();ui()}
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;nextCan=30;run={peak:0,cans:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{p:rnd(0,6.3),q:rnd(0,6.3)},vindar:[],nV:95,nK:ZONES[0][0]+70,steg:stegT(),stegF:0,nåd:0,sol:0,solE:solE(),bat:0,batP:0,kom:null,wT:0,iV:0,eld:null,elR:0,elV:.4,elP:0,lk:1,mv:1};run.stegF=run.steg;pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;hyStart();slVarna();fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=S.lv.motor;return m>5?2:m?1:0};
 
@@ -829,7 +829,7 @@ function spawn(y,cx,m){if(inAir(y)){if(!cx&&run.eld)for(let i=0;i<4;i++)add('coi
  for(const k of KINDS)if(more(m['m_'+k],.08,ram(k)==1&&y>FOE[k][1]&&y<FOE[k][2]*1.3))foe(ey(),k,cx)}
 // Pilar mot dunkar man inte ser än. En enda regel (ägaren tyckte att de var inkonsekventa, version 249): varje dunk får en pil PILT sekunder innan den syns, och den ligger kvar tills dunken syns eller är passerad.
 // Pilen glider längs skärmkanten, från överkanten och ner längs sidan. Hinner man inte dit är den blek. TIPS styr bara hur dunkarna läggs ut (canX)
-const TIPS=1.2,PILT=1.5,CANTWO=.12,pilV=()=>Math.max((P.vy+P.ex)*run.lk,10),hinner=i=>Math.abs(i.x-P.x)<1.5+reach((i.y-P.y)/pilV()-.1);
+const TIPS=1.2,PILT=1.5,CANTWO=.12,pilV=()=>Math.max((P.vy+P.ex)*run.mv,10),hinner=i=>Math.abs(i.x-P.x)<1.5+reach((i.y-P.y)/pilV()-.1);
 function canTips(){if(mode!='fly'||run.blast||P.fling||P.vy+P.ex<0)return [];const top=cam+H/PX;
  return items.filter(i=>i.k=='can'&&!i.got&&i.y>P.y-4&&(i.tip!=null||i.y-top<pilV()*PILT)&&(i.y>top||Math.abs(i.x-camX)*PX>=W/2)).sort((a,b)=>a.y-b.y)}
 function tipIcon(i,X,Y,a){i.tip??=time;const z=calm?1:clamp((time-i.tip)*9,.3,1);c.save();c.translate(X,Y);c.scale(z,z);c.save();c.rotate(a);Q('#e8473d',[31,0],[17,-10],[17,10]);c.restore();E(0,0,20,20,'#e8473d');E(0,0,17,17,'#fffdf6');c.scale(.62,.62);ART.can(i);c.restore()}
@@ -935,12 +935,12 @@ function step(dt){time+=dt;snap=Math.max(0,snap-dt*3);shake=Math.max(0,shake-dt*
  if(P.fling){if(P.y<P.fling-.5){P.vy=run.flv+1.4*(P.fling-P.y);P.safe=Math.max(P.safe,.3);const k=clamp(P.vy/300,.2,1);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.5,.5),y:P.y-1-rnd(0,P.vy*dt),vx:rnd(-1.5,1.5),vy:P.vy*.25,t:0,l:.25+k*.35,r:rnd(.15,.3)+k*.25,col:i?'#fff':'#ffc933'})}else{P.fling=0;P.vy=run.flv;if(run.fl0>25)say('Slingshot: '+fmt(P.y-REST)+'!',P.x,P.y+3,'#ffc933')}}
  if(P.boost){if(P.y<P.boost){P.vy=run.bv;P.safe=.8;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:P.vy*.6,t:0,l:.4,r:rnd(.3,.6),col:run.blast?FLAME[0][i]:pk('flame')?flameCol():FLAME[2][i]})}else{P.boost=0;P.vy=run.blast?0:STAT.top(S.lv.motor);if(run.rocket)run.again=run.t+.4;puff(P.x,P.y,20,'#fff',9);if(!devU&&!run.blast)bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:P.vy*.6,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true})}}
  if(P.vy<0&&P.ex>0&&!inSk(P.y)){const k=Math.min(-P.vy,P.ex);P.vy+=k;P.ex-=k} // en knuff uppåt tar först ut fallet, så att P.vy alltid visar åt vilket håll man åker. Inte i skrotfältet, där skulle man knuffas igenom utan plog
- skSteg(dt);P.x+=P.vx*dtR;P.y+=(P.vy+P.ex)*dt;dt=dtR;if(run.lk<.98)for(let i=nB;i<bits.length;i++)if(bits[i].vy>0)bits[i].vy*=run.lk;if(run.blast)P.y=Math.max(run.mine.golv,P.y);
+ skSteg(dt);P.x+=P.vx*dtR;{const rs=P.vy+P.ex>0&&!kast&&!run.blast&&!skDev()?lerp(1,RYMDL,rymdT(P.y)):1;run.mv=run.lk*rs;P.y+=(P.vy+P.ex)*dt*rs}dt=dtR;if(run.mv<.98)for(let i=nB;i<bits.length;i++)if(bits[i].vy>0)bits[i].vy*=run.mv;if(run.blast)P.y=Math.max(run.mine.golv,P.y);
  if(Math.abs(P.x)>R-SIDE){P.x=Math.sign(P.x)*(R-SIDE);P.vx*=-.4}
  P.safe-=dt;P.a=stage()?turn(P.a,P.vy<-1&&!P.burn?Math.atan2(P.vx,P.vy):clamp(P.vx*.06,-.7,.7),1-Math.exp(-dt*7)):P.a+P.spin*dt;
  run.peak=Math.max(run.peak,P.y-REST);
  // Farten i km/h. I fallet behålls skalan från toppen, så att mätaren stiger hela vägen ner
- if(!plunge)run.sl=metres(Math.max(1,P.y)+.5)-metres(Math.max(1,P.y)-.5);const was=P.kmh;P.kmh=Math.abs(P.vy+P.ex)*run.lk*run.sl*3.6;
+ if(!plunge)run.sl=metres(Math.max(1,P.y)+.5)-metres(Math.max(1,P.y)-.5);const was=P.kmh;P.kmh=Math.abs(P.vy+P.ex)*run.mv*run.sl*3.6;
  // P.spd är farten som visas. Högt upp blir minsta dutt på gasen annars hundratusentals km/h på en gång, så den har tröghet:
  // den byggs upp långsamt av motorn, lite fortare i fallet och direkt av slangbellan och extraraketen, men sjunker snabbt
  // Utan gas på väg upp följer den bara med ner, i samma takt som farkosten bromsar
@@ -955,7 +955,7 @@ if(pk('pet')){petFly(dt);pet.t-=dt;if(pet.go){pet.a+=dt;if(pet.go.dead||pet.a>.5
  const mag=STAT.magnet(S.lv.magnet),y0=P.y-(P.vy+P.ex)*dt;
  if(!run.blast)for(const i of items){i.t+=dt;i.x+=i.vx*dt;i.y+=i.vy*dt;if(i.vx&&Math.abs(i.x)>R+1&&i.x*i.vx>0)i.vx*=-1;
   // Ett mynt som magneten har fått tag i följer med i farkostens fart, så att det alltid hinner fram
-  if(i.got){i.x+=P.vx*dt;i.y+=(P.vy+P.ex)*run.lk*dt;const s=1-Math.exp(-dt*13);i.x+=(P.x-i.x)*s;i.y+=(P.y-i.y)*s;i.g=(i.g||0)+dt;if(i.g>.45){i.x=P.x;i.y=P.y}}
+  if(i.got){i.x+=P.vx*dt;i.y+=(P.vy+P.ex)*run.mv*dt;const s=1-Math.exp(-dt*13);i.x+=(P.x-i.x)*s;i.y+=(P.y-i.y)*s;i.g=(i.g||0)+dt;if(i.g>.45){i.x=P.x;i.y=P.y}}
   if((P.vy<-30||P.boost||P.fling&&i.k!='coin'&&i.k!='can')&&!i.got)continue;
   if(i.knuff)continue;const dx=i.x-P.x,dy=i.y-P.y,d=Math.hypot(dx,dy);
   if((i.k=='sat'||i.k=='rock')&&d<3.2&&P.vy>0&&inSk(P.y)&&ram(i.k)<1&&(pk('plog')||(dx/(i.rx+.6))**2+(dy/(i.ry+.6))**2<1)){(pk('plog')?knuff:buff)(i);continue}
@@ -1035,7 +1035,8 @@ const LUFTV=16.5,luftTid=dt=>{const v=P.vy+P.ex;run.elP*=Math.exp(-dt*2.6);if(WO
  return run.lk=lerp(1,Math.min(1,LUFTV*(1+.25*run.elV+.8*run.elP)/v),smooth((P.y-AIR0+30)/30))};
 /* Rymden är en egen sträcka (ägaren: "nu är det bara att swisha förbi", version 250): från 100 km fram till skrotfältet drar tyngdkraften i en (RYMDG), så att motorn måste jobba.
    Förut räckte en sekund bränsle nästan hela vägen till månen. rymdT = hur mycket det tar emot, 0 till 1 */
-const RYMDG=7,ELDF=.6,rymdT=y=>WO?0:smooth((y-AIR1)/70)*(1-smooth((y-SK0+90)/70));
+// RYMDL = hur stor del av farten som blir höjd där ute, alltså hur lång rymden känns. run.mv = allt som saktar ner bilden (atmosfären och rymden)
+const RYMDG=5,RYMDL=.6,ELDF=.6,rymdT=y=>WO?0:smooth((y-AIR1)/70)*(1-smooth((y-SK0+90)/70));
 // Vägen genom ringarna i sidled, så att mynten hamnar på den
 const eldX=y=>{const l=run.eld,i=l.findIndex(o=>o.y>y);return i<0?l.at(-1).x:i?lerp(l[i-1].x,l[i].x,smooth((y-l[i-1].y)/(l[i].y-l[i-1].y))):l[0].x};
 function brott(dt,kast){const k=airD(P.y);if(!run.airIn){run.airIn=1;if(!run.eld)eldar();say('Fly through the rings of fire!',P.x,P.y+12,'#ffd9a0',7);beep(120,70,.8,'sawtooth',.08);if(ac&&!S.mute)sus('lowpass',900,90,1.1,.4);if(!calm)shake=Math.max(shake,.6)}
@@ -1060,9 +1061,11 @@ function prylar(dt,hold,stg,kast,g){
  if(inAir(P.y)&&P.vy>0)brott(dt,kast);
  P.thick+=((P.vy>0?airD(P.y):0)-P.thick)*(1-Math.exp(-dt/run.lk*(P.y>AIR1?14:5)));
  if(P.vy>0&&!run.airOut&&P.y>=AIR1)utbrott();
- // solpanelerna: laddar alltid långsammare än motorn drar, och högst solE per flygning, så att man aldrig kan flyga för evigt
+ // solpanelerna: laddar ett eget batteri (run.bat, sekunder) vare sig man gasar eller inte, och det kopplas in av sig självt en gång när tanken är tom.
+ // Ägaren: förut kändes det som att man måste släppa gasen för att ladda. Högst solE per flygning
  if(pk('sol')){const ute=P.y>AIR1+45&&run.airOut&&P.vy>-6,F=STAT.fuel(S.lv.tank);if(ute&&!run.sol){say('Solar panels out!',P.x,P.y+4,'#ffe08a');beep(300,900,.35,'triangle',.12)}run.sol=clamp(run.sol+(ute?dt/.9:-dt/.5),0,1);
-  if(run.sol==1&&run.solE>0&&P.fuel>0&&P.vy>0){const a=Math.min(solR(pk('sol'))*dt,run.solE,F-P.fuel);P.fuel+=a;run.solE-=a}}
+  if(run.sol==1&&run.solE>0&&!run.batP&&P.fuel>0){const a=Math.min(solR(pk('sol'))*dt,run.solE);run.bat+=a;run.solE-=a}
+  if(!run.batP&&run.bat>.3&&P.fuel<=0&&!run.blast){run.batP=1;P.fuel=Math.min(F,run.bat);run.bat=0;run.fuelAt=time;say('Battery on!',P.x,P.y+4,'#ffe08a',4);beep(260,780,.3,'square',.08)}}
  if(pk('ion')&&rymd()&&P.burn&&!run.ion){run.ion=1;knuffa(topp()*.25,'#b06bff',20,.3);say('Ion drive!',P.x,P.y+3,'#d9a0ff');beep(200,1400,.5,'sine',.14)}
  // andra andningen: tomt, farten tar slut. Motorn hostar till på väg upp och tänder med ett vrål precis innan man vänder (ägarens önskemål, version 244)
  if(run.wind&&S.lv.motor&&P.fuel<=0&&!stg&&!kast&&(run.wT||P.vy+P.ex<g*.8)){const a=run.wT,v=P.vy+P.ex;run.wT+=dt;P.vy=Math.max(P.vy,-9);P.fall=0;for(const [t,f] of [[.1,150],[.4,120]])if(a<t&&run.wT>=t){puff(P.x,P.y-1.3,7,'#6f6376',4);beep(f,60,.12,'square',.12);if(!calm)shake=Math.max(shake,.2)}
@@ -1415,7 +1418,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=249,BUILT='26 Dec 2026, 01:57';
+const VERSION=250,BUILT='26 Dec 2026, 03:28';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1940,6 +1943,7 @@ function fuelDial(F,f,bild){const q=clamp(F/f,0,1),got=1-(time-(run.fuelAt??-9))
  const x=W-61,y=H-66-safeB,a0=Math.PI*.75,sw=Math.PI*1.5,col=fuelShow>.5?mix([255,201,51],[126,216,98],clamp((fuelShow-.5)*3,0,1)):mix([232,71,61],[255,201,51],clamp((fuelShow-.12)*3.4,0,1)),arc=(r,w,k,a,b)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(x,y,r,a0+sw*a,a0+sw*b);c.stroke()};
  const blink=lite&&!calm?.5+.5*Math.sin(time*9):0;if(blink){c.globalAlpha=blink*.7;E(x,y,57,57,'#e8473d')}c.globalAlpha=.82;E(x,y,51,51,'#23233f');c.globalAlpha=1;
  arc(44,6,'#ffffff30',0,1);arc(44,6,'#e8473d88',0,.2);if(fuelShow>.002)arc(44,6,col,0,fuelShow);
+ if(run.bat>0&&mode=='fly')arc(54,4,'#ffe08a',0,clamp(run.bat/f,.03,1)); // batteriet från solpanelerna
  if(got>0&&got<=1){c.globalAlpha=got;arc(48+(1-got)*9,4,'#7ed862',0,1);c.globalAlpha=1}
  for(let i=0;i<=4;i++){const a=a0+sw*i/4;L('#ffffffaa',2,[x+Math.cos(a)*37,y+Math.sin(a)*37],[x+Math.cos(a)*33,y+Math.sin(a)*33])}
  const a=a0+sw*fuelShow,X=Math.cos(a),Y=Math.sin(a);Q('#e8473d',[x+X*49,y+Y*49],[x+X*29-Y*4.5,y+Y*29+X*4.5],[x+X*29+Y*4.5,y+Y*29-X*4.5]);

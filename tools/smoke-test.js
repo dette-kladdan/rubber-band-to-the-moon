@@ -162,8 +162,9 @@ kolla('uppvind, raketsteg, solpaneler och komet',await p.evaluate(()=>{const was
  const steg=när=>{ny({steg:3},300);const f=P.fuel;inp.down=true;run.höll=true;let ex=0;kör(900,()=>{if(run.steg<=när)inp.down=false;ex=Math.max(ex,P.ex)});inp.down=false;return ex};const p1=steg(RINGM),p2=steg(RINGM+.5),p3=steg(-1);ej('steget '+[p1,p2,p3],p1>p2*1.3&&p2>4&&p3==0);
  ny({steg:3},300);const f0=P.fuel;inp.down=true;kör(60);ej('steget brinner först',P.fuel==f0&&run.steg<run.stegF-.9);inp.down=false;kör(3);ej('inte före ringen',run.steg>RINGT);ny({steg:3},300,{motor:0,tank:0});ej('kräver motor',!run.steg);
  ny({steg:2},300);run.höll=true;run.steg=RINGM;P.tb=.5;S.lv.turbo=3;const v=P.vy;inp.down=false;kör(12);ej('släppet kostar inget '+[P.tb,P.thr],P.tb==.5&&P.thr==1);
- // solpanelerna laddar långsammare än motorn drar, och tar slut
- for(let l=1;l<=5;l++)ej('sol '+l,solR(l)<.4);ny({sol:5},2700);run.airOut=1;P.fuel=4;inp.down=true;kör(180,()=>{P.vy=30;P.y=2700});ej('laddar men sinar '+P.fuel,P.fuel<4&&P.fuel>1.5&&run.sol==1);inp.down=false;ny({sol:5},2700);run.airOut=1;P.fuel=.5;let n=0;kör(60*600,()=>{P.vy=30;P.y=2700;inp.down=P.fuel>.1;if(P.fuel>.2)n++});ej('tar slut',run.solE<=0);inp.down=false;
+ // solpanelerna laddar ett eget batteri medan man gasar. Det kopplas in en gång när tanken är tom, och taket gäller
+ for(let l=1;l<=5;l++)ej('sol '+l,solR(l)<.4);const sol=(f,gas,n)=>{ny({sol:5},2700);run.airOut=1;P.fuel=f;inp.down=gas;let max=0;kör(n,()=>{P.vy=30;P.y=2700;max=Math.max(max,run.bat)});inp.down=false;return max};
+ {const a=sol(4,true,200),f=P.fuel;ej('laddar under gas '+[a,f],a>.6&&f<1.2&&!run.batP);const b=sol(4,true,330);ej('batteriet kopplas in '+[b,P.fuel],run.batP==1&&run.bat==0&&b>1);sol(4,true,900);ej('tar slut',P.fuel<=0&&run.bat==0);const c=sol(.5,false,60*200);ej('taket '+c,run.solE<=0&&c<=solE()+.01)}
  // kometen: haka på, krossa, släpp
  ny({komet:2},2900);S.lv.ram=0;add('kom',P.x,P.y+1,{rx:1.5,ry:1.5});step(1/60);ej('hakar på',run.kom&&!items.some(i=>i.k=='kom'));items=[];add('rock',P.x,P.y+8,{rx:1,ry:1,kvar:1});const y0=P.y;let t=0;kör(400,()=>{if(run.kom)t++});ej('krossar '+run.bonus,run.bonus>0&&!S.st.hits);ej('släpper '+t,!run.kom&&t>90&&t<120&&P.y>y0+100);
  ny({komet:4},SK0-50);add('kom',P.x,P.y+1,{rx:1.5,ry:1.5});kör(200);ej('inte genom skrotet '+P.y,P.y<SK0+60&&!run.kom);
