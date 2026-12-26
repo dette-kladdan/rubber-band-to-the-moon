@@ -97,6 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Atmosfären är en seg sörja, och rymden har fartkänsla** (version 267). Ägaren: atmosfären var kass, rymden saknade fartkänsla och något att göra. Ägarens idé: man åker in i en seg sörja men pressas igenom, och sedan ska det gå skitfort. Ersätter eldringarna.
+- **Sörjan** ligger från 92,5 till 100 km (`AIR0`, förut från 70) och tar cirka 4 sekunder i stället för 10. SPLAT, tvärstopp, trögt (`LUFTV`), och hinnan högst upp töjs ut av nosen tills den spricker (`luftRit()`).
+- **Fyra luftbubblor** (`eldar()`, `eldTag()`, `eldRit()`, namnen är kvar från eldringarna) ger var sin skjuts och lite bränsle. Andelen man tar avgör hur hård smällen ut blir.
+- **Skjutsen** (`run.skott`, `SKOTTV`, `SKOTTT`): allt rusar förbi i 80 u/s i stället för 7 och saktar in under 2 till 3 sekunder. Bara mynt ligger i vägen då, aldrig hinder.
+- **Fartkänslan i rymden:** tempot är högre (`RYMDV`, ungefär 28 till 33 mot 19 till 24 i luften), stjärnorna blir streck, fler fartstreck, färgade dimslöjor sveper förbi (`slöjor()`) och vinden hörs. Bakgrunden rullar efter `run.fy`, alltså farten man ser, inte höjden.
+- `RYMDL` och `RYMDK` är nu bara balans: hur lång rymden är. De märks inte i farten på skärmen.
+- Bottarna når månen efter cirka 6,7 till 7,5 timmar.
+- **Kvar, väntar på ägaren:** saker att göra i rymden. Förslag: små månar som slungar en vidare, astronauter på rep som lämnas vid rymdstationer, stjärnfall och kometer direkt när man når rymden, färre satelliter.
+
 **Rymden går fort igen, och solpanelerna fungerar** (version 266). Ägaren på Rebirth 8: allt gick sakta i rymden och det var svårt att ta sig vidare, och solpanelerna funkade inte som tänkt.
 - **Orsaken** var version 265: rymden blev längre genom att farkosten gick långsammare (`RYMDL`). Då rullade även hinder och mynt långsamt, och med tom tank kröp man i nästan 20 sekunder.
 - **Tempot på skärmen följer nu raketens egen fart** i rymden (`medfart()`), så att det rullar minst lika fort som i luften. `RYMDL` och `RYMDK` styr bara hur fort höjden stiger. **Gör aldrig rymden längre så att det rullar långsammare.**
