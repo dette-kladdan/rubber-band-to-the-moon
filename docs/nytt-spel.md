@@ -104,6 +104,8 @@ Rebirth, stjärnstoft och resten av loopen ska med, men de **byggs först när s
 
 ## Så börjar vi: prototypen
 
+**Steg 0. Utläggningen.** Repo, GitHub Pages, versionsnummer och uppdateringsknapp, se "Så byggs och uppdateras spelet". Allt annat blir smidigt när det här funkar.
+
 **Steg 1. Bara skottet.** Bakgården, slangbellan, en pappersboll, höjden och rekordet. Inga mynt, ingen butik och inga menyer. Ägaren provar på telefonen.
 
 > Kontrollfråga: är det kul att skjuta tjugo gånger i rad, bara för att slå sitt rekord? Om inte, gör om skottet. Bygg inget mer förrän svaret är ja.
@@ -162,14 +164,59 @@ Q('#ffc933',[17,-6],[25,-3],[17,-1]);E(14,-5,1.7,1.7,'#fff');Q('#3f5f9f',[-7,-2]
 
 **Att hämta ur `app/index.html` i det gamla repot** (sök på namnen): `sling()` slangbellan, `gnome()` tomten, `cloud()`, `peaks()`, `hills()`, `forest()` landskapet, `ART` alla djur och prylar, `beep()`, `to()`, `sus()` ljuden, `puff()` partiklarna. Städa dem på vägen, den gamla koden är väldigt tät.
 
+## Så byggs och uppdateras spelet (Bestämt: exakt som i förra spelet)
+
+Ägaren säger vad hen vill ha, ofta från telefonen. Assistenten bygger, testar och lägger ut. Ägaren trycker på en knapp i spelet och har den nya versionen. Inget annat ska behövas.
+
+**Vad ägaren ser**
+1. Assistenten skriver "version 12 är ute" och berättar kort vad som är nytt.
+2. Ägaren stänger och öppnar spelet, eller öppnar **inställningarna** (kugghjulet). Där står versionsnumret och när den byggdes, till exempel "Version 12, 27 Dec 2026, 14:05".
+3. Spelet letar själv efter en nyare version när inställningarna öppnas ("Checking for updates…"). Finns en visas en grön knapp, **"Update to version 13"**. Ett tryck sparar spelet och laddar om. Annars står det "You have the latest version", eller "Could not check for updates" utan nät.
+4. Spelet ligger på hemskärmen som en egen app och startar även utan nät. Framstegen ligger kvar efter en uppdatering.
+
+**Vad assistenten gör varje gång**
+1. Hämta senaste: `git pull`.
+2. Ändra och testa: `bash tools/test.sh`. Läs resultatet innan något läggs ut.
+3. Höj versionen en gång: `node tools/version.js`.
+4. Skriv in beslut i `docs/`.
+5. Commit **direkt på `main`**, ingen pull request (ägarens val). Kräver sessionen en egen gren: commit där och flytta sedan fram `main` till samma commit.
+6. `bash tools/live.sh`: skickar upp `main` och väntar tills sidan på nätet är identisk med filerna. Fallerar GitHubs utläggning startas den om.
+7. Först när det är ute: berätta versionsnumret, vad som är nytt och vad som inte är provat.
+
+**Filerna som gör jobbet.** Hämta dem ur det gamla repot och anpassa namn och adresser:
+
+| Fil | Gör |
+|---|---|
+| `.github/workflows/pages.yml` | Lägger ut mappen `app/` på GitHub Pages vid varje push till `main`. Kan även startas för hand. |
+| `tools/version.js` | Höjer `VERSION` med ett och skriver in tiden (`BUILT`, svensk tid) i `app/index.html`. |
+| `tools/live.sh` | Skickar upp och väntar tills rätt version är ute. Byt repots namn och adressen i filen. |
+| `tools/test.sh` | Kör syntaxkoll, röktest och apptest samtidigt och skriver bara ut fel. |
+| `tools/app-test.js` | Kollar att appen går att installera, startar utan nät och behåller sparfilen. |
+| `app/sw.js` | Hämtar alltid från nätet först och tar den sparade kopian om nätet är borta eller segt (3 sekunder). Frågor med `?fresh` går aldrig via cachen. |
+| `app/manifest.webmanifest`, `app/icons/`, `tools/make-icons.js` | Gör spelet till en app på hemskärmen, stående och i helskärm. |
+| `checkVersion()` och `settings()` i `app/index.html` | Versionskollen: hämtar `./?fresh` utan cache, läser `const VERSION=` och visar knappen om numret är högre. Knappen kör `save();location.reload()`. |
+
+**Se upp: båda spelen ligger på samma webbadress** (`dette-kladdan.github.io`), och webbläsaren delar lagring mellan dem.
+- Sparfilen måste ha en egen nyckel. Använd aldrig något som börjar på `snodden`.
+- Cachen i `sw.js` måste ha ett eget namn som **inte börjar på `moon-`**, för det gamla spelet städar bort sådana. Det nya spelet får bara städa bort sina egna.
+
+**Se upp: flera filer.** Det gamla spelet är en enda fil, det nya ska delas upp. Då får telefonen aldrig blanda gamla och nya filer. Låt `version.js` sätta `?v=nummer` på alla skript i `index.html`, lägg alla filer i listan i `sw.js`, och låt `live.sh` jämföra alla filer i `app/`. Apptestet ska kolla att en uppdatering byter ut allt.
+
+**Fuskmenyn** ska också med, den gör det lätt att prova: tre snabba tryck högst upp till vänster när inställningarna är öppna. Sparplatser, mynt, hoppa till en höjd, snabbare tid och nollställning. Tas bort före släpp.
+
+**Görs en gång när projektet startar**
+1. Ägaren skapar ett **publikt** repo på GitHub (Pages kräver det på gratiskonto) och ger Claude tillgång till det.
+2. Ägaren slår på utläggningen i repot: **Settings, Pages, Source: GitHub Actions**.
+3. Assistenten lägger in filerna ovan och en `CLAUDE.md` med reglerna härifrån, så att varje ny session vet hur allt funkar.
+4. Lägg ut en första version direkt, även om den nästan är tom, och kolla att ägaren kan öppna den på telefonen och lägga den på hemskärmen (iPhone: Safari, Dela, Lägg till på hemskärmen).
+5. Prova uppdateringsknappen med version 2 innan spelet byggs vidare.
+
 ## Teknik
 
 - HTML, CSS och JavaScript med canvas. Inga bibliotek och inget byggsteg.
 - **Dela upp koden i flera filer från början** (skottet, flygningen, grafiken, ljudet, menyerna). Det gamla spelet låg i en enda jättefil och blev svårt att ändra i.
 - Fast tidssteg i fysiken (1/60 sekund), så att det blir samma spel på alla telefoner.
-- Ett **eget repo** och GitHub Pages, så att varje push går att prova på telefonen direkt.
-- Visa versionsnumret i inställningarna, så att det syns att telefonen har fått senaste versionen.
-- Ge sparfilen en egen nyckel i `localStorage`. Använd inte `snodden-v1`, den hör till det gamla spelet på samma webbadress.
+- Ha ett versionsnummer i sparfilen från början, så att gamla sparfiler kan räknas om när något ändras.
 - Repot är publikt: skriv aldrig in nycklar, lösenord, e-post eller annat privat.
 
 ## Så vill ägaren jobba
@@ -183,4 +230,4 @@ Q('#ffc933',[17,-6],[25,-3],[17,-1]);E(14,-5,1.7,1.7,'#fff');Q('#3f5f9f',[-7,-2]
 
 ## Första meddelandet i det nya projektet
 
-> Läs filen och titta på bilderna. Vi gör ett nytt spel där allt kretsar kring slangbellan. Ställ frågorna under "Att bestämma tillsammans" som behövs för steg 1, och bygg sedan bara steg 1.
+> Läs filen och titta på bilderna. Vi gör ett nytt spel där allt kretsar kring slangbellan. Ställ frågorna under "Att bestämma tillsammans" som behövs för steg 1. Gör sedan steg 0, så att jag kan uppdatera spelet i inställningarna precis som i det gamla, och bygg efter det bara steg 1.
