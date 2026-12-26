@@ -174,6 +174,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 ## Måste göras före släpp
 
 - Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till vänster på skärmen när inställningarna är öppna.
+- Ta bort 5x coins (`x5()`) så att en gammal bock inte ligger kvar.
 - Ta bort `noindex` i `app/index.html`.
 - Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
 - Ljud, musik och prestanda är inte testade på riktiga telefoner.
