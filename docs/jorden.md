@@ -97,6 +97,12 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Stjärnfall** (version 257, `STJ0`, `stjärna()`, `stjTag()`). Skälet: strax under rymden (20 till 60 km) var varven för långa, och där fanns bara samma saker som längre ner. Ägaren bad om något roligare och fortare där.
+- Från 8 till 70 km faller glödande stjärnor snett över himlen, dit man hinner styra. Flyger man in i en får man en knuff uppåt och lite mynt. Varje stjärna i samma flygning ger mer (`STJK`). En miss kostar inget, och inget behöver köpas.
+- De ger lite pengar med flit: när de betalade mer blev varven längre, för man hade alltid råd med något nytt.
+- Rymden gjordes lite längre som motvikt (`RYMDL` .4). Annars tog hela jorden bara 5 timmar.
+- Uppmätt, minuter per varv för Average player: 32, 41, 40, 33, 76, 36, 55, 35, totalt 5,8 timmar (6,2 med ett annat frö). Varvet på 76 minuter går från 10 till 233 km, alltså genom hela biten. Rymden nås ungefär 10 till 50 minuter tidigare än i version 256, mest för den vanliga spelaren. Snabba botten: 5,9 till 6,2 timmar.
+
 **Varje Rebirth ger något som gör en bättre** (version 256, ägarens beslut). Skälet: ägaren gjorde sin andra Rebirth vid 900 m och fick bara Wider sweet spot. Upplåsningarna ligger nu i klungor där man brukar göra Rebirth, i stället för en i taget. Gäller före äldre höjder i den här filen.
 - **300 m:** Tuned engine, Old blueprints, Coin chains, Feather weight. **700 m:** Wider sweet spot, Balloons. **1,5 km:** Updrafts, Rocket fuel. **2,5 km:** Turbo, Second wind. **4,5 km:** Coin printer. **7,5 km:** Afterburner. **10 km:** Garden gnome. **13 km:** Rocket stage. **22 km:** Booster rocket. **38 km:** Tame magpie. **60 km:** Solar panels. **200 km:** Ion drive. **1 500 km:** Comets. **8 000 km:** Aerodynamics. **30 000 km:** Flame colours. **130 000 och 200 000 km:** Junk plow och Spare booster.
 - Röktestet kollar höjderna där bottarna gör Rebirth: varje gång ska något nytt öppnas, och tomten och lågfärgerna räknas inte. Ändras balansen så att höjderna flyttas: uppdatera listan i testet och flytta klungorna.
