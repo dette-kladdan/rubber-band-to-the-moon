@@ -223,7 +223,7 @@ const PERKS=[
  {id:'ion',at:3e6,name:'Ion drive',txt:perkTxt('ion',5,'Takes over in space.',l=>'+'+Math.round(100*IONV*l/(24+.65*S.lv.motor))+'% top speed'),max:5,cost:l=>40*1.85**l},
  {id:'komet',at:2e7,name:'Comets',txt:perkTxt('komet',4,'Hop on, steer, and smash everything for coins.',l=>komT(l).toFixed(1)+' s'),max:4,cost:l=>45*2**l},
  {id:'flame',at:3e7,name:'Flame colours',txt:perkTxt('flame',6,'Just for show. Switch as you like.',l=>GLOW[l-1][0]),max:6,cost:l=>8*1.5**l},
- {id:'wind',at:3500,name:'Second wind',txt:perkTxt('wind',4,'The engine roars back once when you fall.',l=>Math.round(100*windF(l))+'% fuel'),max:4,cost:l=>50*1.9**l},
+ {id:'wind',at:3500,name:'Second wind',txt:perkTxt('wind',4,'Out of fuel? The engine roars back once, just before you fall.',l=>Math.round(100*windF(l))+'% fuel'),max:4,cost:l=>50*1.9**l},
  {id:'plog',at:1.3e8,name:'Junk plow',txt:()=>'Shoves the junkyard before the Moon aside, so you do not get stuck in it.',max:1,cost:()=>100},
  {id:'spare',at:2e8,name:'Spare booster',txt:perkTxt('spare',2,'Smaller extra booster rockets.',l=>'+'+l),max:2,cost:l=>180*3**l},
  ...KINDS.map((k,i)=>({id:'m_'+k,at:[1.5e9,8e9,54.6e9,1.5e11,628e9,1.3e12,2.9e12,4.5e12][i],kind:k,name:'More '+FOE[k][0],txt:perkTxt('m_'+k,5,'Extra ones to smash.',l=>8*l+'%'),max:5,cost:l=>(12+i*9)*1.8**l}))].sort((a,b)=>a.at-b.at);
@@ -1053,9 +1053,9 @@ function prylar(dt,hold,stg,kast,g){
  if(pk('sol')){const ute=P.y>AIR1+45&&run.airOut&&P.vy>-6,F=STAT.fuel(S.lv.tank);if(ute&&!run.sol){say('Solar panels out!',P.x,P.y+4,'#ffe08a');beep(300,900,.35,'triangle',.12)}run.sol=clamp(run.sol+(ute?dt/.9:-dt/.5),0,1);
   if(run.sol==1&&run.solE>0&&P.fuel>0&&P.vy>0){const a=Math.min(solR(pk('sol'))*dt,run.solE,F-P.fuel);P.fuel+=a;run.solE-=a}}
  if(pk('ion')&&rymd()&&P.burn&&!run.ion){run.ion=1;knuffa(topp()*.25,'#b06bff',20,.3);say('Ion drive!',P.x,P.y+3,'#d9a0ff');beep(200,1400,.5,'sine',.14)}
- // andra andningen: tomt, tyst, man börjar falla. Motorn hostar till, och sedan tänder den med ett vrål
- if(run.wind&&S.lv.motor&&P.fuel<=0&&!stg&&!kast&&P.vy<-1){const a=run.wT;run.wT+=dt;P.vy=Math.max(P.vy,-9);P.fall=0;for(const [t,f] of [[.35,150],[.65,120]])if(a<t&&run.wT>=t){puff(P.x,P.y-1.3,7,'#6f6376',4);beep(f,60,.12,'square',.12);if(!calm)shake=Math.max(shake,.2)}
-  if(run.wT>=.95){P.fuel=STAT.fuel(S.lv.tank)*windF(run.wind);run.wind=0;P.vy=topp()*.9;P.thr=1;knuffa(topp()*1.1,'#ff7b2e',40,1);chocka(P.x,P.y-1.5,.35);pang(1);beep(90,500,.6,'sawtooth',.14);say('SECOND WIND!',P.x,P.y+4,'#ffc933',4)}}}
+ // andra andningen: tomt, farten tar slut. Motorn hostar till på väg upp och tänder med ett vrål precis innan man vänder (ägarens önskemål, version 244)
+ if(run.wind&&S.lv.motor&&P.fuel<=0&&!stg&&!kast&&(run.wT||P.vy+P.ex<g*.8)){const a=run.wT,v=P.vy+P.ex;run.wT+=dt;P.vy=Math.max(P.vy,-9);P.fall=0;for(const [t,f] of [[.1,150],[.4,120]])if(a<t&&run.wT>=t){puff(P.x,P.y-1.3,7,'#6f6376',4);beep(f,60,.12,'square',.12);if(!calm)shake=Math.max(shake,.2)}
+  if(run.wT>=.5&&v<g*.08+.5){P.fuel=STAT.fuel(S.lv.tank)*windF(run.wind);run.wind=0;P.vy=topp()*.9;P.thr=1;knuffa(topp()*1.1,'#ff7b2e',40,1);chocka(P.x,P.y-1.5,.35);pang(1);beep(90,500,.6,'sawtooth',.14);say('SECOND WIND!',P.x,P.y+4,'#ffc933',4)}}}
 /* ---------- Jordens prylar: bilden ---------- */
 function vindRit(){if(mode!='fly'||!run.vindar.length)return;for(const w of run.vindar){const a=Math.max(w.y,cam-2),b=Math.min(w.y+w.h,cam+H/PX+2);if(a>=b)continue;const Y=y=>H-(y-cam)*PX,X=(y,d=0)=>W/2+(vindX(w,y)+d-camX)*PX,tona=y=>smooth((y-w.y)/8)*smooth((w.y+w.h-y)/8);
   {const g=c.createLinearGradient(0,Y(w.y),0,Y(w.y+w.h));for(const [q,k] of [[0,0],[.12,1],[.88,1],[1,0]])g.addColorStop(q,`rgba(255,255,255,${k*.2})`);c.fillStyle=g;for(const d of [VINDB,VINDB*.5]){c.beginPath();for(let y=a;y<b+1.5;y+=1.5)c.lineTo(X(y,-d),Y(y));for(let y=b+1.5;y>a-1.5;y-=1.5)c.lineTo(X(y,d),Y(y));c.fill()}}
@@ -1398,7 +1398,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=243,BUILT='25 Dec 2026, 08:45';
+const VERSION=244,BUILT='26 Dec 2026, 01:01';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
