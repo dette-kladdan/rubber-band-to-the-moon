@@ -28,7 +28,10 @@ Du börjar med en usel slangbella på en svensk bakgård och skjuter dig lite h�
 - **Slangbellan är spelet.** Skottet avgör det mesta av hur långt man kommer.
 - **Skicklighet ska märkas.** Ett bra skott med en dålig slangbella ska kunna slå ett slarvigt skott med en bättre.
 - **Slangbellan är det man uppgraderar mest.** Varje uppgradering ska synas och kännas.
-- **I luften finns lite att göra**, som att styra och boosta, men det är kryddan. **Ingen motor som man håller inne.**
+- **Man skjuter rakt upp**, som i förra spelet. Höjden är det som räknas.
+- **I början kan man inte styra alls.** Siktar man snett så åker man snett, så skottet är allt.
+- **Styrningen låser man upp:** små styrraketer på sidorna som puttar en i sidled, och fler prylar efter det. Exakt hur de funkar är inte bestämt.
+- **I luften finns lite att göra**, men det är kryddan. **Ingen motor som man håller inne.**
 - **Trög start.** Första skottet når nästan ingenstans. Man ska alltid känna "ett skott till".
 - **Korta rundor:** ner till nästa skott på några sekunder.
 - **Samma stil** som i förra spelet (se nedan). Texten i spelet är på engelska.
@@ -36,7 +39,7 @@ Du börjar med en usel slangbella på en svensk bakgård och skjuter dig lite h�
 
 ## Förslag: hur skottet kan funka
 
-1. **Dra** bakåt var som helst på skärmen. Längden ger kraft, riktningen ger vinkel.
+1. **Dra** bakåt var som helst på skärmen. Längden ger kraft, riktningen ger vinkel. Rakt upp ger mest höjd, snett kostar höjd. Men ibland vill man sikta lite snett med flit, för att träffa något på vägen.
 2. **Bandet darrar** ju längre man drar. Fullt drag ger mest kraft men är svårast att träffa rätt med.
 3. **Släpp i rätt ögonblick.** En kort puls i bandet visar när. Perfekt släpp ger en tydlig smäll, ett ryck i skärmen och klart mer fart.
 4. **Perfekta skott i rad** bygger en svit som ger lite mer varje gång. Ett dåligt skott bryter den.
@@ -45,10 +48,12 @@ Man ska kunna se efteråt varför skottet blev bra eller dåligt, till exempel "
 
 ## Förslag: i luften
 
-Välj **en** sak till prototypen och lägg till mer först när den är rolig:
-- **Studsa:** styr i sidled och landa på fåglar, ballonger och moln som studsar en vidare. Bra träff ger mer.
+Utan styrning är det siktet som avgör vad man träffar. Välj **en** sak till prototypen och lägg till mer först när den är rolig:
+- **Studsa:** sikta så att man träffar ballonger och moln som studsar en vidare. Man ser dem innan man skjuter, så varje skott blir ett litet pussel.
 - **Ett tryck i rätt läge:** en enda boost per skott, som är starkast precis när man håller på att tappa farten.
 - **Smäll av något:** skjut iväg en liten last under sig för en extra knuff.
+
+**Styrraketerna, när man har låst upp dem:** tryck på vänster eller höger halva av skärmen för en kort puff åt det hållet. Man har bara några puffar per skott, så de ska sparas till rätt läge. Uppgraderingar ger fler och starkare puffar. De puttar bara i sidled, aldrig uppåt, så att slangbellan fortfarande gör jobbet.
 
 ## Förslag: uppgraderingar
 
@@ -62,8 +67,8 @@ Få, tydliga och sådana som ändrar hur det känns:
 
 ## Att bestämma tillsammans, innan mer än prototypen byggs
 
-1. **Rakt upp eller i sidled?** Rakt upp är som förra spelet. I sidled gör vinkeln viktigare och man ser banan tydligare.
-2. Vad gör man i luften?
+1. Vad gör man i luften innan man har styrraketer?
+2. När låser man upp styrraketerna, och hur styr man dem?
 3. Vad är målet, och hur långt ska spelet vara? Gärna mycket mindre än förra.
 4. Vad heter spelet?
 
@@ -73,9 +78,9 @@ Få, tydliga och sådana som ändrar hur det känns:
 
 > Kontrollfråga: är det kul att skjuta tjugo gånger i rad, bara för att slå sitt rekord? Om inte, gör om skottet. Bygg inget mer förrän svaret är ja.
 
-**Steg 2.** En sak att göra i luften. Samma kontrollfråga.
+**Steg 2.** En sak att träffa i luften, utan styrning. Samma kontrollfråga.
 
-**Steg 3.** Mynt och tre uppgraderingar till slangbellan.
+**Steg 3.** Mynt, tre uppgraderingar till slangbellan och de första styrraketerna.
 
 **Steg 4.** Först nu: fler höjder, milstolpar och saker att låsa upp.
 
