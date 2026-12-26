@@ -97,6 +97,13 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Varje träff gör nytta och känns** (version 270). Ägaren: det känns som samma fart när man tar stjärnor, åker genom vindar och får turborusch, och det ska kännas att det gör nytta att träffa saker. Uppmätt: en stjärna gav bara 7 % högre fart på skärmen och en uppvind 15 %, för `tempo()` hade ett tak.
+- **Farten stannar kvar** (`run.fart`, `träff()`): stjärnor, uppvindar, solvindar och ballonger gör raketen upp till 3 % snabbare resten av flygningen, mindre ju mer man har, högst 40 % (`FARTMAX`, `FARTQ`). En krock tar upp till en tredjedel (`fartTapp()`). Texten "+3% speed", en bricka över hastighetsmätaren (`fartRit()`) och en grönare låga visar det. Gäller först efter första Rebirth.
+- **Stjärnan** rycker till (`run.ry`): nästan dubbla farten på skärmen en stund, och en glittersvans som blir längre för varje i rad.
+- **Vindarna** suger med en fortare och fortare (`run.sug`), och man slungas iväg när man åker ut (`vindKänsla()`). Inga hinder ligger i dem.
+- **Turboruschen** (`run.tu`): allt rusar förbi i ungefär dubbla farten så länge ruschen varar, med blå fartstreck längs kanterna.
+- **Balans:** solvindarna är lite svagare och ligger glesare ju längre man kommer (`SOLG` 7), kometen följer nu rymdens längd (`KOMR`), och rymden är ungefär som förut i början men längre mot slutet (`RYMDL` .112, `RYMDK` -.062). Den som flyger bra kommer mycket längre än den som inte gör det. Bottarna når månen efter cirka 6 timmar. Varven strax efter rymdgränsen är korta (10 till 20 minuter) och de sista långa (upp till 55).
+
 **Solvindarna syns hela vägen** (version 269). Ägaren såg bara en, precis när hen kom ut i rymden. Varje ny ström lades ut i förhållande till den förra strömmen, så missade man en hamnade resten utanför skärmen (uppmätt: 2 av 9 syntes). Nu läggs de ut där farkosten är, och avståndet växer långsammare (`SOLG` 4). Bottarna når månen efter cirka 6 till 6,6 timmar. Rymden gjordes medvetet inte längre som motvikt, för ägaren tycker att det är svårt att komma vidare där.
 
 **Bubblorna fyller tanken, och solvindar i rymden** (version 268). Ägaren: man har aldrig bränsle kvar när man kommer till rymden, och det behövs något som gör att man kommer fram. Uppmätt: tanken var tom vid sörjan i ungefär 8 av 10 flygningar.
