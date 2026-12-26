@@ -1,10 +1,10 @@
 # Nytt spel: allt kretsar kring slangbellan
 
-Den här filen är starten på ett **nytt spel från noll**. Skicka med den i ett nytt projekt tillsammans med bilden `nytt-spel-stil.png`. Den bygger på lärdomarna från *Snap to the Moon*:
+Den här filen är starten på ett **nytt spel från noll**. Skicka med den i ett nytt projekt tillsammans med bilderna `nytt-spel-stil.png` (stilen) och `nytt-spel-menyer.png` (menyerna). Den bygger på lärdomarna från *Snap to the Moon*:
 - Spela: https://dette-kladdan.github.io/rubber-band-to-the-moon/
 - Kod (publik): https://github.com/dette-kladdan/rubber-band-to-the-moon
 
-**Till dig som ska bygga (AI-assistent):** läs hela filen först. Det under "Bestämt" gäller. Det under "Förslag" är bara idéer och ska pratas igenom med ägaren. Börja med prototypen längre ner, inte med hela spelet. Kopiera grafik och stil från det gamla spelet, men **inte** dess spelregler, balans eller uppgraderingar.
+**Till dig som ska bygga (AI-assistent):** läs hela filen först. Det under "Bestämt" gäller. Det under "Förslag" är bara idéer och ska pratas igenom med ägaren. Börja med prototypen längre ner, inte med hela spelet. Ta grafiken, stilen, menyerna och upplägget med Rebirth från det gamla spelet. Själva skottet, flygningen, uppgraderingarna och siffrorna görs nya.
 
 ## Idén i en mening
 
@@ -34,8 +34,38 @@ Du börjar med en usel slangbella på en svensk bakgård och skjuter dig lite h�
 - **I luften finns lite att göra**, men det är kryddan. **Ingen motor som man håller inne.**
 - **Trög start.** Första skottet når nästan ingenstans. Man ska alltid känna "ett skott till".
 - **Korta rundor:** ner till nästa skott på några sekunder.
+- **Samma upplägg (gameplay loop) som förra spelet**, med Rebirth. Se "Loopen" nedan.
+- **Menyerna ska se likadana ut** som i förra spelet. Se "Menyerna" nedan.
 - **Samma stil** som i förra spelet (se nedan). Texten i spelet är på engelska.
 - **Mobilen först**, stående skärm, en tumme.
+
+### Loopen
+
+1. Skjut, flyg, landa. Höjden och mynten man tog ger pengar.
+2. Köp uppgraderingar för mynten och kom lite längre nästa gång.
+3. När det börjar ta stopp gör man **Rebirth**: man förlorar mynt och uppgraderingar men får **stjärnstoft** efter hur högt man har kommit.
+4. Stjärnstoftet köper starkare saker som märks i själva skottet och flygningen. Vid varje Rebirth får man tillbaka allt stoft och kan lägga det på ett nytt sätt.
+5. Varje Rebirth låser upp något nytt, till exempel styrraketerna, och nästa varv går snabbare och längre.
+
+Regler som fungerade bra och ska med:
+- Rebirth görs vid **fasta höjder**, en i taget, och varje punkt låser upp något som gör en bättre.
+- Ett varv tar ungefär 20 till 40 minuter innan det tar stopp. Första Rebirth kommer efter cirka 20 minuter.
+- Efter en Rebirth börjar man med **nivå 1 av allt man har låst upp**, gratis.
+- Det man inte har nått än visas som **???**. Högsta nivån på en uppgradering är hemlig.
+- **Milstolpar** ger stjärnstoft en gång var och hämtas med Claim. **Quests** (varje dag och vecka) ger juveler till tomtens hem. **Achievements** öppnar efter första Rebirth, Quests efter andra.
+
+### Menyerna
+
+Se bilden `nytt-spel-menyer.png`, från vänster: verkstaden, uppgraderingar, Rebirth, milstolpar och quests.
+
+- **Verkstaden** glider upp nerifrån som ett papper med rundade hörn, med spelet synligt ovanför. Överst en stor röd knapp, "To the slingshot". Sedan ett ljusblått kort för Upgrades med bild, och under det två kolumner: Rebirth (rosa), Quests, Milestones och Achievements (ljusblå). Längst ner The gnome's home (lila). Ett rött utropstecken visar att något går att hämta.
+- **Undersidorna** fyller hela skärmen: rubriken uppe till vänster, pengarna i ett mörkt piller uppe till höger, en rullande lista med kort, och längst ner en tillbakaknapp till vänster och "To the slingshot" till höger.
+- **Uppgraderingskortet:** namn och nivå, en kort rad om vad nästa nivå ger ("Perfect shot: 217 m → 242 m") och priset i en knapp till höger. Grön knapp och ljusblått kort om man har råd, grått om inte. Hela kortet går att trycka på.
+- **Överst bland uppgraderingarna** visas det man bygger på, med namn. I det nya spelet är det **slangbellan**, som byter utseende och namn när den blir bättre.
+- **Pilen längst ner i listan** visar att det finns mer, och säger till om något längre ner går att köpa ("1 more you can afford").
+- Knappar har en tjock mörkare kant undertill och är minst 44 punkter höga. Det man trycker på ofta ligger längst ner, nära tummen.
+
+I det gamla repots `app/index.html`: `shopHTML()`, `card()`, `rideCard()`, `rebHTML()`, `questHTML()`, `achHTML()` och CSS-reglerna högst upp i filen.
 
 ## Förslag: hur skottet kan funka
 
@@ -63,7 +93,7 @@ Få, tydliga och sådana som ändrar hur det känns:
 - **Lädret (hållaren):** större fönster för perfekt släpp, men aldrig så stort att det blir lätt.
 - **Det man skjuter:** pappersboll, kotte, fotboll, trädgårdstomte, flygplan av papper. Var och en flyger på sitt sätt, så att valet spelar roll.
 
-**En** valuta i början (mynt). Ingen Rebirth, inga uppdrag och ingen andra valuta förrän grundspelet är roligt i sig.
+Rebirth, stjärnstoft och resten av loopen ska med, men de **byggs först när skottet är roligt i sig**. Annars vet man inte om det är spelet eller belöningarna som drar.
 
 ## Att bestämma tillsammans, innan mer än prototypen byggs
 
@@ -82,7 +112,11 @@ Få, tydliga och sådana som ändrar hur det känns:
 
 **Steg 3.** Mynt, tre uppgraderingar till slangbellan och de första styrraketerna.
 
-**Steg 4.** Först nu: fler höjder, milstolpar och saker att låsa upp.
+Menyerna får rätt utseende direkt.
+
+**Steg 4.** Rebirth, stjärnstoft och det man låser upp. Ägaren spelar från noll till första Rebirth och säger om det känns bra.
+
+**Steg 5.** Fler höjder, milstolpar, achievements, quests och tomtens hem.
 
 **Regel hela vägen:** en ny sak läggs bara till om den gör skottet eller flygningen roligare. Gör den inte det tas den bort igen.
 
@@ -98,7 +132,8 @@ Platt, glad vektorgrafik. Allt ritas i kod på en canvas, inga bildfiler. Mjuka 
 | Solgul | `#ffc933` | Knappar, mynt, det viktigaste |
 | Knappens kant | `#d18a10` | Tjock kant under gula knappar (`box-shadow: 0 4px 0`) |
 | Röd | `#c9352c` | Tomteluvan, varningar |
-| Papper | `#fffdf6` | Ljusa kort och rutor |
+| Papper | `#fffdf6` | Bakgrunden i menyerna |
+| Rosa | `#e0459b` | Rebirth och stjärnstoft |
 | Himmel | `rgb(74,184,214)` till `rgb(255,226,170)` | Uppe till nere vid marken |
 | Berg | `#b5dbe3`, `#93c3d1` | Bortre och närmare, med snö på topparna |
 | Kullar | `#8fcfc0`, `#5fb287` | Bortre och närmare |
@@ -148,4 +183,4 @@ Q('#ffc933',[17,-6],[25,-3],[17,-1]);E(14,-5,1.7,1.7,'#fff');Q('#3f5f9f',[-7,-2]
 
 ## Första meddelandet i det nya projektet
 
-> Läs filen och titta på bilden. Vi gör ett nytt spel där allt kretsar kring slangbellan. Ställ frågorna under "Att bestämma tillsammans" som behövs för steg 1, och bygg sedan bara steg 1.
+> Läs filen och titta på bilderna. Vi gör ett nytt spel där allt kretsar kring slangbellan. Ställ frågorna under "Att bestämma tillsammans" som behövs för steg 1, och bygg sedan bara steg 1.
