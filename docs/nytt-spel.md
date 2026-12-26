@@ -104,7 +104,7 @@ Rebirth, stjärnstoft och resten av loopen ska med, men de **byggs först när s
 
 ## Så börjar vi: prototypen
 
-**Steg 0. Utläggningen.** Repo, GitHub Pages, versionsnummer och uppdateringsknapp, se "Så byggs och uppdateras spelet". Allt annat blir smidigt när det här funkar.
+**Steg 0. Sätt upp allt.** Följ "Kom igång: steg för steg" tillsammans med ägaren. Allt annat blir smidigt när det här funkar.
 
 **Steg 1. Bara skottet.** Bakgården, slangbellan, en pappersboll, höjden och rekordet. Inga mynt, ingen butik och inga menyer. Ägaren provar på telefonen.
 
@@ -204,12 +204,42 @@ Q('#ffc933',[17,-6],[25,-3],[17,-1]);E(14,-5,1.7,1.7,'#fff');Q('#3f5f9f',[-7,-2]
 
 **Fuskmenyn** ska också med, den gör det lätt att prova: tre snabba tryck högst upp till vänster när inställningarna är öppna. Sparplatser, mynt, hoppa till en höjd, snabbare tid och nollställning. Tas bort före släpp.
 
-**Görs en gång när projektet startar**
-1. Ägaren skapar ett **publikt** repo på GitHub (Pages kräver det på gratiskonto) och ger Claude tillgång till det.
-2. Ägaren slår på utläggningen i repot: **Settings, Pages, Source: GitHub Actions**.
-3. Assistenten lägger in filerna ovan och en `CLAUDE.md` med reglerna härifrån, så att varje ny session vet hur allt funkar.
-4. Lägg ut en första version direkt, även om den nästan är tom, och kolla att ägaren kan öppna den på telefonen och lägga den på hemskärmen (iPhone: Safari, Dela, Lägg till på hemskärmen).
-5. Prova uppdateringsknappen med version 2 innan spelet byggs vidare.
+## Kom igång: steg för steg (ägaren vill bli guidad)
+
+**Till assistenten:** börja med det här, före allt annat. Guida ägaren **ett steg i taget**: säg exakt vad hen ska trycka på, vänta på svar, kolla själv att det funkade och gå sedan vidare. Ägaren sitter ofta på telefonen och är inte programmerare. Gör allt du kan göra själv och be bara om det som kräver ägarens konto eller telefon. Ser en sida annorlunda ut än här, be om en skärmbild i stället för att gissa. Hoppa över det som redan är klart.
+
+**Del 1. Innan sessionen (ägaren)**
+1. Öppna https://github.com/new i webbläsaren. GitHubs app räcker inte till allt.
+2. Skriv ett namn på repot, till exempel `slingshot-game`. Namnet hamnar i spelets adress och är krångligt att byta sedan.
+3. Välj **Public** och kryssa i **Add a README file**, så att repot inte är tomt. Tryck **Create repository**.
+4. Ge Claude tillgång till repot: https://github.com/apps/claude/installations/select_target. Välj kontot och lägg till det nya repot, om Claude inte redan har alla.
+5. Starta en ny session på claude.ai/code eller i Claude-appen. Välj det nya repot, och **samma miljö (environment) som det gamla spelet använder**, så att sessionen kommer åt `dette-kladdan.github.io`.
+6. Bifoga de tre filerna och klistra in startmeddelandet längst ner här.
+
+**Del 2. Utläggningen**
+1. *Assistenten:* kolla att du kan läsa och skriva i repot. Fråga om det är okej att committa direkt på `main`, som i förra spelet.
+2. *Ägaren:* öppna repot i webbläsaren, **Settings, Pages**, och välj **GitHub Actions** under **Source**. Det finns ingen spara-knapp.
+3. *Assistenten:* lägg in filerna i tabellen ovan, en `CLAUDE.md` med reglerna härifrån, den här filen och bilderna i `docs/`, och ett enkelt spel där man bara ser bakgården, kugghjulet och inställningarna. Lägg ut version 1 och vänta tills `live.sh` säger att den är ute.
+4. *Assistenten:* skicka adressen, `https://dette-kladdan.github.io/<repots namn>/`.
+
+**Del 3. Telefonen (ägaren)**
+1. Öppna adressen. På iPhone i **Safari**, på Android i **Chrome**.
+2. Lägg den på hemskärmen. iPhone: **Dela, Lägg till på hemskärmen**. Android: menyn med tre prickar, **Lägg till på startskärmen** eller **Installera app**.
+3. Öppna spelet från hemskärmen, tryck på kugghjulet och kolla att det står **Version 1**.
+
+**Del 4. Prova att uppdateringen funkar**
+1. *Assistenten:* ändra något som syns, till exempel en ballong på himlen, och lägg ut version 2.
+2. *Ägaren:* öppna inställningarna. Den gröna knappen **"Update to version 2"** ska komma. Tryck på den och kolla att ballongen syns och att det står **Version 2**.
+3. *Assistenten:* fråga om allt stämde. Fungerar det inte, laga det innan något annat byggs.
+
+**Klart när** ägaren har sett version 2 på telefonen via knappen. Berätta då att allt är uppsatt och fortsätt med steg 1 i prototypen, skottet.
+
+**Vanliga problem**
+- *Sidan säger 404:* Source under Pages är inte satt till GitHub Actions, eller så är utläggningen inte klar. Rätta och kör om den under **Actions** i repot.
+- *Repot är privat:* utläggningen hoppas över. Gör repot publikt.
+- *Assistenten kan inte skicka upp:* Claude saknar tillgång till repot, gör om steg 4 i del 1.
+- *`live.sh` når inte sidan:* miljön släpper inte fram `dette-kladdan.github.io`. Byt till det gamla spelets miljö eller lägg till adressen.
+- *Den gamla versionen ligger kvar:* stäng spelet helt och öppna det igen.
 
 ## Teknik
 
@@ -230,4 +260,4 @@ Q('#ffc933',[17,-6],[25,-3],[17,-1]);E(14,-5,1.7,1.7,'#fff');Q('#3f5f9f',[-7,-2]
 
 ## Första meddelandet i det nya projektet
 
-> Läs filen och titta på bilderna. Vi gör ett nytt spel där allt kretsar kring slangbellan. Ställ frågorna under "Att bestämma tillsammans" som behövs för steg 1. Gör sedan steg 0, så att jag kan uppdatera spelet i inställningarna precis som i det gamla, och bygg efter det bara steg 1.
+> Läs hela filen och titta på bilderna. Vi gör ett nytt spel där allt kretsar kring slangbellan. Repot är skapat, så börja med del 2 i "Kom igång" och guida mig ett steg i taget, så att allt funkar likadant som i det gamla spelet. När jag har fått version 2 via uppdateringsknappen ställer du frågorna som behövs för skottet, och sedan bygger du bara steg 1.
