@@ -62,7 +62,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `pk()`, `S.use` | Vald nivå på ett permanent köp. Spelets formler läser `pk()`, butiken läser `S.pk`. |
 | `seen()`, `lockTxt()` | Vilka hinder spelaren har nått, och varför ett köp är låst. |
 | `heightPay()` | Mynt för höjden. Den viktigaste ratten för hur lång tid spelet tar. |
-| `REBP`, `RP()`, `rebNeed()` | Fasta Rebirth-punkter på jorden (version 261). Rebirth går bara att göra där, och varje punkt måste låsa upp något som gör en bättre. |
+| `REBP`, `RP()`, `rebNeed()` | Fasta Rebirth-punkter på jorden (version 261). Rebirth går bara att göra där, en punkt i taget (`rebTill()`, version 264), och varje punkt måste låsa upp något som gör en bättre. |
 | `STAT` | Formler för fart, styrning, bränsle, magnet och myntfaktor. |
 | `MARKS`, `ICON` | Milstolpar och deras bilder. En ny milstolpe behöver en rad i `MARKS` och en bild i `ICON` med samma id. |
 | `questPool()`, `quests()` | Dagliga och veckovisa uppdrag: mallar, slumpning och byte. |

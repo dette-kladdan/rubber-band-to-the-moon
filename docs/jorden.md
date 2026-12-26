@@ -97,13 +97,15 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**En Rebirth-punkt i taget** (version 264, ägarens beslut). Flyger man förbi flera punkter i ett liv betalas och öppnas bara nästa (`rebTill()`). Resten är inte förlorat, det får man i kommande liv, men man måste nå punkten igen. `waits()` visar därför bara det som hör till nästa punkt, och låset på det som ligger längre fram säger "Rebirth at". Uppmätt: vanlig spelare 7,9 till 8,2 timmar till månen, snabb 7,3 till 7,8. De flesta varven 20 till 45 minuter, 13 Rebirths.
+
 **Old blueprints ger även Ram nose** (version 263, ägarens beslut). Varje nivå ger ett helt hinder (`ramRit()`: fåglar, sedan drönare och så vidare), men bara hinder man redan har mött, så att inget hemligt avslöjas. Uppmätt med bottarna: månen efter 6,4 till 7,4 timmar, första Rebirth oförändrad.
 
 **Fuskmenyn har flikar** (version 262, ägaren blev förvirrad av alla knappar): Saves, Give, Travel, Test och Reset (`devTab`, `data-sec`). Nya knappar läggs i rätt flik. Close ligger alltid längst ner, och allt som raderar frågar en gång till.
 - **5x coins** (ägarens önskemål, för att snabbt kunna spela om): bocka i under Give. Flygningar och tomten ger fem gånger så mycket på jorden (`x5()` i `STAT.mult()`). Valet ligger i `snodden-v1-x5`, utanför sparfilen, så att det är kvar efter Reset. Tiderna blir då kortare än målen, så döm inte balansen med det på. Det ska bort tillsammans med fuskmenyn före släpp.
 
 **Fasta Rebirth-punkter** (version 261, ägarens beslut). Ersätter "Rebirth så fort man har slagit sitt rekord" från version 216, på jorden. Månen är orörd.
-- **Punkterna** (`REBP`): 300 m, 1,5, 3,5, 7, 12, 22 och 70 km, 1 000, 6 000, 16 000, 33 000, 70 000 och 130 000 km (skrotfältet), sedan månen. Man kan inte göra Rebirth mellan dem. Når man förbi flera i ett liv räknas alla.
+- **Punkterna** (`REBP`): 300 m, 1,5, 3,5, 7, 12, 22 och 70 km, 1 000, 6 000, 16 000, 33 000, 70 000 och 130 000 km (skrotfältet), sedan månen. Man kan inte göra Rebirth mellan dem. Når man förbi flera i ett liv räknas bara nästa (version 264).
 - **Varje punkt låser upp något som gör en bättre** (`at:RP(i)`): 300 Tuned engine, Old blueprints, Coin chains, Feather weight. 1,5 km Balloons, Wider sweet spot, Rocket fuel. 3,5 Updrafts, Turbocharger. 7 Second wind, Coin printer. 12 Afterburner, tomten. 22 raketsteget. 70 Booster, solpaneler. 1 000 skatan, jonmotorn. 6 000 kometer. 16 000 Aero och Flame. 33 000 Spare rocket. 70 000 **Moon pull** (ny). 130 000 Junk plow. Inget låses upp mellan punkterna, röktestet kollar det.
 - **Moon pull** (`dra`, `DRAV`): månen drar i farkosten från cirka 40 000 km och uppåt, 8 % mer fart per nivå, högst 5 nivåer.
 - **Punkten syns i luften** som ett rosa band, REBIRTH POINT (`rebStreck()`), och "Rebirth ready!" när man far igenom (`rebPass()`). Menyn säger nästa punkt.
