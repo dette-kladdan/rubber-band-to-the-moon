@@ -97,6 +97,8 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Solvindarna syns hela vägen** (version 269). Ägaren såg bara en, precis när hen kom ut i rymden. Varje ny ström lades ut i förhållande till den förra strömmen, så missade man en hamnade resten utanför skärmen (uppmätt: 2 av 9 syntes). Nu läggs de ut där farkosten är, och avståndet växer långsammare (`SOLG` 4). Bottarna når månen efter cirka 6 till 6,6 timmar. Rymden gjordes medvetet inte längre som motvikt, för ägaren tycker att det är svårt att komma vidare där.
+
 **Bubblorna fyller tanken, och solvindar i rymden** (version 268). Ägaren: man har aldrig bränsle kvar när man kommer till rymden, och det behövs något som gör att man kommer fram. Uppmätt: tanken var tom vid sörjan i ungefär 8 av 10 flygningar.
 - **Varje bubbla** i sörjan fyller en fjärdedel av tanken. Alla fyra ger FULL TANK, som en nystart (ägaren gillade det).
 - **Solvindar** (`nySol()`, `solvV()`, ligger i `run.vindar` med `sol:1`): lysande strömmar i rymden från början, inget köp. I strömmen bränns inget bränsle och man bärs även med tom tank. Varje i rad är starkare (`run.sr`), men avståndet ökar för varje (`SOLG`), så att ingen åker gratis för evigt. Inga hinder ligger i dem.
