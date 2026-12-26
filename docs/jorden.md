@@ -97,6 +97,13 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Utseende:** varje sorts uppgradering ska synas på farkosten eller slangbellan, och varje nivå på Engine är en egen raket med eget namn och egen form. Lägg inte till nivåer utan att ge dem ett utseende.
 
+**Rymden går fort igen, och solpanelerna fungerar** (version 266). Ägaren på Rebirth 8: allt gick sakta i rymden och det var svårt att ta sig vidare, och solpanelerna funkade inte som tänkt.
+- **Orsaken** var version 265: rymden blev längre genom att farkosten gick långsammare (`RYMDL`). Då rullade även hinder och mynt långsamt, och med tom tank kröp man i nästan 20 sekunder.
+- **Tempot på skärmen följer nu raketens egen fart** i rymden (`medfart()`), så att det rullar minst lika fort som i luften. `RYMDL` och `RYMDK` styr bara hur fort höjden stiger. **Gör aldrig rymden längre så att det rullar långsammare.**
+- **Utan bränsle** drar tyngdkraften hårdare (`RYMDS`), så flygningen tar slut i stället för att krypa.
+- **Solpanelerna** laddar hela tiden i rymden, även med tom tank, och startar motorn om och om igen (`BATS`, `run.batN`). Högst 23 % av tanken extra per flygning på första nivån och 55 % på den högsta (`solM()`). Förut gav de cirka en sekund, en enda gång. Bränslemätaren är gul när solen driver motorn.
+- Uppmätt: samma uppgraderingar på Rebirth 8 når cirka 2 900 km i stället för 1 300. Månen efter 6,6 till 7,3 timmar, varven 15 till 46 minuter.
+
 **Turbocharger och Rocket stage gör nytta** (version 265, ägarens beslut). Ägaren tyckte att båda kändes meningslösa, men gillade tajmingen på Rocket stage.
 - **Turbocharger laddas av mynt** (`tbMynt()`), inte av gasen: 14 mynt fyller mätaren, stora mynt räknas som 4, och varje ny rusning i samma flygning kräver 60 % mer (`TBMER`). Full mätare ger **TURBO RUSH** (`run.ru`, `ruT()`): 2 till 3,8 sekunder då man plöjer genom allt, mynten är värda dubbelt och farten hålls uppe. En krock tar högst halva mätaren.
 - **Rocket stage har kvar ringen**, men träffen gäller hela resten av flygningen (`run.lätt`, `stegB()`): 20 % mer fart för en perfekt träff på första nivån, 30 % på den högsta, hälften för en bra och inget för en miss. Lågan är vitare och längre resten av turen.
