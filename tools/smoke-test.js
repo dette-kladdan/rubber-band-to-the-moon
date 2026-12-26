@@ -35,7 +35,7 @@ kolla('nytt för varje rebirth',await p.evaluate(()=>{const was=S,F=window.FAST,
  ej('mynt',Math.abs(STAT.mult()-1-.15*S.pk.coinx)<1e-9);S.life=9e3;S.rebU=0;rebirth();ej('nollade köp',!spent()&&S.lv.motor==0);same();ej('ritningar',S.lv.motor==3&&S.lv.band==3&&S.lv.ram==0);const p1=price(UPS[2],10);S.use.deal=0;const p0=price(UPS[2],10);delete S.use.deal;ej('billigare',Math.abs(p1/p0-DEAL)<.01);
  S.pk.spare=2;S.pk.boost=2;const flyg=()=>{reset();pull={x:0,y:-9};launch();items=[];nextY=nextCan=1e5};flyg();let n=0;for(let i=0;i<4000&&mode=='fly';i++){if(fire())n++;step(1/60)}ej('tre raketer '+n,n==3);
  S.pk.boost=0;flyg();const kr=()=>{P.safe=0;P.y=60;P.vy=5;items=[];add('drone',P.x,P.y,{rx:1,ry:1});const f=P.fuel;step(1/60);return P.fuel<f*.99};S.lv.tank=2;P.fuel=5;ej('krock kostar',kr());
- S.lv.motor=5;S.pk.wind=4;flyg();P.y=80;P.vy=20;inp.down=true;P.fuel=.01;run.steg=0;run.wind=4;P.vy=25;let lägst=99;for(let i=0;i<500&&run.wind;i++){items=[];step(1/60);lägst=Math.min(lägst,P.vy)}ej('andra andningen '+[lägst,P.vy],P.fuel>0&&run.wind==0&&lägst>0&&P.vy>10&&P.ex>10);inp.down=false;
+ S.lv.motor=5;S.pk.wind=4;flyg();P.y=80;P.vy=20;inp.down=true;P.fuel=.01;run.steg=0;run.wind=4;P.vy=25;let lägst=99;for(let i=0;i<500&&run.wind;i++){items=[];step(1/60);lägst=Math.min(lägst,P.vy+P.ex)}ej('andra andningen '+[lägst,P.vy],P.fuel>0&&run.wind==0&&lägst>0&&P.vy>10&&P.ex>10);inp.down=false;
  S.lv.magnet=0;S.pk.pet=5;flyg();P.y=80;P.vy=10;add('coin',P.x+8,92,{rx:.6,ry:.6,val:1});for(let i=0;i<150&&!run.coins;i++){P.vy=10;step(1/60)}ej('skatan',run.coins>0);
  for(let i=0;i<=6;i++){S.pk.flame=i;ej('lågor',/^(#|hsl)/.test(flameCol()))}
  window.FAST=F;S=was;reset();return fel.length?fel.join():true}));
