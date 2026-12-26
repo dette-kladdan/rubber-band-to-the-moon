@@ -1026,7 +1026,7 @@ function komPå(){run.kom={t:komT(pk('komet')),v:komV()};P.boost=P.fling=0;P.ex=
    run.brS/run.brT = hur rakt man har hållit den hittills, 0 till 1. Den avgör smällen vid AIR1 */
 const byLut=t=>(Math.sin(t*1.7+run.air.p)+.7*Math.sin(t*3.1+run.air.q))/1.7;
 function brott(dt,g){const k=airD(P.y),svag=Math.min(1.25,(36/STAT.thrust(Math.max(1,S.lv.motor)))**1.6),K=inp.keys,t=K.left||K.right?(K.right?1:0)-(K.left?1:0):inp.down?clamp((camX+inp.x-P.x)*.17,-1,1):0;
- if(!run.airIn){run.airIn=1;say(S.st.air?'Hold it straight!':'The edge of the sky! Hold it straight',P.x,P.y+7,'#ffd9a0',7);beep(120,70,.8,'sawtooth',.08)}
+ if(!run.airIn){run.airIn=1;say(luftHjälp()?'Strong wind! Follow the arrows':'Hold it straight!',P.x,P.y+13,'#ffd9a0',7);beep(120,70,.8,'sawtooth',.08)}
  P.lutV+=(5.2*k*svag*byLut(run.t)+6*t-.3*P.lut-2.6*P.lutV)*dt;P.lut+=P.lutV*dt;if(Math.abs(P.lut)>1){P.lut=Math.sign(P.lut);P.lutV*=-.3}
  P.vx=lerp(P.vx,P.lut*11,1-Math.exp(-dt*9));const sned=Math.min(1,Math.abs(P.lut)/.55);run.brS+=(1-sned)*dt;run.brT+=dt;
  P.vy-=k*(.45+.55*sned)*AIRK*airPow()*Math.min(1,Math.max(0,P.vy)/18)*dt;P.ex*=Math.exp(-dt*2*k);
@@ -1070,6 +1070,11 @@ function luftRit(){if(WO||mode=='ready'||cam+H/PX<AIR0||cam>AIR1+4)return;const 
 function nosGlöd(){if(mode!='fly'||WO||P.vy<=0||run.airOut||P.thick<.04)return;const t=P.thick;c.save();c.translate(W/2+(P.x-camX)*PX,H-(P.y-cam)*PX);c.rotate(P.a);c.lineCap='round';for(let i=0;i<4;i++){const r=30+i*9+(calm?0:Math.sin(time*23+i*2)*2.5);c.globalAlpha=t*(.95-i*.2);c.strokeStyle=['#fff3cf','#ffd23f','#ff8a3c','#ff4a2c'][i];c.lineWidth=(9-i*1.5)*(.5+.6*t);c.beginPath();c.arc(0,-8,r,Math.PI*(1.22-.04*i),Math.PI*(1.78+.04*i));c.stroke()}c.restore();
  // pilen som visar rakt upp: grön när man ligger rätt
  const q=Math.min(1,Math.abs(P.lut)/.55),X=W/2+(P.x-camX)*PX,Y=H-(P.y-cam)*PX;c.save();c.translate(X,Y);c.globalAlpha=.8*Math.min(1,t*3);c.setLineDash([5,8]);L('#ffffffaa',2.5,[0,-62],[0,-140]);c.setLineDash([]);c.rotate(P.lut*.66);Q(mix([126,224,106],[232,71,61],q),[0,-150],[11,-128],[0,-134],[-11,-128]);c.restore();c.globalAlpha=1}
+// Hjälpen i atmosfären (ägaren fattade inte vad man skulle göra): stora pilar på den sida dit tummen ska, de första gångerna man tar sig igenom
+const luftHjälp=()=>(S.st.air||0)<8;
+function luftPil(){if(mode!='fly'||WO||P.vy<=0||run.airOut||!run.airIn||P.thick<.04||!luftHjälp())return;const l=P.lut+.25*P.lutV;if(Math.abs(l)>.16)run.lpN=run.lpD=-Math.sign(l);else if(Math.abs(l)<.06)run.lpD=0;
+ const d=run.lpD||0,X=clamp(W/2+(P.x-camX)*PX,130,W-130),Y=H-(P.y-cam)*PX;if(!d){if(!run.lpN)return;c.globalAlpha=.95;ord('Good! Keep it there',X,Y-172,21);c.globalAlpha=1;return}
+ c.save();c.lineCap='round';c.lineJoin='round';for(let i=0;i<3;i++){const p=calm?1:.35+.65*Math.max(0,Math.sin(time*11-i*1.1)),x=X+d*(56+i*24);c.globalAlpha=p;for(const [w,f] of [[17,'#23233f'],[10,'#ffc933']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(x,Y-22);c.lineTo(x+d*16,Y);c.lineTo(x,Y+22);c.stroke()}}c.restore();c.globalAlpha=1;ord(d<0?'Thumb left!':'Thumb right!',X,Y-172,24)}
 // Ringen runt raketen när det är dags att släppa steget
 function stegRing(){if(mode!='fly'||!(run.steg>0)||run.steg>RINGT||run.kom||P.boost||P.fling)return;const X=W/2+(P.x-camX)*PX,Y=H-(P.y-cam)*PX,m=44,r=m+(run.steg-RINGM)/(RINGT-RINGM)*92,q=clamp(ringQ(),0,1);c.save();c.translate(X,Y);c.lineCap='round';const ring=(r,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(0,0,Math.max(4,r),0,7);c.stroke()};
  c.globalAlpha=.9;ring(m,9,'#23233f');ring(m,5,'#7ee06a');ring(r,11,'#23233f');ring(r,6,mix([255,201,51],[190,255,170],q));c.restore();if((S.st.steg||0)<6)ord(run.steg>RINGM+.12?'Wait...':'LET GO!',X,Y-m-62,24)}
@@ -1398,7 +1403,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=245,BUILT='26 Dec 2026, 01:05';
+const VERSION=246,BUILT='26 Dec 2026, 01:18';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1880,7 +1885,7 @@ function draw(){c.setTransform(scale*dpr,0,0,scale*dpr,0,0);if(shake&&!calm)c.tr
  for(const b of BIG){const p=.45,y=H/2-(b.m.u+REST+2-cam-H/PX/2)*PX*p,q=26*b.z;if(y<-q||y>H+q)continue;c.save();c.translate(W/2+b.x*W*(b.z>6?.5:.34)-camX*PX*p*.6,y);c.scale(b.z,b.z);ICON[b.m.k]();c.restore()}
  skBak();skMassa();for(const i of items)if(ART[i.v||i.k]&&i.k!='cave')at(i.x,i.y+(i.k=='balloon'&&!calm?Math.sin(i.t*1.7)*.18:0),()=>ART[i.v||i.k](i),i.w?i.t*i.w:i.v?0:i.k=='rock'?i.t:i.k=='ice'?i.t*.4:0,i.vx<0&&(i.k=='bird'||i.k=='plane')?-1:1);
  for(const p of bits){c.globalAlpha=1-p.t/p.l;if(p.s){c.globalAlpha=Math.min(1,(p.l-p.t)*3);at(p.x,p.y,()=>PART[p.s](p),p.a,p.z);continue}at(p.x,p.y,()=>E(0,0,p.r*PX,p.r*PX,p.col))}c.globalAlpha=1;if(tomtFram())drawGnome();
- meter();blaze(false);petDraw(false);player();skHög();petDraw(true);blaze(true);stegRing();nosGlöd();if(cam<34)sling(true);
+ meter();blaze(false);petDraw(false);player();skHög();petDraw(true);blaze(true);stegRing();nosGlöd();luftPil();if(cam<34)sling(true);
  if(ca&&cam>25)clouds(34,2.1,.2,900,ca*clamp((cam-25)/40,0,1));dust();storm();skArt();hudmap();drawTips();
  doom();efter()}
 // Texter, skyltar och tomtens mynt: alltid överst
