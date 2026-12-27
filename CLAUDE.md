@@ -73,7 +73,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
 | `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `sweet` (Wider sweet spot) för stjärnstoft breddar den perfekta zonen lite grann (`SWEET`, ägaren vill att den bara ska vara marginellt bättre), men 100 % är fortfarande bara mitten. |
-| `fartMätare()`, `tankMätare()`, `bränsleRam()` | Fartmätaren utan siffror, bränslet nere till vänster och den röda ramen när det börjar ta slut. |
+| `mätare()`, `fartMätare()`, `tankMätare()`, `bränsleRam()` | Mätaren nere till vänster (fart utan siffror, bränsle under) och den röda ramen när bränslet börjar ta slut. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
 | `smack()`, `CRASH` | Krockljud för allt som inte är djur: en stöt och en krasch per hinder. |
