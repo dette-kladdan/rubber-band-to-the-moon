@@ -188,6 +188,11 @@ kolla('nya flygningen',await p.evaluate(()=>{const was=S,F=window.FAST,fel=[],ej
  // skydd när en boost tar slut: 0,4 s, och ut ur molnet man är inne i, men nästa moln tar som vanligt (ägarens beslut, version 292)
  {const flyg=(gör,dy,ry)=>{ny(1200,{turbo:1});Object.assign(run,{nS:1e6,nV:1e6,nW:1e6,nK:1e6});items=[];P.fuel=99;P.safe=0;gör();let n=0;while((run.ru>0||P.boost>0||run.kom)&&n++<900){items=[];nextY=1e6;P.fuel=99;step(1/60)}const sky=run.sky,t0=run.touch;items=[];run.touch=0;add('ask',P.x,P.y+dy,{rx:2.3,ry});P.vx=0;for(let i=0;i<200;i++){nextY=1e6;P.fuel=99;step(1/60)}return [sky,run.touch]};
   for(const [n,g] of [['turbo',()=>{P.tb=1;turbo()}],['raket',()=>{run.rocket=1;fire()}],['komet',()=>komPå(0)]]){const inne=flyg(g,8,16),sen=flyg(g,60,1.1);ej('skydd efter '+n+' '+[inne,sen],inne[0]>.3&&inne[1]==0&&sen[1]==1)}}
+ // varje tajming på sitt sätt: rätt tryck är perfekt, inget tryck ger noll och raketen flyger vidare (ägarens beslut, version 293)
+ {const T=window.TIMQ;window.TIMQ=null;const kör=(typ,sl,när)=>{ny(1200,{},{steg:2});Object.assign(run,{nS:1e6,nV:1e6,nW:1e6,nK:1e6});P.fuel=99;const f=run.f;timStart(typ,sl);const m=run.tim;let n=0;while(run.tim&&n++<400){items=[];if(när(m,n))timTryck();step(1/60)}return [m.slag.reduce((a,s)=>a+s[1],0)/m.slag.length,n,run.f-f,run.lätt||0]};
+  const vid=(m)=>m.slag.some(s=>s[1]<0&&Math.abs(s[0]-m.t)<.01);
+  for(const [typ,sl,rätt] of [['tunnel',[1],vid],['komet',[.7,1.15,1.6],vid],['mur',[.9,1.3,1.9],vid],['steg',[.8],m=>m.t/m.tg>.93],['wind',[1],m=>m.t>.3&&Math.abs(pilX(m.t))<.08],['luft',[1.05],(m,n)=>n%8==0]]){const b=kör(typ,sl,rätt),i=kör(typ,sl,()=>0);run.kom=null;ej('tajming '+typ+' '+[b,i],b[0]==1&&i[0]==0&&i[1]<200&&i[2]>-.01)}
+  const tidigt=kör('steg',[.8],m=>m.t/m.tg>.5),sent=kör('steg',[.8],()=>0),bra=kör('steg',[.8],m=>m.t/m.tg>.95);ej('steget: våga vänta '+[tidigt[3],bra[3],sent[3]],bra[3]>tidigt[3]&&tidigt[3]>0&&!sent[3]);window.TIMQ=T}
  // turboknappen tänds när mynten har laddat den, ett mynt i taget (avrundningen dolde det till och med version 289)
  {ny(300,{turbo:1});P.tb=0;turboKnapp();let i=0;while(P.tb<1&&i++<400){tbMynt(1);turboKnapp()}ej('turboknappen tänds',P.tb>=1&&$('turbo').className=='full')}
  // skatter: en gång var, fyra i en zon ger en bonus

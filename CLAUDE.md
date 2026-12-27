@@ -85,7 +85,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `dev()`, `DEV` | Utvecklarläget. |
 | `jStep()`, `run.f`, `fÖka()` | Jordens flygning sedan version 277: motorn går själv, farten 0 till 1 stiger hela tiden tills man krockar (version 278). Utan Wings går det inte att styra. Boostar är alltid tillfälliga: `run.bo` klingar av, `fart()` är summan (version 288). Den gamla koden i `step()` är bara kvar för månens uppskjutning. |
 | `STYCKE`, `välj()`, `jFill()`, `vägX()` | Banan läggs i stycken (mynt, luckor, passager, vindtunnlar), alltid med en väg som går att flyga. |
-| `timStart()`, `timTryck()`, `timKlar()` | Slow motion och tajmning. |
+| `timStart()`, `timTryck()`, `timKlar()` | Slow motion och tajmning. Sex sorter med var sitt sätt (version 293). |
 | `SAML`, `skattTag()`, `skattHTML()` | Skatterna och bonusarna de ger. |
 | `takt()`, `zooma()` | Milstolparnas tempo och kamerans zoom i hög fart. |
 | `SHIPS`, `ride()`, `skepp()` | De 30 raketerna (namn, färger, mått och bild). Engine har 14 stora nivåer (`NIV`), delade i tre små var (`DEL`). `S.lv` räknar små, formlerna läser `EL` (stora). `skepp()` väljer raketen. |

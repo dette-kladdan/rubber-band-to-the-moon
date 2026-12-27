@@ -2,6 +2,23 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Sex olika tajmningar (version 293)
+
+Ägarens beslut: alla ska inte ha samma ring. Allt sker fortfarande i slow motion, man trycker var som helst eller lyfter tummen, och en miss kostar ingen fart. `timTryck()`, `timSteg()` och `timRit()` har en gren per sort.
+
+| Sak | Så gör man |
+|---|---|
+| Vindtunneln | Ringen krymper, tryck när den är framme (som förut) |
+| Raketsteget | Steget glöder och skakar medan en mätare stiger. Ju längre man vågar vänta, desto bättre. Vitt är perfekt, rött och det smäller: ingen bonus (`stegSmäll()`). Tiden till rött varierar mellan 1,5 och 2,3 s så att man inte kan lära sig den utantill |
+| Ut ur atmosfären | Tryck så fort man kan, `LUFTN` gånger på `LUFTT` sekunder. Både tryck och släpp räknas |
+| Second wind | Stanna pilen i det gröna |
+| Kometen | Kometen snurrar runt raketen, tryck varje gång den är överst (3 gånger) |
+| Skrotmuren | Siktet sveper över muren, tryck på varje spricka (3 stycken) |
+
+Quick reflexes gör det lättare för alla utom utbrytningen. Bottarna svarar som förut genom `TIMQ()`, så balansen är orörd.
+
+**Efterbrännaren känns mer** (ägarens önskemål): en kraftig skakning, tryckvåg, blå smäll och muller när den tänds (`abSmäll()`), och skärmen skakar lätt så länge den brinner.
+
 ## Skydd när en boost tar slut (version 292)
 
 Ägaren tyckte att det var taskigt att smälla direkt om turbon tog slut mitt i ett moln. När turbon, raketen eller kometen tar slut är man skyddad i 0,4 sekunder (`SKYDD`, `skydda()`), och är man inne i en röd fara då är man skyddad tills man har kommit ut ur just den (`i.fri`, för väggar `i.id.fri`). Man krossar inget under tiden. **Raketen ska inte blinka av skyddet** (ägarens beslut). Den blinkar bara efter en krock, som förut.
