@@ -87,6 +87,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `SHIPS`, `ride()`, `skepp()` | De 30 raketerna (namn, färger, mått och bild). Engine har 14 stora nivåer (`NIV`), delade i tre små var (`DEL`). `S.lv` räknar små, formlerna läser `EL` (stora). `skepp()` väljer raketen. |
 | `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |
 | `draw()`, `peaks()`, `clouds()`, `limb()` | Rendering och parallaxlager. |
+| `NY()`, `kontur()`, `spegel()`, `ink`, `lys` | Jordens stil från slingshot-game (version 276): mörkblå kontur, toningar och ljus från höger. Gäller bara jorden. `peaks()`, `hills()` och den gamla `sling()` används av månen och Mars. |
 
 `V` är halva skärmens bredd och `R` halva världens bredd, båda i u. `R` är `V*3`.
 
