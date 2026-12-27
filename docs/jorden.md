@@ -2,6 +2,26 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Total makeover av flygningen (version 277)
+
+**Det här stycket gäller före allt äldre i filen.** Ägaren bad om en total omgörning av jorden: spelarens skicklighet ska avgöra mer, full gas hela tiden så att man bara styr och trycker av powerups, faror som måste undvikas även med full Ram nose, passager, en mätare utan siffror där det är kämpigt att nå maxfart, slow motion med tajming, och saker att samla på som ger små permanenta bonusar hos tomten. Ägaren svarade på fyra frågor: ersätt spelet direkt (jorden börjar om från noll, kopia av den gamla sparfilen), krockar kostar bara fart, de första 20 minuterna får göras om fritt, och jorden ska ta 6 till 10 timmar med 20 till 40 minuter per varv. Gå tillbaka: version 276 är commit `a3e9fdf`.
+
+- **Styrningen:** motorn går av sig själv. Tummen styr bara i sidled. Högst två knappar: Turbo (vänster) och Booster rocket (höger).
+- **Farten `run.f`** (0 till 1) är hela spelet. Mynt, passager, vindar, stora mynt och tajmningar höjer den (`fÖka`), krockar och tid sänker den (`TAPP0`, `TAPP1`, `smäll2`). Hög fart ger mer höjd (`höjdK`, `FHÖJ`) och drar mindre bränsle (`SNÅL`). Från `MAXF` är det maxfart: dubbla mynt. Samma raket nära 100 km: slarvig bot 35 km, vanlig 60 km, skicklig 250 km.
+- **Rundan tar bara slut när bränslet är slut.** Krockar kostar fart, aldrig bränsle eller rundan. Full Ram nose kostar fortfarande lite fart.
+- **Rött sken = går aldrig att krossa** (`ask`: åskmoln och minor, `vagg`: väggar med lucka). Bara turbon, raketen och kometen går igenom.
+- **Banan läggs i stycken** (`STYCKE`, `välj()`, `jFill()`): mynten visar alltid en väg som går att flyga (`vägX()` räknar med hur fort man kan svänga).
+- **Tajmning** (`timStart()`, `timTryck()`, `timKlar()`): tiden går på `SLO`, man trycker var som helst när ringen sluter sig. Vindtunnel, raketsteg, utbrytning, Second wind, komet och muren före månen. En miss straffas inte.
+- **Skatter** (`SAML`, `S.skatt`, fliken Treasures): 24 stycken, fyra i varje av sex zoner. Fyra i en zon ger en liten bonus för alltid. De ligger där det är svårast att flyga, en i taget, och ger 2 Galaxy Jewels.
+- **Kameran** zoomar ut i hög fart (`run.z`, `zooma()`). Världen är smalare än förut på jorden (`bredd()`).
+- **Upplåsningar:** `REBP` är nu 300, 750, 2 500, 6 000, 11 000, 18 000, 42 000 m, 100, 800, 6 200 och 48 000 km. Ordningen står i `UPS` och `PERKS` (`RP(n)`). Junk plow är borttagen, muren före månen tas med tajming.
+- **Pengar:** `heightPay()` börjar på 3 (de första minuterna var för sega med 2 mynt per skott), `PAYE` 1,7 och `PAYS2` 0,5.
+- **Sparfilen är version 24.** `nyJord()` nollar jorden en gång. Juveler, tomtens hem, månen och Mars är kvar, och har man varit på månen får man fortfarande välja den. Läget före ligger under `snodden-v1-fore-277`.
+- **Skärpan sänks av sig själv** mellan rundorna om telefonen inte hinner rita (`trögt()`, `skärpa()`). Den nya flygningen är ungefär en och en halv till två gånger så tung att rita som den gamla.
+- **Bottarna** (`node tools/balance-bot.js .5 900`, minuter per varv): skicklighet .5: 17, 18, 24, 23, 33, 49, 29, 42, 19, 19, 22, 38, månen efter 332. Skicklighet .9: månen efter 180. Skicklighet .2: efter 515. Riktiga människor är långsammare, boten räknar 9 sekunder mellan flygningarna.
+- **Månen och Mars är orörda**, kontrollerat bild för bild mot version 276.
+- Inte provat: en riktig telefon, och ljuden är aldrig avlyssnade.
+
 ## Den nya jorden (version 237)
 
 Det här stycket gäller före allt äldre i filen. Hela jorden från första Rebirth och uppåt gjordes om på ägarens begäran. **Vägen till första Rebirth är oförändrad** (kontrollerat: samma slump ger samma spel i version 236 och 237). Gå tillbaka: version 236 är commit `5722d61`, och sparfilen från före bytet ligger under `snodden-v1-fore-237` på varje enhet.
@@ -63,7 +83,7 @@ Första versionen av allt. Ägaren ska prova känslan, särskilt hur svår atmos
 
 **Milstolpar:** ger bara stjärnstoft, en enda gång, och det måste hämtas med Claim. `S.hit` = nådd, `S.paid` = hämtad.
 
-**Botpanelen (`tools/bot-panel.js`):** åtta påhittade spelare med olika träffsäkerhet, speltid per dag, köpvanor och tålamod. `node tools/bot-panel.js 1 1 600` kör nummer 1 med frö 1 i 600 minuter och skriver JSON. `OM=99999` stänger av Rebirth. Kör flera frön, turen spelar stor roll. Mätning i december 2026: Vanliga spelaren når månen på cirka 270 minuter med Rebirth och 175 utan, men tar sig ut ur Solsystemet på cirka 490 minuter medan den som aldrig gör Rebirth inte kommer dit på 600. Tråkigast är det efter månen.
+**Botpanelen** togs bort i version 277, använd `tools/balance-bot.js`.
 
 **Ingen gratis myntbonus per Rebirth:** ägaren tog bort de 20 % mynt man fick för varje Rebirth, för de saknade tak och gick att samla hur mycket som helst. Mer mynt köper man med Coin printer (max 20 nivåer). Lägg inte tillbaka den.
 

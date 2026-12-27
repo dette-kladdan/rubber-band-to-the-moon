@@ -17,7 +17,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `.github/workflows/pages.yml`: lägger ut `app/` på GitHub Pages vid varje push till `main`. Hoppas över om repot görs privat.
 - `tools/make-icons.js`: ritar om appikonerna med spelets grafik.
 - `tools/app-test.js`: kontrollerar att appen går att installera, startar utan nät och behåller sparfilen.
-- `tools/balance-bot.js`: bot som spelar spelet snabbspolat och skriver ut när den når olika mål.
+- `tools/balance-bot.js`: bot som spelar jorden snabbspolat och skriver en rad per varv (cirka 5 sekunder). `SUB`, `MAT`, `START` och `LOGG` står i filen. `tools/bot-saves.js` lägger in bottarnas sparfiler i fuskmenyn.
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/vagg-bot.js`: spelar hela Mars (frö, skicklighet, sekunder, bilder per sekund, kod som ändrar balansen) och mäter tiden i varje zon. `2 .5 100 24` tar cirka 15 sekunder.
@@ -31,7 +31,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - Öppna `app/index.html` i en webbläsare.
 - `npm install` och `npx playwright install chromium` behövs en gång för testerna.
 - `bash tools/test.sh` kör röktestet och apptestet samtidigt, `npm test` kör dem efter varandra.
-- `node tools/balance-bot.js <skicklighet> <max speltid i minuter>`: skicklighet 0 siktar inte alls, 0.5 väjer hyfsat, 0.9 väjer oftast. En körning stannar efter högst cirka 52 sekunder verklig tid.
+- `node tools/balance-bot.js <skicklighet> <max speltid i minuter>`: 0.2 är slarvig, 0.5 vanlig, 0.9 skicklig. 900 minuter räcker till månen.
 - Kör boten med minst två skicklighetsnivåer efter varje ändring av priser, bränsle, fart eller vad som dyker upp. Slumpen gör att siffrorna varierar en del.
 - `window.FAST=1` stänger av den vanliga spelloopen så att skript kan anropa `step()` själva.
 
@@ -73,7 +73,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
 | `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `sweet` (Wider sweet spot) för stjärnstoft breddar den perfekta zonen lite grann (`SWEET`, ägaren vill att den bara ska vara marginellt bättre), men 100 % är fortfarande bara mitten. |
-| `gauge()`, `kmhTxt()` | Hastighetsmätaren. |
+| `fartMätare()` | Fartmätaren utan siffror, med bränslet under. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
 | `smack()`, `CRASH` | Krockljud för allt som inte är djur: en stöt och en krasch per hinder. |
@@ -83,7 +83,11 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
 | `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan slits, snärtar av ibland och lagas av tomten, se version 207 och 238 i `docs/jorden.md`. |
 | `dev()`, `DEV` | Utvecklarläget. |
-| `tempo()`, `medfart()`, `takt()` | Höjden går i raketens riktiga fart, men hinder, mynt, fynd och milstolpar kommer emot en i ett lugnare tempo (version 252). |
+| `jStep()`, `run.f`, `fÖka()` | Jordens flygning sedan version 277: motorn går själv, farten 0 till 1 tjänas in och tappas. Den gamla koden i `step()` är bara kvar för månens uppskjutning. |
+| `STYCKE`, `välj()`, `jFill()`, `vägX()` | Banan läggs i stycken (mynt, luckor, passager, vindtunnlar), alltid med en väg som går att flyga. |
+| `timStart()`, `timTryck()`, `timKlar()` | Slow motion och tajmning. |
+| `SAML`, `skattTag()`, `skattHTML()` | Skatterna och bonusarna de ger. |
+| `takt()`, `zooma()` | Milstolparnas tempo och kamerans zoom i hög fart. |
 | `SHIPS`, `ride()`, `skepp()` | De 30 raketerna (namn, färger, mått och bild). Engine har 14 stora nivåer (`NIV`), delade i tre små var (`DEL`). `S.lv` räknar små, formlerna läser `EL` (stora). `skepp()` väljer raketen. |
 | `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |
 | `draw()`, `peaks()`, `clouds()`, `limb()` | Rendering och parallaxlager. |
@@ -109,14 +113,15 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnstoft, quests, balans) och **`docs/manen.md`** (gruvan, tomtens hem och hyss, Galaxy Jewels, versionerna från 150). **Slå alltid upp stycket där innan du ändrar något i ett område.** Skriv nya beslut där, inte här.
 
 **Får inte ändras utan att ägaren ber om det**
-- Vägen till första Rebirth på jorden (ungefär 20 minuter). Starten ska vara trög, man når nästan ingenstans på första skottet.
+- Första Rebirth på jorden ska ta ungefär 20 minuter. Starten ska vara trög, man når nästan ingenstans på första skottet.
+- Jorden är full gas av sig själv, krockar kostar bara fart, och hastighetsmätaren har inga siffror (ägarens beslut, version 277). Det ska vara kämpigt att nå maxfart.
 - Stilen på grafiken. Varje uppgradering ska synas på farkosten.
 - Högsta nivån på en uppgradering är hemlig och skrivs aldrig ut.
 - Det man inte har nått än visas inte, bara ??? (`seen()`, `waits()`). Nya saker blir klara på en höjd eller ett djup och öppnas vid nästa Rebirth.
 - Varje höjd och djup betalar stjärnstoft eller kristaller en enda gång. Quests betalar i Galaxy Jewels, som är gemensamma för alla världar och aldrig nollas.
 - Sidoväggarna finns alltid. Smällen på månen går inte att hoppa över.
 - Milstolpar ger inga mynt. Belöningar hämtas med Claim.
-- Tummen är det enda reglaget i luften. Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
+- Tummen styr, och högst två knappar används i luften (Turbo och Booster rocket). Det man trycker på ofta ligger längst ner, tillbaka nere till vänster.
 - **Menyerna ser likadana ut på alla planeter** (ägarens krav): samma ruta, knappar och sidor, och tomten har sitt hus överallt.
 - **Slangbellan är det som hela spelet kretsar runt och ska alltid vara med**, på varje planet (ägarens beslut).
 - **Samma upplägg på varje planet** (ägarens beslut): korta, snabba rundor. Man kör en runda, köper uppgraderingar och kommer lite längre varje gång. Bara mekaniken i rundan är ny.
@@ -143,6 +148,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
+- **Jordens flygning gjordes om från grunden i version 277**, se **Total makeover av flygningen** överst i `docs/jorden.md`. Det gäller före allt äldre nedan. Ägaren ska prova.
 - Fart, uppgraderingar och priser på jorden räknades om från grunden i version 252 och 253 (varje varv tar stopp efter 20 till 40 minuter), se `docs/jorden.md`. Ägaren ska prova.
 - Jorden gjordes om i version 237 (uppvindar, raketsteg, utbrytning genom atmosfären, solpaneler, kometer) och ägaren ska prova den. Målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är en hel planet sedan version 235 (rakt uppför Olympus Mons, från planka till toppen, med Rebirth och rubiner). Ägaren ska prova balansen. Fler världar är inte byggda.
 - **Varje planet får ett eget minispel när man kommer dit** (ägarens beslut), sedan firandet, tomtens entré och valet var man vill fortsätta. Se **Firandet** i `docs/jorden.md` och **Mars** i `docs/manen.md`.
@@ -166,7 +172,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 - Ägarens sparade spel behövde inte anpassas vid ombyggnaden av jorden (version 237), men köpen betalas tillbaka. Reglerna nedan gäller igen.
 - Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 2).
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 23). Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`, och före version 253 under `snodden-v1-fore-253`, och före version 255 under `snodden-v1-fore-255`, och före version 259 under `snodden-v1-fore-259`, och före version 261 under `snodden-v1-fore-261`. Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 24, jorden börjar om i `nyJord()`). Läget före omgörningen finns under `snodden-v1-fore-277`. Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`, och före version 253 under `snodden-v1-fore-253`, och före version 255 under `snodden-v1-fore-255`, och före version 259 under `snodden-v1-fore-259`, och före version 261 under `snodden-v1-fore-261`. Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
@@ -262,7 +268,7 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 
 **Alltid något nytt att låsa upp inom räckhåll** (ägarens önskan: saker som ändrar hur man spelar, inte bara procent)
 
-Läs hur spelet funkar innan du föreslår något (ägaren har fått säga till två gånger). I luften finns bara tummen: håll för att gasa, farkosten flyger mot tummen i sidled, plus raketknappen om man har köpt den. Gummibandet sitter på slangbellan på marken.
+Läs hur spelet funkar innan du föreslår något (ägaren har fått säga till två gånger). I luften går motorn själv, farkosten flyger mot tummen i sidled, plus knapparna för turbo och raket, och tryck när ringen sluter sig i slow motion. Gummibandet sitter på slangbellan på marken.
 Bortvalt av ägaren, så föreslå det inte: belöning för att flyga tätt förbi hinder, bränsle från krossade hinder, joystick och Shell.
 Finns redan, så föreslå inte igen: uppvindar, solvindar i rymden, bubblor som fyller tanken, raketsteg, solpaneler, kometer, magnet, extraraket och reservraketer, efterbrännare, Second wind, tam skata, tomte, ballonger, fynd, myntkedjor, ramnos, mindre luftmotstånd och gravitation.
 Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför allt bortom månen. Där låses det bara upp "More ..." (fler hinder), fast det är mer än halva resan. Förslag, inget är bestämt:

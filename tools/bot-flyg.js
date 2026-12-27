@@ -1,15 +1,24 @@
-// Det som bottarna gör i luften med jordens nyheter från version 237: följer uppvindar och kometer, släpper raketsteget och siktar på eldringarna i atmosfären.
-// Körs inne i sidan. botFlyg(tx,sk) får dit botten tänkte styra och ger tillbaka dit den ska. sk = skicklighet 0 till 1. Sätter även inp.down när steget ska släppas
-module.exports=`void(window.botFlyg=(tx,sk)=>{
- const g=()=>Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random());
- if(run.steg>0&&run.steg<RINGT){run.bS??=RINGM+g()*(.3-.24*sk);if(run.steg<=run.bS)run.bU=run.t+.3}
- if(run.bU>run.t)inp.down=false;
- // Sörjan och rymden styrs som en människa: tittar upp var tredje tiondel, siktar på något som syns och lite fel (version 271, ägaren kom 13 000 km med sparfilen som boten nådde månen med)
- if(!WO&&P.y>AIR0-10&&P.vy>0&&!inSk(P.y)&&!run.kom&&sk>0){if(run.bN===undefined||run.t>=run.bN){run.bN=run.t+.3+.1/(sk+.2);const top=cam+H/PX,syns=x=>Math.abs(x-camX)<V,e=run.eld?.find(o=>!o.k&&o.y>P.y&&o.y<top),w=run.vindar.find(w=>P.y<w.y+w.h-3&&w.y<top-6&&syns(vindX(w,Math.max(w.y,P.y)))),k=items.find(i=>(i.k=='star'||i.k=='kom')&&i.y>P.y+2&&i.y<top&&syns(i.x));
-  run.bX=(P.y<AIR1&&e?e.x:k&&(k.b??=Math.random()<.3+.5*sk)?k.x+k.vx*.4:w?vindX(w,Math.max(w.y+2,P.y+run.vs*.25)):tx)+(Math.random()+Math.random()-1)*(3.6-2.8*sk)}return run.bX}
- if(inAir(P.y)&&P.vy>0){if(sk<=0||!run.eld)return tx;const o=run.eld.find(o=>!o.k);return o?o.x+(o.j??=g()*2.6*(1.15-sk)):tx}
- if(run.kom||sk<=0)return tx;
- const s=items.find(i=>(i.k=='star'||i.k=='fyr')&&i.y>P.y&&i.y<cam+H/PX);if(s&&(s.b??=Math.random()<.3+.6*sk))return s.x+s.vx*(s.y-P.y)/(pilV()-s.vy)+(s.j??=g()*(1.2-sk));
- const k=items.find(i=>i.k=='kom'&&i.y>P.y&&i.y<cam+H/PX);if(k&&(k.b??=Math.random()<.35+.6*sk))return k.x+k.vx*.3;
- const w=run.vindar.find(w=>P.y>w.y-(w.sol?40:14)&&P.y<w.y+w.h);if(w&&(w.b??=Math.random()<.4+.6*sk))return vindX(w,Math.max(w.y,P.y+run.vs*.2))+(w.j??=g()*(1.2-sk));
- return tx})`;
+// Boten som flyger på jorden (version 277). Körs inne i sidan: BOTFLYG(skicklighet) startar, sedan anropas botTänk() före varje step().
+// skicklighet 0 till 1: hur ofta den ser faror i tid, hur ofta den tänker om och hur bra den tajmar
+module.exports = `
+window.BOTFLYG=sk=>{window.BSK=sk;window.TIMQ=()=>{const r=Math.random();return r<.08+.62*sk*sk?1:r<.5+.48*sk?rnd(.3,.85):rnd(0,.4)}};
+window.botN=0;window.botX=0;
+window.botTänk=()=>{const sk=window.BSK;if(mode!='fly'){inp.down=false;return}
+ if(run.rocket&&!run.again&&!P.fling&&(P.vy<3&&P.fuel<=0||P.fuel<=0&&P.y>AIR0-90&&P.y<AIR1))fire();
+ if(P.tb>=1&&!run.ru&&P.vy>0&&(P.fuel<STAT.fuel(EL.tank)*.9)&&Math.random()<.01+.03*sk)turbo();
+ if(--botN>0)return;botN=Math.round((.3-.2*sk)*60*rnd(.7,1.3));
+ const v=Math.max(8,run.vs||P.vy),T=[],G=[],fri=rusar()||run.kom||P.boost>0;
+ for(const i of items){const dy=i.y-P.y;if(dy<-1||dy>v*1.5)continue;
+  if(i.k=='vagg'||i.k=='ask'||FOES.has(i.k)&&!(ram(i.k)==1)){if(fri||P.fling)continue;i.sett??=Math.random()<.35+.63*sk;if(i.sett)T.push(i)}
+  else if(!i.got&&i.k!='fyr')G.push(i)}
+ let bäst=-1e9,bx=0;for(let x=-R+1.3;x<=R-1.3;x+=.6){let p=-Math.abs(x-P.x)*.06;
+  for(const i of T){const dy=i.y-P.y,t=Math.max(.02,dy/v),r=styrV(EL.wing)*Math.max(0,t-.12),px=clamp(x,P.x-r,P.x+r),ix=i.x+(i.vx||0)*t;
+   if(i.k=='vagg'){const o=Math.abs(px-(i.nu??i.gx))-(i.g-.8);if(o>0)p-=(26+o*4)/(1+t*.8)}
+   else{const o=i.rx+1.15-Math.abs(px-ix);if(o>0)p-=(i.k=='ask'?24:14)*Math.min(1,.4+o)/(1+t*.8)}}
+  for(const i of G){const t=Math.max(.02,(i.y-P.y)/v),r=styrV(EL.wing)*t,px=clamp(x,P.x-r,P.x+r);if(Math.abs(px-i.x)<i.rx+.7+STAT.magnet(EL.magnet))p+=(i.k=='coin'?1:i.k=='tunn'?9:i.k=='skatt'?20:4)/(1+t)}
+  for(const w of run.vindar)if(P.y>w.y-15&&P.y<w.y+w.h&&Math.abs(x-vindX(w,P.y+5))<vindB(w)*.7)p+=7;
+  if(inAir(P.y+6)&&run.eld){const o=run.eld.find(o=>!o.k&&o.y>P.y);if(o&&Math.abs(x-o.x)<1.6)p+=12*(.4+sk)}
+  if(p>bäst){bäst=p;bx=x}}
+ botX=bx+rnd(-1,1)*(1-sk)*2.2;inp.down=true;inp.cx=null;inp.x=botX-camX};
+const _s=step;window.botSteg=dt=>{botTänk();if(mode=='fly')inp.x=botX-camX;step(dt)};
+`;
