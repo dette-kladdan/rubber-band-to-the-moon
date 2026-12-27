@@ -2,6 +2,16 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Maxfart ska vara kämpigt (version 291)
+
+Ägaren kom upp i maxfart direkt när hen flög in i något, och låg sedan kvar där. Båda gick att mäta: en vind eller en perfekt vindtunnel räknades som riktig fart, och den skickliga boten låg på MAX 30 till 60 % av tiden från tredje Rebirth.
+
+Ägarens beslut:
+- **En skjuts ger aldrig MAX.** Vindar, vindtunnlar och liknande knuffar upp nålen en bit (`nålF()`, högst 85 %) och den faller sakta tillbaka till farten man hade, plus det lilla man har ökat under tiden. Bara turbon, raketen och kometen slår nålen i botten medan de varar. MAX (`run.max`) räknas bara på den egna farten `run.f`.
+- **Stort spann.** Halva farten kommer på 2 till 4 sekunder, 80 % på ungefär 25 till 35, och MAX kräver ungefär 45 till 55 sekunder utan krockar (`ACC` .13, `ACCB` 2.9, `ACCM` .0045). Mynten ger mindre fart ju fortare man redan flyger. Boten ligger nu på MAX 0 till 3 % av tiden.
+
+Krockar kostar .15 och röda faror .22. En skjuts ger lite mer höjd än i version 288 (`BOH` .5). Priserna sänktes för att väga upp den lägre farten (`PRISA` 1.05, `PRISG` [1.55, 2.85, 2.65]). Till månen: 427 till 433 minuter i de sista körningarna för skicklig bot, 823 till 877 för vanlig. Den vanliga ligger fortfarande över målet på 10 timmar. Siffrorna under version 288 nedan gäller inte längre.
+
 ## Turboknappen när den är redo (version 289)
 
 Ägaren tyckte att det inte syntes tydligt nog. Blått betyder att den laddar. När den är full blir hela knappen orange och gul, gör ett litet hopp med en vit blixt, och pulserar sedan som ett hjärtslag med ringar utåt. Bara CSS (`#turbo.full`). Med minskad rörelse på telefonen byter den bara färg. I version 289 och tidigare tändes den nästan aldrig: `turboKnapp()` avrundade laddningen till full innan den var det, och uppdaterade sedan inte igen. Rättat i version 290.

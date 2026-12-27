@@ -14,7 +14,7 @@ const ut=await p.evaluate(([sk,maxMin,F,LOGG,START])=>{window.FAST=1;S=structure
  const log=[],t0=performance.now(),mm=s=>(s/60).toFixed(0);let secs=0,n=0,lv=0,ln=0,V={t:0,max:0,f:0,h:0,pas:0},zon={},end=0;
  const Z=[[0,'<300m'],[units(300),'<2.5k'],[units(2500),'<13k'],[units(13e3),'<55k'],[AIR0,'sörja'],[AIR1,'<800k'],[units(8e5),'<48M'],[units(48e6),'<130M'],[SK0,'skrot']],zi=u=>Z.findLast(z=>u>=z[0])[1];
  while(secs/60<maxMin&&performance.now()-t0<52000&&!end){n++;ln++;innan=fil('moon');reset();pull={x:0,y:-maxPull()};charge=.5+(Math.random()-.5)*.4*(1-.8*sk);launch();const h0=S.st.hits||0,p0=S.st.pas||0;
-  while((mode=='fly')&&run.t<400){botSteg(1/F);if(P.vy>0){V.t+=1/F;V.f+=fart()/F;if(run.max)V.max+=1/F;zon[zi(P.y)]=(zon[zi(P.y)]||0)+1/F}bits.length=0;texts.length=0}
+  while((mode=='fly')&&run.t<400){botSteg(1/F);if(P.vy>0){V.t+=1/F;V.f+=run.f/F;if(run.max)V.max+=1/F;zon[zi(P.y)]=(zon[zi(P.y)]||0)+1/F}bits.length=0;texts.length=0}
   if(S.st.end)end=1;const tid=run.t+9;secs+=tid;lv+=tid;V.h+=(S.st.hits||0)-h0;V.pas+=(S.st.pas||0)-p0;inp.down=false;mode='done';
   claimMile('all');for(const a of AWARDS)if(ready(a)){S.ach[a.id]=1;S.dust+=a.d}
   for(;;){const vikt=u=>price(u)*({motor:.55,tank:.6,wing:1.1,band:.9,magnet:1.3,ram:1}[u.id]||1);const o=UPS.filter(u=>S.lv[u.id]<u.max&&!lockTxt(u)).sort((a,b)=>vikt(a)-vikt(b))[0];if(!o||!buy(o.id))break}
