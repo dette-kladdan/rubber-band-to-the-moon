@@ -2,9 +2,21 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
-## Mätaren och bränslevarningen (version 279 till 283)
+## Ballongerna (version 285)
 
-Ägarens önskemål. **Fart och bränsle sitter ihop i en mätare nere till vänster** (`mätare()`), ovanför turboknappen när man har den. Den ser ut som förut, med liggande bränslemätare under farten. Ägaren ville inte ha den i vägen, så den blir genomskinlig när raketen flyger bakom den (`mätA`). En stående tank provades i version 279 och togs bort. **I fallet** stiger nålen med fallfarten och slår i botten när man rasar (`nålMål()`, `DYKV`). Det är bara bilden, dubbla mynt hör fortfarande bara till maxfart uppåt. **Varningen** (`bränsleRam()`) är en skarp röd ram och en liten skylt högst upp, LOW FUEL, när mindre än en fjärdedel (`LÅGT`) av bränslet är kvar, dock alltid minst två sekunder innan det tar slut (`LÅGS`). När tanken är tom byter skylten till OUT OF FUEL (version 283, ägaren tyckte att det var konstigt att den bara försvann) och sitter kvar tills man landar eller får ny kraft. Ramen tonar bort när man börjar falla. Inget ljud. En svag, suddig ram utan text provades i version 279, men ägaren förstod inte varför den kom.
+Ägarens beslut: en ballong ger bara en puff uppåt som klingar av på några sekunder, sedan är man tillbaka i farten man hade. Förut höjde den farten (`run.f`) för gott. Se `studs()`.
+
+## Svag första motor, och hinder utan Wings (version 285)
+
+Ägarens beslut. **De första nivåerna på Engine är svaga** (`SVAG0`, `SVAGV`, `motK()`): en runda med ny motor ska ge ungefär vad nästa nivå kostar, sedan blir den bättre efter hand. Förut hade man råd med 5 till 6 nivåer på en gång. Full kraft kommer vid nivå 10 i butiken (`SVAGN` = 4 stora), och därifrån är motorn som förut. Uppmätt med gummiband 7: utan motor 13 m och 20 mynt, Engine 1 21 m och 35 mynt (nästa nivå kostar 37), Engine 5 38 m och 61 mynt.
+
+**Hinder kommer även utan Wings.** Version 278 tog bort dem, men då kunde man strunta i Wings och flyga rakt upp. Banan läggs nu som om man hade en låg nivå av Wings (`UTANW`), så att man krockar om man inte kan svänga.
+
+`PRISG` är [1.65, 4.25, 4.1]. Skicklig bot: 343 till 377 minuter till månen, första Rebirth efter 20 till 23. Vanlig bot: ungefär 610, första Rebirth efter 25 till 29.
+
+## Mätaren och bränslevarningen (version 279 till 285)
+
+Ägarens önskemål. **Fart och bränsle sitter ihop i en mätare längst ner i mitten** (`mätare()`, version 285), mellan turboknappen till vänster och raketknappen till höger. Det blir aldrig fler än två knappar. Den ser ut som förut, med liggande bränslemätare under farten. I version 280 satt den ovanför turboknappen, men då var den i vägen. Raketen ligger lite högre upp på skärmen än förut så att den går fri, och mätaren blir genomskinlig om raketen ändå kommer ner över den (`mätA`). En stående tank provades i version 279 och togs bort. **I fallet** stiger nålen med fallfarten och slår i botten när man rasar (`nålMål()`, `DYKV`). Det är bara bilden, dubbla mynt hör fortfarande bara till maxfart uppåt. **Varningen** (`bränsleRam()`) är en skarp röd ram och en liten skylt högst upp, LOW FUEL, när mindre än en fjärdedel (`LÅGT`) av bränslet är kvar, dock alltid minst två sekunder innan det tar slut (`LÅGS`). När tanken är tom byter skylten till OUT OF FUEL (version 283, ägaren tyckte att det var konstigt att den bara försvann) och sitter kvar tills man landar eller får ny kraft. Ramen tonar bort när man börjar falla. Inget ljud. En svag, suddig ram utan text provades i version 279, men ägaren förstod inte varför den kom.
 
 ## Ägarens lista efter första provspelet (version 278)
 
