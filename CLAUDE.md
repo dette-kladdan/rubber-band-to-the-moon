@@ -73,7 +73,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `launch()`, `end()` | Avfyrning och resultat. |
 | `PIT`, `LAYERS`, `dig()`, `under()` | Hålet i jorden vid nedslaget: djup, lager, rörelse och bild. |
 | `meter()`, `METER` | Siktmätaren vid avfyrning: en halvmåne över slangbellan (ägarens idé), mitten är rakt upp. Pilen saktar in ute på sidorna och far genom mitten (`METER.zip`), så att en halvbra start är lätt och en perfekt är riktigt svår (ägarens idé). En jämnt snabb pil blev för svår. `sweet` (Wider sweet spot) för stjärnstoft breddar den perfekta zonen lite grann (`SWEET`, ägaren vill att den bara ska vara marginellt bättre), men 100 % är fortfarande bara mitten. |
-| `fartMätare()` | Fartmätaren utan siffror, med bränslet under. |
+| `fartMätare()`, `tankMätare()`, `bränsleRam()` | Fartmätaren utan siffror, bränslet nere till vänster och den röda ramen när det börjar ta slut. |
 | `crater()` | Kratern vid explosionen, i hålet eller på marken. |
 | `roar()`, `wind()` | Motorljud och vindsus. |
 | `smack()`, `CRASH` | Krockljud för allt som inte är djur: en stöt och en krasch per hinder. |
@@ -197,8 +197,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 Allt som stod här före den 27 december 2026 byggdes i version 278, se överst i `docs/jorden.md`.
 
-- **Diskret varning när bränslet börjar ta slut** (ägaren, efter version 278): till exempel en svag röd ram runt skärmen. Den ska synas men inte vara jobbig. I dag blinkar bara den lilla mätaren under 22 % (`fartMätare()`). Assistentens förslag, inte beslutat: ramen tonar in under ungefär 25 %, pulserar långsamt och försvinner när man får bränsle eller tanken är tom.
-- **Bränslemätaren ska ner i vänstra hörnet** (ägaren, efter version 278), bort från fartmätaren. Turboknappen sitter redan där, så de måste få plats ihop. Assistentens förslag, inte beslutat: en stående tank i kanten rakt ovanför turboknappen. Raketstegets och solpanelernas streck följer med.
+Listan är tom.
 
 ## Idélistan: kanske senare
 

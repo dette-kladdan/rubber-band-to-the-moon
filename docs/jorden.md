@@ -2,6 +2,10 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Bränslet (version 279)
+
+Ägarens önskemål. **Bränslemätaren** är en stående tank nere till vänster (`tankMätare()`), ovanför turboknappen när man har den. Den satt förut under fartmätaren. Raketsteget är ett gult streck till vänster om tanken, solpanelernas batteri till höger. **Varningen** (`bränsleRam()`) är en svag röd ram som andas långsamt när mindre än en fjärdedel (`LÅGT`) är kvar. Den är borta när tanken är tom, och har varken ljud eller text, för den ska vara diskret.
+
 ## Ägarens lista efter första provspelet (version 278)
 
 **Gäller före version 277 nedanför där de skiljer sig.** Allt är ägarens beslut:

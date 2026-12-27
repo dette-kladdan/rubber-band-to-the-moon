@@ -1345,7 +1345,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=278,BUILT='27 Dec 2026, 23:20';
+const VERSION=279,BUILT='27 Dec 2026, 23:28';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1953,7 +1953,7 @@ function efter(){swisch();chock();
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const x of texts){c.globalAlpha=clamp((1.1-x.t)*3,0,1)*(run.tim?.2:1);const z=zo();c.font=`400 ${24*z}px "Lilita One",sans-serif`;const hw=c.measureText(x.s).width/2,X=clamp(W/2+(x.x-camX)*PX,hw+10,Math.max(hw+10,W-hw-10)),Y=H-(x.y-cam)*PX;c.strokeStyle='#23233f';c.lineWidth=6*z;c.strokeText(x.s,X,Y);c.fillStyle=x.col;c.fillText(x.s,X,Y)}c.globalAlpha=1;hudSkala(toast);gnomeSpot();drawPrat();drawLoot(clamp(time-lootAt,0,.05));lootAt=time}
 // Milstolpar och rekord närmar sig i samma tempo som hindren, annars hinner man inte läsa dem
 const takt=u=>mode!='fly'||WO||run.blast?u:P.y-REST+(u-P.y+REST)*lerp(1,run.vk,smooth(cam/25));
-function hudmap(){if(mode=='fly'&&!run.blast)hudSkala(fartMätare)}
+function hudmap(){if(mode=='fly'&&!run.blast)hudSkala(()=>{bränsleRam();fartMätare();tankMätare()})}
 // Mätare och skyltar ritas lika stora hur mycket vyn än zoomar
 function hudSkala(f){const z=zo();if(z==1)return f();const w=W,h=H;c.save();c.scale(z,z);W=bas.W;H=bas.H;f();W=w;H=h;c.restore()}
 // Siktmätaren: en halvmåne av trä över slangbellan, med steglös färgskala. Stannar kvar en stund efter skottet och visar träffen
@@ -2538,14 +2538,22 @@ function nosV0(){const k=run.nos=lerp(run.nos||0,run.max||rusar()?1:0,.12);if(k<
 let nål=0;function fartMätare(){if(!EL.motor)return;nål=lerp(nål,run.f,.2);const x=bas.W-76,mx=run.max,sk=mx&&!calm?Math.sin(time*57)*1.2:0,y=128+safeT,r=44,a0=Math.PI,xy=(q,d)=>[Math.cos(a0*(1+q))*d,Math.sin(a0*(1+q))*d],F=run.fF,ny=F&&time-F.t<.5?1-(time-F.t)/.5:0;c.save();c.translate(x+sk,y);if(ny&&!calm)c.scale(1+.12*ny,1+.12*ny);
  const arc=(q,w,f,a,b)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(0,0,q,a0*(1+a),a0*(1+b));c.stroke()};
  if(mx){c.globalAlpha=.35+.25*farlig();E(0,-10,66,50,'#8fe8ff');c.globalAlpha=1}
- c.fillStyle=INK;c.beginPath();c.arc(0,0,r+12,a0,0);c.lineTo(r+12,20);c.arc(r-2,20,14,0,Math.PI/2);c.lineTo(-r+2,34);c.arc(-r+2,20,14,Math.PI/2,Math.PI);c.closePath();c.globalAlpha=.88;c.fill();c.globalAlpha=1;
+ c.fillStyle=INK;c.beginPath();c.arc(0,0,r+12,a0,0);c.lineTo(r+12,5);c.arc(r-2,5,14,0,Math.PI/2);c.lineTo(-r+2,19);c.arc(-r+2,5,14,Math.PI/2,Math.PI);c.closePath();c.globalAlpha=.88;c.fill();c.globalAlpha=1;
  const COL=['#6fb7e8','#7ee06a','#ffd23f','#ff9a3c','#ff5a4d'],N=5;for(let i=0;i<N;i++){const a=i/N*MAXF,b=(i+1)/N*MAXF;arc(r,11,COL[i]+(nål>=a+.01?'':'40'),a+.008,b-.004);}arc(r,13,mx?'#fff':'#8fe8ff'+(nål>=MAXF?'':'66'),MAXF+.004,1);
  {const [u,v]=xy(clamp(nål,.01,.99),r+4),[p,q]=xy(clamp(nål,.01,.99)+.5,4.5),[s,t]=xy(clamp(nål,.01,.99)-.5,4.5);Q('#fff',[u,v],[p,q],[s,t]);E(0,0,7,7,'#fff');E(0,0,3.6,3.6,mx?'#3f9aff':'#e8473d')}
  if(ny){c.globalAlpha=ny;arc(r+10,4,F.d>0?'#7ee06a':'#ff5a4d',0,1);c.globalAlpha=1}
- // Bränslet
- const f=STAT.fuel(EL.tank),q=clamp(P.fuel/f,0,1),låg=q<.22&&P.fuel>0,w=2*r-6,got=1-(time-(run.fuelAt??-9))/.6;B('#ffffff30',-w/2+8,17,w-8,9,4.5);if(q>.01)B(run.batP?'#ffe08a':låg?farlig()>.5?'#ff5a4d':'#ffb0a0':'#7ed862',-w/2+8,17,Math.max(6,(w-8)*q),9,4.5);if(run.steg>0)B('#ffc933',-w/2+8,14.5,(w-8)*clamp(run.steg/stegT(),0,1),3,1.5);if(run.bat>0)B('#ffe08a',-w/2+8,25.5,(w-8)*clamp(run.bat/f,.03,1),3,1.5);if(got>0){c.globalAlpha=got;B('#fff',-w/2+8,17,w-8,9,4.5);c.globalAlpha=1}
- c.save();c.translate(-w/2+1,21);c.scale(.34,.34);ART.can();c.restore();c.restore();
- if(mx){c.save();c.translate(x,y+52);ordK('MAX SPEED',0,2,18);c.restore()}}
+ c.restore();
+ if(mx){c.save();c.translate(x,y+38);ordK('MAX SPEED',0,2,18);c.restore()}}
+// Bränslet (ägarens önskemål, version 279): en stående tank nere till vänster, ovanför turboknappen när den finns. Raketsteget är ett gult streck till vänster om den, solpanelernas batteri till höger
+const LÅGT=.25;let varn=0;
+function tankMätare(){if(!EL.motor)return;const f=STAT.fuel(EL.tank),q=clamp(P.fuel/f,0,1),låg=q<LÅGT&&P.fuel>0,h=84,x=57/bas.s,y=bas.H-safeB-(EL.turbo?120:30)/bas.s-6,got=1-(time-(run.fuelAt??-9))/.6;c.save();c.translate(x,y);
+ c.globalAlpha=.88;B(INK,-19,-h-34,38,h+40,13);c.globalAlpha=1;c.save();c.translate(0,-h-14);c.scale(.42,.42);ART.can();c.restore();
+ B('#ffffff30',-9,-h,18,h,7);if(q>.01){const k=Math.max(8,h*q);B(run.batP?'#ffe08a':låg?farlig()>.5?'#ff5a4d':'#ffb0a0':'#7ed862',-9,-k,18,k,Math.min(7,k/2))}
+ if(run.steg>0){const k=h*clamp(run.steg/stegT(),0,1);B('#ffc933',-15,-k,4,k,2)}if(run.bat>0){const k=h*clamp(run.bat/f,.04,1);B('#ffe08a',11,-k,4,k,2)}
+ if(got>0){c.globalAlpha=got;B('#fff',-9,-h,18,h,7);c.globalAlpha=1}c.restore()}
+// Diskret varning när bränslet börjar ta slut: en svag röd ram som andas långsamt. Borta när tanken är tom, eller när man får mer bränsle
+function bränsleRam(){const f=STAT.fuel(EL.tank),på=EL.motor&&P.fuel>0&&P.fuel<f*LÅGT&&!(run.steg>0)&&!P.fling&&!run.tim;varn+=((på?1:0)-varn)*.07;if(varn<.02)return;const w=bas.W,h=bas.H,d=30,a=varn*(calm?.4:.36+.14*Math.sin(time*3.4));c.save();
+ for(const [x0,y0,x1,y1,X,Y,B1,H1] of [[0,0,d,0,0,0,d,h],[w,0,w-d,0,w-d,0,d,h],[0,0,0,d,0,0,w,d],[0,h,0,h-d,0,h-d,w,d]]){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,`rgba(255,58,58,${a})`);g.addColorStop(1,'rgba(255,58,58,0)');c.fillStyle=g;c.fillRect(X,Y,B1,H1)}c.restore()}
 let tbVisad=-1;function turboKnapp(){const b=$('turbo');const syns=mode=='fly'&&!WO&&EL.turbo>0&&!P.fling;if(b.hidden==syns)b.hidden=!syns;if(!syns)return;const q=run.ru>0?run.ru/run.ruM:P.tb,n=Math.round(q*40)+(run.ru>0?100:0);if(n==tbVisad)return;tbVisad=n;b.style.setProperty('--q',q*360+'deg');b.className=run.ru>0?'på':P.tb>=1?'full':''}
 
 /* ---------- Skatter och tomtens verkstad (ägarens idé: saker att samla på som låser upp små permanenta bonusar) ----------
