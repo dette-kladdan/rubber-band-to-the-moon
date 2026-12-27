@@ -1345,7 +1345,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=280,BUILT='27 Dec 2026, 23:30';
+const VERSION=281,BUILT='27 Dec 2026, 23:32';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2538,7 +2538,9 @@ function nosV0(){const k=run.nos=lerp(run.nos||0,run.max||rusar()?1:0,.12);if(k<
 // Fart och bränsle sitter ihop i en mätare nere till vänster (ägarens önskemål, version 280), ovanför turboknappen när den finns. Den blir genomskinlig när raketen flyger bakom den
 const MÄTX=66,mätY=()=>bas.H-safeB-(EL.turbo?122:24)/bas.s-40;let mätA=1;
 function mätare(){if(!EL.motor)return;const X=bas.W/2+(P.x-camX)*PX/run.z,Y=bas.H-(P.y-cam)*PX/run.z,bakom=X<MÄTX+85&&Y>mätY()-100&&Y<mätY()+90;mätA+=((bakom?.3:1)-mätA)*.15;fartMätare()}
-let nål=0;function fartMätare(){if(!EL.motor)return;nål=lerp(nål,run.f,.2);const x=MÄTX,mx=run.max,sk=mx&&!calm?Math.sin(time*57)*1.2:0,y=mätY(),r=44,a0=Math.PI,xy=(q,d)=>[Math.cos(a0*(1+q))*d,Math.sin(a0*(1+q))*d],F=run.fF,ny=F&&time-F.t<.5?1-(time-F.t)/.5:0;c.save();c.globalAlpha=mätA;c.translate(x+sk,y);if(ny&&!calm)c.scale(1+.12*ny,1+.12*ny);
+// Med tom tank visar nålen farten på riktigt: den sjunker mot vändningen, och i dyket stiger den igen tills den slår i botten (ägarens önskemål, version 281). Bara bilden, run.f rörs inte
+const DYKV=50,nålMål=()=>P.vy<0?clamp(-P.vy/DYKV,0,1):P.burn||P.boost>0||P.fling?run.f:Math.min(run.f,P.vy/FART1);
+let nål=0;function fartMätare(){if(!EL.motor)return;nål=lerp(nål,nålMål(),.2);const x=MÄTX,mx=run.max,sk=(mx||nål>.97&&P.vy<0)&&!calm?Math.sin(time*57)*1.2:0,y=mätY(),r=44,a0=Math.PI,xy=(q,d)=>[Math.cos(a0*(1+q))*d,Math.sin(a0*(1+q))*d],F=run.fF,ny=F&&time-F.t<.5?1-(time-F.t)/.5:0;c.save();c.globalAlpha=mätA;c.translate(x+sk,y);if(ny&&!calm)c.scale(1+.12*ny,1+.12*ny);
  const arc=(q,w,f,a,b)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.arc(0,0,q,a0*(1+a),a0*(1+b));c.stroke()};
  if(mx){c.globalAlpha=mätA*(.35+.25*farlig());E(0,-10,66,50,'#8fe8ff');c.globalAlpha=mätA}
  c.fillStyle=INK;c.beginPath();c.arc(0,0,r+12,a0,0);c.lineTo(r+12,24);c.arc(r-2,24,14,0,Math.PI/2);c.lineTo(-r+2,38);c.arc(-r+2,24,14,Math.PI/2,Math.PI);c.closePath();c.globalAlpha=mätA*(.88);c.fill();c.globalAlpha=mätA;
@@ -2552,9 +2554,10 @@ const LÅGT=.25;let varn=0;
 function tankMätare(){const f=STAT.fuel(EL.tank),q=clamp(P.fuel/f,0,1),låg=q<LÅGT&&P.fuel>0,w=80,x=-30,y=16,h=13,got=1-(time-(run.fuelAt??-9))/.6;B('#ffffff30',x,y,w,h,6.5);if(q>.01)B(run.batP?'#ffe08a':låg?farlig()>.5?'#ff5a4d':'#ffb0a0':'#7ed862',x,y,Math.max(9,w*q),h,Math.min(6.5,w*q/2+2));
  if(run.steg>0)B('#ffc933',x,y-5,w*clamp(run.steg/stegT(),0,1),3.5,1.7);if(run.bat>0)B('#ffe08a',x,y+h+1.5,w*clamp(run.bat/f,.04,1),3.5,1.7);if(got>0){c.globalAlpha=mätA*(got);B('#fff',x,y,w,h,6.5);c.globalAlpha=mätA}
  c.save();c.translate(-42,24);c.scale(.42,.42);ART.can();c.restore()}
-// Diskret varning när bränslet börjar ta slut: en svag röd ram som andas långsamt. Borta när tanken är tom, eller när man får mer bränsle
-function bränsleRam(){const f=STAT.fuel(EL.tank),på=EL.motor&&P.fuel>0&&P.fuel<f*LÅGT&&!(run.steg>0)&&!P.fling&&!run.tim;varn+=((på?1:0)-varn)*.07;if(varn<.02)return;const w=bas.W,h=bas.H,d=30,a=varn*(calm?.4:.36+.14*Math.sin(time*3.4));c.save();
- for(const [x0,y0,x1,y1,X,Y,B1,H1] of [[0,0,d,0,0,0,d,h],[w,0,w-d,0,w-d,0,d,h],[0,0,0,d,0,0,w,d],[0,h,0,h-d,0,h-d,w,d]]){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,`rgba(255,58,58,${a})`);g.addColorStop(1,'rgba(255,58,58,0)');c.fillStyle=g;c.fillRect(X,Y,B1,H1)}c.restore()}
+// Varning när bränslet börjar ta slut (ägarens önskemål): en skarp röd ram och en liten skylt högst upp som säger varför. Borta när tanken är tom, eller när man får mer bränsle
+function bränsleRam(){const f=STAT.fuel(EL.tank),på=EL.motor&&P.fuel>0&&P.fuel<f*LÅGT&&!(run.steg>0)&&!P.fling&&!run.tim;varn+=((på?1:0)-varn)*.2;if(varn<.03)return;const w=bas.W,h=bas.H,d=6,p=calm?1:.8+.2*Math.sin(time*5);c.save();c.globalAlpha=varn*p;
+ c.fillStyle='#ff2a3c';c.beginPath();c.rect(-2,-2,w+4,h+4);c.roundRect(d,d,w-2*d,h-2*d,22);c.fill('evenodd');
+ c.globalAlpha=varn;c.translate(w/2,104+safeT);B(INK,-62,-17,124,34,17);B('#e8323f',-59,-14,118,28,14);c.save();c.translate(-41,2);c.scale(.4,.4);ART.can();c.restore();c.font='400 16px "Lilita One",sans-serif';c.textAlign='center';c.fillStyle='#fff';c.textBaseline='middle';c.fillText('LOW FUEL',11,0);c.restore()}
 let tbVisad=-1;function turboKnapp(){const b=$('turbo');const syns=mode=='fly'&&!WO&&EL.turbo>0&&!P.fling;if(b.hidden==syns)b.hidden=!syns;if(!syns)return;const q=run.ru>0?run.ru/run.ruM:P.tb,n=Math.round(q*40)+(run.ru>0?100:0);if(n==tbVisad)return;tbVisad=n;b.style.setProperty('--q',q*360+'deg');b.className=run.ru>0?'på':P.tb>=1?'full':''}
 
 /* ---------- Skatter och tomtens verkstad (ägarens idé: saker att samla på som låser upp små permanenta bonusar) ----------

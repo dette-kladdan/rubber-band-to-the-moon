@@ -174,6 +174,9 @@ kolla('nya flygningen',await p.evaluate(()=>{const was=S,F=window.FAST,fel=[],ej
  ny(300);P.fuel=99;run.f=.05;const f1=[];for(let k=0;k<4;k++){for(let i=0;i<180;i++){items=[];nextY=1e6;step(1/60)}f1.push(run.f)}ej('stiger hela tiden '+f1,f1.every((f,i)=>f>(i?f1[i-1]:.05)+.015));
  const skott=q=>{devU=0;S=structuredClone(fresh);S.mute=true;S.runs=9;Object.assign(S.lv,{band:10,motor:7,tank:9});reset();pull={x:0,y:-maxPull()};charge=q;launch();for(let i=0;i<240;i++){items=[];nextY=1e6;step(1/60)}return run.f},p1=skott(.5),p0=skott(.2);ej('perfekt skott '+[p1,p0],p1>p0*2);
  const lyft=(på,vy)=>{ny(300,{turbo:1});P.fuel=0;P.vy=vy;run.steg=0;if(på){P.tb=1;if(!turbo())return -1}let h=P.y;for(let i=0;i<600&&mode=='fly';i++){items=[];nextY=1e6;step(1/60);h=Math.max(h,P.y)}clearTimeout(endT);return h-300},t0=lyft(0,10),t1=lyft(1,10),t2=lyft(1,-15);ej('turbo med tom tank '+[t0,t1,t2],t1>t0+40&&t2>40);
+ // mätaren följer dyket och slår i botten, och varningen kommer bara när lite bränsle är kvar
+ ny(900);P.fuel=0;nål=run.f;let nMin=1,nMax=0;for(let i=0;i<900&&mode=='fly'&&P.y>60;i++){items=[];nextY=1e6;step(1/60);if(i%2==0){draw();if(P.vy>0)nMin=Math.min(nMin,nål);else nMax=Math.max(nMax,nål)}}clearTimeout(endT);ej('nålen i dyket '+[nMin,nMax],nMin<.15&&nMax>.97);
+ ny(300);const T=STAT.fuel(EL.tank);varn=0;P.fuel=T*.6;for(let i=0;i<20;i++)draw();const v0=varn;P.fuel=T*.1;for(let i=0;i<20;i++)draw();const v1=varn;P.fuel=0;for(let i=0;i<30;i++)draw();ej('bränslevarning '+[v0,v1,varn],v0<.01&&v1>.9&&varn<.05);
  // skatter: en gång var, fyra i en zon ger en bonus
  ny(300);const z=SAML[1][4];for(const [id] of z.slice(0,3)){const i={id,x:P.x,y:P.y};skattTag(i)}ej('inte klar',!samling(1)&&skattAnt()==3);skattTag({id:z[3][0],x:P.x,y:P.y});const j=S.jewels;skattTag({id:z[3][0],x:P.x,y:P.y});ej('klar samling',samling(1)&&S.jewels==j&&skattHTML().length>200);
  // gamla sparfiler: jorden börjar om, juveler och månen är kvar, och det gamla ligger orört
