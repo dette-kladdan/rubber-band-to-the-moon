@@ -195,7 +195,10 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
-Listan är tom. Allt byggdes i version 278, se överst i `docs/jorden.md`.
+Allt som stod här före den 27 december 2026 byggdes i version 278, se överst i `docs/jorden.md`.
+
+- **Diskret varning när bränslet börjar ta slut** (ägaren, efter version 278): till exempel en svag röd ram runt skärmen. Den ska synas men inte vara jobbig. I dag blinkar bara den lilla mätaren under 22 % (`fartMätare()`). Assistentens förslag, inte beslutat: ramen tonar in under ungefär 25 %, pulserar långsamt och försvinner när man får bränsle eller tanken är tom.
+- **Bränslemätaren ska ner i vänstra hörnet** (ägaren, efter version 278), bort från fartmätaren. Turboknappen sitter redan där, så de måste få plats ihop. Assistentens förslag, inte beslutat: en stående tank i kanten rakt ovanför turboknappen. Raketstegets och solpanelernas streck följer med.
 
 ## Idélistan: kanske senare
 
