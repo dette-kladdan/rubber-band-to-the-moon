@@ -1347,7 +1347,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=293,BUILT='28 Dec 2026, 00:30';
+const VERSION=294,BUILT='28 Dec 2026, 00:37';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2318,20 +2318,20 @@ function knuffa(d,col,n=22,sk=.5){fÖka(d);run.ry=Math.max(run.ry,Math.min(1.4,.
    tunnel = ringen krymper, tryck när den är framme. steg = steget glöder, håll kvar så länge du vågar, för länge och det smäller (TG sekunder till rött)
    luft = tryck fort, LUFTN gånger. wind = stanna pilen i det gröna. komet = kometen snurrar runt raketen, tryck varje gång den är överst. mur = siktet sveper över skrotet, tryck på varje spricka
    m.slag = [när, träff], träffen är 0 till 1 och -1 innan den är avgjord. Bottarna svarar själva genom window.TIMQ() */
-const TIMHUR={tunnel:'Tap when the ring closes',steg:'Hold on... tap before it blows!',luft:'TAP! TAP! TAP!',wind:'Stop the needle in the green',mur:'Tap on every crack',komet:'Tap when the comet is on top'};
-const LUFTN=10,LUFTT=2.3,PILW=3.4,PILT=2.7,timP=()=>1+.22*pk('reflex'),stegP=()=>1-.09*timP(),pilX=t=>-Math.cos(t*PILW),pilP=()=>.17*timP();
+const TIMHUR={tunnel:'Tap when the ring closes',steg:'Wait for green, then tap!',luft:'TAP! TAP! TAP!',wind:'Stop the needle in the green',mur:'Tap on every crack',komet:'Tap when the comet is on top'};
+const LUFTN=10,LUFTT=2.3,PILW=3.4,PILT=2.7,timP=()=>1+.22*pk('reflex'),stegP=()=>1-.15*timP(),STEGR=1.16,pilX=t=>-Math.cos(t*PILW),pilP=()=>.17*timP();
 const SLO=.14,TIMF=.3,TIMTXT={tunnel:'WIND TUNNEL!',steg:'DROP THE STAGE!',luft:'BREAK OUT!',wind:'RESTART THE ENGINE!',mur:'BREAK THROUGH!',komet:'GRAB THE COMET!'};
 function timStart(typ,slag=[1]){if(run.tim)return;run.tim={typ,t:0,n:0,tg:window.FAST?1.8:rnd(1.5,2.3),slag:slag.map(t=>[t,-1])};P.safe=Math.max(P.safe,.6);beep(520,170,.45,'sine',.2);if(ac&&!S.mute)sus('lowpass',2200,260,.5,.22)}
 function timTryck(){const m=run?.tim;if(mode!='fly'||!m||paused())return false;
  // Klart direkt: q = hur bra det gick
  const klar=q=>{m.slag=[[m.t,q,m.t]];beep(q==1?880:500,q==1?1500:560,.14,'triangle',.2);buzz(q==1?35:12);puff(P.x,P.y,q==1?16:6,q==1?'#fff':'#ffc933',9);return true};
  if(m.slag[0][1]>=0&&m.slag.length==1)return false;
- if(m.typ=='steg'){const x=m.t/m.tg,p=stegP();return x<.3?false:klar(x>=p?1:(x/p)**2*.9)}
+ if(m.typ=='steg'){const x=m.t/m.tg,p=stegP();if(x<.3)return false;if(x>=1){m.smäll=1;return klar(0)}return klar(x>=p?1:(x/p)**2*.9)}
  if(m.typ=='luft'){if(m.t<.2)return false;m.n++;m.nt=m.t;beep(300+m.n*70,380+m.n*80,.07,'triangle',.18);buzz(12);if(!calm)shake=Math.max(shake,.25);puff(P.x,P.y+1.6,5,'#ffb13d',8);if(m.n>=LUFTN)klar(1);return true}
  if(m.typ=='wind'){if(m.t<.25)return false;const d=Math.abs(pilX(m.t)),p=pilP();return klar(d<=p?1:clamp(1-(d-p)/(1-p),0,1)*.9)}
  const s=m.slag.find(s=>s[1]<0&&Math.abs(m.t-s[0])<TIMF);if(!s)return false;const d=Math.abs(m.t-s[0]),p=.05*(1+.22*pk('reflex'));s[1]=d<=p?1:clamp(1-(d-p)/(TIMF-p),0,1)*.9;s[2]=m.t;
  beep(s[1]==1?880:500,s[1]==1?1500:560,.14,'triangle',.2);buzz(s[1]==1?35:12);puff(P.x,P.y,s[1]==1?16:6,s[1]==1?'#fff':'#ffc933',9);return true}
-function timSteg(dt){const m=run.tim;m.t+=dt;if(window.FAST&&window.TIMQ)for(const s of m.slag)if(s[1]<0&&m.t>=s[0])s[1]=window.TIMQ(m.typ);if(!(window.FAST&&window.TIMQ)&&m.slag[0][1]<0&&/steg|luft|wind/.test(m.typ)){if(m.t>(m.typ=='steg'?m.tg:m.typ=='luft'?LUFTT:PILT)){m.slag=[[m.t,m.typ=='luft'?Math.min(.9,m.n/LUFTN):0,m.t]];m.smäll=m.typ=='steg'}else{if(m.typ=='steg'&&!calm)shake=Math.max(shake,.45*(m.t/m.tg)**3);return}}
+function timSteg(dt){const m=run.tim;m.t+=dt;if(window.FAST&&window.TIMQ)for(const s of m.slag)if(s[1]<0&&m.t>=s[0])s[1]=window.TIMQ(m.typ);if(!(window.FAST&&window.TIMQ)&&m.slag[0][1]<0&&/steg|luft|wind/.test(m.typ)){if(m.t>(m.typ=='steg'?m.tg*STEGR:m.typ=='luft'?LUFTT:PILT)){m.slag=[[m.t,m.typ=='luft'?Math.min(.9,m.n/LUFTN):0,m.t]];m.smäll=m.typ=='steg'}else{if(m.typ=='steg'&&!calm)shake=Math.max(shake,.45*Math.min(1.2,m.t/m.tg)**3);return}}
  for(const s of m.slag)if(s[1]<0&&m.t>s[0]+TIMF)s[1]=0;
  if(m.slag.every(s=>s[1]>=0)&&m.t>=m.slag.at(-1)[0]-.02){run.tim=null;m.smäll?stegSmäll():timKlar(m.typ,m.slag.reduce((a,s)=>a+s[1],0)/m.slag.length)}}
 // Man höll kvar steget för länge: det smäller, ingen bonus men ingen fart förlorad
@@ -2348,12 +2348,14 @@ function timRit(){const m=run.tim;if(!m)return;const z=run.z,X=W/2+(P.x-camX)*PX
  c.translate(X,Y);c.scale(z,z);const ring=(r,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(0,0,Math.max(3,r),0,7);c.stroke()};
 const ut=()=>{for(const s of m.slag)if(s[1]>=0){const a=1-(m.t-(s[2]??m.t))/.3;if(a>0&&a<=1){c.globalAlpha=a;ring(mål+(1-a)*50,7*a+1,timCol(s[1]));c.globalAlpha=1}}},ruta=(x,y,w,h,col,r=h/2)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};let nu=false;
  if(m.typ=='tunnel'){ring(mål,13,INK);ring(mål,8,'#7ee06a');c.globalAlpha=.5;ring(mål,2.5,'#fff');c.globalAlpha=1;for(const s of m.slag){const d=s[0]-m.t;if(s[1]>=0)continue;nu=Math.abs(d)<.12;const r=mål+d*150;if(r<8)continue;const k=clamp(1-Math.abs(d)/.35,0,1);ring(r,12,INK);ring(r,7,mix([255,201,51],[255,255,255],k))}}
- else if(m.typ=='steg'){const x=clamp(m.t/m.tg,0,1),p=stegP(),hot=x<.5?mix([255,201,51],[255,110,30],x*2):mix([255,110,30],[255,255,255],x*2-1),sk=calm?0:x**3*5;nu=x>=p;
-  // Själva steget glöder och skakar
-  c.save();c.translate(rnd(-sk,sk),52+rnd(-sk,sk));for(const [k,a] of [[2.1,.22],[1.5,.36],[1,.55]]){c.globalAlpha=a*(.25+.75*x);E(0,0,(13+9*x)*k,(24+9*x)*k,hot)}c.globalAlpha=1;c.restore();
-  // Mätaren bredvid: vitt fält = perfekt, rött = det smäller
-  const h=170,X0=74,Y0=-85;ruta(X0-5,Y0-20,36,h+25,INK,14);ruta(X0,Y0,26,h,'#3b3d63',9);c.save();c.beginPath();c.roundRect(X0,Y0,26,h,9);c.clip();const g=c.createLinearGradient(0,Y0+h,0,Y0);g.addColorStop(0,'#7ee06a');g.addColorStop(.6,'#ffc933');g.addColorStop(1,'#ff7b2e');c.fillStyle=g;c.fillRect(X0,Y0+h*(1-x),26,h*x);c.fillStyle=nu?'#fff':'#ffffff99';c.fillRect(X0,Y0,26,h*(1-p));c.restore();ruta(X0,Y0-15,26,12,'#e8352e',5);
-  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=4;c.beginPath();const yy=Y0+h*(1-x);c.moveTo(X0-3,yy);c.lineTo(X0-19,yy-9);c.lineTo(X0-19,yy+9);c.closePath();c.stroke();c.fill()}
+ else if(m.typ=='steg'){// Som ett trafikljus (ägarens önskemål, version 294): gult = vänta, grönt = släpp, rött = för sent. Steget glöder i samma färg
+  const x=clamp(m.t/m.tg,0,STEGR),p=stegP(),läge=x<p?0:x<1?1:2,hot=['#ffc933','#4fe04a','#ff3b2e'][läge],sk=calm?0:Math.min(1.1,x)**3*5;nu=läge==1;
+  c.save();c.translate(rnd(-sk,sk),52+rnd(-sk,sk));for(const [k,a] of [[2.1,.28],[1.5,.42],[1,.6]]){c.globalAlpha=a*(läge?1:.25+.75*x);E(0,0,(13+9*x)*k,(24+9*x)*k,hot)}c.globalAlpha=1;c.restore();
+  const h=200,X0=74,Y0=-110,B=34,y=v=>Y0+h*(1-v/STEGR);ruta(X0-5,Y0-5,B+10,h+10,INK,14);c.save();c.beginPath();c.roundRect(X0,Y0,B,h,9);c.clip();
+  for(const [a,b,col,n] of [[0,p,'#ffc933',0],[p,1,'#3fc83a',1],[1,STEGR,'#e8352e',2]]){c.globalAlpha=läge==n?1:.55;c.fillStyle=col;c.fillRect(X0,y(b),B,y(a)-y(b))}c.globalAlpha=1;c.fillStyle=INK;for(const v of [p,1])c.fillRect(X0,y(v)-1.5,B,3);c.restore();
+  if(nu){c.strokeStyle='#fff';c.lineWidth=4;c.strokeRect(X0-1,y(1),B+2,y(p)-y(1))}
+  const Y1=y(x);for(const [w,col] of [[9,INK],[4,'#fff']]){c.lineWidth=w;c.strokeStyle=col;c.lineCap='round';c.beginPath();c.moveTo(X0-2,Y1);c.lineTo(X0+B+2,Y1);c.stroke()}
+  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=5;c.lineJoin='round';c.beginPath();c.moveTo(X0-4,Y1);c.lineTo(X0-25,Y1-12);c.lineTo(X0-25,Y1+12);c.closePath();c.stroke();c.fill();m.läge=läge}
  else if(m.typ=='luft'){const q=Math.min(1,m.n/LUFTN),kvar=clamp(1-m.t/LUFTT,0,1),slå=calm?0:clamp(1-(m.t-(m.nt??-9))/.12,0,1);nu=true;
   // Värmeskölden framför nosen spricker för varje tryck
   c.save();c.translate(0,-56-slå*7);c.lineCap='round';for(const [w,col] of [[20,INK],[12,mix([255,90,44],[255,255,255],q)]]){c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.arc(0,62,66,-Math.PI*.82,-Math.PI*.18);c.stroke()}c.strokeStyle=INK;c.lineWidth=3;for(let i=0;i<m.n;i++){const a=-Math.PI*(.26+.48*((i*.618)%1));c.beginPath();c.moveTo(Math.cos(a)*59,62+Math.sin(a)*59);c.lineTo(Math.cos(a+.05)*66,62+Math.sin(a+.05)*66);c.lineTo(Math.cos(a-.03)*73,62+Math.sin(a-.03)*73);c.stroke()}c.restore();
@@ -2370,7 +2372,7 @@ const ut=()=>{for(const s of m.slag)if(s[1]>=0){const a=1-(m.t-(s[2]??m.t))/.3;i
   for(const s of sl){const X=x(s[0]),på=s[1]<0&&Math.abs(m.t-s[0])<.1;nu||=på;ruta(X-10,-26,20,52,s[1]>=0?timCol(s[1]):på?'#fff':'#4fc04a',5);c.strokeStyle=INK;c.lineWidth=3.5;c.beginPath();c.moveTo(X-3,-24);c.lineTo(X+4,-9);c.lineTo(X-4,5);c.lineTo(X+3,24);c.stroke()}
   const X=x(m.t);if(X<w/2+4)for(const [b,col] of [[11,INK],[5,'#ffc933']]){c.lineWidth=b;c.strokeStyle=col;c.lineCap='round';c.beginPath();c.moveTo(X,-40);c.lineTo(X,40);c.stroke()}c.restore();prick(sl)}
  ut();c.restore();function prick(sl){sl.forEach((s,i)=>{const X=(i-(sl.length-1)/2)*30;E(X,104,12,12,INK);E(X,104,8,8,s[1]<0?'#3b3d63':timCol(s[1]))})}
- const ty=Math.max(150*z,Y-(m.typ=='mur'?245:225)*z),p=nu&&!calm?1.12:1,NU=nu&&m.typ!='luft';ordK(TIMTXT[m.typ],W/2,ty,32*z);ordK(NU?'NOW!':TIMHUR[m.typ],W/2,ty+36*z,(NU||m.typ=='luft'?30:19)*z*p)}
+ const ty=Math.max(150*z,Y-(m.typ=='mur'?245:225)*z),p=nu&&!calm?1.12:1,NU=nu&&m.typ!='luft';ordK(TIMTXT[m.typ],W/2,ty,32*z);ordK(m.läge==2?'TOO LATE!':NU?'NOW!':TIMHUR[m.typ],W/2,ty+36*z,(NU||m.typ=='luft'?30:19)*z*p)}
 // Text med mörk kant, mitt på skärmen
 function ordK(s,x,y,z){c.save();c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=z*.26;c.strokeText(s,x,y);c.fillStyle='#fff';c.fillText(s,x,y);c.restore()}
 

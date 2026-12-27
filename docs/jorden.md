@@ -9,7 +9,7 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 | Sak | Så gör man |
 |---|---|
 | Vindtunneln | Ringen krymper, tryck när den är framme (som förut) |
-| Raketsteget | Steget glöder och skakar medan en mätare stiger. Ju längre man vågar vänta, desto bättre. Vitt är perfekt, rött och det smäller: ingen bonus (`stegSmäll()`). Tiden till rött varierar mellan 1,5 och 2,3 s så att man inte kan lära sig den utantill |
+| Raketsteget | Steget glöder och skakar medan en mätare stiger. Mätaren är ett trafikljus (ägarens önskemål, version 294): gult = vänta (sämre bonus ju tidigare man släpper), grönt = perfekt, rött = för sent, det smäller och bonusen ryker (`stegSmäll()`). Steget glöder i samma färg. Tiden till rött varierar mellan 1,5 och 2,3 s så att man inte kan lära sig den utantill |
 | Ut ur atmosfären | Tryck så fort man kan, `LUFTN` gånger på `LUFTT` sekunder. Både tryck och släpp räknas |
 | Second wind | Stanna pilen i det gröna |
 | Kometen | Kometen snurrar runt raketen, tryck varje gång den är överst (3 gånger) |
