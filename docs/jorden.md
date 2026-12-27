@@ -2,9 +2,9 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
-## Mätaren och bränslevarningen (version 279 till 281)
+## Mätaren och bränslevarningen (version 279 till 283)
 
-Ägarens önskemål. **Fart och bränsle sitter ihop i en mätare nere till vänster** (`mätare()`), ovanför turboknappen när man har den. Den ser ut som förut, med liggande bränslemätare under farten. Ägaren ville inte ha den i vägen, så den blir genomskinlig när raketen flyger bakom den (`mätA`). En stående tank provades i version 279 och togs bort. **I fallet** stiger nålen med fallfarten och slår i botten när man rasar (`nålMål()`, `DYKV`). Det är bara bilden, dubbla mynt hör fortfarande bara till maxfart uppåt. **Varningen** (`bränsleRam()`) är en skarp röd ram och en liten skylt högst upp, LOW FUEL, när mindre än en fjärdedel (`LÅGT`) av bränslet är kvar. Den är borta när tanken är tom och har inget ljud. En svag, suddig ram utan text provades i version 279, men ägaren förstod inte varför den kom.
+Ägarens önskemål. **Fart och bränsle sitter ihop i en mätare nere till vänster** (`mätare()`), ovanför turboknappen när man har den. Den ser ut som förut, med liggande bränslemätare under farten. Ägaren ville inte ha den i vägen, så den blir genomskinlig när raketen flyger bakom den (`mätA`). En stående tank provades i version 279 och togs bort. **I fallet** stiger nålen med fallfarten och slår i botten när man rasar (`nålMål()`, `DYKV`). Det är bara bilden, dubbla mynt hör fortfarande bara till maxfart uppåt. **Varningen** (`bränsleRam()`) är en skarp röd ram och en liten skylt högst upp, LOW FUEL, när mindre än en fjärdedel (`LÅGT`) av bränslet är kvar, dock alltid minst två sekunder innan det tar slut (`LÅGS`). När tanken är tom byter skylten till OUT OF FUEL (version 283, ägaren tyckte att det var konstigt att den bara försvann) och sitter kvar tills man landar eller får ny kraft. Ramen tonar bort när man börjar falla. Inget ljud. En svag, suddig ram utan text provades i version 279, men ägaren förstod inte varför den kom.
 
 ## Ägarens lista efter första provspelet (version 278)
 
