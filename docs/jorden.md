@@ -12,7 +12,7 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 | Raketsteget | Steget glöder och skakar medan en mätare stiger. Mätaren är ett trafikljus (ägarens önskemål, version 294): gult = vänta (sämre bonus ju tidigare man släpper), grönt = perfekt, rött = för sent, det smäller och bonusen ryker (`stegSmäll()`). Steget glöder i samma färg. Tiden till rött varierar mellan 1,5 och 2,3 s så att man inte kan lära sig den utantill |
 | Ut ur atmosfären | Tryck så fort man kan, `LUFTN` gånger på `LUFTT` sekunder. Både tryck och släpp räknas |
 | Second wind | Stanna pilen i det gröna |
-| Kometen | Kometen snurrar runt raketen, tryck varje gång den är överst (3 gånger) |
+| Kometen | Kometen snurrar runt raketen, tryck varje gång den är i det gröna fältet överst och själv blir grön (3 gånger). Ägaren fattade inte vad man skulle göra i version 293, så i 295 blev den hälften så snabb (`KOMV`), fick grönt fält och svar efter varje tryck |
 | Skrotmuren | Siktet sveper över muren, tryck på varje spricka (3 stycken) |
 
 Quick reflexes gör det lättare för alla utom utbrytningen. Bottarna svarar som förut genom `TIMQ()`, så balansen är orörd.
