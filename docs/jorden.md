@@ -2,6 +2,18 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Atmosfären är en riktig sträcka (version 296)
+
+Ägarens beslut. Förut tog den 2,5 till 3,5 sekunder. Gäller före det som står om sörjan längre ner.
+- **Alltid 11 sekunder** (`GOT`), hur fort man än kommer in. Det ska inte kännas som att köra in i en vägg eller tappa fart: man behåller farten man kom med, bromsas mjukt (`GOTAU`) och ligger sedan på en jämn fart (`GOV`). Egna farten `run.f` står still, så man är tillbaka i den när man kommer ut.
+- **Man kan inte misslyckas.** Bränslet, turbon, raketen och kometen pausas, och man pressas igenom även med tom tank. Missar ger bara mindre belöning.
+- **12 bubblor** (`ELDN`) i en slingrande väg med mynt. Varje ger 2,5 % av tanken (`ELDF`), 30 % för alla, ungefär som de gamla fyra på 7 %. Raketen lyser starkare för varje i rad. Alla 12 ger en extra stor smäll och mynt.
+- **Glödande meteorer** (`run.met`, fem stycken) faller genom sörjan. En krock kostar lite fart och bryter raden.
+- **Guldbubblan** (`run.guld`) ligger bredvid vägen halvvägs och ger 8 % av höjdens mynt, och lika mycket för alla 12 bubblor. Mynten i sörjan är värda 35 % av vanliga, annars blev spelet ungefär 10 % lättare. Turbo- och raketknappen tonas ner där inne.
+- **Färgen** går från orange via rött till mörklila med stjärnor (`segCol()`), så man ser hur långt det är kvar.
+
+I höjd är sörjan fortfarande bara 92,5 till 100 km. På skärmen är den mycket längre, så allt i den flyttas med `flytta()`, och kanterna kommer från `gBott()` och `gTopp()`, inte `AIR0` och `AIR1`.
+
 ## Sex olika tajmningar (version 293)
 
 Ägarens beslut: alla ska inte ha samma ring. Allt sker fortfarande i slow motion, man trycker var som helst eller lyfter tummen, och en miss kostar ingen fart. `timTryck()`, `timSteg()` och `timRit()` har en gren per sort.

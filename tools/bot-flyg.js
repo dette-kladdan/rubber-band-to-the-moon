@@ -17,7 +17,8 @@ window.botTänk=()=>{const sk=window.BSK;if(mode!='fly'){inp.down=false;return}
    else{const o=i.rx+1.15-Math.abs(px-ix);if(o>0)p-=(i.k=='ask'?24:14)*Math.min(1,.4+o)/(1+t*.8)}}
   for(const i of G){const t=Math.max(.02,(i.y-P.y)/v),r=styrV(EL.wing)*t,px=clamp(x,P.x-r,P.x+r);if(Math.abs(px-i.x)<i.rx+.7+STAT.magnet(EL.magnet))p+=(i.k=='coin'?1:i.k=='tunn'?9:i.k=='skatt'?20:4)/(1+t)}
   for(const w of run.vindar)if(P.y>w.y-15&&P.y<w.y+w.h&&Math.abs(x-vindX(w,P.y+5))<vindB(w)*.7)p+=7;
-  if(inAir(P.y+6)&&run.eld){const o=run.eld.find(o=>!o.k&&o.y>P.y);if(o&&Math.abs(x-o.x)<1.6)p+=12*(.4+sk)}
+  if(run.met&&iGo())for(const o of run.met){const dy=o.y-P.y,t=dy/22;if(o.k||dy<-1||t>1.3)continue;const q=o.r+1-Math.abs(x-o.x);if(q>0)p-=10*sk*q}
+  if(inAir(P.y)&&run.eld){const o=run.eld.find(o=>!o.k&&o.y>P.y);if(o&&Math.abs(x-o.x)<1.6)p+=12*(.4+sk)}
   if(p>bäst){bäst=p;bx=x}}
  botX=bx+rnd(-1,1)*(1-sk)*2.2;inp.down=true;inp.cx=null;inp.x=botX-camX};
 const _s=step;window.botSteg=dt=>{botTänk();if(mode=='fly')inp.x=botX-camX;step(dt)};
