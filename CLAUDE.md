@@ -196,6 +196,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 **Fråga varje gång** om en ny sak ska på listan eller byggas direkt, om ägaren inte redan har sagt vilket (ägarens önskemål). Börja inte bygga utan att ägaren vet om det.
 
 - **Vibration i inställningarna** (ägaren): en egen knapp för att stänga av vibrationen, bredvid Sound effects och Music. I dag styrs den av Sound effects (`buzz()`). Ny inställning i sparfilen, på från början. Visa den bara där telefonen kan vibrera (inte iPhone).
+- **Ingen styrning utan Wings** (ägaren, efter provspel av version 277): när man har låst upp Engine ska man inte kunna svänga alls förrän man har köpt Wings. I dag känns det som full styrkraft från början. `styrV()` ger 8 på nivå 0 och bara 1,75 till per stor nivå, så varje nivå av Wings måste också märkas mer. Att tänka på: före Wings måste banan gå att flyga rakt fram (inga hinder eller mynt som kräver att man svänger), och tipset om att styra med tummen ska vänta tills man har Wings.
 
 ## Idélistan: kanske senare
 
