@@ -182,6 +182,8 @@ kolla('nya flygningen',await p.evaluate(()=>{const was=S,F=window.FAST,fel=[],ej
  // alla boostar är tillfälliga: några sekunder senare är farten densamma som utan dem (ägarens beslut, version 288)
  {const efter=gör=>{ny(1200,{turbo:3},{boost:2,komet:2});Object.assign(run,{nS:1e6,nV:1e6,nW:1e6,nK:1e6});P.fuel=99;gör();let m=0;for(let i=0;i<900;i++){items=[];nextY=1e6;run.nS=run.nV=run.nW=run.nK=1e6;P.fuel=99;step(1/60);if(i<120)m=Math.max(m,P.vy)}return [run.f,P.vy,m,run.bo]},inget=efter(()=>{});
  for(const [n,g] of [['turbo',()=>{P.tb=1;turbo()}],['raket',()=>{run.rocket=1;fire()}],['vindtunnel',()=>timKlar('tunnel',1)],['komet',()=>komPå(1)],['andra andningen',()=>timKlar('wind',1)],['ballong',()=>studs({x:0,y:P.y,hue:0})],['vind',()=>{run.vindar.push({x:P.x,y:P.y-2,h:60,a:0,p:0})}],['fyrverkeri',()=>fÖka(.1)]]){const e=efter(g);ej('tillfällig '+n+' '+[e,inget],e[2]>inget[2]+.5&&Math.abs(e[0]-inget[0])<.02&&Math.abs(e[1]-inget[1])<1&&e[3]<.01)}}
+ // turboknappen tänds när mynten har laddat den, ett mynt i taget (avrundningen dolde det till och med version 289)
+ {ny(300,{turbo:1});P.tb=0;turboKnapp();let i=0;while(P.tb<1&&i++<400){tbMynt(1);turboKnapp()}ej('turboknappen tänds',P.tb>=1&&$('turbo').className=='full')}
  // skatter: en gång var, fyra i en zon ger en bonus
  ny(300);const z=SAML[1][4];for(const [id] of z.slice(0,3)){const i={id,x:P.x,y:P.y};skattTag(i)}ej('inte klar',!samling(1)&&skattAnt()==3);skattTag({id:z[3][0],x:P.x,y:P.y});const j=S.jewels;skattTag({id:z[3][0],x:P.x,y:P.y});ej('klar samling',samling(1)&&S.jewels==j&&skattHTML().length>200);
  // gamla sparfiler: jorden börjar om, juveler och månen är kvar, och det gamla ligger orört

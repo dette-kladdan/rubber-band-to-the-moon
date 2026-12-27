@@ -4,7 +4,7 @@ Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter 
 
 ## Turboknappen när den är redo (version 289)
 
-Ägaren tyckte att det inte syntes tydligt nog. Blått betyder att den laddar. När den är full blir hela knappen orange och gul, gör ett litet hopp med en vit blixt, och pulserar sedan som ett hjärtslag med ringar utåt. Bara CSS (`#turbo.full`). Med minskad rörelse på telefonen byter den bara färg.
+Ägaren tyckte att det inte syntes tydligt nog. Blått betyder att den laddar. När den är full blir hela knappen orange och gul, gör ett litet hopp med en vit blixt, och pulserar sedan som ett hjärtslag med ringar utåt. Bara CSS (`#turbo.full`). Med minskad rörelse på telefonen byter den bara färg. I version 289 och tidigare tändes den nästan aldrig: `turboKnapp()` avrundade laddningen till full innan den var det, och uppdaterade sedan inte igen. Rättat i version 290.
 
 ## Alla boostar är tillfälliga (version 288)
 
