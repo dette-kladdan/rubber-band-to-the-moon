@@ -197,7 +197,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 Allt som stod här före den 27 december 2026 byggdes i version 278, se överst i `docs/jorden.md`.
 
-Listan är tom.
+- **Första nivån på Engine ska vara dålig** (ägaren, efter version 283): den är för mäktig, man flyger upp och har råd med 5 till 6 nivåer direkt. En runda med ny Engine ska ge ungefär så mycket att man har råd med nästa nivå, sedan blir den bättre efter hand. Uppmätt i version 283 med gummiband 7: utan motor 13 m och 21 mynt per runda, med Engine 1 50 m och 89 mynt, men nivå 2 kostar bara 37 och nivå 5 ger knappt mer (65 m, 120 mynt). Assistentens förslag, inte beslutat: Engine 1 når cirka 20 m och ger 35 till 45 mynt, varje nivå märks tydligt, och ungefär vid nivå 8 till 10 är den lika stark som i dag. Första Rebirth fortfarande ungefär 20 minuter. Mät med bottarna.
 
 ## Idélistan: kanske senare
 
