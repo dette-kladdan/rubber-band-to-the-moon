@@ -185,6 +185,9 @@ kolla('nya flygningen',await p.evaluate(()=>{const was=S,F=window.FAST,fel=[],ej
  // en skjuts ger aldrig MAX, men den som flyger länge utan krockar når dit (ägarens beslut, version 291)
  {for(const [n,g] of [['tunnel',()=>timKlar('tunnel',1)],['vind',()=>run.vindar.push({x:P.x,y:P.y-2,h:70,a:0,p:0})],['fyrverkeri',()=>fÖka(.1)]]){ny(1200);P.fuel=99;run.f=.5;g();let m=0,mx=0;for(let i=0;i<180;i++){items=[];nextY=run.nS=run.nV=run.nW=run.nK=1e6;P.fuel=99;step(1/60);m=Math.max(m,nålMål());mx+=run.max}ej('skjuts utan MAX '+[n,m,mx],m>.55&&m<.9&&!mx)}
   const tid=mål=>{let f=.2,t=0;while(f<mål&&t<500){f+=.05*accF(f);t+=.05}return t};ej('MAX är kämpigt '+[tid(.5),tid(MAXF)],tid(.5)<10&&tid(MAXF)>35&&tid(MAXF)<90)}
+ // skydd när en boost tar slut: 0,4 s, och ut ur molnet man är inne i, men nästa moln tar som vanligt (ägarens beslut, version 292)
+ {const flyg=(gör,dy,ry)=>{ny(1200,{turbo:1});Object.assign(run,{nS:1e6,nV:1e6,nW:1e6,nK:1e6});items=[];P.fuel=99;P.safe=0;gör();let n=0;while((run.ru>0||P.boost>0||run.kom)&&n++<900){items=[];nextY=1e6;P.fuel=99;step(1/60)}const sky=run.sky,t0=run.touch;items=[];run.touch=0;add('ask',P.x,P.y+dy,{rx:2.3,ry});P.vx=0;for(let i=0;i<200;i++){nextY=1e6;P.fuel=99;step(1/60)}return [sky,run.touch]};
+  for(const [n,g] of [['turbo',()=>{P.tb=1;turbo()}],['raket',()=>{run.rocket=1;fire()}],['komet',()=>komPå(0)]]){const inne=flyg(g,8,16),sen=flyg(g,60,1.1);ej('skydd efter '+n+' '+[inne,sen],inne[0]>.3&&inne[1]==0&&sen[1]==1)}}
  // turboknappen tänds när mynten har laddat den, ett mynt i taget (avrundningen dolde det till och med version 289)
  {ny(300,{turbo:1});P.tb=0;turboKnapp();let i=0;while(P.tb<1&&i++<400){tbMynt(1);turboKnapp()}ej('turboknappen tänds',P.tb>=1&&$('turbo').className=='full')}
  // skatter: en gång var, fyra i en zon ger en bonus

@@ -749,7 +749,7 @@ let W=400,H=760,scale=1,V=9,R=27,mode='ready',cam=-7,camX=0,time=0,shake=0,P,ite
 const inp={down:false,x:0,y:0,sx:0,sy:0,keys:{}};
 function reset(){if(WO!=(S.w?1:0))setWorld(S.w);
  P={x:0,y:REST,vx:0,vy:0,a:0,spin:0,fuel:STAT.fuel(EL.tank),safe:0,burn:false,fall:0,boost:0,fling:0,thr:0,tb:0,kmh:0,spd:0,heat:0,warp:false,thick:0};zooma(1);bredd();
- items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;run={peak:0,serie:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{p:rnd(0,6.3),q:rnd(0,6.3)},f:0,z:1,sm:1,sc:0,p:[0,4],nT:0,nP:0,sist:'',max:false,maxS:0,mt:0,vm:0,pas:0,tim:null,skt:null,fF:null,mur:0,ry:0,bo:0,tu:0,sug:0,gl:0,vindar:[],nV:110,nW:1e9,sn:0,sr:0,sv:0,nK:1e9,nS:0,ru:0,lätt:0,stj:0,steg:stegT(),nåd:0,sol:0,solE:solE(),bat:0,batP:0,kom:null,wT:0,iV:0,eld:null,elR:0,elV:.4,elP:0,mv:1,vs:0,vk:1};pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;hyStart();slVarna();skattVal();fill();ui()}
+ items=[];bits=[];texts=[];toasts=[];toastT=0;tab='up';paged=false;marks=passed();idle=0;nextY=7;run={peak:0,serie:0,coins:0,bonus:0,combo:0,old:S.life,top:S.best,news:[],dust:0,sl:1,pit:0,gas:false,touch:0,kills:{},t:0,air:{p:rnd(0,6.3),q:rnd(0,6.3)},f:0,z:1,sm:1,sc:0,p:[0,4],nT:0,nP:0,sist:'',max:false,maxS:0,mt:0,vm:0,pas:0,tim:null,skt:null,fF:null,mur:0,ry:0,bo:0,sky:0,tu:0,sug:0,gl:0,vindar:[],nV:110,nW:1e9,sn:0,sr:0,sv:0,nK:1e9,nS:0,ru:0,lätt:0,stj:0,steg:stegT(),nåd:0,sol:0,solE:solE(),bat:0,batP:0,kom:null,wT:0,iV:0,eld:null,elR:0,elV:.4,elP:0,mv:1,vs:0,vk:1};pull={x:0,y:0},dpull={x:0,y:0};charge=0;shot=null;cam=-7;camX=0;toy=null;mode='ready';pet.go=null;hyStart();slVarna();skattVal();fill();ui()}
 let idle=0;const pet={t:0,a:0,go:null,x:3,y:-1,vx:0,vy:0,f:1,d:-1,r:0,w:0};
 const stage=()=>{const m=EL.motor;return m>5?2:m?1:0};
 
@@ -1347,7 +1347,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=291,BUILT='28 Dec 2026, 00:13';
+const VERSION=292,BUILT='28 Dec 2026, 00:24';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -2402,7 +2402,7 @@ function skrotStycke(y){const d=1;for(let i=0;i<5;i++)bit(Math.random()<.8?'junk
 /* ---------- Flygningen, ett tidssteg ---------- */
 function jStep(dt0){const K=inp.keys,rak0=P.boost>0;if(inp.cx!=null)inp.x=(inp.cx/scale-W/2)/PX;
  if(run.tim)timSteg(dt0);run.sm+=((run.tim?SLO:1)-run.sm)*(1-Math.exp(-dt0*(run.tim?16:6)));const dt=dt0*run.sm,motor=EL.motor>0,kast=P.fling>0,rak=P.boost>0,kom=run.kom,f0=run.f,sty=styrV(EL.wing);
- if(run.nåd>0)run.nåd-=dt;run.mt+=dt0;P.safe-=dt;run.gl=Math.max(0,run.gl-dt);
+ if(run.nåd>0)run.nåd-=dt;run.mt+=dt0;P.safe-=dt;run.sky=Math.max(0,run.sky-dt);run.gl=Math.max(0,run.gl-dt);
  // Styrningen: farkosten går dit tummen är. Vingarna bestämmer hur fort. Lyfter man tummen åker den rakt fram
  const acc=sty?9+.8*EL.wing:1.3;let vd=0;if(K.left||K.right)vd=((K.right?1:0)-(K.left?1:0))*sty;else if(inp.down&&sty)vd=clamp((camX+inp.x-P.x)*acc/3,-sty,sty);P.vx+=(vd-P.vx)*(1-Math.exp(-dt*acc));
  const g=P.vy>0&&!kast&&!rak?gust(P.y):0;P.x+=(P.vx+g*(4.5-.2*EL.wing))*dt;if(g&&Math.random()<Math.abs(g)*dt*40)bits.push({x:P.x-Math.sign(g),y:P.y+rnd(-1,1),vx:g*rnd(8,16),vy:P.vy*.6,t:0,l:rnd(.2,.45),r:rnd(.08,.2),col:Math.random()<.5?'#ff9fd6':'#ffe08a'});
@@ -2416,7 +2416,7 @@ function jStep(dt0){const K=inp.keys,rak0=P.boost>0;if(inp.cx!=null)inp.x=(inp.c
  P.burn=motor&&(!tom||tu)&&!kast&&!rak&&!kom;
  vindKänsla(dt,w);
  const F=STAT.fuel(EL.tank),abG=Math.min(abT(EL.burner),F*.35);P.ab=P.burn&&!stg&&EL.burner&&P.fuel<abG?.9:0;if(P.ab&&!run.ab){run.ab=1;knuffa(.12,'#3f9aff',24,.55);pang(.45);say('AFTERBURNER!',P.x,P.y+4,'#8fe8ff',4)}else if(P.fuel>abG+1)run.ab=0;
- if(run.ru>0&&!run.tim){run.ru=Math.max(0,run.ru-dt);if(!run.ru){if(P.fuel<=0)P.vy=Math.min(P.vy,fartV(run.f)+4);puff(P.x,P.y,12,'#8fe8ff',7);beep(700,260,.25,'triangle',.1)}}
+ if(run.ru>0&&!run.tim){run.ru=Math.max(0,run.ru-dt);if(!run.ru){skydda();if(P.fuel<=0)P.vy=Math.min(P.vy,fartV(run.f)+4);puff(P.x,P.y,12,'#8fe8ff',7);beep(700,260,.25,'triangle',.1)}}
  if(tu){run.gas=true;P.vy+=(fartV(fartB())+TBV-P.vy)*(1-Math.exp(-dt*6));P.fall=0}
  else if(P.burn){run.gas=true;const brinn=run.tim?0:dt*(1-SNÅL*Math.max(0,fart()-KRYSS)/(1-KRYSS))*(w?.sol?.25:w?.5:1);if(stg){run.steg-=brinn;if(run.steg<=0){run.steg=.001;timStart('steg',[.8])}}else P.fuel-=brinn;
   const tung=1-.42*P.thick,vt=(fartV(fartB())+(P.ab?12:0)+15*Math.min(1.2,run.ry))*tung*svag(EL.motor,SVAGV);P.vy+=(vt-P.vy)*(1-Math.exp(-dt*(P.vy<vt?1.9:3.2)));P.fall=0}
@@ -2431,7 +2431,7 @@ function jStep(dt0){const K=inp.keys,rak0=P.boost>0;if(inp.cx!=null)inp.x=(inp.c
  let hk=P.vy>0&&(P.burn||tu)?höjdK()*(1+FHÖJ*(1+.08*EL.aero)*fart()):P.vy>0&&motor?höjdK():1;
  if(kast){if(P.y<P.fling-.5){P.vy=run.flv+1.4*(P.fling-P.y);P.safe=Math.max(P.safe,.3);const k=clamp(P.vy/300,.2,1);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.5,.5),y:P.y-1-rnd(0,Math.min(60,P.vy)*dt),vx:rnd(-1.5,1.5),vy:P.vy*.05,t:0,l:.25+k*.35,r:rnd(.15,.3)+k*.25,col:i?'#fff':'#ffc933'})}else{P.fling=0;P.vy=motor?18:run.flv;if(run.fl0>25&&!devU)say('Slingshot: '+fmt(P.y-REST)+'!',P.x,P.y+3,'#ffc933')}hk=1}
  else if(rak){P.boost-=run.tim?0:dt;P.vy+=(RAKV-P.vy)*(1-Math.exp(-dt*9));P.safe=Math.max(P.safe,.3);P.fall=0;hk=Math.max(1,höjdK())*RAKH;for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-.4,.4),y:P.y-1,vx:rnd(-2,2),vy:10,t:0,l:.4,r:rnd(.3,.6),col:pk('flame')?flameCol():FLAME[2][i]});
-  if(P.boost<=0){P.boost=0;if(run.rocket)run.again=run.t+.4;P.vy=Math.min(P.vy,60);fÖka(.18);puff(P.x,P.y,20,'#fff',9);bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:12,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true});ui()}}
+  if(P.boost<=0){P.boost=0;skydda();if(run.rocket)run.again=run.t+.4;P.vy=Math.min(P.vy,60);fÖka(.18);puff(P.x,P.y,20,'#fff',9);bits.push({x:P.x,y:P.y-1.5,vx:rnd(-4,4),vy:12,g:14,t:0,l:1.8,s:'booster',a:0,w:rnd(3,6)*(Math.random()<.5?-1:1),h:0,z:1,smoke:true});ui()}}
  else if(kom){P.vy+=(62-P.vy)*(1-Math.exp(-dt*6));P.safe=.5;P.fall=0;hk=höjdK()*RAKH}
  if(P.vy>0)run.max=run.f>=MAXF&&P.burn;else run.max=false;if(run.max!=run.maxV){run.maxV=run.max;if(run.max&&!(run.maxAt>time-6)){run.maxAt=time;say('MAX SPEED!',P.x,P.y+5,'#8fe8ff',5);if(!calm)shake=Math.max(shake,.5);chocka(P.x,P.y,.25);buzz(40);[0,1,2,3].forEach(i=>setTimeout(()=>beep(440*[1,1.25,1.5,2][i],440*[1,1.25,1.5,2][i]+30,.2,'triangle',.16),i*60))}}
  if(run.max){run.maxS+=dt;if(run.maxS>=1){run.maxS--;inc('maxt')}if(!calm)shake=Math.max(shake,.06)}
@@ -2476,7 +2476,7 @@ function jTräffar(dt,s){const mag=STAT.magnet(EL.magnet)*(samling(1)?1.15:1)+(r
   if(i.y>skärm&&i.k!='fyr'||(P.vy<-14||P.boost&&i.k!='coin'&&i.k!='fynd'&&i.k!='vagg'&&!FOES.has(i.k)||P.fling&&i.k!='coin'&&i.k!='fynd')&&!i.got)continue;
   const dx=i.x-P.x,dy=i.y-P.y,d=Math.hypot(dx,dy);
   if(i.k=='vagg'){const gx=i.gx+(i.rör&&!calm?Math.sin(i.t*1.5+i.p)*i.rör:0);i.nu=gx;if(i.klar||i.y>P.y||P.vy<=0)continue;i.klar=1;const inne=Math.abs(P.x-gx)<i.g-.35;
-   if(!inne){if(smäller()){i.hål=P.x;run.touch++;const b=Math.round(krossVal(P.y)*4);run.bonus+=b;say('SMASH! +'+num(b),P.x,P.y+3,'#fff');väggSmäll(i);pang(.5)}else if(P.safe<=0){i.id.miss=1;i.hål=P.x;smäll2(i,FARA,1);P.vy*=.5;väggSmäll(i);say(i.T=='moln'?'ZAP!':'CRASH!',P.x,P.y+3,'#ff8a7a',3);i.T=='moln'?zap():smack(i.T=='is'?'ice':i.T=='sten'?'rock':'sat',.6)}else i.id.miss=1}
+   if(!inne){if(smäller()||run.sky>0)i.id.fri=1;if(smäller()){i.hål=P.x;run.touch++;const b=Math.round(krossVal(P.y)*4);run.bonus+=b;say('SMASH! +'+num(b),P.x,P.y+3,'#fff');väggSmäll(i);pang(.5)}else if(P.safe<=0&&!i.id.fri){i.id.miss=1;i.hål=P.x;smäll2(i,FARA,1);P.vy*=.5;väggSmäll(i);say(i.T=='moln'?'ZAP!':'CRASH!',P.x,P.y+3,'#ff8a7a',3);i.T=='moln'?zap():smack(i.T=='is'?'ice':i.T=='sten'?'rock':'sat',.6)}else i.id.miss=1}
    if(i.sista&&!i.id.miss){inc('pas');run.pas++;fÖka(.04);run.ry=Math.max(run.ry,.8);const v=Math.round(heightPay(P.y)*.025*Math.min(2,1+.15*run.pas));run.bonus+=v;say((inne&&Math.abs(P.x-gx)<.6?'DEAD CENTRE!':'THROUGH!')+' +'+num(v),P.x,P.y+4.5,'#7ee06a',4.5);[0,1,2].forEach(k=>setTimeout(()=>beep(520+k*180,560+k*180,.12,'triangle',.16),k*60))}continue}
   if(i.k=='tunn'){if(!i.klar&&i.y-1.5<=P.y&&P.vy>0){i.klar=1;if(Math.abs(dx)<i.rx&&!smäller()&&!run.tim)timStart('tunnel')}continue}
   if(i.k=='fyr'){if(!window.FAST)fyrStråk(i,dt);if(P.vy>0&&dy<2)fyrTräff(i,dx);continue}
@@ -2492,19 +2492,21 @@ function jTräffar(dt,s){const mag=STAT.magnet(EL.magnet)*(samling(1)?1.15:1)+(r
   else if(i.k=='skatt')skattTag(i);
   else if(i.k=='astro'){i.dead=1;const b=astroVal(P.y);run.bonus+=b;inc('astro');fÖka(.05);puff(i.x,i.y,10,'#8fe8ff',6);say('Rescued! +'+num(b),i.x,i.y+1,'#8fe8ff');beep(620,930,.12,'sine',.18);setTimeout(()=>beep(930,1240,.16,'sine',.16),110)}
   else if(i.k=='kom'){if(!run.kom&&P.vy>0&&!run.tim){i.dead=1;timStart('komet',[.7,1.15,1.6])}}
-  else if(i.k=='ask'){if(smäller()){i.dead=1;const b=Math.round(krossVal(P.y)*4);run.bonus+=b;run.touch++;puff(i.x,i.y,26,y0Moln(i)?'#5a5670':'#ff5a4d',11);say('SMASH! +'+num(b),i.x,i.y);pang(.4)}else if(P.safe<=0&&!run.tim){i.hit=time;smäll2(i,FARA,1);P.vy*=.5;P.vx=-Math.sign(dx||1)*8;y0Moln(i)?zap():(smack('sat',.7),pang(.4));say(y0Moln(i)?'ZAP!':'BZZZT!',P.x,P.y+3,'#ff8a7a',3)}}
+  else if(i.k=='ask'){if(smäller()){i.dead=1;const b=Math.round(krossVal(P.y)*4);run.bonus+=b;run.touch++;puff(i.x,i.y,26,y0Moln(i)?'#5a5670':'#ff5a4d',11);say('SMASH! +'+num(b),i.x,i.y);pang(.4)}else if(run.sky>0)i.fri=1;else if(P.safe<=0&&!run.tim&&!i.fri){i.hit=time;smäll2(i,FARA,1);P.vy*=.5;P.vx=-Math.sign(dx||1)*8;y0Moln(i)?zap():(smack('sat',.7),pang(.4));say(y0Moln(i)?'ZAP!':'BZZZT!',P.x,P.y+3,'#ff8a7a',3)}}
   else if(FOES.has(i.k)&&(P.safe<=0||smäller())&&!run.tim){const r=ram(i.k),m=smäller(),l=lite(i.v),kross=m||r==1||l&&inSk(P.y);
    if(kross){i.dead=1;const q=FOE[i.k],b=Math.round(krossVal(P.y)*q[4]*(l?.3:1));run.bonus+=b;if(!l){inc('k_'+sk(i.k));hi('r_'+sk(i.k),run.kills[i.k]=(run.kills[i.k]||0)+1)}run.touch++;if(!calm)shake=Math.max(shake,.35);
     // Även med full Ram nose kostar en smäll lite fart (ägarens önskemål)
     if(!m){fÖka(l?-.015:-.055);P.vy*=l?.95:.82}say(q[5]+' +'+num(b),i.x,i.y);puff(i.x,i.y,12,q[6],9);puff(i.x,i.y,8,'#fff',7);if(inSk(P.y)){skGnist(8);if(!(run.kn>time)){run.kn=time+.1;skLjud(i.ry>1)}}else if(CRY[i.k])cry(i.k,2);else smack(i.k,2);wreck(i,l?.6:1)}
    else{i.hit=1;const mj=l?.4:1-.55*r;smäll2(i,SMÄLL*mj,0);P.vy*=lerp(.62,.8,1-mj);P.vx=-Math.sign(dx||1)*7*mj;P.spin=rnd(-14,14);i.dead=1;wreck(i,.35);if(CRY[i.k])cry(i.k,.7);else smack(i.k,r);say(CRY[i.k]?'Squawk!':r?'Bump!':'Ouch!',P.x,P.y+3,'#ff8a7a',3)}}}}
 const y0Moln=i=>i.rx>2;
+// Skyddet när turbon, raketen eller kometen tar slut (ägarens beslut, version 292): SKYDD sekunder, och hela vägen ut ur en röd fara som man är inne i då (i.fri). Det syns inte, raketen ska inte blinka
+const SKYDD=.4;function skydda(){run.sky=SKYDD;P.safe=Math.max(P.safe,SKYDD)}
 function zap(){beep(1800,90,.22,'sawtooth',.16);if(ac&&!S.mute){sus('highpass',5200,1400,.16,.34);sus('lowpass',700,90,.7,.36,.05)}run.zap=time}
 function väggSmäll(i){const col=i.T=='moln'?['#5a5670','#8d8aa8']:i.T=='is'?['#c9ecff','#fff']:i.T=='sten'?['#8c7f8f','#665a6e']:['#8b99b3','#ffd23f'];for(let n=0;n<(calm?8:24);n++)bits.push({x:P.x+rnd(-1.5,1.5),y:i.y,vx:rnd(-13,13),vy:P.vy*.5+rnd(-5,14),g:14,t:0,l:rnd(.4,1),r:rnd(.15,.55),col:col[n&1]});if(i.T=='skrot')skGnist(20)}
 /* ---------- Prylarna: kometen, sörjan, solpanelerna, jonmotorn och andra andningen ---------- */
 function jPrylar(dt,dt0,motor,tom,kast,w){
  if(run.skott>0)run.skott=Math.max(0,run.skott-dt/2.4);
- if(run.kom){const o=run.kom;o.t-=dt;if(P.y>SK0-40)o.t=0;if(!calm)shake=Math.max(shake,.18);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-1,1),y:P.y-rnd(1,3),vx:rnd(-3,3),vy:14,t:0,l:rnd(.3,.7),r:rnd(.15,.5),col:i?'#a9ecff':'#fff'});if(o.t<=0){run.kom=null;fÖka(.15);puff(P.x,P.y,30,'#a9ecff',11);pang(.4);chocka(P.x,P.y,.2)}}
+ if(run.kom){const o=run.kom;o.t-=dt;if(P.y>SK0-40)o.t=0;if(!calm)shake=Math.max(shake,.18);for(let i=0;i<2;i++)bits.push({x:P.x+rnd(-1,1),y:P.y-rnd(1,3),vx:rnd(-3,3),vy:14,t:0,l:rnd(.3,.7),r:rnd(.15,.5),col:i?'#a9ecff':'#fff'});if(o.t<=0){run.kom=null;skydda();fÖka(.15);puff(P.x,P.y,30,'#a9ecff',11);pang(.4);chocka(P.x,P.y,.2)}}
  if(inAir(P.y)&&P.vy>0)brott(dt);P.thick+=((P.vy>0?airD(P.y)>0?.55+.45*airD(P.y):0:0)-P.thick)*(1-Math.exp(-dt*(P.y>AIR1?14:5)));run.elP*=Math.exp(-dt*2.6);
  if(EL.turbo)tbLadda(dt);
  if(pk('sol')){const ute=P.y>AIR1+45&&run.airOut&&P.vy>-6;if(ute&&!run.sol){say('Solar panels out!',P.x,P.y+4,'#ffe08a',4);beep(300,900,.35,'triangle',.12)}run.sol=clamp(run.sol+(ute?dt/.9:-dt/.5),0,1);
