@@ -83,7 +83,7 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
 | `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan slits, snärtar av ibland och lagas av tomten, se version 207 och 238 i `docs/jorden.md`. |
 | `dev()`, `DEV` | Utvecklarläget. |
-| `jStep()`, `run.f`, `fÖka()` | Jordens flygning sedan version 277: motorn går själv, farten 0 till 1 stiger hela tiden tills man krockar (version 278). Utan Wings går det inte att styra. Den gamla koden i `step()` är bara kvar för månens uppskjutning. |
+| `jStep()`, `run.f`, `fÖka()` | Jordens flygning sedan version 277: motorn går själv, farten 0 till 1 stiger hela tiden tills man krockar (version 278). Utan Wings går det inte att styra. Boostar är alltid tillfälliga: `run.bo` klingar av, `fart()` är summan (version 288). Den gamla koden i `step()` är bara kvar för månens uppskjutning. |
 | `STYCKE`, `välj()`, `jFill()`, `vägX()` | Banan läggs i stycken (mynt, luckor, passager, vindtunnlar), alltid med en väg som går att flyga. |
 | `timStart()`, `timTryck()`, `timKlar()` | Slow motion och tajmning. |
 | `SAML`, `skattTag()`, `skattHTML()` | Skatterna och bonusarna de ger. |

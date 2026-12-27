@@ -2,6 +2,18 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Alla boostar är tillfälliga (version 288)
+
+Ägarens beslut: turbon, raketen, vindarna, vindtunnlarna, kometen, passagerna, fyrverkerierna och ballongerna ger bara en skjuts. Sedan är man tillbaka i farten man hade. `run.f` är farten på riktigt. Den stiger av sig själv så länge man inte krockar, och lite av mynten. Allt annat hamnar i `run.bo`, som klingar av på ett par sekunder (`BOT`). Raketsteget ger fortfarande snabbare klättring resten av flygningen, men ingen fart.
+
+**I gengäld känns varje boost mycket mer** (ägarens beslut). De får gå över maxfart (`fartB()`), annars märks de inte när man redan flyger fort. Uppmätt toppfart på skärmen, före och efter: raketen 58 till 82, turbon 44 till 66, kometen 46 till 62, ballongen 29 till 40, vindtunneln 32 till 39 (vanlig fart 26). Nålen slår i botten under raketen, turbon och kometen. Bara en del av överfarten blir höjd (`BOH` .36), resten är känsla. Med full höjd nådde boten månen på en och en halv timme.
+
+**Farten stiger snabbt i början och allt långsammare mot toppen** (ägarens beslut, `accF()`: `ACC`, `ACCB`, `ACCM`). Förut var det nästan en rak linje, så att en krock kändes som tvärstopp och en omstart från noll. Nu är man i gång igen på ett par sekunder, och det är den sista biten till maxfart som är kämpig. En krock tar också mindre (`SMÄLL` .18, `FARA` .25) och bromsar inte lika tvärt. Farten fortsätter att stiga även under en boost. En perfekt avfyrning ger mer (`STAQ`, `STAT0`, `STAA`), annars försvinner skillnaden i den snabba starten.
+
+**Turbon ska kännas brutal men inte ge så mycket** (ägarens beslut). I version 285 kom ägaren från ungefär 400 till 1 900 m på en flygning så fort turbon gick att använda. Nu är toppfarten på skärmen högre än någonsin (`TBV` 40), men bara en liten del av överfarten blir höjd (`TBH`, 6 % på stora nivån 1, sedan 8 procentenheter mer per nivå), och första nivån varar 1,4 s i stället för 2,4 (`ruT`). Med tom tank är man tillbaka i sin vanliga fart när den är slut. Uppmätt för nivå 1: förut tredubblades höjden, nu ger den ungefär 35 till 70 % mer. Den får aldrig ge mindre än att låta bli att trycka, vilket hände när hela klättringen dämpades.
+
+Priserna höjdes för att väga upp allt (`PRISA` 1, `PRISG` [1.85, 5.4, 5.2]). Till månen: 441 minuter för skicklig bot, 772 för vanlig, en körning av varje. Den vanliga ligger alltså över målet på 10 timmar. Högre priser gör mest den vanliga långsammare, så avståndet mellan dem går inte att pressa ihop med priserna.
+
 ## Ballongerna (version 285)
 
 Ägarens beslut: en ballong ger bara en puff uppåt som klingar av på några sekunder, sedan är man tillbaka i farten man hade. Förut höjde den farten (`run.f`) för gott. Se `studs()`.
