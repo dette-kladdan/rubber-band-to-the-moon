@@ -2,6 +2,10 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Turboknappen när den är redo (version 289)
+
+Ägaren tyckte att det inte syntes tydligt nog. Blått betyder att den laddar. När den är full blir hela knappen orange och gul, gör ett litet hopp med en vit blixt, och pulserar sedan som ett hjärtslag med ringar utåt. Bara CSS (`#turbo.full`). Med minskad rörelse på telefonen byter den bara färg.
+
 ## Alla boostar är tillfälliga (version 288)
 
 Ägarens beslut: turbon, raketen, vindarna, vindtunnlarna, kometen, passagerna, fyrverkerierna och ballongerna ger bara en skjuts. Sedan är man tillbaka i farten man hade. `run.f` är farten på riktigt. Den stiger av sig själv så länge man inte krockar, och lite av mynten. Allt annat hamnar i `run.bo`, som klingar av på ett par sekunder (`BOT`). Raketsteget ger fortfarande snabbare klättring resten av flygningen, men ingen fart.
