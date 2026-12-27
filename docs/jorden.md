@@ -2,6 +2,21 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Ägarens lista efter första provspelet (version 278)
+
+**Gäller före version 277 nedanför där de skiljer sig.** Allt är ägarens beslut:
+
+- **Ingen styrning utan Wings.** `styrV(0)` är 0. Varje stor nivå ger 17 % mer (`STYR1`, `STYRG`), nivå 1 är svag. Utan Wings lägger `välj()` bara mynt rakt fram, inga hinder. Ett snett skott driver åt sidan.
+- **Wings kostar som en motor** (`pris(45, 1.66)`, förut 6).
+- **Varje Rebirth börjar från noll.** `nivåEtt()` är borttagen. Old blueprints ger fortfarande nivåer.
+- **Farten stiger hela tiden** så länge man inte krockar (`ACC`, `ACCB`). Den sjunker aldrig av sig själv medan motorn går. Lägsta farten är 9 och högsta 38 (`FART0`, `FART1`). Mynt, passager, tunnlar och tajmningar ger mindre än förut, bara en extra knuff. Feather weight gör att farten stiger fortare, Aerodynamics att hög fart ger mer höjd.
+- **Slangbellan avgör starten:** träffen ger startfart (`STAQ`) och extra skjuts i tre sekunder (`STAA`, `STAT0`). Ett perfekt skott når ungefär dubbelt så högt som ett okej skott med samma raket.
+- **Turbon driver raketen själv**, drar inget bränsle och fungerar med tom tank och även när man har börjat falla (`TBV`, `TBF`, `TBH`). Den kräver 70 mynt i stället för 42.
+- **Vibration** har en egen knapp i inställningarna (`S.novib`). Den visas bara där telefonen kan vibrera, och är skild från Sound effects.
+- **Den skickliga boten ska ta minst 6 timmar till månen.** `REBP` är nu 300, 900, 3 000, 6 000, 8 500, 10 500, 25 000, 80 000 m, 1 500, 30 000 och 160 000 km. `HÖJG` 1,05, `TRIM` .03, `MIX` .05, `PRISG` [1.65, 4.1, 4] och `PRISA` .85.
+- **Bottarna:** skicklighet .9 tar 6 till 6,2 timmar (första Rebirth 18 till 23 minuter, varven mest 15 till 45). Skicklighet .5 tar 9,5 till 11,5 timmar (första Rebirth 25 minuter, varven 25 till 95). Tiderna varierar med slumpen.
+- **Sparfilen är version 25.** Jorden börjar om från noll en gång till, med kopia under `snodden-v1-fore-278`. Ägaren ville ta bort alla gamla sparplatser i fuskmenyn, kopian ligger under `snodden-v1-point-fore-278`. Bottarnas sparfiler för jorden är nya.
+
 ## Total makeover av flygningen (version 277)
 
 **Det här stycket gäller före allt äldre i filen.** Ägaren bad om en total omgörning av jorden: spelarens skicklighet ska avgöra mer, full gas hela tiden så att man bara styr och trycker av powerups, faror som måste undvikas även med full Ram nose, passager, en mätare utan siffror där det är kämpigt att nå maxfart, slow motion med tajming, och saker att samla på som ger små permanenta bonusar hos tomten. Ägaren svarade på fyra frågor: ersätt spelet direkt (jorden börjar om från noll, kopia av den gamla sparfilen), krockar kostar bara fart, de första 20 minuterna får göras om fritt, och jorden ska ta 6 till 10 timmar med 20 till 40 minuter per varv. Gå tillbaka: version 276 är commit `a3e9fdf`.
