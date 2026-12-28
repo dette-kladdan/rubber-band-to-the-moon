@@ -2,10 +2,21 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Turbon syns, tom inbromsning och ny månlandning (version 298)
+
+Ägarens önskemål efter provspel.
+- **Turbochargern** skakar skärmen och har en guldorange glödande ram så länge den är på (`turboK()`, `turboRam()`). Båda tonar ut sista halvsekunden. När ramen är borta är man inte skyddad längre, men skyddet sitter kvar 0,4 sekunder (`SKYDD`). Inget blinkar. Fart och höjd är oförändrade. Ljusblå ram provades först men försvann mot himlen.
+- **Atmosfären börjar med en tom inbromsning** på `GOBR` = 2,2 sekunder, utan bubblor, mynt och meteorer. I hög fart gick de första bubblorna inte att träffa. Hela sträckan är 12 sekunder (`GOT`, förut 11), och `goIn()` flyttar allt så att bubblorna alltid ligger i den jämna farten. Alla 12 går att ta i alla farter.
+- **Månlandningen** (ägaren ville ha den snyggare och roligare, assistenten fick välja hur). Samma kontroller som förut, håll för att bromsa och styr med tummen:
+  - Sex **ljusportar** (`M.port`, `ljusVäg()`, `portSteg()`) visar en slingrande väg till plattan, med mynt emellan och månstenar bredvid. Varje port ger 2 % av `moonPay()` och lite bränsle, alla sex ger 10 % till.
+  - **LANDING BURN** (`bromsEld()`): precis ovanför marken går tiden i slow motion och man trycker när pilarna möts. Den gör landningen mjukare men aldrig hårdare. Missar man gäller ens egen fart, så man kan fortfarande krascha.
+  - Bilden är i jordens stil (`landGround()`, `ballJ()`): berg, kratrar, Vintergatan, konturer, platta med ljus och en ko som vinkar in en och hoppar när man har landat. Mars har kvar sitt eget.
+- Bottar, två par före och efter: vanlig 569 och 482 minuter mot 623 och 523, skicklig 310 och 272 mot 319 och 299. Alltså som förut eller några procent långsammare, skillnaden ryms i slumpen. Bottarna hoppar över landningen.
+
 ## Atmosfären är en riktig sträcka (version 296)
 
 Ägarens beslut. Förut tog den 2,5 till 3,5 sekunder. Gäller före det som står om sörjan längre ner.
-- **Alltid 11 sekunder** (`GOT`), hur fort man än kommer in. Det ska inte kännas som att köra in i en vägg eller tappa fart: man behåller farten man kom med, bromsas mjukt (`GOTAU`) och ligger sedan på en jämn fart (`GOV`). Egna farten `run.f` står still, så man är tillbaka i den när man kommer ut.
+- **Alltid lika lång tid** (`GOT`, 11 sekunder här, 12 sedan version 298), hur fort man än kommer in. Det ska inte kännas som att köra in i en vägg eller tappa fart: man behåller farten man kom med, bromsas mjukt (`GOTAU`) och ligger sedan på en jämn fart (`GOV`). Egna farten `run.f` står still, så man är tillbaka i den när man kommer ut.
 - **Man kan inte misslyckas.** Bränslet, turbon, raketen och kometen pausas, och man pressas igenom även med tom tank. Missar ger bara mindre belöning.
 - **12 bubblor** (`ELDN`) i en slingrande väg med mynt. Varje ger 2,5 % av tanken (`ELDF`), 30 % för alla, ungefär som de gamla fyra på 7 %. Raketen lyser starkare för varje i rad. Alla 12 ger en extra stor smäll och mynt.
 - **Glödande meteorer** (`run.met`, fem stycken) faller genom sörjan. En krock kostar lite fart och bryter raden.
