@@ -91,7 +91,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `SHIPS`, `ride()`, `skepp()` | De 30 raketerna (namn, färger, mått och bild). Engine har 14 stora nivåer (`NIV`), delade i tre små var (`DEL`). `S.lv` räknar små, formlerna läser `EL` (stora). `skepp()` väljer raketen. |
 | `wings()`, `tanks()`, `magnet()`, `nose()`, `sling()` | Delarnas utseende. Varje del har familjer, och detaljer inom familjen räknar nivåer. |
 | `draw()`, `peaks()`, `clouds()`, `limb()` | Rendering och parallaxlager. |
-| `NY()`, `kontur()`, `spegel()`, `ink`, `lys` | Jordens stil från slingshot-game (version 276): mörkblå kontur, toningar och ljus från höger. Gäller bara jorden. `peaks()`, `hills()` och den gamla `sling()` används av månen och Mars. |
+| `NY()`, `kontur()`, `spegel()`, `ink`, `lys` | Jordens stil från slingshot-game (version 276): mörkblå kontur, toningar och ljus från höger. Gäller jorden och månen (version 297). `peaks()`, `hills()` och den gamla `sling()` används av Mars. |
+| `MREBP`, `mTim()`, `mRush()`, `mUnder()`, `MJORD` | Månens fasta Rebirth-punkter, tajmningar, Cheese turbo och bergets lager (version 297). |
 
 `V` är halva skärmens bredd och `R` halva världens bredd, båda i u. `R` är `V*3`.
 
@@ -148,6 +149,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Riktiga ostformer (osten är kantiga block), den röda stugan vid starten, "Fuel +2.0 s"-texten, höjdmätare vid smällen på månen, Netlify.
 
 **Läget nu**
+- **Månen gjordes om efter jordens mall i version 297** (grafik, fasta Rebirth-punkter, egna power-ups, ny balans), se överst i `docs/manen.md`. Det gäller före allt äldre om månen nedan. Ägaren ska prova.
 - **Jordens flygning gjordes om från grunden i version 277**, se **Total makeover av flygningen** överst i `docs/jorden.md`. Det gäller före allt äldre nedan. **Version 278** byggde ägarens lista efter första provspelet. Ägaren ska prova.
 - Fart, uppgraderingar och priser på jorden räknades om från grunden i version 252 och 253 (varje varv tar stopp efter 20 till 40 minuter), se `docs/jorden.md`. Ägaren ska prova.
 - Jorden gjordes om i version 237 (uppvindar, raketsteg, utbrytning genom atmosfären, solpaneler, kometer) och ägaren ska prova den. Målet är månen. Månen är en gruva ner till kärnan, som slungar en till Mars. Framkomsten till Mars är ett eget minispel (Space Invaders). Mars är en hel planet sedan version 235 (rakt uppför Olympus Mons, från planka till toppen, med Rebirth och rubiner). Ägaren ska prova balansen. Fler världar är inte byggda.
@@ -156,8 +158,6 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
 
 **Lösa trådar, väntar på ägaren**
-- Månen blir för lätt en bit ner: ägaren tycker att pengarna rasslar in och att man har råd med allt. Början känns bra och ska inte röras. Ägaren lutar åt svagare men fler uppgraderingar längre ner, men har inte bestämt sig. Taket för fallfarten (version 204) var ett första steg, och ägaren tycker fortfarande att månen är lite för lätt (ungefär 17 km ner, 4 Rebirth på månen). Ägarens tanke vid 18 km: metrarna tickar för fort, djupet fördubblas på ungefär en skärmhöjd. Gruvan gjordes därför 15 % längre från 1 km i version 205 (ägaren ville ha det bara lite längre). Ägaren ska känna efter. `SUB` i `tools/moon-bot.js` kan prova siffror utan att ändra spelet.
-- **Månen från 100 km: avvakta, ändra inget** (ägaren tyckte först att det rusade, 200 till 549 km på en runda, men sedan att det nog är rimligt och börjar stanna upp). Vill ägaren ändra: upplåsningarna ska komma med ungefär lika lång tid emellan. Uppmätt med botten: 25 % längre gruva från 100 km ger bara cirka 10 till 30 minuter till kärnan, 50 % ger cirka 30 till 60. Förslag vid 50 %: Alien chests vid 350 km och Moon worm vid 600 km i stället för 420 och 950, då kommer de cirka en timme isär.
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
@@ -172,7 +172,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 - Ägarens sparade spel behövde inte anpassas vid ombyggnaden av jorden (version 237), men köpen betalas tillbaka. Reglerna nedan gäller igen.
 - Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 2).
-- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 25, jorden börjar om i `nyJord()`). Läget före version 278 finns under `snodden-v1-fore-278`, och de gamla sparplatserna under `snodden-v1-point-fore-278`. Läget före omgörningen finns under `snodden-v1-fore-277`. Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`, och före version 253 under `snodden-v1-fore-253`, och före version 255 under `snodden-v1-fore-255`, och före version 259 under `snodden-v1-fore-259`, och före version 261 under `snodden-v1-fore-261`. Byt inte nyckel.
+- Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 26, månen räknas om i `nyMåne()`, läget före ligger under `snodden-v1-fore-297`. Jorden började om i version 25, `nyJord()`). Läget före version 278 finns under `snodden-v1-fore-278`, och de gamla sparplatserna under `snodden-v1-point-fore-278`. Läget före omgörningen finns under `snodden-v1-fore-277`. Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`, och före version 253 under `snodden-v1-fore-253`, och före version 255 under `snodden-v1-fore-255`, och före version 259 under `snodden-v1-fore-259`, och före version 261 under `snodden-v1-fore-261`. Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
 - `S.best` och `S.life` sparas i u. Ändras höjdskalan måste `load()` räkna om dem via den gamla skalan.
@@ -205,8 +205,8 @@ Lösa idéer, skilda från bygglistan. Skriv upp nya här direkt. Bygg inget hä
 
 **Den stora ombyggnaden: en planet i taget** (ägarens beslut): spika en planet, bygg hela, balansera med bottarna, låt ägaren prova. **Jorden är byggd i version 237**, se **Den nya jorden** i `docs/jorden.md`. Ägaren ska prova den. Gå tillbaka till det gamla: version 236 är commit `5722d61`.
 - **Regel för Rebirth-köpen** (ägarens beslut): de ska ge mer boost i själva spelet, med nya enkla mekaniker utan nya knappar, inte mest pengar.
-- **Jorden först** (ägarens beslut): månen och Mars ska byggas om ändå. Testa och felsök dem inte nu, det äter ägarens användning. Röktestet hoppar över dem, `ALLA=1 bash tools/test.sh` kör även dem.
-- **Inte spikat, bygg inget där:** månen, Mars, resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
+- **Mars ska byggas om ändå** (ägarens beslut): testa och felsök den inte nu, det äter ägarens användning. Röktestet hoppar över Mars och det mesta på månen, `ALLA=1 bash tools/test.sh` kör allt. Kör det när månen ändras.
+- **Inte spikat, bygg inget där:** Mars, resan från månen till Mars, vad raketen får behålla vid Rebirth, bränslet på Mars och vad som lockar en tillbaka till gamla planeter.
 - Ägaren har sagt ja till: månens kärna som bränsle till raketen, och att gamla sparfiler inte behöver anpassas.
 
 **Rymdskeppet är den röda tråden genom alla planeter** (ägarens idé, diskuteras, inget är godkänt att bygga). Skälet: det känns meningslöst att bli klar med en planet och sedan börja om från noll, det blir ingen progress.

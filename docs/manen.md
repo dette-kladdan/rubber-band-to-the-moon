@@ -2,6 +2,20 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. **Nyare versioner gäller före äldre**, och de står inte helt i ordning. Tomtens hem, tomtens hyss, Galaxy Jewels och de versioner som rör jorden efter 160 ligger också här, liksom nya versioner.
 
+## Månen efter jordens mall (version 297)
+
+Ägarens beslut: grafiken på månen ska se ut som jordens, och progressionen ska kännas ungefär likadan. Power-ups, köp och Rebirth fick assistenten hitta på. **Det här gäller före allt äldre nedan.** Gruvan, slangbellan, smällen, kon och bossen är kvar.
+- **Stilen:** `NY()` är sann även på månen: mörkblå kontur, toningar och ljus från höger. Bergen är `fjäll()` och `kulle()`, kratrarna `kraterJ()`, himlen har Vintergatan (`vintergatan()`). Berget ritas av `mUnder()` med färger och egna saker per lager i `MJORD` (osthål, lysande kristaller, ruiner, is, lava). Stenarna får lagrets färg. Mörkret har lagrets färg och är inte längre becksvart. Mars är orörd (pixeljämförd).
+- **Mätaren är jordens** (`grävMätare`): fart utan siffror, batteriet under. LOW BATTERY med röd ram (`bränsleRam`).
+- **Fasta Rebirth-punkter** (`MREBP`): 250 m, 800 m, 2,5 km, 8, 20, 50, 110, 230, 450, 750, 1 100 och 1 490 km. En punkt i taget, var och en låser upp något. Ersätter "Rebirth så fort man slagit sitt bästa" (version 212). Punkten syns som ett rosa band i berget, och linjer visar Best, Deepest ever och nästa milstolpe (`djupLinjer`).
+- **Cheese turbo** (`rush`, från första Rebirth): ost laddar knappen till vänster (`MTB`, dyrare för varje gång), sedan plöjer man rakt igenom allt i 1,4 till 2,9 sekunder och osten är värd dubbelt. Dynamiten ligger till höger. Fler knappar finns inte.
+- **Nya köp för kristaller:** Tuned drill (varje verktyg gräver fortare), Old toolbox (börja med nivåer), Gas pockets (bubblor som puttar en neråt, `gasSmäll`), Geodes. Backup battery heter nu **Emergency crank**. Rich veins har 12 nivåer med 8 % i stället för 20 med 6 %.
+- **Tajmning i slow motion** (`mTim`, jordens system): geoden (ringar), kons spark (visaren), veven (snabba tryck) och skalet runt kärnan (tre slag). Man får alltid något, en träff ger mer.
+- **Alla knuffar är tillfälliga**, som på jorden.
+- **Balansen:** billigare början, hårdare berg på djupet (`MHARD`), dyrare nivåer från 17 (22 %). Månbotten: kärnan efter 6,3 till 7,5 timmar, första Rebirth efter 21 till 24 minuter, sedan 15 till 60 minuter per varv, och 56 till 77 minuter från sista punkten till kärnan. Spridningen mellan skicklig och vanlig är liten, för botten är lika bra på att välja väg. En som svänger av för varje ost tar mycket längre tid. Före ändringen: 11 till 13 timmar.
+- **Sparfilen:** `S.v` 26 (`nyMåne()`): kristallerna för köpen kommer tillbaka, djupet räknas till den punkt man har klarat. Läget före ligger under `snodden-v1-fore-297`.
+- **Inte provat:** ljuden är inte avlyssnade och inget är kört på en riktig telefon. Botten trycker på tajmningen med slumpad träffsäkerhet.
+
 **Månen som startplats** (version 149, gruvan i version 150, ägarens beslut). Har man landat på månen (`S.st.end`) visar Rebirth-sidan två knappar, jorden eller månen. Målet från månen är **Mars**.
 - **`WO`** är världen man är i (0 jorden, 1 månen) och `S.w` är den sparade. `setWorld(w)` byter innehållet i `MARKS`, `BIG`, `FOE`, `ZONES`, `LAYERS` och fågelns läte **på plats**, så att resten av koden inte behöver veta något. Allt som är eget för en värld ligger i `WORLDS`. En ny planet är en ny rad där, en skala i `metres`, en palett i `PAL` och en gård.
 - **Samma `u`-höjder som på jorden**: hindren är jordens sorter med egen bild, eget namn och egen statistik (`MK`: fågel → rymdko, drönare → ufo, väderballong → månmanet, plan → ostlastbil, satellit → moderskepp, och `sk()` ger nyckeln, till exempel `k_cow`).
