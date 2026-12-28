@@ -197,7 +197,9 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 Allt som stod här före den 27 december 2026 byggdes i version 278, se överst i `docs/jorden.md`.
 
-Listan är tom.
+Ägaren läser upp listan den 28 december 2026. Börja bygga när ägaren säger att listan är klar.
+
+1. **Flera Rebirth-punkter i samma liv.** Gör man inte Rebirth när man kan ska nästa punkt ändå visas (linjen i luften och texten i menyn). Hinner man förbi två punkter ska en enda Rebirth ta båda, med stjärnstoft och upplåsningar för alla passerade punkter. Ersätter beslutet i version 264 (en punkt i taget, `rebTill()`). Rör jordens balans: kör bottarna före och efter. Kolla att månen fungerar likadant.
 
 ## Idélistan: kanske senare
 
