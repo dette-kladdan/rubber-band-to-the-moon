@@ -21,6 +21,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `docs/jorden.md`, `docs/manen.md`: alla regler och beslut i detalj. Läses vid behov.
 - `tools/test.sh`: syntaxkoll, röktest och apptest samtidigt (drygt en minut), skriver bara ut fel. `tools/live.sh`: skickar upp `main` och väntar tills sidan är identisk, startar om GitHubs utläggning om den fallerar.
 - `tools/mars-bot.js`: spelar hela Mars (frö, skicklighet, sekunder, bilder per sekund, kod som ändrar balansen) och skriver minuter per varv och zon. `2 .5 50 30` tar 10 till 35 sekunder.
+- `tools/mars-niva.js`: visar hur många meter varje nivå på Mars ger. `node tools/bot-saves.js mars` gör om bottarnas sparfiler på Mars.
 - `tools/bot-flyg.js`: det bottarna gör i luften (vindar, kometer, raketsteget, atmosfären).
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
@@ -167,7 +168,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
-- Version 300: ägaren ska prova nya Mars. De fyra sista varven tar 37 till 57 minuter för botarna, längre än målet på 40. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings), väg och racerbana.
+- Version 300 och 301: ägaren har bara provat början av nya Mars. De fyra sista varven tar oftast 40 till 55 minuter för botarna, längre än målet på 40. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings), väg och racerbana.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
 - Priserna i tomtens hem är ett första försök.
@@ -176,7 +177,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 ## Sparfilen: gör inte sönder den
 
 - Ägarens sparade spel behövde inte anpassas vid ombyggnaden av jorden (version 237), men köpen betalas tillbaka. Reglerna nedan gäller igen.
-- Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 3). Läget före version 300 ligger under `snodden-mars-fore-300`.
+- Mars har en egen sparfil, `snodden-mars` (`N`, version `N.v` = 4). Läget före version 300 ligger under `snodden-mars-fore-300`, före 301 under `snodden-mars-fore-301`.
 - Ligger i `localStorage` under `snodden-v1`, med version i `S.v` (nu 26, månen räknas om i `nyMåne()`, läget före ligger under `snodden-v1-fore-297`. Jorden började om i version 25, `nyJord()`). Läget före version 278 finns under `snodden-v1-fore-278`, och de gamla sparplatserna under `snodden-v1-point-fore-278`. Läget före omgörningen finns under `snodden-v1-fore-277`. Läget före den nya jorden finns under `snodden-v1-fore-237`, och före bytet från dunkar till fynd under `snodden-v1-fore-251`, och före de nya nivåerna under `snodden-v1-fore-252`, och före version 253 under `snodden-v1-fore-253`, och före version 255 under `snodden-v1-fore-255`, och före version 259 under `snodden-v1-fore-259`, och före version 261 under `snodden-v1-fore-261`. Byt inte nyckel.
 - Gamla Mars låg i `S.ma`. `load()` tar bort den sedan version 232, och filen som den såg ut innan ligger under `snodden-v1-mars-slut`. Läget före gamla Mars finns under `snodden-v1-mars`.
 - Ändras id:n, nivåer eller betydelse måste `load()` räkna om gamla sparfiler och helst betala tillbaka det spelaren lagt ut.
@@ -204,14 +205,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 
 Ägaren läste upp listan natten till den 29 december 2026 och har sagt till att hela ska byggas. Punkt 1 till 7 byggdes i version 299, se överst i `docs/jorden.md` och `docs/manen.md`. Nya Mars byggdes i version 300.
 
-**Mars, efter ägarens första provspel av version 300** (ägaren läser upp en lista, bygg inte förrän ägaren säger till):
-1. Köper man Engine före Tyres får bilen däck ändå. Däcken ska komma med Tyres.
-2. Man svänger alldeles för bra. Ny uppgradering, Steering wheel eller liknande: från början går det inte att svänga alls, sedan lite bättre för varje nivå. Förslag, inte bekräftat: styrningen flyttas dit från Tyres, som bara ger rull och fäste, ratten syns på bilen, och priserna räknas om med boten.
-3. Mega ramps känns konstig när bilen är långsam: tajmningen börjar minst 9 m före rampen (`Math.max(9,…)` i `nyStep()`), och sedan kanske bilen inte orkar fram. Förslag, inte bekräftat: tajmningen startar bara om bilen hinner fram, i låg fart precis vid rampen, och har den startat kommer man alltid fram. Gäller alla sex tajmningar på Mars.
-4. Tajmningen på Mars ska funka som på jorden och månen: håller man in tummen när den börjar räcker det att släppa vid rätt tillfälle, man ska inte behöva trycka igen. Gäller alla sex.
-5. Tyres gör ingen nytta för rullningen när man har Engine (uppmätt: exakt lika långt med 0 och 20 nivåer), för med motor bromsar bilen lika hårt vad man än har (`MBAL.brom` i `nyStep()`). Tyres ska ge längre rullning även när bränslet är slut, tydligt för varje nivå. Priserna räknas om med boten tillsammans med punkt 2.
-6. Engine märks nästan inte efter första nivån (uppmätt utan hinder, Tank 3: nivå 0 = 50 m, 1 = 99, 2 = 100, 3 = 100, 5 = 102, 10 = 109). Slangbellan ger redan nästan samma fart som motorn vill ha, och motorn drar för svagt (`MBAL.acc`, `MBAL.v`). Varje nivå ska kännas, särskilt de första. Kolla samtidigt att varje nivå på alla köp på Mars gör märkbar skillnad.
-7. Balansera om köpen på Mars: Rubber band, Tyres, Engine och Fuel tank ska ge ungefär lika mycket sträcka per köp. Rubber band ska vara lite bättre, i alla fall i början (ägarens önskemål). Mät metrarna per nivå för varje köp, räkna sedan om priserna med boten.
+Ägarens lista efter första provspelet av Mars byggdes i version 301, se överst i `docs/manen.md`. Listan är tom.
 
 ## Idélistan: kanske senare
 

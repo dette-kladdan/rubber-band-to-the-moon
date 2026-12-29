@@ -2,6 +2,17 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. **Nyare versioner gäller före äldre**, och de står inte helt i ordning. Tomtens hem, tomtens hyss, Galaxy Jewels och de versioner som rör jorden efter 160 ligger också här, liksom nya versioner.
 
+## Mars efter första provspelet (version 301)
+
+Ägarens lista efter version 300. **Gäller före Nya Mars nedan.**
+- **Steering wheel** (`ratt`, `mStyr()`): utan den går det inte att svänga alls, sedan lite bättre för varje nivå. Tyres styr inte längre. Ratten syns framför föraren.
+- **Tyres** (`mRull()`, `mSläng()`) gör att man rullar längre, även med motor. Förut gjorde de ingenting när man hade Engine. Utan Tyres har bilen inga däck, den hasar på magen med gnistor.
+- **Rubber band, Tyres, Engine och Fuel tank ger ungefär lika mycket per nivå** (ägarens önskemål), 4 till 7 % längre i början, med Rubber band lite före. Mät med `node tools/mars-niva.js`. Längre fram ger Fuel tank mest. Farten är motorns plus det som sitter kvar från slangbellan (`r.sl`).
+- **Tajmningen** börjar bara om bilen orkar fram, i låg fart precis vid grejen, och har den börjat kommer man alltid fram (`mRäcker()`, `r.bär`). Att släppa tummen räknas som ett tryck, som på jorden. Gäller alla sex.
+- **Utvecklarläget på Mars:** egna bottar (`NBOTS`, `node tools/bot-saves.js mars`), egna sparplatser (`snodden-mars-point`), en sparad per Rebirth, What unlocks when (`whenMars()`), och Give och Travel gäller Mars (`nFuskat()`).
+- **Balansen:** 7,6 timmar för en slarvig bot (.2), 7 för en vanlig (.5), 5,8 för en skicklig (.9). Första Rebirth efter 15 till 21 minuter, sedan mest 20 till 40 minuter per varv. De fyra sista varven tar oftast 40 till 55, enstaka upp till 80.
+- **Sparfilen:** `N.v` = 4 (`nyRatt()`): mynten för varvets köp kommer tillbaka, rubiner och permanenta köp är kvar. Läget före ligger under `snodden-mars-fore-301`.
+
 ## Nya Mars (version 300)
 
 Ägarens beslut: Mars görs om från grunden, som i `demo/mars.html`. **Det här gäller före allt äldre om Mars nedan** (vulkanväggen, version 231 till 235). Zoner och punkter: `docs/mars-plan.md`.
