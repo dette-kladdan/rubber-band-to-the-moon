@@ -205,7 +205,9 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 
 Ägaren läste upp listan natten till den 29 december 2026 och har sagt till att hela ska byggas. Punkt 1 till 7 byggdes i version 299, se överst i `docs/jorden.md` och `docs/manen.md`. Nya Mars byggdes i version 300.
 
-Ägarens lista efter första provspelet av Mars byggdes i version 301, se överst i `docs/manen.md`. Listan är tom.
+Ägarens lista efter första provspelet av Mars byggdes i version 301, se överst i `docs/manen.md`.
+
+1. Fuskmenyn ska flyttas så att bara ägaren hittar den. Hur diskuteras i chatten. Skriv inte ut det hemliga sättet eller någon kod här, repot är publikt.
 
 ## Idélistan: kanske senare
 
