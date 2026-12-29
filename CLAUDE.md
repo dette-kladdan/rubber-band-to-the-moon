@@ -208,6 +208,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 1. Köper man Engine före Tyres får bilen däck ändå. Däcken ska komma med Tyres.
 2. Man svänger alldeles för bra. Ny uppgradering, Steering wheel eller liknande: från början går det inte att svänga alls, sedan lite bättre för varje nivå. Förslag, inte bekräftat: styrningen flyttas dit från Tyres, som bara ger rull och fäste, ratten syns på bilen, och priserna räknas om med boten.
 3. Mega ramps känns konstig när bilen är långsam: tajmningen börjar minst 9 m före rampen (`Math.max(9,…)` i `nyStep()`), och sedan kanske bilen inte orkar fram. Förslag, inte bekräftat: tajmningen startar bara om bilen hinner fram, i låg fart precis vid rampen, och har den startat kommer man alltid fram. Gäller alla sex tajmningar på Mars.
+4. Tajmningen på Mars ska funka som på jorden och månen: håller man in tummen när den börjar räcker det att släppa vid rätt tillfälle, man ska inte behöva trycka igen. Gäller alla sex.
 
 ## Idélistan: kanske senare
 
