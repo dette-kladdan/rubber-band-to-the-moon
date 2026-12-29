@@ -197,7 +197,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 Allt som stod här före den 27 december 2026 byggdes i version 278, se överst i `docs/jorden.md`.
 
-Ägaren läste upp listan natten till den 29 december 2026 och sa sedan att inget ska byggas än. **Börja först när ägaren säger till.**
+Ägaren läste upp listan natten till den 29 december 2026 och har sagt till att hela ska byggas. Punkt 1 till 7 ges ut som en version, nya Mars (8) som en egen.
 
 1. **Flera Rebirth-punkter i samma liv.** Gör man inte Rebirth när man kan ska nästa punkt ändå visas (linjen i luften och texten i menyn). Exempel från ägaren: man passerar punkt 7 utan att göra Rebirth, då ska det stå "Next rebirth at" med höjden för punkt 8, samtidigt som Rebirth-knappen går att trycka på. Hinner man förbi två punkter ska en enda Rebirth ta båda, med stjärnstoft och upplåsningar för alla passerade punkter. Ersätter beslutet i version 264 (en punkt i taget, `rebTill()`). Rör jordens balans: kör bottarna före och efter. Kolla att månen fungerar likadant.
 2. **Mjuk filmsekvens från skrotmuren till månen.** Ägaren: efter skrotmuren tvärstannar man, sugs tag i månen, snurrar runt och landar. Det ska bli en snygg och mjuk sekvens, nästan som film, när man kommer in mot månen. Orsaken: `moonStart()` sänker farten till högst 18 på en gång, och hela vyn vrids på 1,9 sekunder (`FLIP`). Upplägget är godkänt av ägaren: 5 till 6 sekunder där man glider ut ur skrotet med farten kvar, månen växer, raketen svänger in i en båge runt den medan farten sjunker mjukt, och sedan börjar ljusportarna. **Den ska inte gå att trycka förbi** (ägarens beslut).

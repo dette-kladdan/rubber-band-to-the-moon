@@ -4,6 +4,8 @@
 
 **Helt nytt** (ägarens beslut): bortse från hur Mars är i dag. Priser, uppgraderingar, zoner och Rebirth-köp görs från grunden och ska påminna om progressionen på jorden och månen (`REBP`, `MREBP`, `UPS`, `MUPS`), inte om vulkanväggen.
 
+**Startskärmen** (ägarens krav): innan man drar iväg bilen ska det se likadant ut som på jorden och månen, med tomtens stuga, tomten, slangbellan, samma knappar och samma menyer.
+
 ## Målet
 
 Olympus Mons, som syns vid horisonten hela tiden och växer ju längre man kommer. Sträckan är 5 000 km. Sist kör man uppför vulkanen och hoppar från kratern, och där väntar den stora utomjordingen (kopplingen till tomtens bror Bertil och till Endless mode).
