@@ -2,6 +2,21 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. **Nyare versioner gäller före äldre**, och de står inte helt i ordning. Tomtens hem, tomtens hyss, Galaxy Jewels och de versioner som rör jorden efter 160 ligger också här, liksom nya versioner.
 
+## Nya Mars (version 300)
+
+Ägarens beslut: Mars görs om från grunden, som i `demo/mars.html`. **Det här gäller före allt äldre om Mars nedan** (vulkanväggen, version 231 till 235). Zoner och punkter: `docs/mars-plan.md`.
+- **Upplägget:** slangbellan skjuter en framåt och man ser bilen bakifrån. Öppet fält med sanddyner, ingen väg och ingen racerbana (ägarens krav). Samma stil och storlek på sakerna som på jorden och månen. Tummen styr i sidled, motorn går själv.
+- **Startskärmen** har tomtens stuga, tomten, slangbellan och samma knappar och menyer som jorden och månen (ägarens krav).
+- **Sex zoner** (`MZ`, `MZL` = 1800 u var): Dune sea, Rust canyon, Dust storm, Frozen pole, Saucer city, Olympus Mons. Slutet är 5 000 km (`MEND`, `mMet()`).
+- **Elva Rebirth-punkter** (`MREB`, 300 m till 3 000 km). Var och en öppnar ett köp för rubiner (`WPK`). En Rebirth tar alla passerade punkter.
+- **Tajmning i slow motion** (`TIMT`): Mega ramps, Rock cannon (muren), Tornado ride, Geysers, Saucer tow och Alien gates. **Bubblor** (`POW`): magnet, Monster wheels, Jetpack. Battle cow och Lava tyres går av sig själva. Enda knappen är Turbo.
+- **Hindren** (`WHIND`) krossas med Ram plow, tre steg per sort. Klyftor och lava hoppar man över med en ramp, murar och laserstaket har en lucka.
+- **Slutet:** filmen där den stora utomjordingen har Bertil i en bubbla. Tomtens historia har fått fyra delar till på Mars (`tqM`, `S.st.marsm`) och slutar öppet till Endless mode.
+- **Balansen** (`MBAL`): mynten per sträcka (`peng`) är framräknade med `tools/mars-bot.js`, `brant` gör höga nivåer dyrare, annars skenade det på slutet. Hela Mars: 7,6 timmar för en slarvig bot (.2), 6,3 för en vanlig (.5), 4,9 för en skicklig (.9). Första Rebirth efter 15 till 21 minuter, sedan 22 till 37 minuter per varv, men de fyra sista varven tar 37 till 57. Zonerna tar 42 till 88 minuter var för den vanliga. Första skottet på plankan ger ungefär 20 meter.
+- **Sparfilen:** `N.v` = 3 i `snodden-mars`. Alla börjar från plankan, och den gamla filen ligger kvar som `snodden-mars-fore-300`.
+- **Teknik:** `NR` är rundan, `nyStep()` fysiken, `mBana()` lägger banan, `MR` ritar. `MR.ART` har alla bilder.
+- **Inte provat:** ljuden är inte avlyssnade och inget är kört på en riktig telefon. Cheat och Reset finns kvar i butiken.
+
 ## Cheese turbo, fler nivåer, filmen ner i kärnan och nya Space Invaders (version 299)
 
 - **Cheese turbo bromsade i hög fart.** Farten drogs mot 11 vad man än hade, och halverades efteråt. Nu räknas farten man hade haft utan turbon (`M.ruB`, `natur()` i `mineDig`), och turbon ligger alltid 25 % plus 3 över den (`RUPP`). Efteråt är man tillbaka i den farten.
