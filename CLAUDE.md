@@ -206,6 +206,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 
 **Mars, efter ägarens första provspel av version 300** (ägaren läser upp en lista, bygg inte förrän ägaren säger till):
 1. Köper man Engine före Tyres får bilen däck ändå. Däcken ska komma med Tyres.
+2. Man svänger alldeles för bra. Ny uppgradering, Steering wheel eller liknande: från början går det inte att svänga alls, sedan lite bättre för varje nivå. Förslag, inte bekräftat: styrningen flyttas dit från Tyres, som bara ger rull och fäste, ratten syns på bilen, och priserna räknas om med boten.
 
 ## Idélistan: kanske senare
 
