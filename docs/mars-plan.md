@@ -1,6 +1,6 @@
-# Nya Mars: förslag på zoner och progression
+# Nya Mars: zoner och progression
 
-**Assistentens förslag från den 29 december 2026, inte godkänt av ägaren än. Bygg inget härifrån förrän ägaren har sagt till.** Utseendet är godkänt, se `demo/mars.html` och punkt 8 på bygglistan i `CLAUDE.md`.
+**Assistentens förslag från den 29 december 2026. Ägaren gillar det och ville inte ändra något. Bygg ändå inget förrän ägaren säger till.** Utseendet är godkänt, se `demo/mars.html` och punkt 8 på bygglistan i `CLAUDE.md`.
 
 **Helt nytt** (ägarens beslut): bortse från hur Mars är i dag. Priser, uppgraderingar, zoner och Rebirth-köp görs från grunden och ska påminna om progressionen på jorden och månen (`REBP`, `MREBP`, `UPS`, `MUPS`), inte om vulkanväggen.
 
