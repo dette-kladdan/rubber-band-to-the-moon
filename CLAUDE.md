@@ -276,6 +276,7 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - När Mars är klar och man ska flyga vidare blir man avbruten av en stor utomjording, som skickar tillbaka en till jorden. Där börjar spelet om, men nu har man alla tre sätten att spela på samma plats: flyga som på jorden, gräva som på månen fast i jorden, och köra bil som på Mars fast på jorden.
 - **De hänger ihop i en loop:** man flyger för att bli bättre på att gräva, gräver för att bli bättre på att köra bil, och kör bil för att bli bättre på att flyga.
 - **Ändlöst:** når man månen hittar man power-ups där. Nästa gång börjar man ändå om från jorden, men kan ta sig till Mars och hitta bättre power-ups, och sedan vidare till de andra planeterna och hitta saker som gör allt bättre hela tiden.
+- **Så ska jorden se ut när man kommer tillbaka** (ägarens idé): samma vy och stil som nya Mars, som ägaren tycker blev löjligt snygg. På startplatsen står alla tre sakerna framme direkt: bilen, slangbellan och en grävmaskin. Man väljer genom att dra i en av dem, utan meny. Skärmen vinklas då om så att vyn blir rätt för det man valde (uppåt för slangbellan, neråt för grävmaskinen, framåt för bilen).
 - Att bestämma: vad varje del ger till nästa, vad som nollas när man börjar om, och hur det passar med Rebirth.
 
 **Så att det inte blir tjatigt långt ut** (ägaren undrar om det blir det, och vill nog lägga till saker i rymden). Punkterna om planeter och det bortom solsystemet faller om det nya upplägget ovan byggs
