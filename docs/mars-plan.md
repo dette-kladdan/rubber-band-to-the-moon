@@ -2,6 +2,8 @@
 
 **Assistentens förslag från den 29 december 2026, inte godkänt av ägaren än. Bygg inget härifrån förrän ägaren har sagt till.** Utseendet är godkänt, se `demo/mars.html` och punkt 8 på bygglistan i `CLAUDE.md`.
 
+**Helt nytt** (ägarens beslut): bortse från hur Mars är i dag. Priser, uppgraderingar, zoner och Rebirth-köp görs från grunden och ska påminna om progressionen på jorden och månen (`REBP`, `MREBP`, `UPS`, `MUPS`), inte om vulkanväggen.
+
 ## Målet
 
 Olympus Mons, som syns vid horisonten hela tiden och växer ju längre man kommer. Sträckan är 5 000 km. Sist kör man uppför vulkanen och hoppar från kratern, och där väntar den stora utomjordingen (kopplingen till tomtens bror Bertil och till Endless mode).
@@ -24,7 +26,7 @@ Varje punkt låser upp en ny grej för rubiner. Inga nya knappar: allt går av s
 | Punkt | Låser upp | Vad det gör |
 |---|---|---|
 | 300 m | Mega ramps | Jätteramper med tajmningen från demon |
-| 1 km | Head start | Börja varje liv med några nivåer |
+| 1 km | Old garage | Börja varje liv med några nivåer, som Old toolbox på månen |
 | 3 km | Monster wheels | Bubbla: bilen växer och krossar allt |
 | 8 km | Rock cannon | Skjut sönder murarna med tajmningen från demon. Innan dess får man leta efter luckan i muren |
 | 20 km | Battle cow | En tam ko springer före och stångar undan stenar |

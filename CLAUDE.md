@@ -209,7 +209,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 8. **Nya Mars, som i demon** (`demo/mars.html`, ägaren har godkänt utseendet). Man skjuts framåt med slangbellan och ser bilen bakifrån, med horisonten framför sig. **Ingen väg och ingen racerbana, utan ett öppet fält med sanddyner och saker på.** Det ska se ut som ett 2D-spel: samma grafik och storlek på sakerna som på jorden och månen, svagt perspektiv. Liknande mekaniker som på de andra planeterna: tajmningar, hinder att undvika, saker att plocka upp och power-ups.
    - **Samma progression som på jorden och månen** (ägarens krav): man börjar på en planka och kommer knappt någonstans i början. Uppgraderingar för mynt, Rebirth och nya saker som låses upp mer och mer längs vägen.
    - Följ **Målen för balansen**: 6 till 10 timmar, 20 till 40 minuter per varv, fasta Rebirth-punkter som var och en låser upp något (som `REBP` och `MREBP`), lika länge i varje zon, priserna räknas fram med bottar.
-   - Ersätter Mars uppför vulkanen. Minispelet när man kommer dit är kvar. Demon har ingen balans. Zoner och upplåsningar: se förslaget i `docs/mars-plan.md` (assistentens, **inte godkänt än**).
+   - **Görs helt från grunden** (ägarens beslut): bortse från hur Mars är i dag, låna progressionen från jorden och månen. Minispelet när man kommer dit är kvar. Demon har ingen balans. Zoner och upplåsningar: se förslaget i `docs/mars-plan.md` (assistentens, **inte godkänt än**).
 
 ## Idélistan: kanske senare
 
