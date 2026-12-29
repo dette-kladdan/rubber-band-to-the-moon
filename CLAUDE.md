@@ -163,7 +163,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - `window.FAST=1` (bottarna) ska aldrig använda extra slump, annars larmar jordkollen.
 
 **Lösa trådar, väntar på ägaren**
-- Version 299: ägaren ska prova filmerna, Cheese turbo och tomtens historia. Jorden går ungefär 20 % snabbare för botarna när en Rebirth tar flera punkter: fråga om priserna ska upp.
+- Version 299: ägaren ska prova filmerna, Cheese turbo och tomtens historia. Jorden går ungefär 20 % snabbare för botarna när en Rebirth tar flera punkter. Ägaren låter priserna vara så länge, kolla igen senare.
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
