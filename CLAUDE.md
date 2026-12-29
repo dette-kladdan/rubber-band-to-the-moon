@@ -208,6 +208,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 Ägarens lista efter första provspelet av Mars byggdes i version 301, se överst i `docs/manen.md`.
 
 1. Fuskmenyn ska flyttas så att bara ägaren hittar den. Hur diskuteras i chatten. Skriv inte ut det hemliga sättet eller någon kod här, repot är publikt.
+2. Knapp i inställningarna som växlar mellan svenska och engelska. All text i spelet översätts, även tomtens prat och texterna som ritas på canvas. Kolla att allt får plats på liten skärm. Att bestämma: ska köp och platser också ha svenska namn, och vilket språk börjar en ny spelare med?
 
 ## Idélistan: kanske senare
 
