@@ -211,6 +211,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 4. Tajmningen på Mars ska funka som på jorden och månen: håller man in tummen när den börjar räcker det att släppa vid rätt tillfälle, man ska inte behöva trycka igen. Gäller alla sex.
 5. Tyres gör ingen nytta för rullningen när man har Engine (uppmätt: exakt lika långt med 0 och 20 nivåer), för med motor bromsar bilen lika hårt vad man än har (`MBAL.brom` i `nyStep()`). Tyres ska ge längre rullning även när bränslet är slut, tydligt för varje nivå. Priserna räknas om med boten tillsammans med punkt 2.
 6. Engine märks nästan inte efter första nivån (uppmätt utan hinder, Tank 3: nivå 0 = 50 m, 1 = 99, 2 = 100, 3 = 100, 5 = 102, 10 = 109). Slangbellan ger redan nästan samma fart som motorn vill ha, och motorn drar för svagt (`MBAL.acc`, `MBAL.v`). Varje nivå ska kännas, särskilt de första. Kolla samtidigt att varje nivå på alla köp på Mars gör märkbar skillnad.
+7. Balansera om köpen på Mars: Rubber band, Tyres, Engine och Fuel tank ska ge ungefär lika mycket sträcka per köp. Rubber band ska vara lite bättre, i alla fall i början (ägarens önskemål). Mät metrarna per nivå för varje köp, räkna sedan om priserna med boten.
 
 ## Idélistan: kanske senare
 
