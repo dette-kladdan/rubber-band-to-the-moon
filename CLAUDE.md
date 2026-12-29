@@ -202,7 +202,10 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 Allt som stod här före den 27 december 2026 byggdes i version 278, se överst i `docs/jorden.md`.
 
-Ägaren läste upp listan natten till den 29 december 2026 och har sagt till att hela ska byggas. Punkt 1 till 7 byggdes i version 299, se överst i `docs/jorden.md` och `docs/manen.md`. Nya Mars byggdes i version 300. Listan är tom.
+Ägaren läste upp listan natten till den 29 december 2026 och har sagt till att hela ska byggas. Punkt 1 till 7 byggdes i version 299, se överst i `docs/jorden.md` och `docs/manen.md`. Nya Mars byggdes i version 300.
+
+**Mars, efter ägarens första provspel av version 300** (ägaren läser upp en lista, bygg inte förrän ägaren säger till):
+1. Köper man Engine före Tyres får bilen däck ändå. Däcken ska komma med Tyres.
 
 ## Idélistan: kanske senare
 
