@@ -2,6 +2,14 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Flera Rebirth-punkter, filmen till månen och tomtens historia (version 299)
+
+Ägarens lista från natten till den 29 december 2026.
+- **En Rebirth tar alla punkter man har passerat** (`rebTill()`), med allt stjärnstoft och alla upplåsningar. **Ersätter en punkt i taget från version 264.** Nästa punkt man inte har passerat (`rebNästa()`) visas hela tiden, både som rosa band i luften och i menyn, även när det redan går att göra Rebirth. Passerar man ett band under flygningen dyker nästa upp direkt (`run.rebU`, det passerade ligger i `run.rebF`). Summan stoft är densamma hur man än gör. Månen fungerar likadant (`moonTill()`, `moonNästa()`).
+- **Balansen på jorden:** botarna blev ungefär 20 % snabbare till månen, från 659 till 510 minuter (vanlig, .5) och från 287 till 231 (skicklig, .9), en körning var. Priserna är inte ändrade. Ägaren ska känna efter om det behöver bli dyrare.
+- **Filmen från skrotmuren till månen** (`filmStart()`, `filmLäge()`, `filmDraw()`, `FILMT` = 5,8 sekunder): kameran backar så att hela månen syns, raketen svänger i en båge runt den medan farten sjunker, månen lägger sig under en och ljusportarna börjar. Går inte att trycka förbi (ägarens beslut). Förut klipptes farten på en gång och vyn snurrade ett halvt varv. Samma film används när man har vunnit över ufona vid Mars. Botarna och den som har valt mindre rörelse i telefonen hoppar över den.
+- **Tomtens historia** (`TQ`, `tqPrata()`, `S.tq`): ägarens idé, storyn är assistentens. Brodern Bertil sköt iväg sig med samma slangbella för fyrtio år sedan. Gult utropstecken över tomten = han vill något, grönt = uppdraget är klart. Tryck på honom, och sedan var som helst för nästa ruta. 17 delar: tio på jorden, sju på månen. Målen är höjder och djup man ändå är på väg mot, och belöningen är Galaxy Jewels, 221 sammanlagt. Före andra Rebirth sparas juvelerna (`skuld`), annars hade tomtens hem öppnats för tidigt. Uppdraget står överst på Quests-sidan. Slutet är öppet: Bertil är fast hos den stora utomjordingen på Mars.
+
 ## Turbon syns, tom inbromsning och ny månlandning (version 298)
 
 Ägarens önskemål efter provspel.

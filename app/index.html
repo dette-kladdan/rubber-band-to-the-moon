@@ -511,7 +511,7 @@ const AWARDS=[
 
 /* ---------- Sparning ---------- */
 const KEY='snodden-v1',zero=a=>Object.fromEntries(a.map(u=>[u.id,0])),
- fresh={v:26,skatt:{},skN:0,jewels:0,hus:0,dek:{},val:{},rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,lagad:0,trasig:0,noAds:false,mute:false,nomus:false,novib:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0,tjat:0,tyst:0};
+ fresh={v:26,skatt:{},skN:0,jewels:0,hus:0,dek:{},val:{},rebD:0,openD:0,money:0,best:0,life:0,runs:0,dust:0,reb:0,rebU:0,openU:0,asked:0,time:0,played:0,lifeT:0,lagad:0,trasig:0,noAds:false,mute:false,nomus:false,novib:false,lv:zero(ALLU),pk:zero(ALLP),st:{},hit:{},paid:{},ach:{},use:{},q:{},avg:{},seen:{},sack:0,sackH:0,gnomeAt:0,tq:{n:0,g:0,skuld:0},last:null,had:{},w:0,alt:null,ml:0,mbest:0,chz:0,mdigs:0,tjat:0,tyst:0};
 let S=structuredClone(fresh);
 /* ---------- Uppdrag: tre om dagen och tre i veckan ---------- */
 // Alla räknare går genom inc() och hi(), och uppdragen lyssnar på dem. gain = vad den här flygningen gav, S.avg = hur det brukar gå just nu.
@@ -587,13 +587,13 @@ function freshQuests(){const first=!S.q.d,a=S.avg;S.avg={};for(const k of QKEEP)
 function claimQuest(t,i){const q=S.q[t]?.l[i];if(!q||q.c||!questDone(q))return false;q.c=1;S.jewels+=q.d;save();return true}
 // Quests betalar i Galaxy Jewels (S.jewels, ägarens beslut): gemensamma för alla planeter och rörs aldrig av Rebirth. Så är stoftet per planet en fast summa som går att balansera
 const JEWEL='<i class="jewel"></i>';
-function questHTML(){return [['d','Today'],['w','This week']].map(([t,name],j)=>{const o=S.q[t],f=(q,v)=>q.m?metresTxt(v):num(Math.floor(v)),r=q=>q.c?2:questDone(q)?0:1;
+function questHTML(){return tqHTML()+[['d','Today'],['w','This week']].map(([t,name],j)=>{const o=S.q[t],f=(q,v)=>q.m?metresTxt(v):num(Math.floor(v)),r=q=>q.c?2:questDone(q)?0:1;
   return `<h3>${name} <small>New in ${nextIn(t=='w')}</small>${j?'':`<span class="purse">${JEWEL+num(S.jewels)}</span>`}</h3>`+(j?'':'<p class="more">Galaxy Jewels work on every planet. Spend them on the gnome\'s home!</p>')+(o.late?`<p class="more">+${JEWEL+o.late} from finished quests you had not claimed</p>`:'')+
   o.l.map((q,i)=>[q,i]).sort((a,b)=>r(a[0])-r(b[0])).map(([q,i])=>`<div class="${['new','','done'][r(q)]}"><span><b>${q.n}</b>${r(q)==1?`<div class="bar"><i style="width:${q.p/q.g*100}%"></i></div><small>${f(q,Math.min(q.p,q.g))} / ${f(q,q.g)}</small>`:''}</span>${r(q)==0?`<button data-quest="${t}${i}">Claim<br>${JEWEL+q.d}</button>`:`<em>${q.c?'Done':JEWEL+q.d}</em>`}</div>`).join('')}).join('')}
 function load(d){const lv={...fresh.lv},old=d.lv||{};for(const k in lv)lv[k]=old[k]||0;
  // Version 6: första nivån av dunkar och ballonger blev själva upplåsningen. Den som redan hade köpt får behålla sina
  if((d.v||1)<6)for(const k of ['mCan','mBalloon'])if(d.pk?.[k]>0){d.pk[k]++;if(d.use?.[k]!=null)d.use[k]++}
- S={...structuredClone(fresh),...d,v:26,skatt:{...d.skatt},openD:d.openD??(d.reb?d.st?.mdeep||0:0),rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lagad:d.lagad??d.played??d.time??0,trasig:d.trasig||0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},dek:{...d.dek},val:{...d.val},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen}};
+ S={...structuredClone(fresh),...d,v:26,skatt:{...d.skatt},openD:d.openD??(d.reb?d.st?.mdeep||0:0),rebU:d.rebU??(d.reb?d.best>d.life?d.best:Math.min(d.life||0,units(REBIRTH_M)+200*(d.reb-1)):0),played:d.played??d.time??0,lagad:d.lagad??d.played??d.time??0,trasig:d.trasig||0,lifeT:d.lifeT??(d.reb?0:d.time??0),nomus:d.nomus??!!d.mute,lv,pk:{...fresh.pk,...d.pk},dek:{...d.dek},val:{...d.val},st:{...d.st},hit:{...d.hit},paid:{...d.paid},ach:{...d.ach},use:{...d.use},q:d.reb>1?{...d.q}:{},avg:{...d.avg},seen:{...d.seen},tq:{...fresh.tq,...d.tq}};
  // Version 16: gruvan blev längre. Samma djup i meter, nytt u
  if((d.v||1)<16){for(const k of ['ml','rebD','openD'])if(S[k])S[k]=djupU(S[k]);if(S.st.mdeep)S.st.mdeep=djupU(S.st.mdeep)}
  delete S.ma; // gamla Mars, borttaget i version 232
@@ -1395,7 +1395,7 @@ function askRate(){S.asked=1;save();rateAt=performance.now()+500;$('rate-p').tex
 $('rate').onclick=e=>{if(performance.now()<rateAt)return;const id=e.target.closest('button')?.id;if(id=='rate-no'||id=='rate-yes'&&rated)$('rate').hidden=true;
  else if(id=='rate-yes'){if(PLAY){$('rate').hidden=true;window.open(PLAY,'_blank','noopener')}else{$('rate-p').textContent='The game is not on Google Play yet, but thank you for wanting to rate it!';$('rate-yes').textContent='Keep playing';rated=true}}};
 // Versionen visas i inställningarna. Numret höjs med tools/version.js före varje push
-const VERSION=298,BUILT='28 Dec 2026, 01:31';
+const VERSION=299,BUILT='29 Dec 2026, 01:47';
 async function checkVersion(){const t=`Version ${VERSION}<br>${BUILT}`,put=x=>$('ver').innerHTML=t+(x?'<br>'+x:'');put('');$('set-up').hidden=true;if(!location.protocol.startsWith('http'))return;put('Checking for updates…');
  try{const r=await fetch('./?fresh',{cache:'no-store'}),n=r.ok&&+((await r.text()).match(/const VERSION=(\d+)/)||[])[1];if(!n)throw 0;if(n>VERSION){put('');$('set-up').hidden=false;$('set-up').textContent=`Update to version ${n}`}else put('You have the latest version')}catch{put('Could not check for updates')}}
 const span=t=>{const h=t/3600|0,m=t/60%60|0;return h?`${num(h)} h ${m} min`:m?`${m} min ${t%60|0} s`:`${t|0} s`};
@@ -1557,20 +1557,57 @@ let sistSort='';
 const tjatNivå=()=>!rebVärt()?0:S.tjat>=20?3:S.tjat>=10?2:S.tjat>=5?1:0;
 function tomtPrat(){if(slTrasig()&&!run.sagt&&!prat&&!introOn()&&!paused()){run.sagt=1;säg(SLREPLIK[0][Math.random()*3|0],1);return true}
  if(run.varna&&!run.sagt&&!prat&&!introOn()&&!paused()){run.sagt=1;run.varna=0;slSagt=S.runs+S.mdigs;const l=SLREPLIK[slSlit()>.75?5:4].filter(x=>x!=sistSagt);säg(l[Math.random()*l.length|0],1);return true}
- const n=tjatNivå();if(run.sagt||S.runs+S.mdigs<6||S.tyst<[4,4,3,2][n]||paused()||introOn()||prat)return false;run.sagt=1;S.tyst=n?0:-(Math.random()*2|0);
+ const n=tjatNivå();if(tqVisa()||run.sagt||S.runs+S.mdigs<6||S.tyst<[4,4,3,2][n]||paused()||introOn()||prat)return false;run.sagt=1;S.tyst=n?0:-(Math.random()*2|0);
  const sort=n&&(sistSort!='reb'||Math.random()<.7)?'reb':[['hämta',claims()+questsReady()+milesReady().length],['hus',HEM[S.hus+1]&&S.jewels>=HEM[S.hus+1][1]],[hände,hände]].find(([k,q])=>q&&k!=sistSort)?.[0]||'';sistSort=sort;hände='';
  const l=(REPLIK[sort=='reb'?'reb'+n:sort]||[]).filter(x=>x!=sistSagt);säg(l[Math.random()*l.length|0],1);return true}
 function säg(s,själv){prat={s,t:time,själv};if(!s){const l=[...(WO?REPLIK['måne']:REPLIK.alltid),...REPLIK[['pinn','tält','koja','stuga','stor','slott'][S.hus]],...(S.pk.gnome&&!WO?REPLIK.jobb:[])].filter(x=>x!=sistSagt);prat.s=l[Math.random()*l.length|0]}sistSagt=prat.s;if(!själv)audio();if(!själv||ac)for(let i=0;i<4;i++)setTimeout(()=>beep(330+(prat?.s.charCodeAt(i*3)||0)%9*40,300+i*30,.07,'triangle',.12),i*75)}
 // Pratbubblan: X, Y = hattens topp, inom kanterna a till b
-function bubbla(X,Y,a,b){if(!prat)return;const t=time-prat.t;if(t<0||t>4.2){prat=null;return}c.save();c.font='700 16px Nunito,sans-serif';c.textAlign='center';c.textBaseline='middle';const rad=[''];for(const w of prat.s.split(' ')){const n=rad.at(-1)+(rad.at(-1)?' ':'')+w;c.measureText(n).width>190?rad.push(w):rad[rad.length-1]=n}
- const w=Math.max(...rad.map(r=>c.measureText(r).width))+26,h=rad.length*20+16,x=clamp(X,a+w/2+8,b-w/2-8),y=Y-14-h/2,z=calm?1:Math.min(1,t*9)*(t>4?(4.2-t)*5:1);c.translate(X,Y);c.scale(z,z);c.translate(-X,-Y);B('#23233f',x-w/2-3,y-h/2-3,w+6,h+6,17);Q('#23233f',[X-11,y+h/2],[X+11,y+h/2],[X,Y+3]);B('#fffdf6',x-w/2,y-h/2,w,h,14);Q('#fffdf6',[X-7,y+h/2-1],[X+7,y+h/2-1],[X,Y-3]);c.fillStyle='#23233f';rad.forEach((r,i)=>c.fillText(r,x,y+(i-(rad.length-1)/2)*20+1));c.restore()}
+function bubbla(X,Y,a,b){if(!prat)return;const t=time-prat.t;if(t<0||t>4.2&&!prat.q){prat=null;return}c.save();c.font='700 16px Nunito,sans-serif';c.textAlign='center';c.textBaseline='middle';const rad=[''];for(const w of prat.s.split(' ')){const n=rad.at(-1)+(rad.at(-1)?' ':'')+w;c.measureText(n).width>190?rad.push(w):rad[rad.length-1]=n}
+ const w=Math.max(...rad.map(r=>c.measureText(r).width))+26,h=rad.length*20+16,x=clamp(X,a+w/2+8,b-w/2-8),y=Y-14-h/2,z=calm?1:Math.min(1,t*9)*(t>4&&!prat.q?(4.2-t)*5:1);c.translate(X,Y);c.scale(z,z);c.translate(-X,-Y);B('#23233f',x-w/2-3,y-h/2-3,w+6,h+6,17);Q('#23233f',[X-11,y+h/2],[X+11,y+h/2],[X,Y+3]);B('#fffdf6',x-w/2,y-h/2,w,h,14);Q('#fffdf6',[X-7,y+h/2-1],[X+7,y+h/2-1],[X,Y-3]);c.fillStyle='#23233f';rad.forEach((r,i)=>c.fillText(r,x,y+(i-(rad.length-1)/2)*20+1));if(prat.q&&t>.5){const q=y+h/2-2+(calm?0:Math.sin(time*7)*2),u=x+w/2-14;Q(INK,[u-10,q-6],[u+10,q-6],[u,q+8]);Q('#ffc933',[u-6,q-4],[u+6,q-4],[u,q+4])}c.restore()}
 // Var tomten står i världen just nu: [x, y, storlek]
 const tomtPos=()=>slTrasig()?[slIlar()?slGX():slX(),GNOMEY,1]:utom()?[gn.x+hyP()[0]*(gn.hy?.h.vänd?1:gn.dir)*gn.s/PX,gn.y+(gn.fall||hyP()[1])*gn.s/PX,gn.s/1.15]:[HEMX()+tomtX()*HEMS()/PX,(WO?.45:-.35)-tomtY()*HEMS()/PX,HEMS()];
-function drawPrat(){if(mode!='ready'||!prat)return;const [x,y,s]=tomtPos();bubbla(W/2+(x-camX)*PX,H-(y-cam)*PX-52*s,0,W)}
+function drawPrat(){tqTecken();if(mode!='ready'||!prat)return;const [x,y,s]=tomtPos();bubbla(W/2+(x-camX)*PX,H-(y-cam)*PX-52*s,0,W)}
 const hemÖppet=()=>S.reb>1||S.jewels>0||S.hus>0;
 // Ett kort tryck på startplatsen, utan att dra: på tomten pratar han, på huset öppnas hans hem
-function knacka(x,y){if(introOn())return false;const X=x+camX,Y=y+cam,[tx,ty,s]=tomtPos();if(Math.abs(X-tx)<1.3&&Y>ty-.5&&Y<ty+2.9*Math.max(.8,s)){if(slTrasig()){slHjälp();return true}säg();return true}
- if(Math.abs(X-HEMX())<3.7*HEMS()&&Y>-.8&&Y<HEM[S.hus][2]*HEMS()/PX){if(hemÖppet()){workshop();openPage('ho')}else säg();return true}return false}
+/* ---------- Tomtens historia (ägarens idé, version 299) ----------
+   Tomten vill ut i rymden: hans bror Bertil sköt iväg sig med samma slangbella för fyrtio år sedan och kom aldrig ner. Utropstecknet över tomten betyder att det finns något nytt. Tryck på honom så pratar han, en ruta i taget.
+   TQ = delarna: [vad han ber om, målet, hur långt man har kommit, juveler, det han säger när han ber, det han säger när det är klart]. S.tq = {n: vilken del, g: 1 när man har fått uppdraget, skuld: juveler som väntar}.
+   Målen är höjder och djup man ändå är på väg mot, så jordens balans påverkas inte. Juvelerna öppnar tomtens hem, så före andra Rebirth skriver han upp dem i stället (skuld).
+   Den som redan har kommit långt får hela historien i snabb följd. Sista delen slutar öppet: Bertil är fast på Mars, och resten berättas när nya Mars och Endless mode är byggda */
+const tqH=m=>['Fly to '+metresTxt(m),()=>metres(earthBest())>=m*.999],tqD=m=>['Dig '+metresTxt(m)+' down',()=>deepOK(S.st.mdeep||0,m)],
+TQ=[
+ [...tqH(100),2,['Psst! Over here! I need to tell someone.','My brother Bertil went up with that very slingshot. Forty years ago.','He never came down. I want to go up there and find him.','First I need to know that it still works. Fly 100 metres for me!'],['It works! And you came back down. Bertil forgot that part.']],
+ [...tqH(300),3,['Bertil was never tidy. I bet he dropped things all the way up.','Fly to 300 metres and look for a sock. He only ever wore one.'],['You found his sock! It is still warm. No, wait. That is the sun.']],
+ [...tqH(1e3),5,['Something just landed in my soup. It is a postcard!','"Dear brother. Nice view. Bring cheese. Bertil."','He is alive! And hungry! Get up to 1 kilometre and see if there is more.'],['Another postcard! "Went higher. The birds up here are rude."','That is him. He never got along with birds.']],
+ [...tqH(3e3),5,['He signed the last one "above the clouds". He always was dramatic.','Take a look at 3 kilometres. I will hold the ladder.'],['A mitten, frozen solid! He has two of everything except socks.']],
+ [...tqH(8500),5,['I have been thinking. If he can fly, so can I.','But I am 312 and my knees crackle. You go first. As high as Mount Everest!'],['A note in the snow! "Good spot for lunch. Bertil was here."','He ate on top of the world and did not bring me anything.']],
+ [...tqH(25e3),8,['New postcard! "The sky is turning black. I think I left the light off."','That is not how the sky works, Bertil. Fly to 25 kilometres and check on him!'],['You saw his footprints? In the air? That sounds like him.']],
+ [...tqH(8e4),8,['I have started packing. Socks, porridge, a flag, a second porridge.','Find out how cold it is at 80 kilometres. I need to know which hat to bring.'],['That cold? Both hats, then.']],
+ [...tqH(15e5),10,['He sent a drawing of the Earth! He drew our house bigger than Sweden.','He must be far out in space. Can you get 1,500 kilometres up?'],['No Bertil, but you found his lunchbox in orbit!','It says "Next stop: cheese". What does that mean?']],
+ [...tqH(3e7),10,['Cheese. Cheese! What is big and round and made of cheese?','Do not tell me. I will think of it. Fly to 30,000 kilometres while I think.'],['THE MOON! He went to the Moon for the cheese!','I should have known. He once moved in with a cow.']],
+ ['Land on the Moon',()=>S.st.end>0,25,['Bertil is on the Moon. I am sure of it.','I packed my bag. When you get there I will be right behind you. Somehow.','Land on the Moon! Gently, please. My porridge is in the back.'],['WE DID IT! I am in space! Look at me! I weigh nothing!','But no Bertil. Just a sign: "Gone digging."']],
+ [...tqD(800),10,['He is digging for cheese. Of course he is.','There is a hole over there with his hat next to it. Dig 800 metres down!'],['A fork! With his teeth marks on it. We are getting closer.']],
+ [...tqD(8e3),10,['I shouted down the hole. Someone shouted back "Occupied!"','Go down to 8 kilometres. Knock first.'],['He built a sofa down there. Out of cheese. He was always handy.']],
+ [...tqD(5e4),15,['The cows say he went deeper. I speak a little cow.','They also say he owes them money. Look at 50 kilometres down!'],['His diary! "Day 9,000. Still not tired of cheese."']],
+ [...tqD(23e4),15,['Last page of the diary: "I hear something warm humming below."','That can only mean one thing. Soup. Dig 230 kilometres!'],['No soup. But the walls are warm, and he wrote "almost there!" on them.']],
+ [...tqD(75e4),20,['He must be going for the core. The fool! The brave, silly fool!','Go to 750 kilometres. If you see a beard, pull it.'],['You found his other sock! So he did have two!']],
+ ['Break into the core of the Moon',()=>S.st.core>0||S.st.mars>0,30,['There is only one place left. The very middle.','Break into the core and bring my brother home!'],['It blew up?! And there was a cow in there?','Wait. A postcard! "Dear brother. The Moon threw me out. On my way to Mars!"']],
+ ['Reach Mars',()=>S.st.mars>0,40,['Mars! He is on Mars! I will need more porridge.','Get us there. I will wave at the UFOs, they look friendly.'],['We made it! And here is one last postcard...','"Dear brother. A very big green fellow has invited me to dinner."','"I think I am the dinner. Please hurry. Bertil."','Oh no. We have to save him! I need a plan. And a bigger hat.']]];
+let tqKö=[],tqSen=null;const tqNu=()=>TQ[S.tq.n],tqKlar=()=>{const q=tqNu();return !!q&&S.tq.g&&q[1]()},tqNytt=()=>{const q=tqNu();return !!q&&(!S.tq.g||q[1]())};
+// Utropstecknet visas på hemskärmen när han har något nytt, men inte medan han lagar slangbellan eller har en full säck
+const tqVisa=()=>mode=='ready'&&tqNytt()&&!prat&&!slTrasig()&&!sackReady()&&!introOn()&&!inp.down&&!shot;
+function tqSida(){const s=tqKö.shift();if(!s){prat=null;const f=tqSen;tqSen=null;f?.();return}säg(s);prat.q=1;prat.kvar=tqKö.length;run.sagt=1}
+function tqPrata(){const q=tqNu();if(!q)return false;hyStopp();
+ if(!S.tq.g){tqKö=[...q[3]];tqSen=()=>{S.tq.g=1;save()};if(q[1]()){tqKö=q[3].slice(0,-1);tqSen=()=>{S.tq.g=1;tqPrata()}}tqSida();return true}
+ if(q[1]()){tqKö=[...q[4]];tqSen=()=>{S.tq.n++;S.tq.g=0;S.tq.skuld+=q[2];let j=0;if(hemÖppet()){j=S.tq.skuld;S.tq.skuld=0;S.jewels+=j}save();fanfar();puff(gn.x,gn.y+2,26,'#c9a6ff',7);say(j?`+${j} Galaxy Jewels`:'Quest done!',gn.x,gn.y+4.4,'#e4d0ff',3);if(tqNu())setTimeout(()=>mode=='ready'&&!prat&&beep(880,1320,.16,'triangle',.12),900);ui()};tqSida();return true}
+ return false}
+// Rad överst på Quests-sidan. Uppdraget syns bara när man har fått det av tomten
+function tqHTML(){const q=tqNu();return !q?'':`<h3>The gnome's story <small>Part ${S.tq.n+1}</small></h3><div class="${tqNytt()?'new':''}"><span><b>${S.tq.g?q[0]:'The gnome wants to talk to you'}</b><p>${tqNytt()?'Tap the gnome by the slingshot':'Then talk to the gnome by the slingshot'}</p></span><em>${JEWEL+q[2]}</em></div>`}
+function tqTecken(){if(!tqVisa())return;const [x,y,s]=tomtPos(),h=calm?0:Math.abs(Math.sin(time*3.4))*8,k=S.tq.g?'#7ee06a':'#ffc933';at(x,y,()=>{c.translate(0,-70-h);const q=calm?1:1+.06*Math.sin(time*6.8);c.scale(q,q);E(0,2,30,30,tonR(0,2,30,k+'99',k+'00'));kontur(()=>{Q(k,[-7.5,-19],[7.5,-19],[4.2,5],[-4.2,5]);E(0,13.5,5,5,k)},2.4)},0,Math.max(.95,s))}
+// Ett tryck på tomten: historien om han har något nytt, annars en påminnelse eller ett vanligt skämt
+function tomtTryck(){if(tqNytt()&&tqPrata())return;if(S.tq.g&&tqNu()&&Math.random()<.4)säg(tqNu()[0]+'. For Bertil!');else säg()}
+function knacka(x,y){if(introOn())return false;if(prat?.q){audio();tqSida();return true}const X=x+camX,Y=y+cam,[tx,ty,s]=tomtPos();if(Math.abs(X-tx)<1.3&&Y>ty-.5&&Y<ty+2.9*Math.max(.8,s)){if(slTrasig()){slHjälp();return true}tomtTryck();return true}
+ if(Math.abs(X-HEMX())<3.7*HEMS()&&Y>-.8&&Y<HEM[S.hus][2]*HEMS()/PX){if(hemÖppet()){workshop();openPage('ho')}else tomtTryck();return true}return false}
 /* Hemvyn i verkstaden: bilden överst (ute eller inne), listan med saker under. Man provar en sak innan man köper den */
 const nyckel=(k,id)=>k+'_'+id;
 function köpHus(){const n=HEM[S.hus+1];if(!n||S.jewels<n[1])return false;S.jewels-=n[1];S.hus++;prov=null;rumsvy=false;save();fanfar();säg(REPLIK[['pinn','tält','koja','stuga','stor','slott'][S.hus]][0]);rum.konf=time;return true}
@@ -2755,7 +2792,7 @@ const BALLJ=[['#fffbe855','#d9d0ff22','#d9d0ff00','#f3f1f9','#c4c0d6','#7f7a9c',
 function ballJ(x,y,r,up){const F=BALLJ[WO?1:0];c.save();c.translate(x,y);if(r<300)E(0,0,r*1.5,r*1.5,tonR(0,0,r*1.5,F[0],F[1],F[2]));if(up)c.rotate(Math.PI);E(0,0,r+3,r+3,INK);const e=up?-1:1,b=Math.min(r,700);c.beginPath();c.arc(0,0,r,0,7);c.clip();c.fillStyle=r<900?tonL(e*r*.8,-r*.5,-e*r*.8,r*.5,F[3],F[4],F[5]):tonL(0,-r,0,-r+700,F[6],F[7]);c.fillRect(-r,-r,r*2,b*2+9);
  const s=Math.min(1.6,r/100),w=Math.min(1,520/r);for(let i=0;i<26;i++){const a=-Math.PI/2+(hash(i+3)-.5)*Math.PI*1.5*w,d=r-(.08+hash(i+17)*.8)*Math.min(r*1.1,420),q=(5+hash(i+8)*15)*s;c.save();c.translate(Math.cos(a)*d,Math.sin(a)*d);c.scale(e,e);kraterJ(0,0,q,KRJ[WO?1:0]);c.restore()}c.restore()}
 const ball=ballJ,MOLNH=()=>WO?['#120a2e','#8a3a56']:['#0d0b2e','#604a9e']; // himlen vid landningen
-function moonAhead(){if(cam<2900||cam>4100||run.moon)return;const b=ballAt(cam);c.globalAlpha=clamp((cam-2900)/80,0,1);ball(W/2+b.x-camX*b.x/W*4,b.e-b.r,b.r,true);c.globalAlpha=1}
+function moonAhead(){if(!(cam>=2900&&cam<=4100)||run.moon)return;const b=ballAt(cam);c.globalAlpha=clamp((cam-2900)/80,0,1);ball(W/2+b.x-camX*b.x/W*4,b.e-b.r,b.r,true);c.globalAlpha=1}
 // Landningen är godkänd: nu är man framme, och milstolpen räknas
 function madeIt(){run.peak=GOAL;while(marks<MARKS.length){const m=MARKS[marks++];if(!S.hit[m.k]){S.hit[m.k]=1;run.dust+=m.d;run.news.push(m.k);toasts=[m];toastT=0}}}
 // Vyn vrids ett halvt varv. s och rel = var farkosten är på skärmen just då

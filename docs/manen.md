@@ -2,6 +2,15 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. **Nyare versioner gäller före äldre**, och de står inte helt i ordning. Tomtens hem, tomtens hyss, Galaxy Jewels och de versioner som rör jorden efter 160 ligger också här, liksom nya versioner.
 
+## Cheese turbo, fler nivåer, filmen ner i kärnan och nya Space Invaders (version 299)
+
+- **Cheese turbo bromsade i hög fart.** Farten drogs mot 11 vad man än hade, och halverades efteråt. Nu räknas farten man hade haft utan turbon (`M.ruB`, `natur()` i `mineDig`), och turbon ligger alltid 25 % plus 3 över den (`RUPP`). Efteråt är man tillbaka i den farten.
+- **Alla små uppgraderingar har 40 nivåer** (ägarens önskemål: de blev maxade för tidigt). Styrka och pris är som förut upp till den gamla maxnivån, sedan ger varje nivå bara 6 till 25 % av en vanlig nivå och priset stiger 1,6 till 1,9 gånger per nivå (`MX`, `mE()`, `mlång()`). Formler ska läsa `mE('steer')`, inte `S.lv.steer`.
+- **Filmen ner i kärnan** (`kärnStart()`, `kärnStep()`, `kärnDraw()`, `KÄRT` = 6,2 sekunder): man faller genom skalet ner i ett glödande hålrum, förbi kon, kärnan slår som ett hjärta, suger ihop sig, allt blir svart och tyst, och sedan kommer smällen som förut. Går inte att trycka förbi. Pengarna är oförändrade.
+- **Space Invaders och landningen på Mars** har samma stil som resten: kontur, toningar, Vintergatan, lysande skott och bomber, nya smällar (`I.sm`) och livmätare för moderskeppet. Mars-klotet ritas av `ballJ()` med egna färger, marken av `marsFloor()`. Regler och svårighet (`INV`) är orörda.
+- **En Rebirth tar alla passerade punkter**, se `docs/jorden.md`.
+- Månbottarna tar 351 till 444 minuter till Mars, förut 366 till 534 (fyra spelare var). Varven är lika långa som förut.
+
 ## Månen efter jordens mall (version 297)
 
 Ägarens beslut: grafiken på månen ska se ut som jordens, och progressionen ska kännas ungefär likadan. Power-ups, köp och Rebirth fick assistenten hitta på. **Det här gäller före allt äldre nedan.** Gruvan, slangbellan, smällen, kon och bossen är kvar.
