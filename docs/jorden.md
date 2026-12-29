@@ -2,6 +2,23 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Version 302: svenska och en låst fuskmeny
+
+**Svenska** (ägarens önskemål)
+- Knapp i inställningarna: English eller Svenska. Bytet syns direkt och inget försvinner. Valet sparas för sig i `snodden-lang`, så det påverkas inte av sparfilen eller nollställning.
+- En ny spelare får svenska om telefonen är på svenska, annars engelska.
+- Uppgraderingar, platser, uppdrag och bedrifter har svenska namn. Spelet heter fortfarande Snap to the Moon, och Rebirth heter Rebirth.
+- Tomtens skämt är omskrivna för att funka på svenska, inte översatta ord för ord.
+- Tal skrivs på svenskt sätt: 1 234, 2,5 och 15 %.
+- Koden är kvar på engelska. `T()` byter ut texterna på vägen till skärmen. `SV` är ordlistan, `{}` är det som varierar. Spelets logik får aldrig läsa en översatt text, använd `engTxt()`.
+- Utvecklarläget är bara på engelska.
+- Inställningarna går att rulla på små skärmar.
+
+**Fuskmenyn** (ägarens önskemål: ingen annan ska hitta den)
+- De tre trycken är borta. Menyn är gömd och låst med en kod, och telefonen minns när den är upplåst (`snodden-lucka`).
+- Koden finns inte i repot, bara ett saltat hashvärde (`LÅS`). Repot är publikt, så den som verkligen gräver i koden kan ta sig in. Därför gäller fortfarande att utvecklarläget ska bort före släpp.
+- Cheat och Reset är borta från butiken på Mars, även de gratis rubinerna. Samma saker finns i fuskmenyn.
+
 ## Flera Rebirth-punkter, filmen till månen och tomtens historia (version 299)
 
 Ägarens lista från natten till den 29 december 2026.

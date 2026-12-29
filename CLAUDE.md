@@ -2,7 +2,7 @@
 
 Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längre" (jämför Hill Climb Racing och Learn to Fly). Man börjar med en pappersboll och en slangbella på en svensk bakgård och slutar med en raket vid solsystemets kant.
 
-- **Språk:** all text i spelet är på engelska. Kodkommentarer och samtal med ägaren är på svenska. Ägaren gillar avslappnad ton och lite svordomar.
+- **Språk:** spelet finns på engelska och svenska (version 302, byts i inställningarna). Texterna skrivs på engelska i koden och översätts i `SV` högst upp i skriptet. **En ny eller ändrad text behöver en rad i `SV`**, kolla med `node tools/svenska.js`. Kodkommentarer och samtal med ägaren är på svenska. Ägaren gillar avslappnad ton och lite svordomar.
 - **Spelbar version:** https://dette-kladdan.github.io/rubber-band-to-the-moon/ (uppdateras vid varje push till `main`)
 - **Äldre testlänk:** https://claude.ai/artifact/2vNwK51DiCnCWKJdvCCfaq (privat artifact, uppdateras för hand och kan ligga efter)
 - **Status:** prototyp. Ingen server, inget byggsteg.
@@ -23,6 +23,7 @@ Mobilspel för webben i genren "skjut iväg, tjäna mynt, uppgradera, kom längr
 - `tools/mars-bot.js`: spelar hela Mars (frö, skicklighet, sekunder, bilder per sekund, kod som ändrar balansen) och skriver minuter per varv och zon. `2 .5 50 30` tar 10 till 35 sekunder.
 - `tools/mars-niva.js`: visar hur många meter varje nivå på Mars ger. `node tools/bot-saves.js mars` gör om bottarnas sparfiler på Mars.
 - `tools/bot-flyg.js`: det bottarna gör i luften (vindar, kometer, raketsteget, atmosfären).
+- `tools/svenska.js`: går igenom menyerna på svenska på en liten skärm och skriver ut texter som saknar översättning eller inte får plats (cirka 20 sekunder).
 - `tools/earth-check.js`: jämför jordens balans med senaste commit.
 - `tools/bilder/`: skript som tar skärmbilder av svåråtkomliga lägen (tomtens hem och hyss, framkomsten, smällen på månen, milstolpar). `ark.py` lägger ihop bilderna till en.
 - `tools/smoke-test.js`: kontrollerar köp, sparning, milstolpar, låsta hinder, nedslag, inställningar, vrakdelar, magneten i hög fart, alla farkoster, gamla sparfiler, slutet av resan och nollställning.
@@ -83,7 +84,8 @@ Avsnitten i `app/index.html` är märkta med kommentarer. De viktigaste delarna:
 | `music()`, `tick()`, `MEL`, `CHORDS` | Musiken, en sextondel i taget. |
 | `settings()`, `paused()` | Inställningsrutan. Spelet står still när den är öppen. |
 | `Ads`, `slGap()`, `slGubbe()` | Platshållare för reklam, som alltid är frivillig. Slangbellan slits, snärtar av ibland och lagas av tomten, se version 207 och 238 i `docs/jorden.md`. |
-| `dev()`, `DEV` | Utvecklarläget. |
+| `dev()`, `DEV` | Utvecklarläget. Låst med kod sedan version 302, i koden finns bara ett saltat hashvärde. |
+| `SV`, `SAMMA`, `T()`, `språk()` | Svenskan: ordlistan, namnen som är lika, översättaren och bytet. Sidan och canvas går genom `T()` av sig själva. `engTxt()` läser den engelska texten i ett element. |
 | `jStep()`, `run.f`, `fÖka()` | Jordens flygning sedan version 277: motorn går själv, farten 0 till 1 stiger hela tiden tills man krockar (version 278). Utan Wings går det inte att styra. Boostar är alltid tillfälliga: `run.bo` klingar av, `fart()` är summan (version 288). Den gamla koden i `step()` är bara kvar för månens uppskjutning. |
 | `STYCKE`, `välj()`, `jFill()`, `vägX()` | Banan läggs i stycken (mynt, luckor, passager, vindtunnlar), alltid med en väg som går att flyga. |
 | `timStart()`, `timTryck()`, `timKlar()` | Slow motion och tajmning. Sex sorter med var sitt sätt (version 293). |
@@ -187,7 +189,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 
 ## Måste göras före släpp
 
-- Sätt `DEV` till `false` eller ta bort utvecklarläget. Det öppnas med tre snabba tryck högst upp till vänster på skärmen när inställningarna är öppna.
+- Sätt `DEV` till `false` eller ta bort utvecklarläget. Det är låst med en kod som bara ägaren har. Skriv aldrig in koden eller vägen dit här.
 - Ta bort 5x coins (`x5()`) så att en gammal bock inte ligger kvar.
 - Ta bort `noindex` i `app/index.html`.
 - Reklamen är en platshållare, och `Remove ads` är ett testköp utan betalning.
@@ -207,8 +209,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 
 Ägarens lista efter första provspelet av Mars byggdes i version 301, se överst i `docs/manen.md`.
 
-1. Fuskmenyn ska flyttas så att bara ägaren hittar den. Hur diskuteras i chatten. Skriv inte ut det hemliga sättet eller någon kod här, repot är publikt.
-2. Knapp i inställningarna som växlar mellan svenska och engelska. All text i spelet översätts, även tomtens prat och texterna som ritas på canvas. Kolla att allt får plats på liten skärm. Att bestämma: ska köp och platser också ha svenska namn, och vilket språk börjar en ny spelare med?
+Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jorden.md`. Listan är tom.
 
 ## Idélistan: kanske senare
 
@@ -269,7 +270,6 @@ Bygg i steg: zonerna (klart), sedan målet och balansen, sist månvärlden. Äga
 - **Fler kristaller från 67 km** (ungefär dubbelt vid botten): avvaktar, ägaren har inte kommit dit än och vill känna efter.
 
 **Mars, nästa steg** (när ägaren har provat version 300)
-- Ta bort Cheat och Reset på Mars.
 - **Jupiter** med eget minispel vid framkomsten.
 
 **Endless mode efter Mars** (ägarens idé, spånad den 29 december 2026)
