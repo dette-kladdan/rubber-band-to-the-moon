@@ -2,6 +2,13 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Version 303: tomtens historia följer med när man fuskar
+
+- Ägarens önskemål: hoppar man till Mars i fuskmenyn stod tomten kvar på "Fly to 100 m" och hela jordens historia. Nu börjar historien på den planet man hoppar till (`TQW`, `tqHoppa()`), och delar som sparfilen redan har klarat hoppas över. Det gäller hopp mellan planeter, bottarnas sparfiler, "Fly straight to" och skott som börjar långt bort.
+- Överhoppade delar ger inga juveler.
+- Den som har spelat dit på riktigt får höra allt, precis som förut.
+- Den som redan har fastnat på Mars rättas av sig själv när spelet öppnas.
+
 ## Version 302: svenska och en låst fuskmeny
 
 **Svenska** (ägarens önskemål)
