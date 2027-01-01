@@ -2,6 +2,16 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. **Nyare versioner gäller före äldre**, och de står inte helt i ordning. Tomtens hem, tomtens hyss, Galaxy Jewels och de versioner som rör jorden efter 160 ligger också här, liksom nya versioner.
 
+## Version 306: månen balanserad om, det lönar sig alltid att göra Rebirth
+
+Samma tänk som Mars i version 304 och jorden i 305 (**Målen för balansen** i `CLAUDE.md`). **Gäller före äldre siffror nedan.**
+- **Osten blir bara värd mer ner till nästa Rebirth-punkt** (`mGräns()` i `mineVal()`), sedan ökar värdet nästan inte alls.
+- **Väggen** (`mNIVÅ`, `mVÄGG`, `månMur()`): Slingshot, Digging tool och Battery blir snabbt svindyra över de nivåer som behövs till nästa punkt. Väggen flyttas vid Rebirth, och efter sista punkten finns ingen. Inget skrivs ut i spelet.
+- **Mätt med bottarna:** hela månen tar 6 till 6,5 timmar för de skickliga och vanliga och 7,5 för den slarviga. Första Rebirth efter 22 till 25 minuter, varven sedan 14 till 64 minuter och oftast 20 till 35.
+- **Att hoppa över varannan punkt** tar 6,8 och 6,9 timmar i stället för 6,2 och 5,9. Förut gick det snabbare att hoppa över (5,2 mot 6,1).
+- `tools/moon-bot.js`: `VANTA=1` hoppar över en punkt i taget, och nivåerna vid varje Rebirth skrivs ut.
+- Sparfilen är orörd.
+
 ## Mars: hoppen, bränslet, rubinerna och ny balans (version 304)
 
 Ägarens lista den 1 januari 2027. **Gäller före version 300 och 301 nedan.**

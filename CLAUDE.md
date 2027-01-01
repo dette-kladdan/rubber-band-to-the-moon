@@ -171,6 +171,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
+- Version 304 till 306: ägaren ska prova den nya balansen på alla tre planeterna. Går det segt på jorden för en vanlig spelare (60 till 90 minuter per varv mitt i): höj `jK` eller sänk `jVÄGG`.
 - Version 300 och 301: ägaren har bara provat början av nya Mars. De fyra sista varven tar oftast 40 till 55 minuter för botarna, längre än målet på 40. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings), väg och racerbana.
 - Ska smällen på månen låta tyngre? Avvaktar.
 - Shock absorber och Overdrive kan behöva bli bättre.
@@ -214,12 +215,12 @@ Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jord
 
 Hoppen, bränslet, rubinerna och balansen på Mars byggdes i version 304, se överst i `docs/manen.md`.
 
-1. **Total ombalansering av alla planeter** (ägarens beslut, en planet i taget. Mars är klar i version 304 och jorden i 305, sedan månen). Följ **Målen för balansen**. Skälet: i dag är det för lätt att hoppa över Rebirths, ägaren kan hoppa över tre stycken, för det går snabbare att bara samla pengar. Ägaren tror också att man får för mycket pengar på Mars.
-   - Mät med bottarna hur många punkter man kan hoppa över och om det lönar sig, före och efter: en bot som gör Rebirth direkt, en som väntar en punkt och en som hoppar över tre.
-   - **Ha koll på ekonomin** (ägarens önskemål): låt bottarna visa för varje varv hur mycket pengar man tjänar per runda, var de kommer ifrån (sträcka, plockade mynt, hopp, bonusar), vad nästa köp kostar och hur många rundor man sparar till det. Ägaren ska få se det i en enkel tabell, före och efter.
-   - **Bottarna ska ta ungefär 30 minuter per Rebirth** (ägarens önskemål). Ägaren klarar de första på jorden på ungefär 10 minuter styck och är alltså bättre än bottarna. Mätt i version 303, varv 2 och 3 på jorden: slarvig 21 och 53 minuter, vanlig 27 och 20, skicklig 13 och 14. Ägaren ligger närmast den skickliga men är lite snabbare. Assistentens förslag: räkna halvtimmen på den skickliga boten (0.9), då hamnar ägaren på drygt 20 minuter. Med den vanliga boten blir det bara 10 till 15 för ägaren.
-   - Att tänka på: en Rebirth tar alla punkter man har passerat (version 299), så det kostar inget att vänta. Nästa punkt ska vara nåbar med varvets köp, och punkten efter den bara med det nya man får vid Rebirth.
-   - **Jorden ska också balanseras om** (ägaren har sagt ja, 1 januari 2027), så fråga inte om det igen. Första Rebirth på jorden ska fortfarande ta ungefär 20 minuter, om ägaren inte säger något annat. Sparfilerna får inte gå sönder.
+Den totala ombalanseringen är byggd: Mars i version 304, jorden i 305 och månen i 306. Listan är tom.
+
+**Så mäter man balansen** (ägarens önskemål):
+- Halvtimmen per Rebirth räknas på den skickliga boten, för ägaren spelar bättre än bottarna (ägaren tog de första på jorden på ungefär 10 minuter styck före ombalanseringen).
+- Kolla alltid att det inte lönar sig att hoppa över Rebirth-punkter: `VANTA=1` till `balance-bot.js` och `moon-bot.js`, sista argumentet `VÄNTA=1` till `mars-bot.js`.
+- Ha koll på ekonomin: pengar per runda, var de kommer ifrån och hur många rundor ett köp kostar. `mars-bot.js` skriver ut det per varv. Visa ägaren enkla tabeller, före och efter.
 
 ## Idélistan: kanske senare
 
