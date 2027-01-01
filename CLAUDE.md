@@ -215,7 +215,9 @@ Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jord
 
 Hoppen, bränslet, rubinerna och balansen på Mars byggdes i version 304, se överst i `docs/manen.md`.
 
-Den totala ombalanseringen är byggd: Mars i version 304, jorden i 305 och månen i 306. Listan är tom.
+Den totala ombalanseringen är byggd: Mars i version 304, jorden i 305 och månen i 306.
+
+1. **Kossan på Mars är ful** (ägaren: den ser bara ut som att den flyter bredvid en). Det är husdjuret man köper (`mKo()` och `ART.ko`). Skälet: den ritas från sidan, medan bilen ses bakifrån, och följer inte marken. Assistentens förslag, inte godkänt: rita den bakifrån med galopperande ben, svans och damm under hovarna, låt den studsa med marken och tackla stenar med huvudet före.
 
 **Så mäter man balansen** (ägarens önskemål):
 - Halvtimmen per Rebirth räknas på den skickliga boten, för ägaren spelar bättre än bottarna (ägaren tog de första på jorden på ungefär 10 minuter styck före ombalanseringen).
