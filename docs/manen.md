@@ -2,6 +2,22 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. **Nyare versioner gäller före äldre**, och de står inte helt i ordning. Tomtens hem, tomtens hyss, Galaxy Jewels och de versioner som rör jorden efter 160 ligger också här, liksom nya versioner.
 
+## Mars: hoppen, bränslet, rubinerna och ny balans (version 304)
+
+Ägarens lista den 1 januari 2027. **Gäller före version 300 och 301 nedan.**
+- **Hoppen har tyngd** (ägaren: man bara svävade framåt): `mG()` ger snabbt upp, en kort stund högst upp och ännu snabbare ner. I luften driver inte motorn, och luftmotståndet tar lite fart (`MBAL.luft`). Landar man i en nedförsbacke är det mjukt ("Smooth!") och ger lite fart, annars tar det emot. Springs dämpar.
+- **Megaramper och gejsrar ger höjd och mynt, inte sträcka.** Mynten läggs längs den båge man faktiskt flyger (`mBåge()`), fler ju bättre tajmning och högre nivå. Ramper före en klyfta räknar ut farten som behövs för att komma över (`mVy()`).
+- **Rättat fel sedan version 300:** en lyckad tajmning sparades aldrig (`r.hq`), så megaramper och gejsrar gav inget extra, och tefaten och portalerna fungerade inte alls.
+- **Tom tank bromsar** (`mBroms()`, `MBAL.tom`): bilen stannar efter en kort bit, och power-ups och turbo ger 40 % (`MBAL.bo`). Bränslet räcker längre i stället. Förut kördes ungefär 40 % av sträckan med tom tank, nu 13 till 20 % (30 % före första Rebirth).
+- **Rubinerna kommer tillbaka vid Rebirth** (`wUte()`, `N.last`, `wSamma()`), som på jorden och månen, med knappen Buy the same as last life.
+- **Old garage** ger 3 nivåer per köp, förut 2. Det gör att man snabbare är tillbaka där man var.
+- **Det lönar sig att göra Rebirth** (ägarens mål). Två spärrar: sträckan och mynten betalar fullt bara upp till nästa Rebirth-punkt (`mTak()`, `mLön()`), och nivåerna över det som behövs dit blir svindyra (`mVägg()`, `MBAL.nivå`, `MBAL.vägg`) tills man har gjort Rebirth. Inget av det skrivs ut i spelet.
+- **Mätt med den skickliga boten (.9):** förut gick det snabbare ju mer man hoppade över (en i taget överhoppad 4,2 timmar, två 3,7). Nu går det inte att nå andra punkten i första livet på rimlig tid (över 11 timmar). Mitt i spelet går det fortfarande att ta två punkter i ett liv om man har tur, på ungefär samma tid som ett vanligt varv.
+- **Tiderna:** 6,2 timmar för en skicklig bot, 7,2 för en vanlig, 8,5 för en slarvig. Den skickliga tar 18 minuter till första Rebirth och sedan 22 till 50 minuter per varv, oftast runt 30 (ägarens önskemål).
+- **De fyra stora köpen** är omräknade så att de ger så lika mycket som möjligt. Fuel tank ger mest längre fram. Tyres höjer också farten lite (`MBAL.grepp`).
+- `tools/mars-bot.js` skriver pengarna per varv, och `VÄNTA=2` som sista argument låter botten hoppa över två punkter.
+- **5x coins** i fuskmenyn gäller även månen och Mars (ägarens önskemål).
+
 ## Mars efter första provspelet (version 301)
 
 Ägarens lista efter version 300. **Gäller före Nya Mars nedan.**
