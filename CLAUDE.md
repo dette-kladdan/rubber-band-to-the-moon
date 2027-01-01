@@ -141,6 +141,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Hela planeten tar 6 till 10 timmar, ungefär lika länge på alla planeter.
 - Man är ungefär lika länge i varje zon, både i en enskild runda och i hur lång tid zonen tar att klara. På jorden swishar man i dag genom rymden, så ska det inte vara.
 - Rebirth och upplåsningar ska också komma jämnt fördelade över resan. **Ett varv tar 20 till 40 minuter innan man känner att man måste göra Rebirth** (ägarens mål).
+- **Det ska alltid löna sig att göra Rebirth** (ägarens mål, 1 januari 2027). Man ska kunna pressa sig till nästa Rebirth-punkt och lite förbi den, men sedan ska det bli så trögt att man känner att man nästan måste göra Rebirth. Det ska inte gå att hoppa över flera punkter genom att bara samla pengar och köpa uppgraderingar.
 - **Räkna baklänges:** bestäm först vilka uppgraderingar som finns, sedan tiderna, och låt bottar räkna fram priserna. Ägaren provspelar och avgör känslan. Mars är gjord så (`MBAL`, `WKÖP`, `tools/mars-bot.js`).
 - På jorden räcker det inte med priser, för swishandet beror på fart och avstånd. Fråga ägaren om starten på jorden ska låsas. Sparfilen behöver räknas om.
 
@@ -214,6 +215,10 @@ Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jord
 1. **Gör om hoppen på Mars** (ramper och megaramper) så att de känns bättre. Ägaren har provat: man åker upp på ett hopp och bara svävar framåt utan motstånd, fysiken känns helt tokig, och hoppet ger kanske för mycket. Ägaren funderade först på att ta bort dem. Att tänka på: samma fysik i luften gäller även dyner, tromber och gejsrar, och hoppen påverkar balansen på Mars (kör `tools/mars-bot.js` efteråt).
 2. **Man kommer för långt på Mars när bränslet är slut** (ägaren: slut efter 500 m, ändå fram till 8 000 m på rull och power-ups, känns konstigt). Mätt med botten i version 303: ungefär 40 % av sträckan och mer än halva tiden körs med tom tank. I början är det nästan bara rull, sent är hälften hopp och 10 till 15 % boostar. Meterskalan förstorar det: 500 till 8 000 m ser ut som 16 gånger så långt men är ungefär 3,4 gånger på banan. Förslag, inte godkänt: bilen bromsar tydligt när tanken är tom, power-ups och turbo ger mindre då, och bränslet räcker längre så att man kommer ungefär lika långt totalt. Bygg ihop med punkt 1 och balansera en gång.
 3. **Rubinerna på Mars ska komma tillbaka vid Rebirth**, precis som stjärnstoft och kristaller på jorden och månen (ägarens krav: likadant på alla planeter). I dag behåller `wRebirth()` köpen. Gör som `rebirth()` och `undoPerks()`: alla rubiner man har lagt ut kommer tillbaka och köpen nollas, man väljer på nytt, och knappen "Buy the same as last life" ska finnas med. Texten på Rebirth-sidan på Mars måste ändras, även på svenska. Botten måste köpa om efter varje Rebirth.
+4. **Total ombalansering av alla planeter** (ägarens beslut, görs för sig efter punkt 1 till 3, en planet i taget med Mars först). Följ **Målen för balansen**. Skälet: i dag är det för lätt att hoppa över Rebirths, ägaren kan hoppa över tre stycken, för det går snabbare att bara samla pengar. Ägaren tror också att man får för mycket pengar på Mars.
+   - Mät med bottarna hur många punkter man kan hoppa över och om det lönar sig, före och efter: en bot som gör Rebirth direkt, en som väntar en punkt och en som hoppar över tre.
+   - Att tänka på: en Rebirth tar alla punkter man har passerat (version 299), så det kostar inget att vänta. Nästa punkt ska vara nåbar med varvets köp, och punkten efter den bara med det nya man får vid Rebirth.
+   - **Fråga innan jorden ändras**, och om första Rebirth fortfarande ska ta ungefär 20 minuter. Sparfilerna får inte gå sönder.
 
 ## Idélistan: kanske senare
 
@@ -309,7 +314,7 @@ Luckorna i dag: mellan 10 och 30 km, mellan 1 000 och 20 000 km, och framför al
 - **Fler achievements** (ägarens idé): många, men med små belöningar, för att det är kul att samla. De ska inte rubba balansen. Exempel från samtalet: knäck skalet runt kärnan utan att batteriet tar slut, gör tio Rebirth.
 - **Tomten ger buffar** (ägarens idé): Galaxy Jewels ska räcka till mer än kosmetiska saker. Man får juveler som belöning när man klarar en planet (landar på månen, landar på Mars och så vidare). Sakerna man köper till tomtens hem gör att han mår bättre, och ju bättre han mår desto bättre buffar ger han. Vilka buffar och hur starka är inte bestämt.
 - **Något gemensamt för alla planeter, med tomten** (ägarens idé, inte färdigspånad): man går in i hans hus, och där finns ett eget litet spel som man blir bättre på när man lyckas på planeterna. Det ska ge en anledning att besöka gamla planeter igen, till exempel genom att samla tusen fåglar på jorden. Hänger ihop med tomtens buffar ovanför.
-- **Balansera om jorden och månen från grunden** (ägaren tror att det behövs, men **senare. Gör det inte utan ett tydligt ja**). Se **Målen för balansen**.
+- **Balansera om jorden och månen från grunden:** flyttad till punkt 4 på bygglistan.
 - **Topplista:** global, bland vänner eller per vecka. Kräver en server och något skydd mot fusk.
 - **Fler bottar med diagram:** olika skicklighet, olika köpstrategier, och med eller utan reklam.
 
