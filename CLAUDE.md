@@ -219,7 +219,7 @@ Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jord
    - Mät med bottarna hur många punkter man kan hoppa över och om det lönar sig, före och efter: en bot som gör Rebirth direkt, en som väntar en punkt och en som hoppar över tre.
    - **Ha koll på ekonomin** (ägarens önskemål): låt bottarna visa för varje varv hur mycket pengar man tjänar per runda, var de kommer ifrån (sträcka, plockade mynt, hopp, bonusar), vad nästa köp kostar och hur många rundor man sparar till det. Ägaren ska få se det i en enkel tabell, före och efter.
    - Att tänka på: en Rebirth tar alla punkter man har passerat (version 299), så det kostar inget att vänta. Nästa punkt ska vara nåbar med varvets köp, och punkten efter den bara med det nya man får vid Rebirth.
-   - **Fråga innan jorden ändras**, och om första Rebirth fortfarande ska ta ungefär 20 minuter. Sparfilerna får inte gå sönder.
+   - **Jorden ska också balanseras om** (ägaren har sagt ja, 1 januari 2027), så fråga inte om det igen. Första Rebirth på jorden ska fortfarande ta ungefär 20 minuter, om ägaren inte säger något annat. Sparfilerna får inte gå sönder.
 
 ## Idélistan: kanske senare
 
