@@ -2,6 +2,16 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. **Nyare versioner gäller före äldre**, och de står inte helt i ordning. Tomtens hem, tomtens hyss, Galaxy Jewels och de versioner som rör jorden efter 160 ligger också här, liksom nya versioner.
 
+## Version 307: Mars finputsad, och kossan omritad
+
+Ägaren var inte nöjd med hur Mars såg ut och kändes och gav fria händer att putsa på grafik och effekter. Bara bilden är ändrad, inget i fart, priser eller krockar.
+- **Husdjurskossan** ses nu bakifrån som bilen (`ART.kompis`, `kossan()`). Ägaren tyckte att den gamla var ful och bara flöt bredvid. Hon galopperar i takt med farten, svänger med svansen, river upp damm, följer marken, hoppar när bilen hoppar och tacklar stenar med huvudet före. Kossorna på fältet är som förut.
+- **Marken:** ljusa och mörka fält (`fläck`), krusad sand i de tre första zonerna (`krus`), däckspår efter bilen (`spår()`) och slagskuggor från solen (`skugga()`).
+- **Ljuset:** dis vid horisonten, solsken över sanden, molnslöjor och eldsken under bilen.
+- **Farten:** strecken far ut från horisonten i kanterna i stället för rakt ner (de såg ut som regn). Dammet växer och har en ljus sida. Kameran lutar lite i svängarna.
+- **Reducera rörelser** stänger av lutningen, strecken och galoppen.
+- **Långsamma telefoner:** tar bilderna i snitt över 25 ms hoppas det dyraste över (`enkel`). Bilden är ungefär en tredjedel tyngre att rita än förut i testet på datorn.
+
 ## Version 306: månen balanserad om, det lönar sig alltid att göra Rebirth
 
 Samma tänk som Mars i version 304 och jorden i 305 (**Målen för balansen** i `CLAUDE.md`). **Gäller före äldre siffror nedan.**

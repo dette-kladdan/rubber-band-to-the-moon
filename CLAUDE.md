@@ -171,6 +171,7 @@ Detaljerna och skälen står i **`docs/jorden.md`** (jorden, menyerna, stjärnst
 - Bossen före kärnan (version 212) är en första version. Ägaren ska prova den.
 - Skrotfältet före månen på jorden (version 214) är en första version. Ägaren ska prova det.
 - Landningen på månen gjordes tydligare i version 198. Ägaren ska känna efter om den är rolig nu, annars behöver själva spelet något nytt.
+- Version 307: ägaren ska prova den nya grafiken på Mars och känna efter om det flyter på telefonen.
 - Version 304 till 306: ägaren ska prova den nya balansen på alla tre planeterna. Går det segt på jorden för en vanlig spelare (60 till 90 minuter per varv mitt i): höj `jK` eller sänk `jVÄGG`.
 - Version 300 och 301: ägaren har bara provat början av nya Mars. De fyra sista varven tar oftast 40 till 55 minuter för botarna, längre än målet på 40. Bortvalt: stora vågor att köra på rytmen (som Tiny Wings), väg och racerbana.
 - Ska smällen på månen låta tyngre? Avvaktar.
@@ -217,7 +218,7 @@ Hoppen, bränslet, rubinerna och balansen på Mars byggdes i version 304, se öv
 
 Den totala ombalanseringen är byggd: Mars i version 304, jorden i 305 och månen i 306.
 
-1. **Kossan på Mars är ful** (ägaren: den ser bara ut som att den flyter bredvid en). Det är husdjuret man köper (`mKo()` och `ART.ko`). Skälet: den ritas från sidan, medan bilen ses bakifrån, och följer inte marken. Assistentens förslag, inte godkänt: rita den bakifrån med galopperande ben, svans och damm under hovarna, låt den studsa med marken och tackla stenar med huvudet före.
+Listan är tom. Kossan och grafiken på Mars byggdes i version 307, se överst i `docs/manen.md`.
 
 **Så mäter man balansen** (ägarens önskemål):
 - Halvtimmen per Rebirth räknas på den skickliga boten, för ägaren spelar bättre än bottarna (ägaren tog de första på jorden på ungefär 10 minuter styck före ombalanseringen).
