@@ -212,6 +212,7 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jorden.md`.
 
 1. **Gör om hoppen på Mars** (ramper och megaramper) så att de känns bättre. Ägaren har provat: man åker upp på ett hopp och bara svävar framåt utan motstånd, fysiken känns helt tokig, och hoppet ger kanske för mycket. Ägaren funderade först på att ta bort dem. Att tänka på: samma fysik i luften gäller även dyner, tromber och gejsrar, och hoppen påverkar balansen på Mars (kör `tools/mars-bot.js` efteråt).
+2. **Man kommer för långt på Mars när bränslet är slut** (ägaren: slut efter 500 m, ändå fram till 8 000 m på rull och power-ups, känns konstigt). Mätt med botten i version 303: ungefär 40 % av sträckan och mer än halva tiden körs med tom tank. I början är det nästan bara rull, sent är hälften hopp och 10 till 15 % boostar. Meterskalan förstorar det: 500 till 8 000 m är bara drygt dubbla sträckan på banan. Förslag, inte godkänt: bilen bromsar tydligt när tanken är tom, power-ups och turbo ger mindre då, och bränslet räcker längre så att man kommer ungefär lika långt totalt. Bygg ihop med punkt 1 och balansera en gång.
 
 ## Idélistan: kanske senare
 
