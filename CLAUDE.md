@@ -209,7 +209,9 @@ Allt som stod här före den 27 december 2026 byggdes i version 278, se överst 
 
 Ägarens lista efter första provspelet av Mars byggdes i version 301, se överst i `docs/manen.md`.
 
-Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jorden.md`. Listan är tom.
+Den gömda fuskmenyn och svenskan byggdes i version 302, se överst i `docs/jorden.md`.
+
+1. **Gör om hoppen på Mars** (ramper och megaramper) så att de känns bättre. Ägaren har provat: man åker upp på ett hopp och bara svävar framåt utan motstånd, fysiken känns helt tokig, och hoppet ger kanske för mycket. Ägaren funderade först på att ta bort dem. Att tänka på: samma fysik i luften gäller även dyner, tromber och gejsrar, och hoppen påverkar balansen på Mars (kör `tools/mars-bot.js` efteråt).
 
 ## Idélistan: kanske senare
 
