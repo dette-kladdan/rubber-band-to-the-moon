@@ -2,6 +2,19 @@
 
 Alla beslut med skälen bakom, ordagrant flyttade från `CLAUDE.md`. Sök efter det som ska ändras (`grep -n`) och läs det stycket innan du ändrar. Nya beslut skrivs in här, inte i `CLAUDE.md`.
 
+## Version 305: jorden balanserad om, det lönar sig alltid att göra Rebirth
+
+Ägarens beslut den 1 januari 2027 (**Målen för balansen** i `CLAUDE.md`). Samma tänk som på Mars i version 304. **Gäller före äldre siffror nedan.**
+- **Höjden betalar fullt bara upp till nästa Rebirth-punkt** (`heightPay()`, `jPunkt()`), sedan nästan inget mer. Gäller allt som räknas på `heightPay()`: höjden, mynten, kedjorna och tomten.
+- **Väggen** (`jNIVÅ`, `jVÄGG`, `jMur()`, `JBAS`): de fem grundköpen blir snabbt svindyra över det antal nivåer som behövs till nästa punkt. Väggen flyttas vid Rebirth. Inget skrivs ut i spelet.
+- **Hur mycket höjden betalar** (`jK`, ett tal per punkt) är framräknat med bottarna. Priserna under väggen är som förut.
+- **Rymden tar längre tid** (`RYMD` = 0,45, `rymdK()`): efter atmosfären ger samma fart färre meter. Förut nådde den som klarade atmosfären hela vägen till månen på samma nivåer. Farten ser likadan ut, och månen som startplats är orörd.
+- **Mätt med bottarna:** den skickliga tar 4 till 5 timmar till månen, den vanliga 9 till 10, den slarviga knappt 18. Första Rebirth efter 16 till 26 minuter. Den skickliga tar 12 till 49 minuter per varv, oftast 20 till 35. Förut tog varv 2 och 3 ungefär 13 minuter, nu 19 till 28.
+- **Att hoppa över punkter:** med en i taget överhoppad tar det 6,3 och 7,7 timmar i stället för 4,5 och 5,2 (samma slump). Hoppar man över två når boten inte fram på 25 timmar.
+- `tools/balance-bot.js`: `VANTA=1` hoppar över en punkt i taget, `FRO=1` ger samma slump varje gång.
+- **Att tänka på:** den vanliga boten har varv på 60 till 90 minuter mitt i och sent. Känns det segt för ägaren: höj `jK` för den punkten eller sänk `jVÄGG`.
+- Sparfilen är orörd. Mynt och köp man har ligger kvar.
+
 ## Version 303: tomtens historia följer med när man fuskar
 
 - Ägarens önskemål: hoppar man till Mars i fuskmenyn stod tomten kvar på "Fly to 100 m" och hela jordens historia. Nu börjar historien på den planet man hoppar till (`TQW`, `tqHoppa()`), och delar som sparfilen redan har klarat hoppas över. Det gäller hopp mellan planeter, bottarnas sparfiler, "Fly straight to" och skott som börjar långt bort.
